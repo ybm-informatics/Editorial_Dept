@@ -100,6 +100,35 @@ body.editing .fbar{bottom:120px}
 .ys li[data-gk]{cursor:pointer;border-radius:5px;padding:0 6px;margin-left:-6px}.ys li[data-gk]:hover,.ys li.on{background:var(--soft)}
 .ys li.on{outline:1.5px solid var(--blue)}
 .g.gl .bar:not(.glow){opacity:.2}.bar.glow{outline:2.5px solid var(--orange);outline-offset:1px;filter:drop-shadow(0 0 8px rgba(251,146,60,.55));z-index:3}
+.mv{display:none}
+.mvt{position:sticky;top:0;z-index:20;display:flex;gap:6px;padding:10px 0;background:var(--bg)}
+.mvt button{flex:1;min-height:44px;border-radius:999px;border:1.5px solid var(--line2);background:var(--bg);font:700 16px Arial,"Noto Sans KR",sans-serif;color:var(--ink)}
+.mvt button[aria-selected=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}
+.mvy{border-left:3px solid var(--blue);padding:4px 0 4px 12px;margin:6px 0 10px}
+.mvy h3{margin:0;font-size:18px;line-height:1.3}.mvy h3 span{color:var(--blue);font-family:Arial,sans-serif;margin-right:6px}
+.mvy .k{display:inline-block;margin-top:2px;font-size:12.5px;color:var(--sub);padding:1px 8px;border-radius:999px;background:var(--soft)}
+.mvy .ys{margin-top:8px}.mvy .ys li{white-space:normal}
+.mvm{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:13.5px}
+.mvm li{display:flex;gap:8px;align-items:baseline}.mvm li::before{content:"";width:9px;height:9px;flex:none;background:var(--orange);transform:rotate(45deg) translateY(-1px)}
+.mvm b{color:var(--blueT);flex:none}
+.mvh{margin:18px 0 6px;padding:6px 12px;border-radius:8px;background:var(--soft);color:var(--blueT);font-weight:700;font-size:15px}
+.mvh.cm{background:light-dark(#eef2ff,#25234a);color:var(--indigo)}.mvh.co,.mvh.ex{background:var(--card);color:var(--grayT)}
+.mvr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--bg)}
+.mvr>b{display:block;font-size:15.5px;line-height:1.3}.mvr .tgs{margin:4px 0 2px}
+.mvs{display:flex;gap:10px;align-items:baseline;margin-top:6px;padding:7px 10px 7px 13px;border-radius:7px;border:1px solid transparent;font-size:13.5px;font-weight:700;line-height:1.35}
+.mvs time{flex:none;min-width:5.2em;font:700 12.5px Arial,"Noto Sans KR",sans-serif;opacity:.9}
+.mvs.glow{outline:2.5px solid var(--orange);outline-offset:1px}
+.mv.gl .mvs:not(.glow){opacity:.3}
+.mvnone{margin:6px 0 0;font-size:13px;color:var(--sub)}
+.mvc{display:none;width:100%;min-height:44px;margin-top:14px;border-radius:999px;border:1.5px solid var(--blue);background:var(--bg);color:var(--blueT);font-weight:700;font-size:15px}
+@media(max-width:760px){
+ .mv{display:block;margin-top:18px}.mvc{display:block}
+ body:not(.gantt-on) .gx{display:none}
+ body.gantt-on #mvbody,body.gantt-on .mvt{display:none}
+ #ebtn{display:none}
+ .top{padding:18px 18px 16px}.top .tr{width:100%}.lg{font-size:12.5px;gap:4px 12px}
+ .hq{top:10px;right:10px}
+}
 .gx{margin-top:22px;min-width:1640px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .g{display:grid;grid-template-columns:78px 226px repeat(36,minmax(0,1fr)) 112px}
 .yh{grid-row:1;position:sticky;top:0;z-index:7;background:var(--bg);padding:10px 12px 8px;border-left:2px solid var(--blue);border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
@@ -123,6 +152,11 @@ body.editing .fbar{bottom:120px}
 .hc{grid-row:4;position:sticky;top:var(--yh,44px);z-index:7;display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:700;color:var(--grayT);background:light-dark(#f1f5f9,#1e293b);border-top:1px solid var(--line2);border-bottom:2px solid var(--line2);box-shadow:0 3px 6px -4px rgba(15,23,42,.25)}
 .hc.note{position:static;grid-row:2/4;align-items:flex-end;padding-bottom:8px;border:0;background:none;box-shadow:none;font-weight:500}
 </style>
+<section class="mv" id="mv" aria-label="연도별 목록 보기">
+ <div class="mvt" role="tablist" aria-label="연도 고르기"><button type="button" role="tab" data-y="0" aria-selected="true">2027</button><button type="button" role="tab" data-y="1" aria-selected="false">2028</button><button type="button" role="tab" data-y="2" aria-selected="false">2029</button></div>
+ <div id="mvbody"></div>
+ <button type="button" class="mvc" id="mvc">간트 차트로 보기(옆으로 밀어서 보기)</button>
+</section>
 <div class="fbar" id="fbar" hidden><span id="fbt"></span><small>다른 줄은 흐리게 보여요</small><button type="button" id="fclr">모두 보기</button></div>
 <div class="gx" id="gx"><div class="g" id="g"></div></div>
 
@@ -364,6 +398,7 @@ function render(){
  g.innerHTML=h;
  hr=null;
  if(typeof applyFocus==='function'){applyFocus();setGlow(gLock,true)}
+ if(typeof renderMV==='function')renderMV();
  const yh0=g.querySelector('.yh');if(yh0)g.style.setProperty('--yh',yh0.offsetHeight+'px');
  count();
 }
@@ -458,7 +493,7 @@ function applyFocus(){
  g.querySelectorAll('.nm[data-r],.bk[data-r],.hp[data-r],.bar[data-r]').forEach(el=>el.classList.toggle('dim',!on(el.dataset.r)));
  g.querySelectorAll('.gp[data-r0]').forEach(el=>{let any=false;for(let r=+el.dataset.r0;r<+el.dataset.r1;r++)if(R2T[r]&&on(String(r)))any=true;el.classList.toggle('dim',!any)});
  tcs.classList.toggle('has-on',!!F);tcs.querySelectorAll('.tc').forEach(c=>c.classList.toggle('on',!!F&&c.dataset.n===FN));
- fbar.hidden=!F;if(F)document.getElementById('fbt').textContent=`${FN} ${FT} 과제만 강조하고 있어요`;
+ fbar.hidden=!F;if(typeof mvFocus==='function')mvFocus();if(F)document.getElementById('fbt').textContent=`${FN} ${FT} 과제만 강조하고 있어요`;
 }
 function setGlow(k,lock){g.classList.toggle('gl',!!k);g.querySelectorAll('.bar.glow').forEach(b=>b.classList.remove('glow'));
  g.querySelectorAll('.ys li.on').forEach(l=>l.classList.remove('on'));
@@ -467,7 +502,7 @@ const smooth=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smoo
 function goFirst(sel){const el=g.querySelector(sel);if(!el)return;const y=el.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(g).getPropertyValue('--yh'))||44)-60;scrollTo({top:Math.max(0,y),behavior:smooth})}
 tcs.addEventListener('click',e=>{const c=e.target.closest('.tc');if(!c)return;const n=c.dataset.n;
  if(FN===n){F=null;FN=''}else{F=new Set(c.dataset.ids.split(','));FN=n;FT=c.dataset.t}
- applyFocus();if(F)goFirst('.nm[data-r]:not(.dim)')});
+ applyFocus();if(F){if(matchMedia('(max-width:760px)').matches&&!document.body.classList.contains('gantt-on')){const r=mv.querySelector('.mvr:not([hidden])');if(r)r.scrollIntoView({behavior:smooth,block:'start'})}else goFirst('.nm[data-r]:not(.dim)')}});
 tcs.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('tc')){e.preventDefault();e.target.click()}});
 document.getElementById('fclr').addEventListener('click',()=>{F=null;FN='';applyFocus()});
 g.addEventListener('pointerover',e=>{if(gLock)return;const li=e.target.closest('.ys li[data-gk]');setGlow(li?li.dataset.gk:null,false)});
@@ -475,6 +510,40 @@ g.addEventListener('pointerleave',()=>{if(!gLock)setGlow(null)});
 g.addEventListener('click',e=>{const li=e.target.closest('.ys li[data-gk]');if(!li)return;const k=li.dataset.gk;
  if(gLock===k){gLock=null;setGlow(null)}else{gLock=k;setGlow(k,true);goFirst('.bar.glow')}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!editing){if(gLock){gLock=null;setGlow(null)}if(F){F=null;FN='';applyFocus()}}});
+
+
+/* 휴대폰: 연도 탭 + 목록 보기 */
+const mv=document.getElementById('mv'),mvbody=document.getElementById('mvbody');let MY=0;
+try{const y=+localStorage.getItem('editorial-roadmap-mvyear');if(y>=0&&y<=2)MY=y}catch(e){}
+function renderMV(){
+ const lo=1+MY*12,hi=12+MY*12,yy=Y[MY];
+ let h=`<div class="mvy"><h3><span>${yy.y}</span>${yy.t}</h3><span class="k">${yy.k}</span><ul class="ys">${yy.g.map(([a,o],j)=>`<li class="${o||''}" data-gk="${yy.y}-${j}">${a}</li>`).join('')}</ul>`;
+ const ms=M.filter(([m])=>m>=lo&&m<=hi);
+ if(ms.length)h+=`<ul class="mvm">${ms.map(([m,a,b])=>`<li><b>${(m-1)%12+1}월</b>${b}</li>`).join('')}</ul>`;
+ h+='</div>';
+ S.forEach((gr,gi)=>{
+  let rows='';
+  gr.r.forEach(([t,sx,tg,hp,b],ri)=>{
+   const st=b.map((x,bi)=>[x,bi]).filter(([x])=>x[0]<=hi&&x[1]>=lo).sort((p,q)=>p[0][0]-q[0][0]||p[0][3]-q[0][3]);
+   if(!st.length)return;
+   rows+=`<div class="mvr" data-t="${tg.join(',')}"><b>${t}</b><div class="tgs">${tg.map(x=>`<span class="tg"${D[x]?` data-id="${x}" tabindex="0"`:''}>${x}</span>`).join('')}</div>`+
+    st.map(([x,bi])=>{const a=Math.max(x[0],lo)-MY*12,e2=Math.min(x[1],hi)-MY*12;const tm=(x[0]<lo?'← ':'')+(a===e2?`${a}월`:`${a}~${e2}월`)+(x[1]>hi?' →':'');
+     return `<div class="mvs ${x[2]}" data-k="${gi}-${ri}-${bi}"><time>${tm}</time><span>${esc(x[4])}</span></div>`}).join('')+'</div>';
+  });
+  if(rows)h+=`<div class="mvh ${gr.c||''}">${gr.g?gr.g+' · ':''}${gr.t}</div>`+rows;
+ });
+ mvbody.innerHTML=h;
+ mv.querySelectorAll('.mvt button').forEach(bt=>bt.setAttribute('aria-selected',String(+bt.dataset.y===MY)));
+ mvFocus();
+}
+function mvFocus(){mv.querySelectorAll('.mvr').forEach(r=>{r.hidden=!!F&&!r.dataset.t.split(',').some(t=>F.has(t))});
+ mv.querySelectorAll('.mvh').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&n.classList.contains('mvr')){if(!n.hidden)any=true;n=n.nextElementSibling}h.hidden=!any})}
+mv.querySelector('.mvt').addEventListener('click',e=>{const bt=e.target.closest('button[data-y]');if(!bt)return;MY=+bt.dataset.y;try{localStorage.setItem('editorial-roadmap-mvyear',MY)}catch(_){}
+ mv.classList.remove('gl');renderMV();const top=mv.getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top,behavior:smooth})});
+mvbody.addEventListener('click',e=>{const li=e.target.closest('.ys li[data-gk]');if(!li)return;const k=li.dataset.gk,on=li.classList.contains('on');
+ mvbody.querySelectorAll('.ys li.on,.mvs.glow').forEach(x=>x.classList.remove('on','glow'));mv.classList.toggle('gl',!on);
+ if(!on){li.classList.add('on');(GK[k]||[]).forEach(id=>{const st=mvbody.querySelector(`.mvs[data-k="${id}"]`);if(st)st.classList.add('glow')});const f=mvbody.querySelector('.mvs.glow');if(f)f.scrollIntoView({behavior:smooth,block:'center'})}});
+document.getElementById('mvc').addEventListener('click',()=>{const on=document.body.classList.toggle('gantt-on');document.getElementById('mvc').textContent=on?'연도별 목록으로 보기':'간트 차트로 보기(옆으로 밀어서 보기)'});
 
 loadEdits();
 
