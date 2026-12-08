@@ -40,15 +40,18 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
 .lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#334155;background:#fff;border-radius:999px;padding:7px 16px}
 .lg span{display:inline-flex;align-items:center;gap:6px}
 .sw{width:26px;height:6px;border-radius:9px}
+.top{position:relative}
+.hq{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 18px Arial,sans-serif;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5)}
+.hq:hover,.hq:focus-visible{background:#fff;color:#1d4ed8}
 .cb{min-height:40px;padding:6px 16px;border:1.5px solid #fff;border-radius:999px;background:#fff;color:#1d4ed8;font-weight:700}.cb:hover{background:#dbeafe}
 </style>
-<header class="top">
+<header class="top"><a class="hq" href="guide.html" title="설명서 보기" aria-label="설명서 보기">?</a>
  <div><div class="eb">차기 교과서 10대 과제 · 편집국</div><h1>3년 로드맵 : <span class="num">2027 – 2029</span></h1>
  <div class="st">1년 단위 목표를 쌓아 <b>2029년 말 도달 모습</b>까지 가는 편집국 실행 계획(초안)</div></div>
  <div class="tr"><div class="lg">
   <span><i class="sw" style="background:var(--gray)"></i>기획</span><span><i class="sw" style="background:var(--blue)"></i>개발·제작</span>
   <span><i class="sw" style="background:var(--orange)"></i>적용·오픈</span><span><i class="sw" style="background:var(--mint)"></i>검증·운영·정착</span></div>
-  <button class="cb" id="ebtn" type="button" aria-pressed="false">수정 모드</button><button class="cb" id="openStd" type="button">로드맵 작성 기준</button><a class="cb" href="guide.html" style="display:inline-flex;align-items:center;text-decoration:none">설명서</a></div>
+  <button class="cb" id="ebtn" type="button" aria-pressed="false">수정 모드</button><button class="cb" id="openStd" type="button">로드맵 작성 기준</button></div>
 </header>
 
 <style>
