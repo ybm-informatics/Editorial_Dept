@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>편집국 3년 로드맵 설명서</title>
+<meta name="claude:search" content="편집국 3년 로드맵 페이지의 사용 설명서입니다. 로드맵이 무엇을 담았는지, 화면을 읽는 법, 수정 모드로 일정을 고쳐 수정 요청을 보내는 법, 작성자가 요청을 처리하는 흐름과 자주 묻는 질문을 차례로 설명합니다. 사용 안내서, 매뉴얼, 도움말 페이지와 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE: 팀장님께 드리는 친절한 사용 안내, 차분하고 또렷하게
+   IDEA: 로드맵 페이지와 같은 옷을 입은 한 장짜리 안내서
+   PICTURE: 실제 막대·배지·버튼을 작게 그린 견본
+   COLOUR/TYPE: 로드맵과 같은 남색 배너, 파랑·주황·민트, Noto Sans KR
+   LAYOUT: 배너 → 목차 → 섹션별 설명(견본 + 글) */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f172a);--ink:light-dark(#1e293b,#e2e8f0);--sub:light-dark(#64748b,#94a3b8);--line:light-dark(#e2e8f0,#334155);--card:light-dark(#f8fafc,#1e293b);--soft:light-dark(#eff6ff,#1e3a5f);
+ --blue:light-dark(#3b82f6,#60a5fa);--blueT:light-dark(#1d4ed8,#93c5fd);--orange:light-dark(#fb923c,#fb923c);--orangeT:light-dark(#c2410c,#fdba74);--mint:light-dark(#34c39a,#34d399);--mintT:light-dark(#047857,#6ee7b7);--gray:light-dark(#b6c2d1,#7c8aa0);--grayT:light-dark(#64748b,#94a3b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:20px max(4vw,16px) 60px}
+a{color:var(--blueT)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--sub);font-size:13px}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.hero{background:linear-gradient(120deg,#1e3a8a 0%,#2b4fa8 100%);color:#fff;border-radius:14px;padding:26px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.hero .eb{font-size:13px;font-weight:700;color:#bfdbfe}
+.hero h1{margin:6px 0 4px;font-size:clamp(26px,4vw,36px);line-height:1.15}
+.hero p{margin:0;color:#dbeafe;max-width:560px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:#fff;color:#1d4ed8;font-weight:700;text-decoration:none;white-space:nowrap}
+.go:hover{background:#dbeafe}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--soft);text-decoration:none;font-size:14px;font-weight:700}
+</style>
+<header class="hero">
+ <div><div class="eb">편집국 · 차기 교과서 10대 과제</div><h1>3년 로드맵 설명서</h1>
+ <p>로드맵이 무엇을 담았는지, 어떻게 읽고, 일정을 바꾸고 싶을 때 어떻게 요청하는지 한 장에 정리했어요.</p></div>
+ <a class="go" href="./">로드맵 열기 →</a>
+</header>
+<ul class="toc" aria-label="목차">
+ <li><a href="#what">무엇인가요</a></li><li><a href="#source">시트 반영 방법</a></li><li><a href="#read">화면 읽는 법</a></li><li><a href="#hover">마우스를 올리면</a></li><li><a href="#edit">수정 요청하는 법</a></li><li><a href="#flow">요청이 반영되는 과정</a></li><li><a href="#basis">작성 기준</a></li><li><a href="#faq">자주 묻는 질문</a></li>
+</ul>
+
+<style>
+section{padding-top:30px}
+h2{font-size:24px;line-height:1.25;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:18px 0 6px}
+section>p{margin:0 0 12px;max-width:70ch}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.k{font-weight:700;color:var(--blueT)}
+ul.dl{margin:0;padding-left:20px}ul.dl li{margin:3px 0}
+</style>
+<section id="what">
+ <h2>무엇인가요</h2>
+ <p>10대 과제 중 <b>편집국이 맡은 과제(01~03)와 3개 부서 공통 과제의 편집 몫(09-3, 10-2, 10-3)</b>을 2027~2029년 36개월 일정으로 펼친 페이지예요. AI랩이 만든 Y클라우드 3년 로드맵과 같은 틀로 만들었어요.</p>
+ <div class="grid2">
+  <div class="box"><span class="k">상무님 지시 반영</span><br>3개년을 1년 단위 목표로 나눴어요. <b>27년 기준을 세운다 → 28년 현장에서 써 본다 → 29년 표준으로 굳힌다</b>, 그리고 2029년 말 편집국이 도달할 모습을 따로 적었어요.</div>
+  <div class="box"><span class="k">바탕 자료</span><br>「차기 교과서 10대 과제 3개년 통합 부서 일정」 엑셀의 '편집' 시트(2026.7.30 통합 정리안 반영)를 그대로 따랐어요. 막대의 시작·끝은 시트의 분기를 달로 풀어 잡았어요.</div>
+ </div>
+</section>
+
+<style>
+.parts{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;gap:10px}
+.parts li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.parts li::before{counter-increment:p;content:counter(p);width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--blueT);font:700 14px Arial,sans-serif;display:flex;align-items:center;justify-content:center}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{display:inline-flex;align-items:center;min-height:30px;padding:3px 10px 3px 13px;border-radius:7px;font-size:13px;font-weight:700;border:1px solid transparent}
+.pill.p{background:light-dark(#f1f5f9,#1e293b);border-color:light-dark(#dbe3ec,#334155);color:light-dark(#475569,#cbd5e1);box-shadow:inset 4px 0 0 var(--gray)}
+.pill.m{background:light-dark(#e0ecff,#1e3a5f);border-color:light-dark(#c3d9fe,#1e40af);color:var(--blueT);box-shadow:inset 4px 0 0 var(--blue)}
+.pill.a{background:light-dark(#fff1e3,#3b2414);border-color:light-dark(#fed7aa,#7c2d12);color:var(--orangeT);box-shadow:inset 4px 0 0 var(--orange)}
+.pill.u{background:light-dark(#e3f7ef,#123b2e);border-color:light-dark(#b7ebd6,#065f46);color:var(--mintT);box-shadow:inset 4px 0 0 var(--mint)}
+.ms{display:inline-block;width:11px;height:11px;background:var(--orange);transform:rotate(45deg);margin:0 6px 1px 2px}
+</style>
+<style>
+.map{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
+.map th,.map td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.map thead th{font-size:13px;color:var(--grayT);background:var(--card);border-bottom:2px solid var(--line)}
+.map td:first-child{white-space:nowrap;font-weight:700}
+.map .sh{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:light-dark(#e3f7ef,#123b2e);color:var(--mintT);margin-bottom:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.cols .box h3{margin:0 0 6px}
+.chk{margin-top:12px;font-size:14px;color:var(--sub)}
+@media(max-width:600px){.map td:first-child{white-space:normal}}
+</style>
+<section id="source">
+ <h2>엑셀 시트를 어떻게 옮겼나</h2>
+ <p>바탕은 「차기 교과서 10대 과제 3개년 통합 부서 일정」 엑셀이에요. 시트별로 <b>어느 칸이 로드맵의 어디에 들어갔는지</b> 정리했어요.</p>
+ <div class="scroll"><table class="map stack">
+  <thead><tr><th>시트 · 칸</th><th>로드맵의 어디</th><th>어떻게 옮겼나</th></tr></thead>
+  <tbody>
+   <tr><td><span class="sh">10대 과제</span><br>전략 과제 · 주관·조정</td><td>맨 위 과제 카드 제목</td><td>편집 주관인 01~03과 3개 부서 공통인 09·10의 과제명을 그대로 씀</td></tr>
+   <tr><td><span class="sh">편집</span><br>원안 역할(◎)</td><td>간트에 올릴 줄 고르기</td><td>편집 주관(◎) 14개 중 01~03의 11개와 공통 과제의 편집 몫 3개(09-3·10-2·10-3)를 줄로 올림. 01-1·01-4, 02-3·02-4는 성격이 이어져 한 줄로 합침</td></tr>
+   <tr><td><span class="sh">편집</span><br>ID · 공통 실행과제</td><td>과제 카드의 세부과제 목록, 줄 이름 아래 번호</td><td>번호는 시트 그대로, 이름은 카드에 맞게 짧게 줄임(예: 교육과정 구현의 완성도 강화 → 교육과정 구현 완성도 강화)</td></tr>
+   <tr><td><span class="sh">편집</span><br>시작 Q · 종료 Q</td><td>막대의 시작과 끝</td><td>분기를 달로 풀어 씀(1분기 = 1~3월, 5분기 = 2028년 1~3월). 줄마다 첫 막대는 시작 분기에서, 마지막 막대는 종료 분기에서 끝나게 맞춤</td></tr>
+   <tr><td><span class="sh">편집</span><br>부서별 실행 내용</td><td>한 줄 안의 단계 막대</td><td>실행 내용을 기획 → 개발·제작 → 적용·확정 → 운영 단계로 나눠 막대 이름을 붙임(작성자 초안)</td></tr>
+   <tr><td><span class="sh">편집</span><br>실행 내용 · 산출물 · 연결 KPI</td><td>번호에 마우스를 올리면 뜨는 설명</td><td>시트 문장을 고치지 않고 그대로 보여 줌</td></tr>
+   <tr><td><span class="sh">편집</span><br>타 부서 역할</td><td>오른쪽 협업 배지</td><td>역할이 있는 부서만 배지를 달고, 협업 없음(–)이면 달지 않음</td></tr>
+   <tr><td><span class="sh">영업·마케팅</span> <span class="sh">AI랩</span><br>원안 역할 · 부서별 실행 내용</td><td>협업 배지에 마우스를 올리면 뜨는 설명</td><td>해당 세부과제의 역할(주관·공동·지원)과 그 부서가 할 일을 시트 문장 그대로 보여 줌</td></tr>
+   <tr><td><span class="sh">운영 기준</span><br>연차 · 운영 초점</td><td>연도 머리의 주제</td><td>2027 기준·설계, 2028 개발·시범, 2029 확산·정착을 연도 머리에 달고, 그 뜻을 살려 연도별 제목을 붙임</td></tr>
+   <tr><td><span class="sh">운영 기준</span><br>KPI 목표값</td><td>작성 기준 · 아래 안내</td><td>"수치 목표를 임의로 만들지 않음" 원칙을 따라, 수치 대신 2027년 기준선 확정을 목표로 둠</td></tr>
+  </tbody>
+ </table></div>
+ <div class="cols">
+  <div class="box"><h3>시트에 없어서 새로 쓴 것</h3><ul class="dl">
+   <li><b>연도별 목표</b>와 <b>2029년 말 모습</b>: 상무님 지시에 따라 시트의 실행 내용·산출물을 연도별 '끝낼 일'로 묶어 씀</li>
+   <li><b>마일스톤 6개</b>: 막대가 끝나는 큰 매듭(예: 01-1·01-2가 끝나는 2027년 12월)을 골라 표시</li>
+   <li><b>차기 교육과정 대응 줄</b>: 10대 과제 밖 편집국 과제로 따로 표시(2031년 고시 가정)</li></ul></div>
+  <div class="box"><h3>시트 밖에서 가져온 것</h3><ul class="dl">
+   <li><b>AI랩 Y클라우드 3년 로드맵</b>: Y클라우드 콘텐츠 연계 줄과 편집 업무 AX(Deep Y Creator)의 달별 일정을 AI랩 일정에 맞춤</li></ul>
+   <h3 style="margin-top:12px">옮기지 않은 것</h3><ul class="dl">
+   <li>미사본 주관 과제(04~06)와 편집이 공동·지원만 하는 과제: 줄 대신 협업으로만 다룸</li>
+   <li>상태 · 위험·의사결정 칸: 아직 비어 있어 옮기지 않음</li></ul></div>
+ </div>
+ <p class="chk">2026년 12월 8일 대조 결과, 로드맵 13줄 모두 편집 시트의 시작·종료 분기와 일치해요. 시트가 바뀌면 로드맵도 같이 고쳐야 해요.</p>
+</section>
+
+<section id="read">
+ <h2>화면 읽는 법 — 위에서 아래로 다섯 칸</h2>
+ <ol class="parts">
+  <li><div><b>과제 카드</b> · 편집국이 맡은 10대 과제와 세부과제 번호예요(01-1, 01-2 …).</div></li>
+  <li><div><b>2029년 말 편집국의 모습</b> · 3년 뒤 도달할 상태 여섯 가지(품질·현장·자료·사람·AI·다음)예요.</div></li>
+  <li><div><b>연도별 목표</b> · 해마다 끝내야 할 일 5~6개예요. <span style="color:var(--orangeT);font-weight:700">주황 글씨</span>는 그해의 핵심 결과물이에요.</div></li>
+  <li><div><b>마일스톤</b> <span class="ms" aria-hidden="true"></span> · 반년마다 확인할 큰 매듭이에요. 예: 2027년 12월 성취기준 매핑표·품질 기준서 확정.</div></li>
+  <li><div><b>간트 차트</b> · 세로는 과제별 실행 줄, 가로는 36개월이에요. 아래로 내려도 <b>연도·월 머리는 위에 고정</b>돼요.</div></li>
+ </ol>
+ <h3>막대 색은 단계를 뜻해요</h3>
+ <div class="legend"><span class="pill p">기획</span><span class="pill m">개발·제작</span><span class="pill a">적용·확정</span><span class="pill u">검증·운영·정착</span></div>
+ <p>왼쪽 남색·남보라 칸은 과제 묶음(01·02·03, 09·10 공통)이고, 회색 칸은 AI랩 과제 협업 줄과 10대 과제 밖 줄이에요. 맨 오른쪽 '협업' 칸에는 함께 일하는 부서(미사본·AI랩)가 표시돼요.</p>
+</section>
+
+<style>
+.hv{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.hv .box b.t{display:block;margin-bottom:4px}
+.tag{font:700 12px Arial,sans-serif;color:var(--blueT);border:1px solid var(--blue);border-radius:4px;padding:1px 6px;background:var(--bg)}
+.bd{font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:light-dark(#ede9fe,#2e1f4f);color:light-dark(#6d28d9,#c4b5fd)}
+.tipx{margin-top:8px;background:#1e3a8a;color:#fff;border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.5}
+.tipx em{font-style:normal;color:#ffc979;font-family:Arial,sans-serif;margin-right:6px}.tipx i{font-style:normal;font-weight:700;color:#ffc979;margin-right:6px}
+</style>
+<section id="hover">
+ <h2>마우스를 올리면 더 보여요</h2>
+ <p>화면을 깔끔하게 두려고 자세한 내용은 숨겨 두었어요. 휴대폰에서는 누르면 떠요.</p>
+ <div class="hv">
+  <div class="box"><b class="t">과제 번호 <span class="tag">02-1</span></b>편집 시트의 <b>실행 내용·산출물·KPI</b>가 그대로 떠요.
+   <div class="tipx"><em>02-1</em>교사 만족도 조사 및 요구 분석 정례화<br><i>산출물</i>정례 조사 문항·결과, 과목별 요구 우선순위</div></div>
+  <div class="box"><b class="t">막대 <span class="pill m" style="min-height:24px;font-size:12px">통합 자료 제작</span></b>그 일의 <b>기간</b>이 떠요.
+   <div class="tipx">통합 자료 제작<br>2028년 1월 ~ 2028년 12월 · 12개월</div></div>
+  <div class="box"><b class="t">협업 배지 <span class="bd">미사본</span></b>그 부서의 <b>역할(주관·공동·지원)과 할 일</b>이 떠요.
+   <div class="tipx"><em>03-1</em><i>공동</i>영업저자와 지역 영향력 교사·전문가를 발굴하고 섭외한다.</div></div>
+ </div>
+ <p style="margin-top:12px">마우스가 있는 줄은 회색으로 칠해지고, 위쪽 월 칸도 함께 표시돼서 몇 월인지 바로 보여요.</p>
+</section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps>li{display:grid;grid-template-columns:44px 1fr;gap:14px;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.steps>li::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:12px;background:#1e3a8a;color:#fff;font:700 18px Arial,sans-serif;display:flex;align-items:center;justify-content:center}
+.steps b.t{display:block;font-size:17px;margin-bottom:2px}
+.btnx{display:inline-block;padding:2px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1.5px solid #1d4ed8;color:#1d4ed8;background:var(--bg);white-space:nowrap}
+.btnx.o{background:#fb923c;border-color:#fb923c;color:#fff}
+.note{margin-top:12px;border-radius:12px;padding:12px 16px;background:light-dark(#fff7ed,#3b2414);border:1px solid light-dark(#fed7aa,#7c2d12)}
+.note b{color:var(--orangeT)}
+</style>
+<section id="edit">
+ <h2>일정을 바꾸고 싶을 때 — 수정 요청하는 법</h2>
+ <p>원본은 작성자만 고쳐요. 대신 누구나 <b>막대를 직접 끌어 보고 "이렇게 바꿔 주세요"를 보낼 수</b> 있어요.</p>
+ <ol class="steps">
+  <li><div><b class="t">수정 모드 켜기</b>맨 위 배너의 <span class="btnx">수정 모드</span>를 누르면 화면 아래에 수정 도구가 떠요.</div></li>
+  <li><div><b class="t">막대 고치기</b>
+   <ul class="dl"><li><b>막대를 끌면</b> 시작 달이 옮겨져요.</li><li><b>막대 오른쪽 끝을 끌면</b> 기간이 늘거나 줄어요. 끄는 동안 "27년 4월 ~ 27년 9월 · 6개월"처럼 보여 줘요.</li><li><b>막대 글을 두 번 누르면</b> 이름을 고칠 수 있어요.</li></ul>
+   고친 막대에는 주황 점(●)이 붙고, 아래 도구에 '바뀐 것 N건'이 떠요. 잘못 고쳤으면 <span class="btnx">되돌리기</span>(Ctrl+Z)나 <span class="btnx">처음으로</span>를 누르세요.</div></li>
+  <li><div><b class="t">수정 요청 보내기</b><span class="btnx o">수정 요청 보내기</span>를 누르고 <b>이름·팀</b>을 고른 뒤, 바꾸는 이유를 메모로 적어 <span class="btnx o">보내기</span>를 누르세요. "3번으로 접수됐어요"처럼 접수번호가 떠요.</div></li>
+  <li><div><b class="t">반영 여부 확인</b>로드맵 맨 아래 <b>'수정 요청 현황'</b>에서 내 접수번호의 상태가 <b>대기 → 반영</b>(또는 보류)으로 바뀌는 걸 볼 수 있어요. 이름은 보이지 않아요.</div></li>
+ </ol>
+ <div class="note"><b>알아 두세요</b> · 고친 막대는 <b>내 브라우저에만</b> 남아요. 다른 사람 화면이나 원본은 바뀌지 않아요. 보내기가 안 되는 화면에서는 <span class="btnx">바뀐 것 복사</span>로 글을 복사해 작성자에게 메신저로 보내 주세요.</div>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.fs{position:relative;border-radius:12px;padding:14px;background:var(--soft);border:1px solid light-dark(#dbeafe,#1e3a5f)}
+.fs b{display:block;color:var(--blueT);margin-bottom:2px}.fs span{font-size:14px}
+.fs:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--blueT);font-weight:700;background:var(--bg);border-radius:50%;width:16px;text-align:center}
+@media(max-width:700px){.flow{grid-template-columns:1fr}.fs:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-14px;transform:translateX(50%)}}
+</style>
+<section id="flow">
+ <h2>요청이 반영되는 과정</h2>
+ <div class="flow">
+  <div class="fs"><b>① 요청</b><span>국원이 수정 모드에서 고치고 '수정 요청 보내기'</span></div>
+  <div class="fs"><b>② 접수</b><span>작성자의 구글 시트 '수정 요청'에 접수번호와 함께 한 줄씩 쌓임</span></div>
+  <div class="fs"><b>③ 검토·반영</b><span>작성자가 검토해 로드맵 원본에 반영하고 상태를 '반영'으로 바꿈</span></div>
+  <div class="fs"><b>④ 기록</b><span>바뀐 내용이 GitHub에 수정 기록으로 남아 언제든 되돌릴 수 있음</span></div>
+ </div>
+ <p style="margin-top:12px">누가, 언제, 무엇을 요청했는지(시트)와 무엇이 언제 바뀌었는지(GitHub 기록)가 모두 남아요. 문의: 정보실업팀 이재직 과장(520)</p>
+</section>
+
+<style>
+.basis{display:grid;gap:8px}
+.basis div{display:grid;grid-template-columns:8em 1fr;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
+.basis dt,.basis b{color:var(--blueT)}
+.warn{color:var(--orangeT);font-weight:700}
+@media(max-width:600px){.basis div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section id="basis">
+ <h2>작성 기준과 아직 정할 것</h2>
+ <div class="basis">
+  <div><b>분담</b><span>편집국 01~03 · 미래교실사업본부(미사본) 04~06 · AI랩 07~08 · 09~10 3개 부서 공통(협의 중)</span></div>
+  <div><b>기간</b><span>막대의 시작·끝은 편집 시트의 시작·종료 분기를 따름. 1분기 = 1~3월</span></div>
+  <div><b>AI랩 연동</b><span>Y클라우드 연계 줄과 편집 업무 AX(Deep Y Creator)는 AI랩 3년 로드맵 일정에 맞춤</span></div>
+  <div><b>KPI</b><span>원안에 수치 목표가 없어 지어내지 않음. 2027년에 기준선을 잡고 2028·2029년 목표를 넣음</span></div>
+  <div><b>정할 것</b><span><span class="warn">세부과제 번호</span>가 AI랩 로드맵과 7곳 다름 · <span class="warn">과목별 특화서비스 주관</span>(AI랩 로드맵은 편집팀, 통합 일정은 AI랩) · <span class="warn">01-2 품질관리</span>가 2027년에 끝나 이후 오류율 측정 줄이 없음</span></div>
+ </div>
+</section>
+
+<style>
+details{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:8px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:44px;list-style-position:outside}
+details p{margin:0 0 14px}
+footer{margin-top:34px;font-size:13px;color:var(--sub);border-top:1px solid var(--line);padding-top:14px}
+</style>
+<section id="faq">
+ <h2>자주 묻는 질문</h2>
+ <details><summary>막대를 끌면 원본 로드맵이 바로 바뀌나요?</summary><p>아니요. 내 화면에서만 바뀌어요. '수정 요청 보내기'로 보내야 작성자에게 전달되고, 작성자가 반영하면 그때 모두의 화면이 바뀌어요.</p></details>
+ <details><summary>고치던 내용이 사라지면 어떡하나요?</summary><p>같은 컴퓨터, 같은 브라우저로 다시 열면 고치던 상태가 남아 있어요. 다른 컴퓨터나 시크릿 창에서는 보이지 않아요.</p></details>
+ <details><summary>로그인해야 하나요? 누가 볼 수 있나요?</summary><p>로그인은 필요 없어요. 대신 주소를 아는 사람은 회사 밖에서도 열 수 있으니 주소는 사내에서만 공유해 주세요.</p></details>
+ <details><summary>휴대폰에서도 되나요?</summary><p>보는 건 돼요. 화면이 넓은 표라 옆으로 밀어서 보면 되고, 마우스 대신 번호나 배지를 누르면 설명이 떠요. 막대 끌기는 컴퓨터에서 하는 걸 권해요.</p></details>
+ <details><summary>요청을 잘못 보냈어요.</summary><p>작성자에게 접수번호를 알려 주세요. 시트에서 '보류'로 바꾸고 다시 보내 주시면 돼요.</p></details>
+</section>
+
+<footer>편집국 3년 로드맵(2027~2029) 설명서 · 정보실업팀 이재직 과장(520) · 로드맵 주소: <a href="./">이 페이지가 있는 사이트의 첫 화면</a></footer>
+</div>
+</body>
+</html>

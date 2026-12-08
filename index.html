@@ -48,7 +48,7 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
  <div class="tr"><div class="lg">
   <span><i class="sw" style="background:var(--gray)"></i>기획</span><span><i class="sw" style="background:var(--blue)"></i>개발·제작</span>
   <span><i class="sw" style="background:var(--orange)"></i>적용·오픈</span><span><i class="sw" style="background:var(--mint)"></i>검증·운영·정착</span></div>
-  <button class="cb" id="ebtn" type="button" aria-pressed="false">수정 모드</button><button class="cb" id="openStd" type="button">로드맵 작성 기준</button></div>
+  <button class="cb" id="ebtn" type="button" aria-pressed="false">수정 모드</button><button class="cb" id="openStd" type="button">로드맵 작성 기준</button><a class="cb" href="guide.html" style="display:inline-flex;align-items:center;text-decoration:none">설명서</a></div>
 </header>
 
 <style>
@@ -163,6 +163,22 @@ body.editing .bar:hover{outline:2px solid light-dark(#bfdbfe,#1e40af)}
 .bar.chg .t::after{content:" ●";color:var(--orange)}
 body.editing .bar .t[contenteditable=true]{outline:2px solid var(--orange);background:var(--bg);cursor:text;user-select:text}
 #etip{display:none;position:fixed;z-index:60;background:#1e3a8a;color:#fff;font-size:14px;font-weight:700;border-radius:6px;padding:6px 10px;pointer-events:none;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.sf{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.sf label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.sf input,.sf select,.sf textarea{font:16px "Noto Sans KR",sans-serif;padding:8px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.sf textarea{min-height:70px;resize:vertical}.sf .w{grid-column:1/-1}
+.sf ul{margin:6px 0 0;padding-left:18px;max-height:170px;overflow:auto;font-size:13px;color:var(--sub)}
+.sb{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.pbtn{min-height:44px;padding:6px 22px;border:0;border-radius:999px;background:#fb923c;color:#fff;font-weight:700;font-size:15px}.pbtn:disabled{opacity:.5}
+.pbtn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line2)}
+#sds{margin:0;font-weight:700;color:var(--blueT)}#sds.err{color:var(--orangeT)}
+.rq{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--bg)}
+.rq h2{margin:0 0 4px;font-size:16px}.rq p{margin:0 0 8px;font-size:13px;color:var(--sub)}
+.rq table{width:100%;border-collapse:collapse;font-size:14px}.rq th,.rq td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+.rq th{font-size:13px;color:var(--grayT)}.rq td.n{text-align:right;font-family:Arial,sans-serif}
+.sp{display:inline-block;padding:1px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--card);color:var(--grayT);border:1px solid var(--line)}
+.sp.ok{background:light-dark(#e3f7ef,#123b2e);color:var(--mintT);border-color:transparent}.sp.hold{background:light-dark(#fff1e3,#3b2414);color:var(--orangeT);border-color:transparent}
+@media(max-width:600px){.sf{grid-template-columns:1fr}}
 #cpta{width:100%;min-height:170px;font:14px/1.5 "Noto Sans KR",sans-serif;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);resize:vertical}
 #cpm{margin:0 0 8px;font-weight:700;color:var(--blue)}
 dialog{max-width:min(720px,92vw);border:0;border-radius:12px;padding:0;color:var(--ink);background:var(--bg);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -179,8 +195,10 @@ dialog::backdrop{background:rgba(30,58,138,.4)}
 <footer class="ft">
  <span>막대 시점은 통합 일정 시트의 분기를 월로 풀어 잡은 초안이며, 담당 팀 확인 후 확정</span>
  <span>편집 01~03 · 미사본 04~06 · AI랩 07~08 · 09~10 3개 부서 공통 분담 기준(협의 중)</span><span>AI랩 과제 협업 줄과 편집 업무 AX는 AI랩 Y클라우드 3년 로드맵 일정에 맞춤</span>
- <span>KPI 목표값은 2027년 기준선 확정 후 입력</span><span>협업 배지에 마우스를 올리면 그 부서의 역할(주관·공동·지원)과 할 일이 보임 · 협업이 없으면 표시하지 않음</span><span>과제 번호에 마우스를 올리면 편집 시트의 실행 내용·산출물·KPI가, 막대에 올리면 기간이 보임</span><span>수정 모드에서 고친 내용은 그 사람의 브라우저에만 남고 원본은 그대로임 — '바뀐 것 복사'로 작성자에게 전달</span>
+ <span>KPI 목표값은 2027년 기준선 확정 후 입력</span><span>협업 배지에 마우스를 올리면 그 부서의 역할(주관·공동·지원)과 할 일이 보임 · 협업이 없으면 표시하지 않음</span><span>과제 번호에 마우스를 올리면 편집 시트의 실행 내용·산출물·KPI가, 막대에 올리면 기간이 보임</span><span>수정 모드에서 고친 내용은 원본을 바꾸지 않음 — '수정 요청 보내기'로 보내면 작성자 시트에 접수됨</span>
 </footer>
+<section class="rq" id="rq" hidden aria-labelledby="rqT"><h2 id="rqT">수정 요청 현황</h2><p>최근 요청 20건 · 이름은 보이지 않아요 · 반영 여부는 작성자가 시트에서 바꿔요</p><div class="scroll"><table><thead><tr><th>번호</th><th>접수</th><th>팀</th><th>변경</th><th>상태</th></tr></thead><tbody id="rqb"></tbody></table></div></section>
+
 
 <dialog id="std" aria-labelledby="stdT">
  <div class="dh"><h2 id="stdT">로드맵 작성 기준</h2><button class="dx" id="closeStd" type="button" aria-label="닫기">×</button></div>
@@ -191,12 +209,23 @@ dialog::backdrop{background:rgba(30,58,138,.4)}
   <dt>과제 번호</dt><dd>「10대 과제 통합 일정」(2026.7.30 통합 정리안 반영) 번호를 씀. <span class="warn">AI랩 로드맵과 번호가 7곳 다름</span>(예: AI랩 7-1 = 통합 07-3, AI랩 9-3 = 통합 09-2, AI랩 10-3 = 통합 10-5) → 번호 통일 필요</dd>
   <dt>주관 협의</dt><dd><span class="warn">과목별 특화서비스</span>: AI랩 로드맵은 편집팀 주관, 통합 일정(07-2)은 AI랩 주관 → 협의 필요. <span class="warn">Deep Y Creator</span>: AI랩 = 도구 개발·운영, 편집국 = 요구 정의·실제 원고 적용·효과 검증으로 나누는 안</dd>
   <dt>차기 교육과정</dt><dd>2031년 고시·심의 가정. 2027~2029년에는 검정 제출이 없으므로 이 기간을 차기 개발 준비기로 봄</dd>
-  <dt>수정 모드</dt><dd>막대를 끌어 시점·기간을, 글을 두 번 눌러 이름을 고쳐 볼 수 있음. 고친 내용은 보는 사람의 브라우저에만 저장되고, '바뀐 것 복사'로 만든 수정 요청 글을 작성자에게 보내면 원본에 반영함</dd><dt>시트 기준</dt><dd>막대의 시작·끝은 편집 시트의 시작·종료 분기를 따름. 01-2(품질관리 체계)는 2027년, 03-1(저자·전문가 Pool)은 2028년 6월에 끝남. 차기 집필진 구성처럼 시트에 없는 일정은 넣지 않음(차기 교육과정 대응 줄은 10대 과제 밖)</dd><dt>KPI</dt><dd>원안에 수치 목표가 없어 임의 목표를 만들지 않음. 2027년에 기준선을 확정하고 2028·2029년 목표를 입력</dd>
+  <dt>수정 모드</dt><dd>막대를 끌어 시점·기간을, 글을 두 번 눌러 이름을 고쳐 볼 수 있음. 고친 내용은 보는 사람의 브라우저에만 저장됨. '수정 요청 보내기'로 보내면 작성자의 구글 시트에 접수번호와 함께 쌓이고, 반영 여부는 아래 '수정 요청 현황'에 보임. 시트 연결 전이거나 보내기가 막힌 화면에서는 '바뀐 것 복사'로 전달</dd><dt>시트 기준</dt><dd>막대의 시작·끝은 편집 시트의 시작·종료 분기를 따름. 01-2(품질관리 체계)는 2027년, 03-1(저자·전문가 Pool)은 2028년 6월에 끝남. 차기 집필진 구성처럼 시트에 없는 일정은 넣지 않음(차기 교육과정 대응 줄은 10대 과제 밖)</dd><dt>KPI</dt><dd>원안에 수치 목표가 없어 임의 목표를 만들지 않음. 2027년에 기준선을 확정하고 2028·2029년 목표를 입력</dd>
  </dl></div>
 </dialog>
 
 </div>
-<div id="ep" role="toolbar" aria-label="수정 도구"><b id="ecnt">바뀐 것 0건</b><button id="eundo" type="button">되돌리기</button><button id="ecopy" class="pri" type="button">바뀐 것 복사</button><button id="ereset" type="button">처음으로</button><button id="eend" type="button">수정 끝</button><span class="eh">막대 끌기: 옮기기 · 막대 오른쪽 끝 끌기: 기간 · 막대 글 두 번 클릭: 이름 고치기 · 고친 내용은 이 브라우저에만 남아요</span></div>
+<div id="ep" role="toolbar" aria-label="수정 도구"><b id="ecnt">바뀐 것 0건</b><button id="eundo" type="button">되돌리기</button><button id="esend" class="pri" type="button">수정 요청 보내기</button><button id="ecopy" type="button">바뀐 것 복사</button><button id="ereset" type="button">처음으로</button><button id="eend" type="button">수정 끝</button><span class="eh">막대 끌기: 옮기기 · 막대 오른쪽 끝 끌기: 기간 · 막대 글 두 번 클릭: 이름 고치기 · 다 고쳤으면 '수정 요청 보내기'</span></div>
+<dialog id="sendd" aria-labelledby="sdT">
+ <div class="dh"><h2 id="sdT">수정 요청 보내기</h2><button class="dx" id="sdx" type="button" aria-label="닫기">×</button></div>
+ <div class="db"><form id="sdf" class="sf" novalidate>
+  <label>이름<input id="sdn" maxlength="20" autocomplete="name" placeholder="홍길동"></label>
+  <label>팀<select id="sdt"></select></label>
+  <label class="w">메모(선택)<textarea id="sdm" maxlength="500" placeholder="바꾸는 이유를 적어 주면 반영할 때 도움이 돼요."></textarea></label>
+  <div class="w"><b>보낼 변경 <span id="sdc">0</span>건</b><ul id="sdl"></ul></div>
+  <p id="sds" class="w" role="status"></p>
+  <div class="w sb"><button type="button" id="sdclr" class="pbtn sec" hidden>보낸 수정 지우기</button><button type="submit" id="sdgo" class="pbtn">보내기</button></div>
+ </form></div>
+</dialog>
 <dialog id="cpd" aria-labelledby="cpT">
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
@@ -308,7 +337,7 @@ const yq=m=>`${26+Math.ceil(m/12)}년 ${(m-1)%12+1}월`, span=b=>`${yq(b[0])}~${
 function diffs(){const out=[];each((k,ob,b,gr,r)=>{const ch=[];if(ob[0]!==b[0]||ob[1]!==b[1])ch.push(`${span(ob)} → ${span(b)}`);if(ob[4]!==b[4])ch.push(`이름 "${ob[4]}" → "${b[4]}"`);
  if(ch.length)out.push(`[${gr.g||'과제 밖'}] ${r[0]} · "${ob[4]}": ${ch.join(', ')}`)});return out}
 function count(){const n=diffs().length;document.getElementById('ecnt').textContent=`바뀐 것 ${n}건`;
- document.getElementById('eundo').disabled=!hist.length;document.getElementById('ecopy').disabled=!n;document.getElementById('ereset').disabled=!n;
+ document.getElementById('eundo').disabled=!hist.length;document.getElementById('ecopy').disabled=!n;document.getElementById('esend').disabled=!n;document.getElementById('ereset').disabled=!n;
  document.getElementById('ebtn').textContent=n&&!editing?`수정 모드 (${n})`:'수정 모드'}
 function commit(fn){hist.push(JSON.stringify(S));fn();saveEdits();render()}
 function restore(str){const o=JSON.parse(str);o.forEach((gr,gi)=>gr.r.forEach((r,ri)=>r[4].forEach((b,bi)=>{S[gi].r[ri][4][bi]=b})))}
@@ -352,6 +381,34 @@ function setMonth(m){if(m===hm)return;const ms=g.querySelectorAll('.mh');if(hm)m
 g.addEventListener('pointerover',e=>{const c=e.target.closest('[data-r]');setRow(c?c.dataset.r:null)});
 g.addEventListener('pointermove',e=>{const c=e.target.closest('.bk,.bar');if(!c){setMonth(null);return}const f=g.querySelector('.mh'),r=f.getBoundingClientRect(),m=Math.floor((e.clientX-r.left)/r.width)+1;setMonth(m>=1&&m<=36?m:null)});
 g.addEventListener('pointerleave',()=>{setRow(null);setMonth(null)});
+
+const ENDPOINT='https://script.google.com/macros/s/AKfycbxSc07Mo0kvVEAXXOI8xD4S0njZaX2E78tfvHQx0gp1WA6yGCrwCFugQ1HDkx_kT0pj4Q/exec';
+const TEAMS=['영어팀','수학팀','음악팀','체육팀','한문보건팀','정보실업팀','영어참고서팀','수학참고서팀','교과서지원팀','미래교실사업본부','AI랩','기타'];
+const sendd=document.getElementById('sendd'),sdf=document.getElementById('sdf'),sdn=document.getElementById('sdn'),sdt=document.getElementById('sdt'),sdm=document.getElementById('sdm'),sds=document.getElementById('sds'),sdgo=document.getElementById('sdgo'),sdclr=document.getElementById('sdclr');
+sdt.innerHTML=TEAMS.map(t=>`<option>${t}</option>`).join('');
+try{const me=JSON.parse(localStorage.getItem('editorial-roadmap-requester')||'{}');if(me.name)sdn.value=me.name;if(me.team)sdt.value=me.team}catch(e){}
+document.getElementById('esend').addEventListener('click',()=>{const l=diffs();if(!l.length)return;
+ document.getElementById('sdc').textContent=l.length;document.getElementById('sdl').innerHTML=l.map(x=>`<li>${esc(x)}</li>`).join('');
+ sds.textContent=ENDPOINT?'':'요청 수집 시트가 아직 연결되지 않았어요. 지금은 \'바뀐 것 복사\'로 보내 주세요.';sds.className='w'+(ENDPOINT?'':' err');
+ sdgo.disabled=!ENDPOINT;sdclr.hidden=true;try{sendd.showModal()}catch(e){sendd.setAttribute('open','')}if(ENDPOINT&&!sdn.value)sdn.focus()});
+document.getElementById('sdx').addEventListener('click',()=>sendd.close());
+sendd.addEventListener('click',ev=>{if(ev.target===sendd)sendd.close()});
+sdf.addEventListener('submit',e=>{e.preventDefault();if(!ENDPOINT)return;
+ const name=sdn.value.trim(),team=sdt.value,memo=sdm.value.trim(),lines=diffs();
+ if(!name){sds.textContent='이름을 적어 주세요.';sds.className='w err';sdn.focus();return}
+ if(!lines.length){sds.textContent='보낼 변경이 없어요.';sds.className='w err';return}
+ try{localStorage.setItem('editorial-roadmap-requester',JSON.stringify({name,team}))}catch(e){}
+ sdgo.disabled=true;sds.textContent='보내는 중…';sds.className='w';
+ fetch(ENDPOINT,{method:'POST',body:JSON.stringify({name,team,memo,lines})}).then(r=>r.json()).then(j=>{
+  if(j&&j.ok){sds.textContent=`${j.no}번으로 접수됐어요. 반영되면 아래 '수정 요청 현황'의 상태가 바뀌어요.`;sdm.value='';sdclr.hidden=false;loadRq()}
+  else{sds.textContent='접수하지 못했어요: '+((j&&j.error)||'알 수 없는 오류');sds.className='w err';sdgo.disabled=false}
+ }).catch(()=>{sds.textContent='보내지 못했어요. 인터넷 연결을 확인하거나 \'바뀐 것 복사\'로 보내 주세요.';sds.className='w err';sdgo.disabled=false})});
+sdclr.addEventListener('click',()=>{commit(()=>restore(JSON.stringify(ORIG)));sendd.close()});
+function loadRq(){if(!ENDPOINT)return;fetch(ENDPOINT).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;const rows=j.recent||[];
+ document.getElementById('rq').hidden=false;
+ document.getElementById('rqb').innerHTML=rows.length?rows.map(r=>{const st=String(r.status||'대기'),c=st==='반영'?'ok':st==='보류'?'hold':'';
+  return `<tr><td class="n">${esc(r.no)}</td><td>${esc(r.at)}</td><td>${esc(r.team)}</td><td class="n">${esc(r.count)}건</td><td><span class="sp ${c}">${esc(st)}</span></td></tr>`}).join(''):'<tr><td colspan="5">아직 들어온 요청이 없어요.</td></tr>'}).catch(()=>{})}
+
 loadEdits();
 
 const tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
@@ -377,6 +434,7 @@ addEventListener('resize',()=>{const y=g.querySelector('.yh');if(y)g.style.setPr
 
 
 render();
+loadRq();
 const d=document.getElementById('std');
 document.getElementById('openStd').addEventListener('click',()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}});
 document.getElementById('closeStd').addEventListener('click',()=>d.close());
