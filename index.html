@@ -87,6 +87,19 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
 </section>
 
 <style>
+.tc{cursor:pointer;transition:opacity .15s,box-shadow .15s}.tc:hover{box-shadow:0 2px 10px rgba(59,130,246,.15)}
+.tc.on{outline:2px solid var(--blue);outline-offset:1px;box-shadow:0 4px 14px rgba(59,130,246,.2)}.tcs.has-on .tc:not(.on){opacity:.5}
+.tc:focus-visible{outline:3px solid var(--orange)}
+.fbar{position:fixed;left:16px;bottom:16px;z-index:35;display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:calc(100vw - 32px);padding:8px 10px 8px 16px;border-radius:12px;background:light-dark(#eff6ff,#1e3a5f);border:1.5px solid var(--blue);color:var(--blueT);font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(15,23,42,.18)}
+body.editing .fbar{bottom:120px}
+.fbar[hidden]{display:none}
+.fbar button{min-height:36px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--blue);background:var(--bg);color:var(--blueT);font-weight:700}
+.fbar small{font-weight:500;color:var(--sub)}
+.nm.dim,.hp.dim,.gp.dim,.bk.dim{opacity:.35}.bar.dim{opacity:.18}
+.nm,.hp,.gp,.bk,.bar{transition:opacity .2s}
+.ys li[data-gk]{cursor:pointer;border-radius:5px;padding:0 6px;margin-left:-6px}.ys li[data-gk]:hover,.ys li.on{background:var(--soft)}
+.ys li.on{outline:1.5px solid var(--blue)}
+.g.gl .bar:not(.glow){opacity:.2}.bar.glow{outline:2.5px solid var(--orange);outline-offset:1px;filter:drop-shadow(0 0 8px rgba(251,146,60,.55));z-index:3}
 .gx{margin-top:22px;min-width:1640px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .g{display:grid;grid-template-columns:78px 226px repeat(36,minmax(0,1fr)) 112px}
 .yh{grid-row:1;position:sticky;top:0;z-index:7;background:var(--bg);padding:10px 12px 8px;border-left:2px solid var(--blue);border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
@@ -110,6 +123,7 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
 .hc{grid-row:4;position:sticky;top:var(--yh,44px);z-index:7;display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:700;color:var(--grayT);background:light-dark(#f1f5f9,#1e293b);border-top:1px solid var(--line2);border-bottom:2px solid var(--line2);box-shadow:0 3px 6px -4px rgba(15,23,42,.25)}
 .hc.note{position:static;grid-row:2/4;align-items:flex-end;padding-bottom:8px;border:0;background:none;box-shadow:none;font-weight:500}
 </style>
+<div class="fbar" id="fbar" hidden><span id="fbt"></span><small>다른 줄은 흐리게 보여요</small><button type="button" id="fclr">모두 보기</button></div>
 <div class="gx" id="gx"><div class="g" id="g"></div></div>
 
 <style>
@@ -198,7 +212,7 @@ dialog::backdrop{background:rgba(30,58,138,.4)}
 <footer class="ft">
  <span>막대 시점은 통합 일정 시트의 분기를 월로 풀어 잡은 초안이며, 담당 팀 확인 후 확정</span>
  <span>편집 01~03 · 미사본 04~06 · AI랩 07~08 · 09~10 3개 부서 공통 분담 기준(협의 중)</span><span>AI랩 과제 협업 줄과 편집 업무 AX는 AI랩 Y클라우드 3년 로드맵 일정에 맞춤</span>
- <span>KPI 목표값은 2027년 기준선 확정 후 입력</span><span>협업 배지에 마우스를 올리면 그 부서의 역할(주관·공동·지원)과 할 일이 보임 · 협업이 없으면 표시하지 않음</span><span>과제 번호에 마우스를 올리면 편집 시트의 실행 내용·산출물·KPI가, 막대에 올리면 기간이 보임</span><span>수정 모드에서 고친 내용은 원본을 바꾸지 않음 — '수정 요청 보내기'로 보내면 작성자 시트에 접수됨</span>
+ <span>KPI 목표값은 2027년 기준선 확정 후 입력</span><span>협업 배지에 마우스를 올리면 그 부서의 역할(주관·공동·지원)과 할 일이 보임 · 협업이 없으면 표시하지 않음</span><span>과제 카드를 누르면 그 과제만, 연도 목표에 마우스를 올리면(누르면 고정) 관련 막대가 강조됨</span><span>과제 번호에 마우스를 올리면 편집 시트의 실행 내용·산출물·KPI가, 막대에 올리면 기간이 보임</span><span>수정 모드에서 고친 내용은 원본을 바꾸지 않음 — '수정 요청 보내기'로 보내면 작성자 시트에 접수됨</span>
 </footer>
 <section class="rq" id="rq" hidden aria-labelledby="rqT"><h2 id="rqT">수정 요청 현황</h2><p>최근 요청 20건 · 이름은 보이지 않아요 · 반영 여부는 작성자가 시트에서 바꿔요</p><div class="scroll"><table><thead><tr><th>번호</th><th>접수</th><th>팀</th><th>변경</th><th>상태</th></tr></thead><tbody id="rqb"></tbody></table></div></section>
 
@@ -243,7 +257,7 @@ const T=[
  {n:'03',t:'저자·전문가·고객 네트워크',i:[['03-1','우수 저자·전문가 Pool 확대'],['03-2','교사 모임·온오프라인 연수'],['03-3','교대 MOU·신규 교사 멘토링']]},
  {n:'09',t:'고객 성공 체계 구축',e:'3개 부서 공통 · 편집 몫',co:1,i:[['09-3','수업 지원 자료 상시 업데이트']]},
  {n:'10',t:'AI 기반 교과서 회사',e:'3개 부서 공통 · 편집 몫',co:1,i:[['10-2','편집 업무 AX·Deep Y Creator'],['10-3','AI 활용 비용 절감 측정']]}];
-document.getElementById('tasks').innerHTML=T.map(c=>`<div class="tc${c.co?' co':''}"><h3><span class="num">${c.n}</span>${c.t}${c.e?`<em>${c.e}</em>`:''}</h3><ul>${c.i.map(([a,b])=>`<li data-id="${a}"><b>${a}</b>${b}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('tasks').innerHTML=T.map(c=>`<div class="tc${c.co?' co':''}" data-n="${c.n}" data-t="${c.t}" data-ids="${c.i.map(x=>x[0]).join(',')}" role="button" tabindex="0" aria-label="${c.n} ${c.t} 과제만 강조"><h3><span class="num">${c.n}</span>${c.t}${c.e?`<em>${c.e}</em>`:''}</h3><ul>${c.i.map(([a,b])=>`<li data-id="${a}"><b>${a}</b>${b}</li>`).join('')}</ul></div>`).join('');
 
 const E=[['품질','품질 기준서가 갖춰져 있고, 성취기준 반영 점검이 해마다 돌아간다'],['현장','기획·집필·검토 단계마다 교사 검증이 들어간다'],['자료','수업·평가·AI 자료가 한 흐름으로 묶여 상시 갱신된다'],['사람','저자·전문가 Pool이 갖춰져 있고, 교사 모임·연수가 정례로 돌아간다'],['AI','AI 편집·검수가 기본 공정이고, 절감 효과가 숫자로 남아 있다'],['다음','차기 교육과정 개발을 바로 시작할 수 있다']];
 document.getElementById('ends').innerHTML=E.map(([a,b])=>`<div class="e"><b>${a}</b>${b}</div>`).join('');
@@ -298,9 +312,29 @@ const G=[
   ['차기 교육과정 대응','2031년 고시·심의 가정',['01·03 연계'],[MS0],[
    [1,12,'p',0,'교육과정 동향 모니터링·과목별 개발 방향 초안'],[13,24,'m',0,'과목별 기획안 확정'],[25,36,'m',0,'시안 대응·개발 착수 준비']]]]}];
 
+
+/* 연도 목표 → 그 목표를 이루는 막대 [줄 이름, 막대 이름] */
+const GL={
+ '2027-0':[['교육과정·성취기준 반영','매핑표 확정'],['교과서 품질관리 체계','기준서 확정·오류 기록 시작']],
+ '2027-1':[['교사 만족도·요구 분석','문항 표준화'],['현장 적합성 검증','단계별 검증 기준 설계']],
+ '2027-2':[['중점관리학교 교사 참여','학교 선정·참여 단계 설계'],['중점관리학교 교사 참여','교사 참여 시작(기획 검토)']],
+ '2027-3':[['통합 지원자료','과목별 통합 자료 설계도']],
+ '2027-4':[['저자·전문가 Pool','필요 분야 정의·후보군 발굴'],['교대 MOU·신규 교사 멘토링','멘토·멘티 구성·멘토링 시작']],
+ '2027-5':[['편집 업무 AX','공정별 비용·시간 기준선'],['편집 업무 AX','DYC 베타']],
+ '2028-0':[['교육과정·성취기준 반영','개발 단계별 반영 점검·변경 이력 관리']],
+ '2028-1':[['현장 적합성 검증','기획·집필·검토 단계별 교사 검증 운영']],
+ '2028-2':[['통합 지원자료','통합 자료 제작'],['통합 지원자료','최소성취수준·교수평가 일체화 자료 제작']],
+ '2028-3':[['저자·전문가 Pool','Pool 구축 완료']],
+ '2028-4':[['중점관리학교 교사 참여','개발·검토 단계 참여 운영·반영표 관리'],['교대 MOU·신규 교사 멘토링','과목별 멘토링 운영·기록']],
+ '2028-5':[['편집 업무 AX','적용 과목·공정 확대'],['편집 업무 AX','절감 효과 측정']],
+ '2029-0':[['현장 적합성 검증','검증 반영 체계 완성']],
+ '2029-1':[['통합 지원자료','통합 자료 완성'],['통합 지원자료','구축 완료·현황 점검']],
+ '2029-2':[['교사 모임·연수','과목별 교사 모임·온오프라인 연수 정례 운영']],
+ '2029-3':[['편집 업무 AX','AI 편집·검수 공정 표준화'],['편집 업무 AX','절감 효과 보고·확산 결정']],
+ '2029-4':[['차기 교육과정 대응','시안 대응·개발 착수 준비']]};
 const C=m=>m+2; /* 월 → 그리드 열 */
 let h='<div class="y1" style="grid-column:1/3"></div><div class="y1" style="grid-column:39"></div><div class="hc note" style="grid-column:1/3">※ 줄 이름 아래 번호(예: 01-1)는 그 줄이 맡는 10대 과제 세부과제</div>';
-h+=Y.map((y,i)=>`<div class="yh" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><span class="y">${y.y}</span><span class="t">${y.t}</span><span class="k">${y.k}</span></div><div class="yg" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><ul class="ys">${y.g.map(([a,o])=>`<li class="${o||''}">${a}</li>`).join('')}</ul></div>`).join('');
+h+=Y.map((y,i)=>`<div class="yh" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><span class="y">${y.y}</span><span class="t">${y.t}</span><span class="k">${y.k}</span></div><div class="yg" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><ul class="ys">${y.g.map(([a,o],j)=>`<li class="${o||''}" data-gk="${y.y}-${j}" title="누르면 관련 막대만 강조">${a}</li>`).join('')}</ul></div>`).join('');
 h+=`<div class="msr">${M.map(([m,a,b])=>`<div class="ms" style="left:${(m/36*100).toFixed(3)}%"><span class="num">${a}</span><br>${b}</div>`).join('')}</div>`;
 h+='<div class="hc" style="grid-column:1/3">과제 · 실행 줄</div>';
 for(let m=1;m<=36;m++)h+=`<div class="mh${(m-1)%12===0?' y0':''}${(m-1)%3===0?' q1':''}" style="grid-column:${C(m)}">${(m-1)%12+1}월</div>`;
@@ -318,17 +352,18 @@ function render(){
   const g0=row;
   gr.r.forEach(([t,s,tg,hp,b],ri)=>{
    const L=Math.max(...b.map(x=>x[3]))+1, end=row+L, span=`grid-row:${row}/${end}`, zc=(rc++%2?' z':'')+(ri===0&&gi>0?' gs':'');
-   h+=`<div class="nm${zc}" data-r="${row}" style="${span}"><b>${t}</b><small>${s}</small><div class="tgs">${tg.map(x=>`<span class="tg"${D[x]?` data-id="${x}" tabindex="0"`:''}>${x}</span>`).join('')}</div></div>`;
+   h+=`<div class="nm${zc}" data-r="${row}" data-t="${tg.join(',')}" style="${span}"><b>${t}</b><small>${s}</small><div class="tgs">${tg.map(x=>`<span class="tg"${D[x]?` data-id="${x}" tabindex="0"`:''}>${x}</span>`).join('')}</div></div>`;
    h+=`<div class="bk${zc}" data-r="${row}" style="${span}"></div>`;
    h+=b.map(([s0,e,k,l,tx],bi)=>{const o=ORIG[gi].r[ri][4][bi],ch=o[0]!==s0||o[1]!==e||o[4]!==tx;
     return `<div class="bar ${k}${ch?' chg':''}" data-k="${gi}-${ri}-${bi}" data-r="${row}" data-s="${s0}" data-e="${e}" data-x="${esc(tx)}" style="grid-column:${C(s0)}/${C(e+1)};grid-row:${row+l};min-height:calc(var(--lane) + 16px)"><span class="t">${esc(tx)}</span><span class="l"></span></div>`}).join('');
    h+=`<div class="hp${zc}" data-r="${row}" style="${span}">${hp.map(([a,c,dp])=>`<span class="bd ${c}" data-dept="${dp}" data-ids="${tg.filter(x=>D[x]).join(',')}" tabindex="0">${a}</span>`).join('')}</div>`;
    row=end;
   });
-  h+=`<div class="gp ${gr.c||''}${gi>0?' gs':''}" style="grid-row:${g0}/${row}">${gr.g?`<span class="num">${gr.g}</span>`:''}${gr.t}</div>`;
+  h+=`<div class="gp ${gr.c||''}${gi>0?' gs':''}" data-r0="${g0}" data-r1="${row}" style="grid-row:${g0}/${row}">${gr.g?`<span class="num">${gr.g}</span>`:''}${gr.t}</div>`;
  });
  g.innerHTML=h;
  hr=null;
+ if(typeof applyFocus==='function'){applyFocus();setGlow(gLock,true)}
  const yh0=g.querySelector('.yh');if(yh0)g.style.setProperty('--yh',yh0.offsetHeight+'px');
  count();
 }
@@ -411,6 +446,35 @@ function loadRq(){if(!ENDPOINT)return;fetch(ENDPOINT).then(r=>r.json()).then(j=>
  document.getElementById('rq').hidden=false;
  document.getElementById('rqb').innerHTML=rows.length?rows.map(r=>{const st=String(r.status||'대기'),c=st==='반영'?'ok':st==='보류'?'hold':'';
   return `<tr><td class="n">${esc(r.no)}</td><td>${esc(r.at)}</td><td>${esc(r.team)}</td><td class="n">${esc(r.count)}건</td><td><span class="sp ${c}">${esc(st)}</span></td></tr>`}).join(''):'<tr><td colspan="5">아직 들어온 요청이 없어요.</td></tr>'}).catch(()=>{})}
+
+
+/* ① 과제 카드 → 그 과제만 강조  ② 연도 목표 → 관련 막대 강조 */
+const GK={};for(const k in GL){GK[k]=[];GL[k].forEach(([rt,bt])=>{G.forEach((gr,gi)=>gr.r.forEach((r,ri)=>{if(r[0]===rt)r[4].forEach((b,bi)=>{if(b[4]===bt)GK[k].push(`${gi}-${ri}-${bi}`)})}))})}
+let F=null,FN='',FT='',gLock=null;
+const fbar=document.getElementById('fbar'),tcs=document.getElementById('tasks');
+function applyFocus(){
+ const R2T={};g.querySelectorAll('.nm[data-r]').forEach(n=>{R2T[n.dataset.r]=(n.dataset.t||'').split(',')});
+ const on=r=>!F||(R2T[r]||[]).some(t=>F.has(t));
+ g.querySelectorAll('.nm[data-r],.bk[data-r],.hp[data-r],.bar[data-r]').forEach(el=>el.classList.toggle('dim',!on(el.dataset.r)));
+ g.querySelectorAll('.gp[data-r0]').forEach(el=>{let any=false;for(let r=+el.dataset.r0;r<+el.dataset.r1;r++)if(R2T[r]&&on(String(r)))any=true;el.classList.toggle('dim',!any)});
+ tcs.classList.toggle('has-on',!!F);tcs.querySelectorAll('.tc').forEach(c=>c.classList.toggle('on',!!F&&c.dataset.n===FN));
+ fbar.hidden=!F;if(F)document.getElementById('fbt').textContent=`${FN} ${FT} 과제만 강조하고 있어요`;
+}
+function setGlow(k,lock){g.classList.toggle('gl',!!k);g.querySelectorAll('.bar.glow').forEach(b=>b.classList.remove('glow'));
+ g.querySelectorAll('.ys li.on').forEach(l=>l.classList.remove('on'));
+ if(k){(GK[k]||[]).forEach(id=>{const b=g.querySelector(`.bar[data-k="${id}"]`);if(b)b.classList.add('glow')});const li=g.querySelector(`.ys li[data-gk="${k}"]`);if(li&&lock)li.classList.add('on')}}
+const smooth=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+function goFirst(sel){const el=g.querySelector(sel);if(!el)return;const y=el.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(g).getPropertyValue('--yh'))||44)-60;scrollTo({top:Math.max(0,y),behavior:smooth})}
+tcs.addEventListener('click',e=>{const c=e.target.closest('.tc');if(!c)return;const n=c.dataset.n;
+ if(FN===n){F=null;FN=''}else{F=new Set(c.dataset.ids.split(','));FN=n;FT=c.dataset.t}
+ applyFocus();if(F)goFirst('.nm[data-r]:not(.dim)')});
+tcs.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('tc')){e.preventDefault();e.target.click()}});
+document.getElementById('fclr').addEventListener('click',()=>{F=null;FN='';applyFocus()});
+g.addEventListener('pointerover',e=>{if(gLock)return;const li=e.target.closest('.ys li[data-gk]');setGlow(li?li.dataset.gk:null,false)});
+g.addEventListener('pointerleave',()=>{if(!gLock)setGlow(null)});
+g.addEventListener('click',e=>{const li=e.target.closest('.ys li[data-gk]');if(!li)return;const k=li.dataset.gk;
+ if(gLock===k){gLock=null;setGlow(null)}else{gLock=k;setGlow(k,true);goFirst('.bar.glow')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!editing){if(gLock){gLock=null;setGlow(null)}if(F){F=null;FN='';applyFocus()}}});
 
 loadEdits();
 
