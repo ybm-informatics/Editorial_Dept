@@ -501,14 +501,15 @@ function setGlow(k,lock){g.classList.toggle('gl',!!k);g.querySelectorAll('.bar.g
 const smooth=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 function goFirst(sel){const el=g.querySelector(sel);if(!el)return;const y=el.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(g).getPropertyValue('--yh'))||44)-60;scrollTo({top:Math.max(0,y),behavior:smooth})}
 tcs.addEventListener('click',e=>{const c=e.target.closest('.tc');if(!c)return;const n=c.dataset.n;
+ if(gLock){gLock=null;setGlow(null)}mv.classList.remove('gl');mvbody.querySelectorAll('.ys li.on,.mvs.glow').forEach(x=>x.classList.remove('on','glow'));
  if(FN===n){F=null;FN=''}else{F=new Set(c.dataset.ids.split(','));FN=n;FT=c.dataset.t}
  applyFocus();if(F){if(matchMedia('(max-width:760px)').matches&&!document.body.classList.contains('gantt-on')){const r=mv.querySelector('.mvr:not([hidden])');if(r)r.scrollIntoView({behavior:smooth,block:'start'})}else goFirst('.nm[data-r]:not(.dim)')}});
 tcs.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('tc')){e.preventDefault();e.target.click()}});
 document.getElementById('fclr').addEventListener('click',()=>{F=null;FN='';applyFocus()});
-g.addEventListener('pointerover',e=>{if(gLock)return;const li=e.target.closest('.ys li[data-gk]');setGlow(li?li.dataset.gk:null,false)});
+g.addEventListener('pointerover',e=>{if(gLock||F)return;const li=e.target.closest('.ys li[data-gk]');setGlow(li?li.dataset.gk:null,false)});
 g.addEventListener('pointerleave',()=>{if(!gLock)setGlow(null)});
 g.addEventListener('click',e=>{const li=e.target.closest('.ys li[data-gk]');if(!li)return;const k=li.dataset.gk;
- if(gLock===k){gLock=null;setGlow(null)}else{gLock=k;setGlow(k,true);goFirst('.bar.glow')}});
+ if(gLock===k){gLock=null;setGlow(null)}else{if(F){F=null;FN='';applyFocus()}gLock=k;setGlow(k,true);goFirst('.bar.glow')}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!editing){if(gLock){gLock=null;setGlow(null)}if(F){F=null;FN='';applyFocus()}}});
 
 
@@ -541,6 +542,7 @@ function mvFocus(){mv.querySelectorAll('.mvr').forEach(r=>{r.hidden=!!F&&!r.data
 mv.querySelector('.mvt').addEventListener('click',e=>{const bt=e.target.closest('button[data-y]');if(!bt)return;MY=+bt.dataset.y;try{localStorage.setItem('editorial-roadmap-mvyear',MY)}catch(_){}
  mv.classList.remove('gl');renderMV();const top=mv.getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top,behavior:smooth})});
 mvbody.addEventListener('click',e=>{const li=e.target.closest('.ys li[data-gk]');if(!li)return;const k=li.dataset.gk,on=li.classList.contains('on');
+ if(!on&&F){F=null;FN='';applyFocus()}
  mvbody.querySelectorAll('.ys li.on,.mvs.glow').forEach(x=>x.classList.remove('on','glow'));mv.classList.toggle('gl',!on);
  if(!on){li.classList.add('on');(GK[k]||[]).forEach(id=>{const st=mvbody.querySelector(`.mvs[data-k="${id}"]`);if(st)st.classList.add('glow')});const f=mvbody.querySelector('.mvs.glow');if(f)f.scrollIntoView({behavior:smooth,block:'center'})}});
 document.getElementById('mvc').addEventListener('click',()=>{const on=document.body.classList.toggle('gantt-on');document.getElementById('mvc').textContent=on?'연도별 목록으로 보기':'간트 차트로 보기(옆으로 밀어서 보기)'});
