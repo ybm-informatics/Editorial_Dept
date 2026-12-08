@@ -20,6 +20,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
 .wrap{max-width:980px;margin:0 auto;padding:20px max(4vw,16px) 60px}
 a{color:var(--blueT)}
+.nw{white-space:nowrap}
 .scroll{overflow-x:auto}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--sub);font-size:13px}}
 
@@ -34,7 +35,7 @@ a{color:var(--blueT)}
 .hero{background:linear-gradient(120deg,#1e3a8a 0%,#2b4fa8 100%);color:#fff;border-radius:14px;padding:26px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
 .hero .eb{font-size:13px;font-weight:700;color:#bfdbfe}
 .hero h1{margin:6px 0 4px;font-size:clamp(26px,4vw,36px);line-height:1.15}
-.hero p{margin:0;color:#dbeafe;max-width:560px}
+.hero p{margin:0;color:#dbeafe;max-width:600px;text-wrap:balance}
 .go{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:#fff;color:#1d4ed8;font-weight:700;text-decoration:none;white-space:nowrap}
 .go:hover{background:#dbeafe}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;padding:0;list-style:none}
@@ -53,7 +54,7 @@ a{color:var(--blueT)}
 section{padding-top:30px}
 h2{font-size:24px;line-height:1.25;margin:0 0 10px;text-wrap:balance}
 h3{font-size:17px;margin:18px 0 6px}
-section>p{margin:0 0 12px;max-width:70ch}
+section>p{margin:0 0 12px}
 .box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .k{font-weight:700;color:var(--blueT)}
@@ -61,7 +62,7 @@ ul.dl{margin:0;padding-left:20px}ul.dl li{margin:3px 0}
 </style>
 <section id="what">
  <h2>무엇인가요</h2>
- <p>10대 과제 중 <b>편집국이 맡은 과제(01~03)와 3개 부서 공통 과제의 편집 몫(09-3, 10-2, 10-3)</b>을 2027~2029년 36개월 일정으로 펼친 페이지예요. AI랩이 만든 Y클라우드 3년 로드맵과 같은 틀로 만들었어요.</p>
+ <p>10대 과제 중 <b>편집국이 맡은 과제(01~03)와 3개 부서 공통 과제의 편집 몫(<span class="nw">09-3</span>, <span class="nw">10-2</span>, <span class="nw">10-3</span>)</b>을 2027~2029년 36개월 일정으로 펼친 페이지예요. AI랩이 만든 Y클라우드 3년 로드맵과 같은 틀로 만들었어요.</p>
  <div class="grid2">
   <div class="box"><span class="k">상무님 지시 반영</span><br>3개년을 1년 단위 목표로 나눴어요. <b>27년 기준을 세운다 → 28년 현장에서 써 본다 → 29년 표준으로 굳힌다</b>, 그리고 2029년 말 편집국이 도달할 모습을 따로 적었어요.</div>
   <div class="box"><span class="k">바탕 자료</span><br>「차기 교과서 10대 과제 3개년 통합 부서 일정」 엑셀의 '편집' 시트(2026.7.30 통합 정리안 반영)를 그대로 따랐어요. 막대의 시작·끝은 시트의 분기를 달로 풀어 잡았어요.</div>
@@ -98,7 +99,7 @@ ul.dl{margin:0;padding-left:20px}ul.dl li{margin:3px 0}
   <thead><tr><th>시트 · 칸</th><th>로드맵의 어디</th><th>어떻게 옮겼나</th></tr></thead>
   <tbody>
    <tr><td><span class="sh">10대 과제</span><br>전략 과제 · 주관·조정</td><td>맨 위 과제 카드 제목</td><td>편집 주관인 01~03과 3개 부서 공통인 09·10의 과제명을 그대로 씀</td></tr>
-   <tr><td><span class="sh">편집</span><br>원안 역할(◎)</td><td>간트에 올릴 줄 고르기</td><td>편집 주관(◎) 14개 중 01~03의 11개와 공통 과제의 편집 몫 3개(09-3·10-2·10-3)를 줄로 올림. 01-1·01-4, 02-3·02-4는 성격이 이어져 한 줄로 합침</td></tr>
+   <tr><td><span class="sh">편집</span><br>원안 역할(◎)</td><td>간트에 올릴 줄 고르기</td><td>편집 주관(◎) 14개 중 01~03의 11개와 공통 과제의 편집 몫 3개(<span class="nw">09-3</span>·<span class="nw">10-2</span>·<span class="nw">10-3</span>)를 줄로 올림. <span class="nw">01-1</span>·<span class="nw">01-4</span>, <span class="nw">02-3</span>·02-4는 성격이 이어져 한 줄로 합침</td></tr>
    <tr><td><span class="sh">편집</span><br>ID · 공통 실행과제</td><td>과제 카드의 세부과제 목록, 줄 이름 아래 번호</td><td>번호는 시트 그대로, 이름은 카드에 맞게 짧게 줄임(예: 교육과정 구현의 완성도 강화 → 교육과정 구현 완성도 강화)</td></tr>
    <tr><td><span class="sh">편집</span><br>시작 Q · 종료 Q</td><td>막대의 시작과 끝</td><td>분기를 달로 풀어 씀(1분기 = 1~3월, 5분기 = 2028년 1~3월). 줄마다 첫 막대는 시작 분기에서, 마지막 막대는 종료 분기에서 끝나게 맞춤</td></tr>
    <tr><td><span class="sh">편집</span><br>부서별 실행 내용</td><td>한 줄 안의 단계 막대</td><td>실행 내용을 기획 → 개발·제작 → 적용·확정 → 운영 단계로 나눠 막대 이름을 붙임(작성자 초안)</td></tr>
@@ -112,7 +113,7 @@ ul.dl{margin:0;padding-left:20px}ul.dl li{margin:3px 0}
  <div class="cols">
   <div class="box"><h3>시트에 없어서 새로 쓴 것</h3><ul class="dl">
    <li><b>연도별 목표</b>와 <b>2029년 말 모습</b>: 상무님 지시에 따라 시트의 실행 내용·산출물을 연도별 '끝낼 일'로 묶어 씀</li>
-   <li><b>마일스톤 6개</b>: 막대가 끝나는 큰 매듭(예: 01-1·01-2가 끝나는 2027년 12월)을 골라 표시</li>
+   <li><b>마일스톤 6개</b>: 막대가 끝나는 큰 매듭(예: <span class="nw">01-1</span>·01-2가 끝나는 2027년 12월)을 골라 표시</li>
    <li><b>차기 교육과정 대응 줄</b>: 10대 과제 밖 편집국 과제로 따로 표시(2031년 고시 가정)</li></ul></div>
   <div class="box"><h3>시트 밖에서 가져온 것</h3><ul class="dl">
    <li><b>AI랩 Y클라우드 3년 로드맵</b>: Y클라우드 콘텐츠 연계 줄과 편집 업무 AX(Deep Y Creator)의 달별 일정을 AI랩 일정에 맞춤</li></ul>
@@ -126,7 +127,7 @@ ul.dl{margin:0;padding-left:20px}ul.dl li{margin:3px 0}
 <section id="read">
  <h2>화면 읽는 법 — 위에서 아래로 다섯 칸</h2>
  <ol class="parts">
-  <li><div><b>과제 카드</b> · 편집국이 맡은 10대 과제와 세부과제 번호예요(01-1, 01-2 …).</div></li>
+  <li><div><b>과제 카드</b> · 편집국이 맡은 10대 과제와 세부과제 번호예요(<span class="nw">01-1</span>, <span class="nw">01-2</span> …).</div></li>
   <li><div><b>2029년 말 편집국의 모습</b> · 3년 뒤 도달할 상태 여섯 가지(품질·현장·자료·사람·AI·다음)예요.</div></li>
   <li><div><b>연도별 목표</b> · 해마다 끝내야 할 일 5~6개예요. <span style="color:var(--orangeT);font-weight:700">주황 글씨</span>는 그해의 핵심 결과물이에요.</div></li>
   <li><div><b>마일스톤</b> <span class="ms" aria-hidden="true"></span> · 반년마다 확인할 큰 매듭이에요. 예: 2027년 12월 성취기준 매핑표·품질 기준서 확정.</div></li>
@@ -149,12 +150,12 @@ ul.dl{margin:0;padding-left:20px}ul.dl li{margin:3px 0}
  <h2>마우스를 올리면 더 보여요</h2>
  <p>화면을 깔끔하게 두려고 자세한 내용은 숨겨 두었어요. 휴대폰에서는 누르면 떠요.</p>
  <div class="hv">
-  <div class="box"><b class="t">과제 번호 <span class="tag">02-1</span></b>편집 시트의 <b>실행 내용·산출물·KPI</b>가 그대로 떠요.
-   <div class="tipx"><em>02-1</em>교사 만족도 조사 및 요구 분석 정례화<br><i>산출물</i>정례 조사 문항·결과, 과목별 요구 우선순위</div></div>
+  <div class="box"><b class="t">과제 번호 <span class="tag"><span class="nw">02-1</span></span></b>편집 시트의 <b>실행 내용·산출물·KPI</b>가 그대로 떠요.
+   <div class="tipx"><em><span class="nw">02-1</span></em>교사 만족도 조사 및 요구 분석 정례화<br><i>산출물</i>정례 조사 문항·결과, 과목별 요구 우선순위</div></div>
   <div class="box"><b class="t">막대 <span class="pill m" style="min-height:24px;font-size:12px">통합 자료 제작</span></b>그 일의 <b>기간</b>이 떠요.
    <div class="tipx">통합 자료 제작<br>2028년 1월 ~ 2028년 12월 · 12개월</div></div>
   <div class="box"><b class="t">협업 배지 <span class="bd">미사본</span></b>그 부서의 <b>역할(주관·공동·지원)과 할 일</b>이 떠요.
-   <div class="tipx"><em>03-1</em><i>공동</i>영업저자와 지역 영향력 교사·전문가를 발굴하고 섭외한다.</div></div>
+   <div class="tipx"><em><span class="nw">03-1</span></em><i>공동</i>영업저자와 지역 영향력 교사·전문가를 발굴하고 섭외한다.</div></div>
  </div>
  <p style="margin-top:12px">마우스가 있는 줄은 회색으로 칠해지고, 위쪽 월 칸도 함께 표시돼서 몇 월인지 바로 보여요.</p>
 </section>
@@ -215,7 +216,7 @@ ul.dl{margin:0;padding-left:20px}ul.dl li{margin:3px 0}
   <div><b>기간</b><span>막대의 시작·끝은 편집 시트의 시작·종료 분기를 따름. 1분기 = 1~3월</span></div>
   <div><b>AI랩 연동</b><span>Y클라우드 연계 줄과 편집 업무 AX(Deep Y Creator)는 AI랩 3년 로드맵 일정에 맞춤</span></div>
   <div><b>KPI</b><span>원안에 수치 목표가 없어 지어내지 않음. 2027년에 기준선을 잡고 2028·2029년 목표를 넣음</span></div>
-  <div><b>정할 것</b><span><span class="warn">세부과제 번호</span>가 AI랩 로드맵과 7곳 다름 · <span class="warn">과목별 특화서비스 주관</span>(AI랩 로드맵은 편집팀, 통합 일정은 AI랩) · <span class="warn">01-2 품질관리</span>가 2027년에 끝나 이후 오류율 측정 줄이 없음</span></div>
+  <div><b>정할 것</b><span><span class="warn">세부과제 번호</span>가 AI랩 로드맵과 7곳 다름 · <span class="warn">과목별 특화서비스 주관</span>(AI랩 로드맵은 편집팀, 통합 일정은 AI랩) · <span class="warn"><span class="nw">01-2</span> 품질관리</span>가 2027년에 끝나 이후 오류율 측정 줄이 없음</span></div>
  </div>
 </section>
 
