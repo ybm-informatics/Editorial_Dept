@@ -46,15 +46,15 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.15}
 .th .ow{margin-left:auto;flex:none;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:45%}
 .dp{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
 .dp.e{background:var(--ed);color:var(--edT)}.dp.m{background:var(--ms);color:var(--msT)}.dp.a{background:var(--ai);color:var(--aiT)}.dp.c{background:var(--cm);color:var(--cmT)}
-.kpi{padding:8px 16px 0;font-size:13px;color:var(--sub)}.kpi b{color:var(--ink);font-weight:700;margin-right:6px}
-.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 16px 4px}
-.ph div{font-size:12.5px;line-height:1.4;border-radius:8px;padding:6px 9px;background:var(--card)}.ph div b{display:block;font:700 12px Arial,sans-serif;color:var(--blueT)}
+.kpi{padding:10px 16px 0;font-size:14px;color:var(--ink);line-height:1.5}.kpi b{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#1e3a8a;border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:1px}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 16px 6px}
+.ph div{font-size:14px;font-weight:500;line-height:1.45;border-radius:8px;padding:8px 11px;background:light-dark(#eff6ff,#172554);border-left:4px solid var(--blue);color:var(--ink)}.ph div b{display:block;font:700 14px Arial,sans-serif;color:var(--blueT);margin-bottom:2px}
 table{width:100%;border-collapse:collapse;margin-top:6px}
 th,td{text-align:left;padding:7px 8px;border-top:1px solid var(--line);vertical-align:middle;font-size:14px}
 thead th{font-size:11.5px;font-weight:700;color:var(--sub);border-top:0;padding-top:6px;padding-bottom:4px}
 td.id{font:700 12.5px Arial,sans-serif;color:var(--sub);white-space:nowrap;padding-left:16px;width:52px}
-td.nm{line-height:1.35}td.nm a{color:var(--ink);text-decoration:none}td.nm a:hover{color:var(--blueT);text-decoration:underline}
-td.nm .go{font-size:12px;color:var(--blueT);font-weight:700;white-space:nowrap;margin-left:4px}
+td.nm{line-height:1.4;font-size:15px;font-weight:700;color:var(--ink)}td.nm a{color:var(--ink);text-decoration:none}td.nm a:hover{color:var(--blueT);text-decoration:underline}
+td.nm .go{font-size:12px;color:var(--blueT);font-weight:700;white-space:nowrap;margin-left:6px;opacity:.85}
 td.ow{white-space:nowrap;width:1%}
 td.er{font-size:12.5px;color:var(--sub);white-space:nowrap;width:1%}td.er.r1{color:var(--edT);font-weight:700}td.er.r2{color:var(--ink)}
 td.q{width:150px;padding-right:8px}
@@ -108,11 +108,11 @@ let h='';
 AT.forEach(t=>{const rows=AS.filter(x=>x.id.slice(0,2)===t.id);const mine=rows.some(x=>/^편집/.test(x.own));
  const st=String(t.st||'').split('/').map(x=>x.trim()).filter(Boolean);
  h+=`<section class="tk${mine?' mine':''}" data-t="${t.id}"><div class="th"><span class="no">${t.id}</span><div><h2>${esc(t.n)}</h2><p>${esc(t.p)}</p></div><div class="ow">${own(t.o)}</div></div>`+
-  `<div class="kpi"><b>핵심 KPI</b>${esc(t.k)}</div>`+
+  `<div class="kpi"><b>KPI</b>${esc(t.k)}</div>`+
   `<div class="ph">${st.map(x=>{const m=x.match(/^(\d{4})\s*(.*)$/);return `<div><b>${m?m[1]:''}</b>${esc(m?m[2]:x)}</div>`}).join('')}</div>`+
   `<table><thead><tr><th style="padding-left:16px">번호</th><th>세부과제</th><th>주관</th><th class="erh">편집 역할</th><th class="qh"><span>2027</span><span>2028</span><span>2029</span></th><th style="text-align:right;padding-right:16px">진척률</th></tr></thead><tbody>`+
   rows.map(x=>{const k=DK(x.own),r=edRole(x.roles),eo=/^편집/.test(x.own);
-   return `<tr class="${k}" data-o="${k}" data-er="${r}" title="${esc(per(x.s,x.e))}${x.out?' · '+esc(x.out):''}"><td class="id">${x.id}</td><td class="nm">${eo?`<a href="index.html#f=${x.id.slice(0,2)}">${esc(x.n)}<span class="go">편집2국 로드맵 →</span></a>`:esc(x.n)}</td><td class="ow">${own(x.own)}</td><td class="er${r==='◎'?' r1':r==='○'?' r2':''}">${RL[r]||'없음'}</td><td class="q">${qbar(x.s,x.e)}</td><td class="pr">—</td></tr>`}).join('')+
+   return `<tr class="${k}" data-o="${k}" data-er="${r}" title="${esc(per(x.s,x.e))}${x.out?' · '+esc(x.out):''}"><td class="id">${x.id}</td><td class="nm">${eo?`<a href="index.html#f=${x.id.slice(0,2)}">${esc(x.n)}<span class="go">로드맵 →</span></a>`:esc(x.n)}</td><td class="ow">${own(x.own)}</td><td class="er${r==='◎'?' r1':r==='○'?' r2':''}">${RL[r]||'없음'}</td><td class="q">${qbar(x.s,x.e)}</td><td class="pr">—</td></tr>`}).join('')+
   `</tbody></table></section>`});
 document.getElementById('grid').innerHTML=h;
 const cnt=k=>AS.filter(x=>DK(x.own)===k).length, ej=AS.filter(x=>/[◎○]/.test(edRole(x.roles))).length;
