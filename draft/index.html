@@ -282,6 +282,7 @@ dialog::backdrop{background:rgba(6,78,59,.4)}
  <span data-tx="2층.바닥 1">막대 시점은 통합 일정 시트의 분기를 월로 풀어 잡은 초안이며, 담당 팀 확인 후 확정</span>
  <span data-tx="2층.바닥 2">편집 01~03 · 미사본 04~06 · AI랩 07~08 · 09~10 3개 부서 공통 분담 기준(협의 중)</span><span data-tx="2층.바닥 3">AI랩 과제 협업 줄과 편집 업무 AX는 AI랩 Y클라우드 3년 로드맵 일정에 맞춤</span>
  <span data-tx="2층.바닥 4">KPI 목표값은 2027년 기준선 확정 후 입력</span><span data-tx="2층.바닥 5">협업 배지에 마우스를 올리면 그 부서의 역할(주관·공동·지원)과 할 일이 보임 · 협업이 없으면 표시하지 않음</span><span data-tx="2층.바닥 6">과제 카드를 누르면 그 과제만, 연도 목표에 마우스를 올리면(누르면 고정) 관련 막대가 강조됨</span><span data-tx="2층.바닥 7">막대 안쪽의 진한 부분과 막대 창의 원형 계기판은 진척률(지금은 예시 데이터) · 원 위 눈금은 지금쯤 있어야 할 기대치</span><span data-tx="2층.바닥 8">막대를 누르면 정의(무엇을·산출물·완료 기준·측정·PM·근거)가 보임 · 막대 앞 번호는 세부 번호(예: 01-1-2) · 'PM(안)' 열의 이름에 마우스를 올리면 그 PM이 맡는 막대가 강조됨(PM은 상무님 TFT 1차 안, 막대 배정은 제안)</span><span data-tx="2층.바닥 9">과제 번호에 마우스를 올리면 편집 시트의 실행 내용·산출물·KPI가, 막대에 올리면 기간이 보임</span><span data-tx="2층.바닥 10">수정 모드에서 고친 내용은 원본을 바꾸지 않음 — '수정 요청 보내기'로 보내면 작성자 시트에 접수됨</span>
+ <span data-tx="2층.바닥 11">진척률은 승인된 실행 항목이 달린 막대만 평균해요. 실행 항목이 없는 막대는 계산에서 빠지니, 막대마다 실행 항목이 있어야 숫자가 정확해요.</span>
 </footer>
 <section class="rq" id="rq" hidden aria-labelledby="rqT"><h2 id="rqT">수정 요청 현황</h2><p>최근 요청 20건 · 이름은 보이지 않아요 · 반영 여부는 작성자가 시트에서 바꿔요</p><div class="scroll"><table><thead><tr><th>번호</th><th>접수</th><th>팀</th><th>변경</th><th>상태</th></tr></thead><tbody id="rqb"></tbody></table></div></section>
 
@@ -325,8 +326,8 @@ dialog::backdrop{background:rgba(6,78,59,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12091647"></script>
-<script src="db.js?v=12091647"></script>
+<script src="data.js?v=12091656"></script>
+<script src="db.js?v=12091656"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
