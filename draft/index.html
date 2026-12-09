@@ -18,7 +18,7 @@
  --bg:light-dark(#fff,#0f172a);--ink:light-dark(#1e293b,#e2e8f0);--sub:light-dark(#64748b,#94a3b8);--gray:light-dark(#b6c2d1,#7c8aa0);--grayT:light-dark(#64748b,#94a3b8);
  --dk:light-dark(#475569,#cbd5e1);--card:light-dark(#f8fafc,#1e293b);--line:light-dark(#e2e8f0,#334155);--line2:light-dark(#cbd5e1,#475569);--soft:light-dark(#ecfdf5,#06281f);--acc:light-dark(#059669,#34d399);--accT:light-dark(#047857,#6ee7b7);
  --navy:#1e3a8a;--blue:light-dark(#3b82f6,#60a5fa);--blueT:light-dark(#1d4ed8,#93c5fd);--indigo:light-dark(#4f46e5,#818cf8);--orange:light-dark(#fb923c,#fb923c);--orangeT:light-dark(#c2410c,#fdba74);
- --mint:light-dark(#34c39a,#34d399);--mintT:light-dark(#047857,#6ee7b7);--purple:light-dark(#7c3aed,#a78bfa);--lane:30px}
+ --pm:#38bdf8;--pmT:light-dark(#0369a1,#7dd3fc);--pa:#fdba74;--paT:light-dark(#b45309,#fed7aa);--pu:light-dark(#4f46e5,#818cf8);--puT:light-dark(#4338ca,#c7d2fe);--mint:light-dark(#34c39a,#34d399);--mintT:light-dark(#047857,#6ee7b7);--purple:light-dark(#7c3aed,#a78bfa);--lane:30px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
@@ -59,8 +59,8 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
  <div><div class="eb"><span data-tx="2층.머리 위">차기 교과서 10대 과제 · 편집2국</span> <span style="display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#fde047;color:#111827;font-size:11.5px;font-weight:700">작업본 · 공개 전</span></div><h1 data-tx="2층.제목">3년 로드맵 : <span class="num">2027 – 2029</span></h1>
  <div class="st" data-tx="2층.부제">1년 단위 목표를 쌓아 <b>2029년 말 도달 모습</b>까지 가는 편집2국 실행 계획(초안)</div></div>
  <div class="tr"><div class="lg">
-  <span><i class="sw" style="background:var(--gray)"></i><span data-tx="2층.범례 기획">기획</span></span><span><i class="sw" style="background:var(--blue)"></i><span data-tx="2층.범례 개발·제작">개발·제작</span></span>
-  <span><i class="sw" style="background:var(--orange)"></i><span data-tx="2층.범례 적용·오픈">적용·오픈</span></span><span><i class="sw" style="background:var(--mint)"></i><span data-tx="2층.범례 검증·운영·정착">검증·운영·정착</span></span></div>
+  <span><i class="sw" style="background:var(--gray)"></i><span data-tx="2층.범례 기획">기획</span></span><span><i class="sw" style="background:var(--pm)"></i><span data-tx="2층.범례 개발·제작">개발·제작</span></span>
+  <span><i class="sw" style="background:var(--pa)"></i><span data-tx="2층.범례 적용·오픈">적용·오픈</span></span><span><i class="sw" style="background:var(--pu)"></i><span data-tx="2층.범례 검증·운영·정착">검증·운영·정착</span></span></div>
   <button class="cb" id="ebtn" type="button" aria-pressed="false">수정 모드</button><button class="cb cy" id="openTft" type="button" title="TFT별 맡는 일·PM·로드맵 줄 보기">TFT</button><button class="cb" id="openStd" type="button">로드맵 작성 기준</button></div>
 </header>
 
@@ -226,9 +226,9 @@ body:not(.editing) .bar{cursor:pointer}.mvs{cursor:pointer}.mvs .bid{font:700 11
 .bar .t{font-size:12.5px;font-weight:700;line-height:1.25;text-wrap:balance}
 .bar .l{display:none}
 .p{background:light-dark(#f1f5f9,#1e293b);border-color:light-dark(#dbe3ec,#334155);color:light-dark(#475569,#cbd5e1);box-shadow:inset 4px 0 0 var(--gray)}
-.m{background:light-dark(#e0ecff,#1e3a5f);border-color:light-dark(#c3d9fe,#1e40af);color:var(--blueT);box-shadow:inset 4px 0 0 var(--blue)}
-.a{background:light-dark(#fff1e3,#3b2414);border-color:light-dark(#fed7aa,#7c2d12);color:var(--orangeT);box-shadow:inset 4px 0 0 var(--orange)}
-.u{background:light-dark(#e3f7ef,#123b2e);border-color:light-dark(#b7ebd6,#065f46);color:var(--mintT);box-shadow:inset 4px 0 0 var(--mint)}
+.m{background:light-dark(#e0f4fe,#0c3350);border-color:light-dark(#b3e3fb,#0369a1);color:var(--pmT);box-shadow:inset 4px 0 0 var(--pm)}
+.a{background:light-dark(#fff3e4,#3b2a14);border-color:light-dark(#fddcb4,#92400e);color:var(--paT);box-shadow:inset 4px 0 0 var(--pa)}
+.u{background:light-dark(#e7e7fd,#232252);border-color:light-dark(#c4c3f7,#3730a3);color:var(--puT);box-shadow:inset 4px 0 0 var(--pu)}
 </style>
 
 <style>
@@ -326,8 +326,8 @@ dialog::backdrop{background:rgba(6,78,59,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12091709"></script>
-<script src="db.js?v=12091709"></script>
+<script src="data.js?v=12091716"></script>
+<script src="db.js?v=12091716"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
