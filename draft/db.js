@@ -25,5 +25,5 @@ function dbLoad(){return fetch(DB_URL).then(r=>r.json()).then(d=>{if(!d||!d.ok)t
 /* 화면에서 올리기: 실행 항목·분기 진척을 '대기'로 쌓는다(팀장·PM 승인 뒤 화면에 나옴) */
 function dbPost(data){return fetch(DB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json())}
 /* 팀장·PM 관리 페이지(구글 계정 로그인) */
-const ADMIN_URL='';
+const ADMIN_URL='https://script.google.com/macros/s/AKfycbzAhHmcmFazARddMcNylTsnwBJPOiDq9GKVdhH4DPd4BhOMq5OWt8dUg8UvzVts_WLO/exec?page=admin';
 function dbStamp(d,ok){const el=document.getElementById('dbst');if(!el)return;el.textContent=ok?`구글 시트 연결됨 · ${new Date(d.updated).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} 기준`:'구글 시트를 읽지 못해 저장된 값으로 표시 중';el.className='dbst '+(ok?'on':'off')}
