@@ -127,7 +127,7 @@ AT.forEach(t=>{const rows=AS.filter(x=>x.id.slice(0,2)===t.id);const mine=rows.s
 document.getElementById('grid').innerHTML=h;
 const cnt=k=>AS.filter(x=>DK(x.own)===k).length, ej=AS.filter(x=>/[◎○]/.test(edRole(x.roles))).length;
 const allA=avgProg(Object.keys(BARS).filter(k=>!['Y클라우드 콘텐츠 연계','차기 교육과정 대응'].includes(BARS[k].row)));
-document.getElementById('sum').innerHTML=`<div class="tot"><b>${allA.p}%</b><span>편집2국 전체 진척률 <em>예시</em></span></div>`+`<div><b>${AS.length}</b><span>세부과제 전체</span></div><div class="e"><b>${cnt('e')}</b><span>편집 주관</span></div><div class="m"><b>${cnt('m')}</b><span>미사본 주관</span></div><div class="a"><b>${cnt('a')}</b><span>AI랩 주관</span></div><div class="c"><b>${cnt('c')}</b><span>부서 공동 주관</span></div><div class="e"><b>${ej}</b><span>편집이 주관·공동으로 맡는 일</span></div>`;
+document.getElementById('sum').innerHTML=`<div class="tot"><b>${allA.p!=null?allA.p+'%':'—'}</b><span>편집2국 전체 진척률${PROG_DEMO?' <em>예시</em>':allA.cnt?` · 막대 ${allA.cnt}개 기준`:' · '+PL[allA.st]}</span></div>`+`<div><b>${AS.length}</b><span>세부과제 전체</span></div><div class="e"><b>${cnt('e')}</b><span>편집 주관</span></div><div class="m"><b>${cnt('m')}</b><span>미사본 주관</span></div><div class="a"><b>${cnt('a')}</b><span>AI랩 주관</span></div><div class="c"><b>${cnt('c')}</b><span>부서 공동 주관</span></div><div class="e"><b>${ej}</b><span>편집이 주관·공동으로 맡는 일</span></div>`;
 }
 draw();
 const flt=document.querySelector('.flt');

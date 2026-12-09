@@ -155,11 +155,22 @@ const G=[
    [1,12,'p',0,'교육과정 동향 모니터링·과목별 개발 방향 초안'],[13,24,'m',0,'과목별 기획안 확정'],[25,36,'m',0,'시안 대응·개발 착수 준비']]]]}];
 
 
-/* ── 진척 시안용 예시 데이터: 실제 시트를 연결하기 전까지만 씀 ── */
-const PROG_DEMO=true,DEMO_NOW=9,DEMO_LABEL='예시 데이터 · 2027년 9월 말 기준으로 꾸민 값';
+/* ── 진척률: 승인된 분기 진척으로 계산한다. 주소 끝에 ?demo=1 을 붙이면 꾸민 예시 값을 보여 준다(시연용) ── */
+const PROG_DEMO=/[?&]demo=1/.test(location.search),NOW_M=(d=>(d.getFullYear()-2027)*12+d.getMonth()+1)(new Date()),DEMO_NOW=PROG_DEMO?9:NOW_M;
+const DEMO_LABEL=PROG_DEMO?'예시 데이터 · 2027년 9월 말 기준으로 꾸민 값':'계산 방식은 제안 단계(팀장 회의에서 확정 전)';
 const PC={ok:'#10b981',warn:'#eab308',late:'#f97316',none:'#94a3b8',pre:'#cbd5e1'},PL={ok:'정상',warn:'주의',late:'지연',none:'입력 전',pre:'시작 전'};
 const BARS={};G.forEach(gr=>gr.r.forEach(r=>(BI[r[0]]||[]).forEach((id,i)=>{const b=r[4][i];if(b)BARS[id]={s:b[0],e:b[1],row:r[0]}})));
-function progOf(id,s,e){const b=BARS[id]||{};if(s==null){s=b.s;e=b.e}if(s==null)return{st:'none'};if(s>DEMO_NOW)return{st:'pre'};
+/* 실행 항목 하나의 진척(%): 가장 늦은 분기의 승인된 값. 정량은 실적÷목표(실적은 그 분기까지의 누적), 산출물·정성은 단계 %. 진척이 없으면 0 */
+let PROG_REAL={};
+function progBuild(d){PROG_REAL={};const by={};(d.progress||[]).forEach(p=>{(by[p['항목 번호']]=by[p['항목 번호']]||[]).push(p)});
+ (d.items||[]).forEach(x=>{const ps=(by[x['항목 번호']]||[]).sort((a,b)=>String(a['분기']).localeCompare(String(b['분기']))),l=ps[ps.length-1];
+  const pc=!l?0:x['측정 유형']==='정량'?Math.max(0,Math.min(100,Math.round(+l['실적값(정량)']/(+x['목표값']||1)*100))):Math.max(0,Math.min(100,+l['진척 단계 %(산출물·정성)']||0));
+  String(x['막대 번호(여러 개면 쉼표)']||'').split(',').map(v=>v.trim()).filter(Boolean).forEach(id=>{const r=PROG_REAL[id]=PROG_REAL[id]||{sum:0,n:0,ok:0};r.sum+=pc;r.n++;if(pc>=100)r.ok++})});
+ for(const k in PROG_REAL)PROG_REAL[k].p=Math.round(PROG_REAL[k].sum/PROG_REAL[k].n)}
+function progOf(id,s,e){const b=BARS[id]||{};if(s==null){s=b.s;e=b.e}if(s==null)return{st:'none'};
+ if(!PROG_DEMO){const r=PROG_REAL[id],on=s<=NOW_M,exp=on?Math.round(Math.min(1,(NOW_M-s+1)/(e-s+1))*100):0;
+  if(!r)return on?{st:'none',exp}:{st:'pre'};const d=exp-r.p;return{st:d>25?'late':d>10?'warn':'ok',p:r.p,exp,n:r.n,ok:r.ok}}
+ if(s>DEMO_NOW)return{st:'pre'};
  let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%997;
  const exp=Math.min(1,(DEMO_NOW-s+1)/(e-s+1));if(h%8===0)return{st:'none',exp:Math.round(exp*100)};
  const f=[1,1,.95,.8,.55,1,.7,.9].at(h%8),p=Math.min(100,Math.round(exp*f*4)*25),n=2+h%5,ok=Math.round(n*p/100),d=exp*100-p;
