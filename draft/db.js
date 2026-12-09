@@ -1,9 +1,19 @@
 /* 구글 시트 「편집2국 로드맵 DB」 읽기 — data.js의 값 위에 시트 내용을 덮어쓴다.
-   시트가 정하는 것: 전략과제·세부과제(이름·산출물·KPI), 과제 묶음 이름, 막대의 기간·단계·이름·정의·PM, TFT와 PM.
-   아직 코드에 있는 것(시트에 칸이 없음): 세부과제 설명글, 부서별 역할 설명, 줄 설명, 협업 배지, 연도 목표, 막대가 놓이는 줄 위치. */
+   시트가 정하는 것: 전략과제·세부과제(이름·설명·역할·산출물·KPI), 줄 구성, 막대(기간·단계·이름·정의·PM·줄 안 위치),
+   TFT·과목팀과 PM·팀장, 연도 목표·2029 모습·마일스톤, 화면 문구.
+   data.js의 값은 시트를 못 읽을 때만 쓰는 예비 값이다. */
 const DB_URL='https://script.google.com/macros/s/AKfycbxog7kR2HB1wa2Ui3jmExu9ZX-m_Kh7uqpRXrZcRwgA2lJZ1ftdswNP5yC9kTcUQRJB/exec';
 function dbApply(d){
- const K={'기획':'p','개발·제작':'m','적용·확정':'a','검증·운영':'u'},idx={};
+ const K={'기획':'p','개발·제작':'m','적용·확정':'a','검증·운영':'u'},idx={},sp=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean);
+ /* 줄 탭이 있으면 줄·묶음·막대 배치를 시트대로 다시 짠다 */
+ if((d.rows||[]).length){const CK={'공통':'cm','협업':'co','과제 밖':'ex'},BG={'미사본':['미사본','sa','ms'],'AI랩':['AI랩','','ai'],'주관 협의':['주관 협의','ju','jh']},byName={};
+  G.length=0;for(const k in BI)delete BI[k];for(const k in RS)delete RS[k];
+  [...d.rows].sort((a,b)=>+a['줄 순서']-+b['줄 순서']).forEach(r=>{const nm=r['줄 이름'];if(!nm)return;let gr=G[G.length-1];
+   if(!gr||gr.g!==r['과제 묶음']||gr.t!==r['묶음 이름']){gr={g:r['과제 묶음'],t:r['묶음 이름'],r:[]};if(CK[r['묶음 종류']])gr.c=CK[r['묶음 종류']];G.push(gr)}
+   const row=[nm,r['줄 설명']||'',sp(r['세부과제 번호']),sp(r['협업']).map(x=>BG[x]).filter(Boolean),[]];gr.r.push(row);byName[nm]=row;BI[nm]=[];
+   if(r['0811 번호']||r['0811 항목'])RS[nm]=[r['0811 번호']||'',r['0811 항목']||'',r['0811 낸 팀']||'']});
+  (d.bars||[]).forEach(b=>{const row=byName[b['줄 이름']],id=b['막대 번호'],s=+b['시작 월(1~36)'],e=+b['끝 월(1~36)'];if(!row||!id||!(s>=1)||!(e>=s)||e>36)return;
+   row[4].push([s,e,K[b['단계']]||'p',+b['줄 안 위치']||0,b['막대 이름']||id]);BI[b['줄 이름']].push(id)})}
  G.forEach(gr=>gr.r.forEach(r=>(BI[r[0]]||[]).forEach((id,i)=>{if(r[4][i])idx[id]={r,i}})));
  (d.bars||[]).forEach(b=>{const id=b['막대 번호'],s=+b['시작 월(1~36)'],e=+b['끝 월(1~36)'];if(!id||!(s>=1)||!(e>=s)||e>36)return;
   const at=idx[id];
@@ -18,7 +28,8 @@ function dbApply(d){
  const tn={};(d.tasks||[]).forEach(t=>{tn[t['과제 번호']]=t['전략 과제']});
  (d.subs||[]).forEach(x=>{const id=x['세부과제 번호'];if(!id)return;const o=D[id]=D[id]||{d:''};
   if(x['세부과제'])o.n=x['세부과제'];if(tn[x['과제 번호']])o.p=x['과제 번호']+' '+tn[x['과제 번호']];
-  if(x['주요 산출물·완료 기준'])o.o=x['주요 산출물·완료 기준'];if(x['연결 KPI'])o.k=x['연결 KPI']});
+  if(x['주요 산출물·완료 기준'])o.o=x['주요 산출물·완료 기준'];if(x['연결 KPI'])o.k=x['연결 KPI'];if(x['설명'])o.d=x['설명'];
+  if(typeof RD!=='undefined'){if(x['미사본 역할']||x['미사본 역할 기호'])RD.ms[id]=[x['미사본 역할 기호']||'',x['미사본 역할']||''];if(x['AI랩 역할']||x['AI랩 역할 기호'])RD.ai[id]=[x['AI랩 역할 기호']||'',x['AI랩 역할']||'']}});
  const gt={};(d.bars||[]).forEach(b=>{if(b['과제 묶음']&&b['묶음 이름'])gt[b['과제 묶음']]=b['묶음 이름']});
  G.forEach(gr=>{if(gt[gr.g])gr.t=gt[gr.g]});
  (d.org||[]).forEach(o=>{const m=String(o['이름']||'').match(/^TFT(\d+)$/);if(o['구분']==='TFT'&&m)TN[m[1]]=[o['맡는 일']||'',o['PM·팀장']||'']});
@@ -27,7 +38,12 @@ function dbApply(d){
  G.forEach(gr=>gr.r.forEach(r=>(BI[r[0]]||[]).forEach((id,i)=>{const b=r[4][i];if(b)BARS[id]={s:b[0],e:b[1],row:r[0]}})));
 }
 let DBD=null;
-function dbLoad(){dbSkel(true);const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);return fetch(DB_URL,{signal:ac.signal}).finally(()=>clearTimeout(tm)).then(r=>r.json()).then(d=>{if(!d||!d.ok)throw new Error(d&&d.error||'시트를 읽지 못함');dbApply(d);DBD=d;return d})}
+/* 문구 탭: data-tx="열쇠"가 붙은 자리의 글을 시트 글로 바꾼다. 굵게(<b>)·줄 바꿈(<br>)·작게(<small>)만 허용 */
+const TXT={};
+function txSafe(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/&lt;(\/?)(b|small)&gt;/g,'<$1$2>').replace(/&lt;br\s*\/?&gt;/g,'<br>')}
+function tx(key,fallback){return TXT[key]!=null&&TXT[key]!==''?txSafe(TXT[key]):fallback}
+function dbText(d){(d.texts||[]).forEach(t=>{if(t['열쇠'])TXT[t['열쇠']]=t['글']});document.querySelectorAll('[data-tx]').forEach(el=>{const v=TXT[el.dataset.tx];if(v!=null&&v!=='')el.innerHTML=txSafe(v)})}
+function dbLoad(){dbSkel(true);const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);return fetch(DB_URL,{signal:ac.signal}).finally(()=>clearTimeout(tm)).then(r=>r.json()).then(d=>{if(!d||!d.ok)throw new Error(d&&d.error||'시트를 읽지 못함');dbApply(d);dbText(d);DBD=d;return d})}
 /* 화면에서 올리기: 실행 항목·분기 진척을 '대기'로 쌓는다(팀장·PM 승인 뒤 화면에 나옴) */
 function dbPost(data){return fetch(DB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json())}
 /* 팀장·PM 관리 페이지(구글 계정 로그인) */

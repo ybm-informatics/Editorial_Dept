@@ -1,0 +1,415 @@
+/**
+ * 편집2국 로드맵 DB — 창구 하나에 세 가지 일
+ *  1) 읽기(doGet): 세 층 화면이 데이터를 읽어 간다. 승인된 것만, 이름·Gmail 없이.
+ *  2) 올리기(doPost): 구성원이 화면에서 올린 실행 항목·분기 진척을 '대기'로 쌓는다.
+ *  3) 관리(doGet ?page=admin): 팀장·PM이 구글 계정으로 들어와 승인·반려·직접 입력한다.
+ *     관리 화면은 '웹 앱에 액세스하는 사용자'로 실행하는 배포 주소에서만 쓴다.
+ */
+const SHEET_ID = '__SHEET__';
+const HIDE = ['담당', '입력자', '입력 일시', '승인자', '승인 일시', '사유'];
+const KINDS = { item: { tab: '실행 항목', key: '항목 번호', pre: 'A' }, progress: { tab: '분기 진척', key: '진척 번호', pre: 'P' } };
+
+function ss_() { return SpreadsheetApp.openById(SHEET_ID); }
+
+function rows_(ss, name) {
+  const sh = ss.getSheetByName(name);
+  if (!sh || sh.getLastRow() < 2) return [];
+  const v = sh.getRange(1, 1, sh.getLastRow(), sh.getLastColumn()).getDisplayValues();
+  const head = v.shift();
+  return v.filter(function (r) { return r.join('') !== ''; }).map(function (r) {
+    const o = {};
+    head.forEach(function (h, i) { if (h) o[h] = String(r[i]).trim(); });
+    return o;
+  });
+}
+
+function pick_(list, drop) {
+  return list.map(function (o) {
+    const c = {};
+    Object.keys(o).forEach(function (k) { if (drop.indexOf(k) < 0) c[k] = o[k]; });
+    return c;
+  });
+}
+
+function build_() {
+  const ss = ss_();
+  const approved = function (o) { return o['상태'] === '승인'; };
+  const items = rows_(ss, '실행 항목'), prog = rows_(ss, '분기 진척');
+  const orgOf = {}; items.forEach(function (o) { orgOf[o['항목 번호']] = o['과목·TFT']; });
+  const pending = {};
+  items.forEach(function (o) { if (o['상태'] === '대기') pending[o['과목·TFT']] = (pending[o['과목·TFT']] || 0) + 1; });
+  prog.forEach(function (o) { const g = orgOf[o['항목 번호']]; if (o['상태'] === '대기' && g) pending[g] = (pending[g] || 0) + 1; });
+  return {
+    ok: true,
+    updated: new Date().toISOString(),
+    tasks: rows_(ss, '전략과제'),
+    subs: rows_(ss, '세부과제'),
+    bars: rows_(ss, '막대'),
+    org: pick_(rows_(ss, '조직').filter(function (o) { return o['구분'] !== '관리자'; }), ['승인자 Gmail']),
+    settings: rows_(ss, '설정'),
+    items: pick_(items.filter(approved), HIDE),
+    progress: pick_(prog.filter(approved), HIDE),
+    pending: pending,
+    rows: rows_(ss, '줄'),
+    goals: rows_(ss, '연도 목표'),
+    ends: rows_(ss, '2029 모습'),
+    miles: rows_(ss, '마일스톤'),
+    texts: rows_(ss, '문구')
+  };
+}
+
+function json_(o) { return ContentService.createTextOutput(typeof o === 'string' ? o : JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+
+function doGet(e) {
+  if (e && e.parameter && e.parameter.page === 'setup') {
+    let msg;
+    try { const ss = ss_(); need_(me_(ss).master, '전체 관리자만 실행할 수 있어요.'); msg = setup_(ss).join('\n'); CacheService.getScriptCache().remove('db'); }
+    catch (err) { msg = '실패: ' + String(err.message || err); }
+    return ContentService.createTextOutput(msg);
+  }
+  if (e && e.parameter && e.parameter.page === 'admin') {
+    return HtmlService.createHtmlOutput(ADMIN_HTML).setTitle('편집2국 로드맵 · 팀장·PM 관리').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  }
+  const cache = CacheService.getScriptCache();
+  let body = cache.get('db');
+  if (!body) {
+    try {
+      body = JSON.stringify(build_());
+      try { if (body.length < 30000) cache.put('db', body, 60); } catch (e2) {}
+    } catch (err) {
+      body = JSON.stringify({ ok: false, error: String(err) });
+    }
+  }
+  return json_(body);
+}
+
+/* ---------- 올리기 ---------- */
+function clean_(v, max) {
+  let s = String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max || 300);
+  if (/^[=+\-@]/.test(s)) s = "'" + s;
+  return s;
+}
+function need_(c, msg) { if (!c) throw new Error(msg); }
+function now_() { return Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm'); }
+function head_(sh) { return sh.getRange(1, 1, 1, sh.getLastColumn()).getDisplayValues()[0]; }
+function nextId_(sh, pre) {
+  let max = 0;
+  if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, 1).getDisplayValues().forEach(function (r) {
+    const m = String(r[0]).match(/(\d+)$/); if (m) max = Math.max(max, +m[1]);
+  });
+  return pre + ('000' + (max + 1)).slice(-4);
+}
+function ensureHead_(sh, names) {
+  const head = head_(sh);
+  names.forEach(function (n) {
+    if (head.indexOf(n) < 0) {
+      const c = sh.getLastColumn() + 1;
+      sh.getRange(1, c).setValue(n);
+      try { sh.getRange(1, 1).copyFormatToRange(sh, c, c, 1, 1); } catch (e) {}
+      head.push(n);
+    }
+  });
+}
+function append_(sh, obj) {
+  const row = head_(sh).map(function (h) { return obj[h] == null ? '' : obj[h]; });
+  sh.getRange(sh.getLastRow() + 1, 1, 1, row.length).setNumberFormat('@').setValues([row]);
+}
+function log_(ss, who, tab, what, before, after) {
+  const sh = ss.getSheetByName('변경 기록');
+  if (sh) sh.appendRow([now_(), who, tab, what, before || '', after || '']);
+}
+function settings_(ss) {
+  const s = rows_(ss, '설정'), col = function (k) { return s.map(function (r) { return r[k]; }).filter(String); };
+  return { types: col('측정 유형'), steps: col('진척 단계 %'), quarters: col('분기') };
+}
+
+/** kind: item | progress. status: 대기(구성원) 또는 승인(팀장·PM 직접 입력) */
+function save_(ss, d, status, who, orgs) {
+  const set = settings_(ss), lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    if (d.kind === 'item') {
+      const org = rows_(ss, '조직').filter(function (o) { return o['이름'] === d.org; })[0];
+      need_(org, '과목·TFT 이름이 맞지 않아요.');
+      if (orgs) need_(orgs.indexOf(d.org) >= 0, '맡은 과목·TFT가 아니에요.');
+      const all = rows_(ss, '막대').map(function (b) { return b['막대 번호']; });
+      const bars = String(d.bars || '').split(',').map(function (x) { return x.trim(); }).filter(String);
+      need_(bars.length && bars.every(function (b) { return all.indexOf(b) >= 0; }), '막대 번호가 맞지 않아요.');
+      need_(clean_(d.todo), '할 일을 적어 주세요.');
+      need_(set.types.indexOf(d.type) >= 0, '측정 유형을 골라 주세요.');
+      if (d.type === '정량') need_(Number(d.goal) > 0, '정량 항목은 목표값(숫자)이 필요해요.');
+      need_(clean_(d.by), '입력자 이름을 적어 주세요.');
+      const mine = rows_(ss, '막대').filter(function (b) { return bars.indexOf(b['막대 번호']) >= 0; });
+      const lo = Math.min.apply(null, mine.map(function (b) { return Number(b['시작 월(1~36)']); })), hi = Math.max.apply(null, mine.map(function (b) { return Number(b['끝 월(1~36)']); }));
+      const st = Math.round(Number(d.start)) || lo, en = Math.round(Number(d.end)) || hi;
+      need_(st >= lo && en <= hi && en >= st, '기간은 고른 막대의 기간 안에서 정해 주세요.');
+      const sh = ss.getSheetByName('실행 항목');
+      ensureHead_(sh, ['시작 월(1~36)', '끝 월(1~36)']);
+      if (status === '대기') need_(rows_(ss, '실행 항목').filter(function (o) { return o['상태'] === '대기'; }).length < 300, '대기 중인 항목이 너무 많아요. 승인 후 다시 올려 주세요.');
+      const id = nextId_(sh, 'A');
+      append_(sh, { '항목 번호': id, '막대 번호(여러 개면 쉼표)': bars.join(', '), '구분': org['구분'], '과목·TFT': d.org, '할 일': clean_(d.todo, 200),
+        '담당': clean_(d.owner, 40), '측정 유형': d.type, '목표값': d.type === '정량' ? String(Number(d.goal)) : '', '단위': clean_(d.unit, 20),
+        '2026년 업무와의 연결': clean_(d.link, 200), '시작 월(1~36)': String(st), '끝 월(1~36)': String(en), '입력자': clean_(d.by, 40), '입력 일시': now_(), '상태': status,
+        '승인자': status === '승인' ? who : '', '승인 일시': status === '승인' ? now_() : '' });
+      log_(ss, who || clean_(d.by, 40), '실행 항목', id + ' 새로 올림', '', status);
+      CacheService.getScriptCache().remove('db');
+      return { ok: true, id: id, status: status };
+    }
+    if (d.kind === 'progress') {
+      const item = rows_(ss, '실행 항목').filter(function (o) { return o['항목 번호'] === d.item; })[0];
+      need_(item && item['상태'] === '승인', '승인된 실행 항목에만 진척을 올릴 수 있어요.');
+      if (orgs) need_(orgs.indexOf(item['과목·TFT']) >= 0, '맡은 과목·TFT가 아니에요.');
+      need_(set.quarters.indexOf(d.quarter) >= 0, '분기를 골라 주세요.');
+      const q = item['측정 유형'] === '정량';
+      if (q) need_(d.value !== '' && Number(d.value) >= 0, '실적값(숫자)을 적어 주세요.');
+      else need_(set.steps.indexOf(String(d.step)) >= 0, '진척 단계를 골라 주세요.');
+      need_(clean_(d.by), '입력자 이름을 적어 주세요.');
+      const sh = ss.getSheetByName('분기 진척');
+      if (status === '대기') need_(rows_(ss, '분기 진척').filter(function (o) { return o['상태'] === '대기'; }).length < 300, '대기 중인 진척이 너무 많아요.');
+      const id = nextId_(sh, 'P');
+      append_(sh, { '진척 번호': id, '항목 번호': d.item, '분기': d.quarter, '실적값(정량)': q ? String(Number(d.value)) : '',
+        '진척 단계 %(산출물·정성)': q ? '' : String(d.step), '근거': clean_(d.note, 300), '입력자': clean_(d.by, 40), '입력 일시': now_(), '상태': status,
+        '승인자': status === '승인' ? who : '', '승인 일시': status === '승인' ? now_() : '' });
+      log_(ss, who || clean_(d.by, 40), '분기 진척', id + ' 새로 올림(' + d.item + ' · ' + d.quarter + ')', '', status);
+      CacheService.getScriptCache().remove('db');
+      return { ok: true, id: id, status: status };
+    }
+    throw new Error('알 수 없는 요청이에요.');
+  } finally { lock.releaseLock(); }
+}
+
+function doPost(e) {
+  try { return json_(save_(ss_(), JSON.parse(e.postData.contents), '대기', '', null)); }
+  catch (err) { return json_({ ok: false, error: String(err.message || err) }); }
+}
+
+/* ---------- 관리(팀장·PM) ---------- */
+function me_(ss) {
+  const email = String(Session.getActiveUser().getEmail() || '').toLowerCase();
+  const all = rows_(ss, '조직'), real = all.filter(function (o) { return o['구분'] === 'TFT' || o['구분'] === '과목'; });
+  const has = function (o) { return String(o['승인자 Gmail'] || '').toLowerCase().split(/[,\s]+/).indexOf(email) >= 0; };
+  let owner = '';
+  try { owner = String(ss.getOwner().getEmail() || '').toLowerCase(); } catch (e) {}
+  // 전체 관리자: 시트 소유자이거나, 조직 탭에 구분이 '관리자'인 줄에 주소가 적힌 사람
+  const master = !!email && (email === owner || all.some(function (o) { return o['구분'] === '관리자' && has(o); }));
+  const orgs = !email ? [] : (master ? real : real.filter(has));
+  return { email: email, master: master, orgs: orgs.map(function (o) { return o['이름']; }), orgRows: orgs };
+}
+
+function adminInit() {
+  let ss;
+  try { ss = ss_(); } catch (err) { return { ok: false, email: String(Session.getActiveUser().getEmail() || ''), reason: 'sheet' }; }
+  const me = me_(ss);
+  if (!me.email) return { ok: false, email: '', reason: 'login' };
+  if (!me.orgs.length) return { ok: false, email: me.email, reason: 'list' };
+  const mine = function (o) { return me.orgs.indexOf(o['과목·TFT']) >= 0; };
+  const items = rows_(ss, '실행 항목').filter(mine), ids = items.map(function (o) { return o['항목 번호']; });
+  const bars = rows_(ss, '막대'), barsOf = {};
+  me.orgRows.forEach(function (o) {
+    barsOf[o['이름']] = bars.filter(function (b) {
+      return o['구분'] === 'TFT' ? String(b['PM: TFT']).split(/[,+\s]+/).indexOf(o['이름']) >= 0 : b['PM: 과목팀장'] === '예';
+    }).map(function (b) { return { id: b['막대 번호'], name: b['막대 이름'], row: b['줄 이름'], s: +b['시작 월(1~36)'], e: +b['끝 월(1~36)'] }; });
+  });
+  return { ok: true, email: me.email, master: me.master, orgs: me.orgRows.map(function (o) { return { name: o['이름'], kind: o['구분'], job: o['맡는 일'] }; }),
+    items: items, progress: rows_(ss, '분기 진척').filter(function (p) { return ids.indexOf(p['항목 번호']) >= 0; }),
+    barsOf: barsOf, settings: settings_(ss) };
+}
+
+function decide_(ss, me, kind, id, decision, reason) {
+  const K = KINDS[kind];
+  need_(K, '알 수 없는 종류예요.');
+  const sh = ss.getSheetByName(K.tab), head = head_(sh), all = rows_(ss, K.tab);
+  const col = function (h) { return head.indexOf(h) + 1; };
+  const keys = sh.getRange(2, 1, Math.max(sh.getLastRow() - 1, 1), 1).getDisplayValues().map(function (r) { return String(r[0]).trim(); });
+  const at = keys.indexOf(id); need_(at >= 0, id + ' 줄을 찾지 못했어요.');
+  const row = all.filter(function (o) { return o[K.key] === id; })[0];
+  let org = row['과목·TFT'];
+  if (kind === 'progress') org = (rows_(ss, '실행 항목').filter(function (o) { return o['항목 번호'] === row['항목 번호']; })[0] || {})['과목·TFT'];
+  need_(me.orgs.indexOf(org) >= 0, '맡은 과목·TFT가 아니에요.');
+  const r = at + 2, before = row['상태'];
+  sh.getRange(r, col('상태')).setValue(decision);
+  sh.getRange(r, col('승인자')).setValue(me.email);
+  sh.getRange(r, col('승인 일시')).setNumberFormat('@').setValue(now_());
+  sh.getRange(r, col('사유')).setNumberFormat('@').setValue(clean_(reason, 200));
+  log_(ss, me.email, K.tab, id + ' 상태', before, decision);
+}
+
+function adminDecide(kind, id, decision, reason) {
+  const ss = ss_(), me = me_(ss);
+  need_(me.orgs.length, '권한이 없어요.');
+  need_(['승인', '반려', '보완 요청'].indexOf(decision) >= 0, '알 수 없는 처리예요.');
+  if (decision !== '승인') need_(clean_(reason), '사유를 적어 주세요.');
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try { decide_(ss, me, kind, id, decision, reason); CacheService.getScriptCache().remove('db'); } finally { lock.releaseLock(); }
+  return adminInit();
+}
+
+/** 여러 건 한꺼번에 승인. list: [{kind, id}] */
+function adminApproveMany(list) {
+  const ss = ss_(), me = me_(ss);
+  need_(me.orgs.length, '권한이 없어요.');
+  need_(list && list.length && list.length <= 100, '고른 건이 없어요.');
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    list.filter(function (x) { return x.kind === 'item'; }).concat(list.filter(function (x) { return x.kind !== 'item'; }))
+      .forEach(function (x) { decide_(ss, me, x.kind, x.id, '승인', ''); });
+    CacheService.getScriptCache().remove('db');
+  } finally { lock.releaseLock(); }
+  return adminInit();
+}
+
+function adminAdd(d) {
+  const ss = ss_(), me = me_(ss);
+  need_(me.orgs.length, '권한이 없어요.');
+  save_(ss, d, '승인', me.email, me.orgs);
+  return adminInit();
+}
+
+/** 편집기에서 한 번 실행해 권한을 승인하고 결과를 확인하는 용도 */
+function test() {
+  const d = build_();
+  Logger.log('과제 %s, 세부과제 %s, 막대 %s, 조직 %s, 승인 항목 %s', d.tasks.length, d.subs.length, d.bars.length, d.org.length, d.items.length);
+  Logger.log(JSON.stringify(me_(ss_()).orgs));
+}
+
+const ADMIN_HTML = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><base target="_top">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Pretendard","Malgun Gothic",system-ui,sans-serif;background:#f3f6f4;color:#1b2a24}
+.w{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+header{background:linear-gradient(120deg,#064e3b,#0f766e);color:#fff;border-radius:14px;padding:20px 24px}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.9;font-size:14px}
+.ch{display:inline-block;background:#fde047;color:#1b2a24;border-radius:999px;padding:1px 10px;font-weight:700;font-size:13px;margin:8px 6px 0 0}
+.tabs{display:flex;gap:8px;margin:18px 0 12px;flex-wrap:wrap}
+.tabs button{border:1px solid #c9d6cf;background:#fff;border-radius:999px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer;color:#33443c}
+.tabs button[aria-pressed=true]{background:#065f46;color:#fff;border-color:#065f46}
+.card{background:#fff;border:1px solid #d8e2dc;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.card h3{margin:0 0 4px;font-size:16px}.ck,#ckall{width:18px;height:18px;margin:0 8px 0 0;vertical-align:-3px;accent-color:#065f46}.bulk{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid #d8e2dc;border-radius:12px;padding:10px 16px;margin-bottom:10px;position:sticky;top:6px;z-index:2}.bulk label{font-weight:700}.meta{color:#5d6f66;font-size:13.5px}
+.tag{display:inline-block;border-radius:6px;padding:0 7px;font-size:12.5px;font-weight:700;margin-right:6px;background:#e5efe9;color:#065f46}
+.tag.w8{background:#fef3c7;color:#92400e}.tag.no{background:#fee2e2;color:#b91c1c}.tag.fix{background:#e0e7ff;color:#3730a3}
+.act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.act input{flex:1;min-width:200px}
+input,select,textarea{font:inherit;border:1px solid #c9d6cf;border-radius:8px;padding:7px 10px;background:#fff;color:inherit;width:100%}
+button.b{border:0;border-radius:8px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;background:#065f46;color:#fff}
+button.b.g{background:#e5efe9;color:#1b2a24}button.b.r{background:#fee2e2;color:#b91c1c}button.b:disabled{opacity:.5;cursor:wait}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}form label{font-size:13.5px;font-weight:700;color:#33443c;display:block}
+form .f{grid-column:1/-1}.msg{margin:10px 0;padding:10px 14px;border-radius:10px;background:#d1fae5;color:#065f46;font-weight:700}
+.msg.e{background:#fee2e2;color:#b91c1c}.emp{color:#5d6f66;padding:24px;text-align:center;background:#fff;border:1px dashed #c9d6cf;border-radius:12px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d8e2dc;border-radius:12px;overflow:hidden;font-size:14px}
+th{background:#e5efe9;text-align:center;padding:8px}td{padding:8px 10px;border-top:1px solid #e3ebe6;vertical-align:top}
+@media(max-width:640px){form{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<header><h1>팀장·PM 관리</h1><p id="who">확인하는 중…</p><div id="orgs"></div></header>
+<div id="msg"></div><div id="app"></div>
+</div><script>
+var S=null,TAB='wait';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(id){return document.getElementById(id)}
+function say(t,bad){$('msg').innerHTML=t?'<div class="msg'+(bad?' e':'')+'">'+esc(t)+'</div>':''}
+function busy(on){[].forEach.call(document.querySelectorAll('button.b'),function(b){b.disabled=on})}
+function call(fn,args,done){busy(true);var r=google.script.run.withSuccessHandler(function(d){busy(false);load(d);if(done)done()}).withFailureHandler(function(e){busy(false);say(e.message||String(e),true)});r[fn].apply(r,args)}
+function load(d){S=d;
+ if(!d.ok){$('who').textContent=d.email?('로그인 계정: '+d.email):'구글 계정으로 로그인해 주세요.';
+  $('app').innerHTML='<div class="emp">'+(d.reason==='list'?'이 계정은 승인자 목록에 없어요. 관리자(정보실업팀 이재직 과장)에게 계정 주소를 알려 주세요.':d.reason==='sheet'?'이 계정에 시트 권한이 아직 없어요. 관리자(정보실업팀 이재직 과장)에게 알려 주세요.':'구글 계정으로 로그인한 뒤 다시 열어 주세요.')+'</div>';return}
+ $('who').textContent='로그인 계정: '+d.email;
+ $('orgs').innerHTML=(d.master?'<span class="ch" style="background:#fff">전체 관리자 · 모든 과목·TFT 승인 가능</span>':'')+(d.master?[]:d.orgs).map(function(o){return '<span class="ch">'+esc(o.name)+(o.kind==='TFT'?' · '+esc(o.job):'')+'</span>'}).join('');
+ draw()}
+function stTag(s){return '<span class="tag '+(s==='대기'?'w8':s==='반려'?'no':s==='보완 요청'?'fix':'')+'">'+esc(s)+'</span>'}
+function itemOf(id){return S.items.filter(function(o){return o['항목 번호']===id})[0]||{}}
+function goal(o){return o['측정 유형']==='정량'?('목표 '+esc(o['목표값'])+esc(o['단위'])):esc(o['측정 유형'])+' 5단계'}
+function draw(){
+ var wi=S.items.filter(function(o){return o['상태']==='대기'}),wp=S.progress.filter(function(o){return o['상태']==='대기'});
+ var h='<div class="tabs">'+[['wait','승인 대기 '+(wi.length+wp.length)],['all','전체 항목 '+S.items.length],['add','직접 입력']].map(function(t){return '<button data-t="'+t[0]+'" aria-pressed="'+(TAB===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>';
+ if(TAB==='wait'){
+  if(!wi.length&&!wp.length)h+='<div class="emp">승인을 기다리는 건이 없어요.</div>';
+  else h+='<div class="bulk"><label><input type="checkbox" id="ckall"> 전체 선택</label><button class="b" id="bok" disabled>선택한 0건 승인</button><span class="meta">반려·보완 요청은 사유가 필요해서 한 건씩 처리해요.</span></div>';
+  wi.forEach(function(o){h+='<div class="card"><h3><input type="checkbox" class="ck" data-k="item" data-id="'+esc(o['항목 번호'])+'" aria-label="선택"><span class="tag">실행 항목</span>'+esc(o['할 일'])+'</h3><div class="meta">'+esc(o['과목·TFT'])+' · 막대 '+esc(o['막대 번호(여러 개면 쉼표)'])+(o['시작 월(1~36)']?' · '+ym(+o['시작 월(1~36)'])+'~'+ym(+o['끝 월(1~36)']):'')+' · '+goal(o)+(o['담당']?' · 담당 '+esc(o['담당']):'')+'</div>'+(o['2026년 업무와의 연결']?'<div class="meta">2026년 업무와의 연결: '+esc(o['2026년 업무와의 연결'])+'</div>':'')+'<div class="meta">입력: '+esc(o['입력자'])+' · '+esc(o['입력 일시'])+'</div>'+acts('item',o['항목 번호'])+'</div>'});
+  wp.forEach(function(p){var o=itemOf(p['항목 번호']);h+='<div class="card"><h3><input type="checkbox" class="ck" data-k="progress" data-id="'+esc(p['진척 번호'])+'" aria-label="선택"><span class="tag">분기 진척</span>'+esc(o['할 일'])+'</h3><div class="meta">'+esc(o['과목·TFT'])+' · '+esc(p['분기'])+' · '+(o['측정 유형']==='정량'?'실적 '+esc(p['실적값(정량)'])+esc(o['단위'])+' / 목표 '+esc(o['목표값'])+esc(o['단위']):'단계 '+esc(p['진척 단계 %(산출물·정성)'])+'%')+'</div>'+(p['근거']?'<div class="meta">근거: '+esc(p['근거'])+'</div>':'')+'<div class="meta">입력: '+esc(p['입력자'])+' · '+esc(p['입력 일시'])+'</div>'+acts('progress',p['진척 번호'])+'</div>'})}
+ if(TAB==='all'){
+  if(!S.items.length)h+='<div class="emp">아직 실행 항목이 없어요.</div>';
+  else{h+='<table><thead><tr><th>번호</th><th>과목·TFT</th><th>막대</th><th>할 일</th><th>측정</th><th>상태</th><th>진척</th></tr></thead><tbody>';
+   S.items.forEach(function(o){var ps=S.progress.filter(function(p){return p['항목 번호']===o['항목 번호']});
+    h+='<tr><td>'+esc(o['항목 번호'])+'</td><td>'+esc(o['과목·TFT'])+'</td><td>'+esc(o['막대 번호(여러 개면 쉼표)'])+'</td><td>'+esc(o['할 일'])+(o['사유']?'<div class="meta">사유: '+esc(o['사유'])+'</div>':'')+'</td><td>'+goal(o)+'</td><td style="text-align:center">'+stTag(o['상태'])+'</td><td>'+(ps.map(function(p){return esc(p['분기'])+' '+(o['측정 유형']==='정량'?esc(p['실적값(정량)'])+esc(o['단위']):esc(p['진척 단계 %(산출물·정성)'])+'%')+' '+stTag(p['상태'])}).join('<br>')||'—')+'</td></tr>'});
+   h+='</tbody></table>'}}
+ if(TAB==='add'){var ok=S.items.filter(function(o){return o['상태']==='승인'});
+  h+='<div class="card"><h3>실행 항목 직접 입력</h3><div class="meta">팀장·PM이 직접 넣는 항목은 승인 없이 바로 화면에 나와요.</div><form id="fi" style="margin-top:10px">'+
+   '<div><label>과목·TFT</label><select name="org">'+S.orgs.map(function(o){return '<option>'+esc(o.name)+'</option>'}).join('')+'</select></div>'+
+   '<div><label>막대</label><select name="bars" id="selb"></select></div>'+
+   '<div><label>언제부터</label><select name="start" id="sels">'+mo()+'</select></div>'+
+   '<div><label>언제까지</label><select name="end" id="sele">'+mo()+'</select></div>'+
+   '<div class="f"><label>할 일</label><input name="todo" maxlength="200" required></div>'+
+   '<div><label>담당(선택)</label><input name="owner" maxlength="40"></div>'+
+   '<div><label>측정 유형</label><select name="type">'+S.settings.types.map(function(t){return '<option>'+esc(t)+'</option>'}).join('')+'</select></div>'+
+   '<div><label>목표값(정량일 때)</label><input name="goal" type="number" min="0" step="any"></div>'+
+   '<div><label>단위(예: 개, 교, 명)</label><input name="unit" maxlength="20"></div>'+
+   '<div class="f"><label>2026년 업무와의 연결(선택)</label><input name="link" maxlength="200"></div>'+
+   '<div class="f"><button class="b" type="submit">바로 넣기</button></div></form></div>'+
+   '<div class="card"><h3>분기 진척 직접 입력</h3>'+(ok.length?'<form id="fp" style="margin-top:10px">'+
+   '<div class="f"><label>실행 항목</label><select name="item" id="seli">'+ok.map(function(o){return '<option value="'+esc(o['항목 번호'])+'">'+esc(o['항목 번호'])+' · '+esc(o['과목·TFT'])+' · '+esc(o['할 일'])+'</option>'}).join('')+'</select></div>'+
+   '<div><label>분기</label><select name="quarter">'+S.settings.quarters.map(function(q){return '<option>'+esc(q)+'</option>'}).join('')+'</select></div>'+
+   '<div id="pv"></div>'+
+   '<div class="f"><label>근거(선택)</label><input name="note" maxlength="300"></div>'+
+   '<div class="f"><button class="b" type="submit">바로 넣기</button></div></form>':'<div class="meta">승인된 실행 항목이 생기면 여기서 진척을 넣을 수 있어요.</div>')+'</div>'}
+ $('app').innerHTML=h;
+ if(TAB==='add'){fillBars();fillPv()}}
+function acts(kind,id){return '<div class="act" data-k="'+kind+'" data-id="'+esc(id)+'"><input placeholder="반려·보완 요청일 때 사유" maxlength="200"><button class="b" data-d="승인">승인</button><button class="b g" data-d="보완 요청">보완 요청</button><button class="b r" data-d="반려">반려</button></div>'}
+function ym(m){return (2026+Math.ceil(m/12))+'.'+((m-1)%12+1)}
+function mo(){var h='';for(var i=1;i<=36;i++)h+='<option value="'+i+'">'+ym(i)+'</option>';return h}
+function fillBars(){var f=$('fi');if(!f)return;var list=S.barsOf[f.org.value]||[];$('selb').innerHTML=list.map(function(b){return '<option value="'+esc(b.id)+'">'+esc(b.id)+' · '+esc(b.name)+'</option>'}).join('');fillPer()}
+function fillPer(){var f=$('fi');if(!f)return;var b=(S.barsOf[f.org.value]||[]).filter(function(x){return x.id===f.bars.value})[0];if(b){[].forEach.call(document.querySelectorAll('#sels option,#sele option'),function(o){o.disabled=+o.value<b.s||+o.value>b.e;o.hidden=o.disabled});$('sels').value=b.s;$('sele').value=b.e}}
+function fillPv(){var f=$('fp');if(!f)return;var o=itemOf(f.item.value);$('pv').innerHTML=o['측정 유형']==='정량'?'<label>실적값('+esc(o['단위'])+', 목표 '+esc(o['목표값'])+')</label><input name="value" type="number" min="0" step="any" required>':'<label>진척 단계</label><select name="step">'+S.settings.steps.map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+'%</option>'}).join('')+'</select>'}
+function vals(f){var o={};[].forEach.call(f.elements,function(e){if(e.name)o[e.name]=e.value});return o}
+document.addEventListener('click',function(e){
+ var t=e.target.closest('.tabs button');if(t){TAB=t.dataset.t;say('');draw();return}
+ if(e.target.id==='bok'){var list=[].map.call(document.querySelectorAll('.ck:checked'),function(c){return {kind:c.dataset.k,id:c.dataset.id}});if(!list.length)return;call('adminApproveMany',[list],function(){say(list.length+'건 승인했어요.')});return}
+ var b=e.target.closest('.act button');if(b){var a=b.parentNode,why=a.querySelector('input').value.trim();
+  if(b.dataset.d!=='승인'&&!why){say('반려·보완 요청은 사유를 적어 주세요.',true);a.querySelector('input').focus();return}
+  call('adminDecide',[a.dataset.k,a.dataset.id,b.dataset.d,why],function(){say(b.dataset.d+' 처리했어요.')})}});
+function cnt(){var n=document.querySelectorAll('.ck:checked').length,b=$('bok');if(b){b.disabled=!n;b.textContent='선택한 '+n+'건 승인'}var a=$('ckall');if(a)a.checked=n>0&&n===document.querySelectorAll('.ck').length}
+document.addEventListener('change',function(e){if(e.target.id==='ckall'){[].forEach.call(document.querySelectorAll('.ck'),function(c){c.checked=e.target.checked});cnt()}if(e.target.classList&&e.target.classList.contains('ck'))cnt();if(e.target.name==='org')fillBars();if(e.target.id==='selb')fillPer();if(e.target.id==='seli')fillPv()});
+document.addEventListener('submit',function(e){e.preventDefault();var d=vals(e.target);
+ if(e.target.id==='fi'){d.kind='item';d.by=S.email}else{d.kind='progress';d.by=S.email}
+ call('adminAdd',[d],function(){say('넣었어요. 화면에는 1분 안에 나와요.');TAB='all';draw()})});
+google.script.run.withSuccessHandler(load).withFailureHandler(function(e){$('who').textContent='불러오지 못했어요';say(e.message||String(e),true)}).adminInit();
+</script></body></html>`;
+
+
+/* ---------- 한 번만 쓰는 옮기기: 코드에 박혀 있던 내용을 시트로 옮긴다(이미 있으면 건드리지 않음) ---------- */
+const SEED = {"rows": [{"no": 1, "g": "01", "gt": "현장 최적화 교과서", "c": "", "name": "교육과정·성취기준 반영", "desc": "단원 목표·내용·평가와 연결", "subs": "01-1, 01-4", "co": "미사본, AI랩", "s1": "1", "s2": "교육과정 구현의 완성도 강화", "s3": "0811 당시 8개 팀 모두"}, {"no": 2, "g": "01", "gt": "현장 최적화 교과서", "c": "", "name": "교과서 품질관리 체계", "desc": "편집·디자인·콘텐츠 품질 기준", "subs": "01-2", "co": "미사본, AI랩", "s1": "2", "s2": "교과서 품질관리 체계 고도화", "s3": "0811 당시 8개 팀 모두"}, {"no": 3, "g": "01", "gt": "현장 최적화 교과서", "c": "", "name": "현장 적합성 검증", "desc": "기획·집필·검토 단계별 교사 검증", "subs": "01-3", "co": "미사본, AI랩", "s1": "3", "s2": "개발 전 과정의 현장 적합성 검증 확대", "s3": "0811 당시 8개 팀 모두"}, {"no": 4, "g": "02", "gt": "교사 중심 생태계", "c": "", "name": "교사 만족도·요구 분석", "desc": "정례 조사와 개발 반영", "subs": "02-1", "co": "미사본, AI랩", "s1": "4", "s2": "교사 만족도 조사 및 요구 분석 정례화", "s3": "0811 당시 8개 팀 모두"}, {"no": 5, "g": "02", "gt": "교사 중심 생태계", "c": "", "name": "중점관리학교 교사 참여", "desc": "개발·검토 과정에 교사 참여", "subs": "02-2", "co": "미사본, AI랩", "s1": "5", "s2": "중점관리학교 교사의 개발 참여 확대", "s3": "0811 당시 8개 팀 모두"}, {"no": 6, "g": "02", "gt": "교사 중심 생태계", "c": "", "name": "통합 지원자료", "desc": "학습·수업·평가·기록·AI 한 흐름", "subs": "02-3, 02-4", "co": "미사본, AI랩", "s1": "6", "s2": "학습·수업·평가·기록·AI 통합 개발", "s3": "0811 당시 8개 팀 모두"}, {"no": 7, "g": "03", "gt": "저자·전문가·고객 네트워크", "c": "", "name": "저자·전문가 Pool", "desc": "저자·전문가 발굴과 섭외", "subs": "03-1", "co": "미사본, AI랩", "s1": "7", "s2": "우수 저자 및 전문가 Pool 확대", "s3": "0811 당시 8개 팀 모두"}, {"no": 8, "g": "03", "gt": "저자·전문가·고객 네트워크", "c": "", "name": "교사 모임·연수", "desc": "온·오프라인 고객 접점", "subs": "03-2", "co": "미사본, AI랩", "s1": "8", "s2": "교사 모임, 온오프라인 연수 지원 등을 통한 고객 접점 확장", "s3": "0811 당시 8개 팀 모두"}, {"no": 9, "g": "03", "gt": "저자·전문가·고객 네트워크", "c": "", "name": "교대 MOU·신규 교사 멘토링", "desc": "예비·신규 교사 접점", "subs": "03-3", "co": "미사본, AI랩", "s1": "9", "s2": "자사 사용 학교 네트워크 강화", "s3": "0811 당시 8개 팀 모두"}, {"no": 10, "g": "09·10", "gt": "3개 부서 공통", "c": "cm", "name": "수업 지원 자료 상시 업데이트", "desc": "교과서·수업 흐름에 맞춘 갱신", "subs": "09-3", "co": "미사본, AI랩", "s1": "29·30", "s2": "고객 만족도 · NPS(추천지수)", "s3": "7개 팀(고등영어팀 없음)"}, {"no": 11, "g": "09·10", "gt": "3개 부서 공통", "c": "cm", "name": "편집 업무 AX", "desc": "Deep Y Creator 적용 · 비용 절감 측정", "subs": "10-2, 10-3", "co": "AI랩, 미사본", "s1": "32", "s2": "편집 업무 AX 지원", "s3": "7개 팀(고등영어팀 없음)"}, {"no": 12, "g": "07", "gt": "AI랩 과제 협업", "c": "co", "name": "Y클라우드 콘텐츠 연계", "desc": "과목별 특화서비스 · 교과 DB (AI랩 일정)", "subs": "07-2, 07-3, 10-1", "co": "AI랩, 미사본, 주관 협의", "s1": "31", "s2": "교과서 기반 AI 서비스 개발(편집 몫)", "s3": "6개 팀 · 일정은 AI랩 로드맵"}, {"no": 13, "g": "", "gt": "10대 과제 밖", "c": "ex", "name": "차기 교육과정 대응", "desc": "2031년 고시·심의 가정", "subs": "01·03 연계", "co": "미사본", "s1": "", "s2": "10대 과제 밖", "s3": "0811에 없음"}], "lane": {"01-1-1": 0, "01-1-2": 0, "01-1-3": 0, "01-4-1": 0, "01-4-2": 0, "01-2-1": 0, "01-2-2": 0, "01-2-3": 0, "01-3-1": 0, "01-3-2": 0, "01-3-3": 0, "01-3-4": 0, "02-1-1": 0, "02-1-2": 0, "02-1-3": 0, "02-1-4": 0, "02-1-5": 1, "02-2-1": 0, "02-2-2": 0, "02-2-3": 0, "02-3-1": 0, "02-3-2": 0, "02-3-3": 0, "02-3-4": 0, "02-4-1": 1, "02-4-2": 1, "02-4-3": 1, "03-1-1": 0, "03-1-2": 0, "03-1-3": 0, "03-2-1": 0, "03-2-2": 0, "03-2-3": 0, "03-3-1": 0, "03-3-2": 0, "03-3-3": 0, "09-3-1": 0, "09-3-2": 0, "10-2-1": 0, "10-2-2": 0, "10-2-3": 0, "10-2-4": 0, "10-2-5": 0, "10-2-6": 0, "10-2-7": 0, "10-3-1": 1, "10-3-2": 1, "10-3-3": 1, "07-2-1": 0, "07-2-2": 1, "07-2-3": 0, "07-2-4": 1, "07-2-5": 0, "07-2-6": 1, "07-2-7": 0, "07-2-8": 1, "07-2-9": 0, "07-2-10": 1, "07-2-11": 0, "07-3-1": 2, "07-2-12": 3, "07-3-2": 2, "10-1-1": 2, "외-1": 0, "외-2": 0, "외-3": 0}, "sub": {"01-1": {"d": "교육과정과 성취기준을 단원 목표·교과 내용·평가 활동에 연결하고 교과 내용 완성도를 검토한다.", "ms": "△", "mst": "학교 현장 적용 관점의 의견과 교사 요구를 수집해 편집부에 전달한다.", "ai": "△", "ait": "AI 활용 코칭과 교육과정·성취기준 점검 도구 활용을 지원한다."}, "01-2": {"d": "편집·디자인·콘텐츠 품질 기준을 표준화하고 원고·디자인 검수 절차와 조치 이력을 운영한다.", "ms": "△", "mst": "현장 반응과 채택 활동에서 파악한 품질 의견을 유형별로 전달한다.", "ai": "△", "ait": "AI 활용 코칭을 제공하고 검수 자동화 적용 후보를 함께 살핀다."}, "01-3": {"d": "단계별 현장 검증 기준과 검토 과제를 설계하고 결과를 교과서 개발에 반영한다.", "ms": "△", "mst": "시장조사에 참여할 교사·학교를 섭외하고 검토 일정 운영을 지원한다.", "ai": "△", "ait": "Y클라우드 회원 대상 설문을 시행하고 응답 정리와 분석을 지원한다."}, "01-4": {"d": "성취기준 반영 여부를 개발 단계별로 점검하고 개정·보완 이력을 관리한다.", "ms": "△", "mst": "학교 현장의 교육과정 적용 의견과 변화 사례를 전달한다.", "ai": "△", "ait": "필요한 경우 성취기준 매핑·누락 점검 도구 활용을 지원한다."}, "02-1": {"d": "교과·콘텐츠 조사 문항과 개선 과제를 설계하고 조사 결과를 개발계획에 반영한다.", "ms": "○", "mst": "조사 참여 교사를 섭외하고 현장 의견 수집과 해석에 공동 참여한다.", "ai": "△", "ait": "Y클라우드 회원 대상 설문을 시행하고 응답 데이터 정리를 지원한다."}, "02-2": {"d": "교사 참여 단계와 검토 과제를 설계하고 개발·검토 결과를 반영한다.", "ms": "△", "mst": "중점관리학교와 참여 교사를 발굴·섭외하고 일정 조율을 지원한다.", "ai": "△", "ait": "Y클라우드 회원을 활용한 조사와 콘텐츠 검증을 지원한다."}, "02-3": {"d": "교과서와 지원자료를 수업 흐름에 맞춰 통합 기획·개발한다.", "ms": "△", "mst": "현장 수요와 활용 가능성을 확인할 교사를 섭외한다.", "ai": "△", "ait": "AI 활용 코칭과 서비스 연계 방안을 지원한다."}, "02-4": {"d": "성취기준·수업 흐름에 맞춰 최소성취수준 및 교수·평가 연계 자료를 개발한다.", "ms": "△", "mst": "교사 검토 참여자를 섭외하고 현장 활용성과 개선 요구를 전달한다.", "ai": "△", "ait": "AI 학습 지원·콘텐츠 연계 가능성을 검토하고 적용 코칭을 제공한다."}, "03-1": {"d": "우수 저자·전문가를 발굴하고 집필·검토 체계를 운영한다.", "ms": "○", "mst": "영업저자와 지역 영향력 교사·전문가를 발굴하고 섭외한다.", "ai": "△", "ait": "필요한 경우 전문가 활동·접점 데이터 관리를 지원한다."}, "03-2": {"d": "교과 콘텐츠와 연계한 모임·연수 자료와 프로그램을 기획한다.", "ms": "○", "mst": "쌤크루 운영, 온·오프라인 교사 연수, 지역 모임 섭외와 실행을 지원한다.", "ai": "△", "ait": "플랫폼 연계와 참여·이용 데이터 확인을 지원한다."}, "03-3": {"d": "신규 교사 대상 콘텐츠와 멘토링 운영안을 기획한다.", "ms": "○", "mst": "MOU 홍보·마케팅과 참여자 연결을 지원한다.", "ai": "△", "ait": "교대 학생의 Y클라우드 이용 협조와 플랫폼 접점을 지원한다."}, "09-3": {"d": "교과서·수업 흐름에 맞춰 지원자료를 지속 개선하고 업데이트한다.", "ms": "○", "mst": "현장 활용 의견과 자료 수요를 수집해 전달한다.", "ai": "○", "ait": "이용 데이터와 VOC를 제공하고 플랫폼 게시·반영을 지원한다."}, "10-2": {"d": "반복 편집·검수 업무를 선정하고 실제 원고에 적용해 효과와 개선점을 검증한다.", "ms": "△", "mst": "현장·사업 관점의 적용 의견을 제공한다.", "ai": "△", "ait": "Deep Y Creator 적용 범위를 확대하고 편집 절차·샘플·검수 기준을 제공한다."}, "10-3": {"d": "AI 적용 과제를 선정하고 비용·시간 절감 효과를 측정한다.", "ms": "△", "mst": "사업 효과와 현장 활용 가능성을 검토한다.", "ai": "△", "ait": "AI 활용 코칭과 기술 적용을 지원한다."}, "07-2": {"d": "교사 심층조사로 과목별 수업·평가 어려움과 AI 수요를 발굴하고 우선 단원·콘텐츠를 제시한다.", "ms": "△", "mst": "현장 수요·도입 장벽을 조사하고 차별화 요소와 검증 대상 교사·학교를 선정한다.", "ai": "◎", "ait": "기존 특화 서비스를 과목별 수업 흐름에 맞게 재구성하고 교과서 기반 AI 서비스 우선 영역을 정한다."}, "07-3": {"d": "교과 용어·분류·메타데이터를 정비하고 검색·추천 기준과 대표 자료를 제시한다.", "ms": "○", "mst": "반복되는 탐색·추천 요구와 경쟁 서비스의 강·약점을 조사한다.", "ai": "◎", "ait": "검색·추천·자료 이용 불편을 파악하고 AI 기능을 활용한 개선을 실행한다."}, "10-1": {"d": "AI가 필요한 수업·평가 상황과 우선 과목·단원·원천 데이터·교과 검수 기준을 제시한다.", "ms": "○", "mst": "현장 수요와 도입 장벽을 파악하고 검증 대상·시범 운영 개선점을 제시한다.", "ai": "◎", "ait": "AI 서비스 후보를 정리하고 정확성·활용성·비용·운영 가능성을 평가해 우선 과제를 정한다."}}, "taskShort": {"10": "AI 기반 교과서 회사", "01": "현장 최적화 교과서 개발", "02": "교사 중심 학습 콘텐츠 생태계", "03": "저자·전문가·고객 네트워크", "09": "고객 성공 체계 구축"}, "subShort": {"01-1": "교육과정 구현 완성도 강화", "01-2": "교과서 품질관리 체계 고도화", "01-3": "현장 적합성 검증 확대", "01-4": "성취기준 반영 점검·관리", "02-1": "만족도 조사·요구 분석 정례화", "02-2": "중점관리학교 교사 참여 확대", "02-3": "학습·수업·평가·AI 통합 개발", "02-4": "최소성취수준·교수평가 일체화 자료", "03-1": "우수 저자·전문가 Pool 확대", "03-2": "교사 모임·온오프라인 연수", "03-3": "교대 MOU·신규 교사 멘토링", "09-3": "수업 지원 자료 상시 업데이트", "10-2": "편집 업무 AX·Deep Y Creator", "10-3": "AI 활용 비용 절감 측정"}, "goals": [{"y": 2027, "t": "1차 연도 · 기준을 세운다", "k": "기준·설계", "i": 1, "g": "성취기준 매핑표·품질 기준서·검수표 확정", "o": "예", "b": "01-1-3, 01-2-3"}, {"y": 2027, "t": "1차 연도 · 기준을 세운다", "k": "기준·설계", "i": 2, "g": "조사 문항·현장 검증 기준 설계", "o": "", "b": "02-1-1, 01-3-1"}, {"y": 2027, "t": "1차 연도 · 기준을 세운다", "k": "기준·설계", "i": 3, "g": "중점관리학교 선정, 교사 참여 시작", "o": "", "b": "02-2-1, 02-2-2"}, {"y": 2027, "t": "1차 연도 · 기준을 세운다", "k": "기준·설계", "i": 4, "g": "과목별 통합 자료 설계도 완성", "o": "", "b": "02-3-1"}, {"y": 2027, "t": "1차 연도 · 기준을 세운다", "k": "기준·설계", "i": 5, "g": "저자·전문가 후보군 발굴, 교대 멘토링 시작", "o": "", "b": "03-1-1, 03-3-2"}, {"y": 2027, "t": "1차 연도 · 기준을 세운다", "k": "기준·설계", "i": 6, "g": "비용·시간 기준선 확정, DYC 베타 적용", "o": "", "b": "10-3-1, 10-2-5"}, {"y": 2028, "t": "2차 연도 · 현장에서 써 본다", "k": "개발·시범", "i": 1, "g": "개발 단계별 성취기준 반영 점검·이력 관리", "o": "", "b": "01-4-1"}, {"y": 2028, "t": "2차 연도 · 현장에서 써 본다", "k": "개발·시범", "i": 2, "g": "기획·집필·검토 단계별 교사 검증 운영", "o": "", "b": "01-3-3"}, {"y": 2028, "t": "2차 연도 · 현장에서 써 본다", "k": "개발·시범", "i": 3, "g": "통합 자료·최소성취수준 자료 제작", "o": "", "b": "02-3-3, 02-4-2"}, {"y": 2028, "t": "2차 연도 · 현장에서 써 본다", "k": "개발·시범", "i": 4, "g": "저자·전문가 Pool 구축 완료", "o": "예", "b": "03-1-3"}, {"y": 2028, "t": "2차 연도 · 현장에서 써 본다", "k": "개발·시범", "i": 5, "g": "중점관리학교 교사 참여·교대 멘토링 1주기 완료", "o": "예", "b": "02-2-3, 03-3-3"}, {"y": 2028, "t": "2차 연도 · 현장에서 써 본다", "k": "개발·시범", "i": 6, "g": "DYC 적용 확대, 절감 효과 측정", "o": "", "b": "10-2-6, 10-3-2"}, {"y": 2029, "t": "3차 연도 · 표준으로 굳힌다", "k": "확산·정착", "i": 1, "g": "현장 검증이 개발 공정의 고정 단계로", "o": "예", "b": "01-3-4"}, {"y": 2029, "t": "3차 연도 · 표준으로 굳힌다", "k": "확산·정착", "i": 2, "g": "통합 자료·일체화 자료 구축 완료", "o": "", "b": "02-3-4, 02-4-3"}, {"y": 2029, "t": "3차 연도 · 표준으로 굳힌다", "k": "확산·정착", "i": 3, "g": "교사 모임·연수 네트워크 정례 운영", "o": "", "b": "03-2-3"}, {"y": 2029, "t": "3차 연도 · 표준으로 굳힌다", "k": "확산·정착", "i": 4, "g": "AI 편집·검수 공정 표준화, 절감 효과 보고", "o": "", "b": "10-2-7, 10-3-3"}, {"y": 2029, "t": "3차 연도 · 표준으로 굳힌다", "k": "확산·정착", "i": 5, "g": "차기 교육과정 개발 착수 준비 완료", "o": "", "b": "외-3"}], "ends": [{"k": "품질", "v": "품질 기준서가 갖춰져 있고, 성취기준 반영 점검이 해마다 돌아간다"}, {"k": "현장", "v": "기획·집필·검토 단계마다 교사 검증이 들어간다"}, {"k": "자료", "v": "수업·평가·AI 자료가 한 흐름으로 묶여 상시 갱신된다"}, {"k": "사람", "v": "저자·전문가 Pool이 갖춰져 있고, 교사 모임·연수가 정례로 돌아간다"}, {"k": "AI", "v": "AI 편집·검수가 기본 공정이고, 절감 효과가 숫자로 남아 있다"}, {"k": "다음", "v": "차기 교육과정 개발을 바로 시작할 수 있다"}], "miles": [{"m": 6, "l": "2027년 6월", "t": "중점관리학교 선정"}, {"m": 12, "l": "2027년 12월", "t": "성취기준 매핑표·품질 기준서 확정"}, {"m": 18, "l": "2028년 6월", "t": "저자·전문가 Pool 구축"}, {"m": 24, "l": "2028년 12월", "t": "교사 참여·멘토링 1주기 완료"}, {"m": 30, "l": "2029년 6월", "t": "현장 검증 체계 완성"}, {"m": 36, "l": "2029년 12월", "t": "3개년 목표 도달 점검"}], "tx": [{"k": "1층.머리 위", "v": "차기 교과서 10대 과제 · 3개 부서 전체"}, {"k": "1층.제목", "v": "10대 과제 한눈에 보기"}, {"k": "1층.부제", "v": "편집2국 · 미래교실사업본부(미사본) · AI랩이 함께 정한 <b>전략 과제 10개, 세부과제 40개</b>"}, {"k": "1층.바닥 1", "v": "출처: 「차기 교과서 10대 과제 3개년 통합 부서 일정」의 '10대 과제'·'통합 일정' 시트(2026.7.30 통합 정리안). 문장은 시트 그대로예요."}, {"k": "1층.바닥 2", "v": "편집 주관 세부과제는 이름에 마우스를 올리면 색이 바뀌고, 누르면 ② 편집2국 로드맵에서 그 과제만 강조해 보여 줘요."}, {"k": "1층.바닥 3", "v": "미사본·AI랩 과제의 세부 일정과 진척은 각 부서 자료가 들어오면 채워요."}, {"k": "2층.머리 위", "v": "차기 교과서 10대 과제 · 편집2국"}, {"k": "2층.제목", "v": "3년 로드맵 : 2027 – 2029"}, {"k": "2층.부제", "v": "1년 단위 목표를 쌓아 <b>2029년 말 도달 모습</b>까지 가는 편집2국 실행 계획(초안)"}, {"k": "2층.과제 카드 이름", "v": "교과서<br>10대 과제 중<br>편집2국 과제<small>01~03 주관 + 09·10 공통</small>"}, {"k": "2층.2029 모습 이름", "v": "2029년 말<br>편집2국의 모습"}, {"k": "2층.바닥 1", "v": "막대 시점은 통합 일정 시트의 분기를 월로 풀어 잡은 초안이며, 담당 팀 확인 후 확정"}, {"k": "2층.바닥 2", "v": "편집 01~03 · 미사본 04~06 · AI랩 07~08 · 09~10 3개 부서 공통 분담 기준(협의 중)"}, {"k": "2층.바닥 3", "v": "AI랩 과제 협업 줄과 편집 업무 AX는 AI랩 Y클라우드 3년 로드맵 일정에 맞춤"}, {"k": "2층.바닥 4", "v": "KPI 목표값은 2027년 기준선 확정 후 입력"}, {"k": "2층.바닥 5", "v": "협업 배지에 마우스를 올리면 그 부서의 역할(주관·공동·지원)과 할 일이 보임 · 협업이 없으면 표시하지 않음"}, {"k": "2층.바닥 6", "v": "과제 카드를 누르면 그 과제만, 연도 목표에 마우스를 올리면(누르면 고정) 관련 막대가 강조됨"}, {"k": "2층.바닥 7", "v": "막대 안쪽의 진한 부분과 막대 창의 원형 계기판은 진척률(지금은 예시 데이터) · 원 위 눈금은 지금쯤 있어야 할 기대치"}, {"k": "2층.바닥 8", "v": "막대를 누르면 정의(무엇을·산출물·완료 기준·측정·PM·근거)가 보임 · 막대 앞 번호는 세부 번호(예: 01-1-2) · 'PM(안)' 열의 이름에 마우스를 올리면 그 PM이 맡는 막대가 강조됨(PM은 상무님 TFT 1차 안, 막대 배정은 제안)"}, {"k": "2층.바닥 9", "v": "과제 번호에 마우스를 올리면 편집 시트의 실행 내용·산출물·KPI가, 막대에 올리면 기간이 보임"}, {"k": "2층.바닥 10", "v": "수정 모드에서 고친 내용은 원본을 바꾸지 않음 — '수정 요청 보내기'로 보내면 작성자 시트에 접수됨"}, {"k": "3층.머리 위", "v": "편집2국 3년 로드맵 · 과목·TFT"}, {"k": "3층.제목", "v": "우리 팀·TFT가 할 일"}, {"k": "3층.부제", "v": "편집2국 로드맵의 막대 가운데 우리가 맡은 것만 모아 보고, 그 아래 세부 실행 항목을 채워 가는 곳이에요."}, {"k": "3층.바닥 1", "v": "막대와 정의는 ② 편집2국 로드맵과 같은 구글 시트를 읽어요. 시트가 바뀌면 이 화면도 함께 바뀌어요."}, {"k": "3층.바닥 2", "v": "TFT PM은 상무님 1차 안(협의 후 최종 결정)이고, 막대를 어느 TFT에 둘지는 작성자 제안이에요."}, {"k": "3층.바닥 3", "v": "세부 실행 항목은 올린 뒤 팀장·PM이 승인하면 나와요. 진척률 숫자는 아직 예시예요."}, {"k": "3층.일정표 안내", "v": "② 편집2국 로드맵의 일정표에서 우리가 맡은 막대만 가져왔어요. 막대 아래 <b>↳</b> 줄이 세부 실행 항목이에요(\"그래서 난 뭘 해야 하지?\"의 답). 같은 막대에 다른 과목·TFT가 올린 항목도 함께 보여요(앞의 딱지가 올린 곳). 막대 이름을 누르면 정의가 펼쳐져요. 구성원이 올리면 팀장·PM이 승인한 뒤 확정돼요."}, {"k": "3층.TFT 막대 안내", "v": "이 TFT가 PM을 맡는 막대예요. 막대 성격(국 공통 틀·기준 만들기)에 맞춰 배정한 제안이에요."}, {"k": "3층.과목 막대 안내", "v": "과목팀장이 PM인 막대예요. 6개 과목팀이 같은 목록을 받고, 팀마다 할지 말지와 분량은 팀장님이 정해요."}]};
+function setup_(ss) {
+  const log = [], CN = { cm: '공통', co: '협업', ex: '과제 밖' };
+  const style = function (sh, n) { try { ss.getSheetByName('막대').getRange(1, 1).copyFormatToRange(sh, 1, n, 1, 1); sh.setFrozenRows(1); } catch (e) {} };
+  const tab = function (name, head, rows) {
+    let sh = ss.getSheetByName(name);
+    if (sh && sh.getLastRow() > 1) { log.push(name + ': 이미 있어서 그대로 둠'); return; }
+    if (!sh) sh = ss.insertSheet(name, ss.getNumSheets());
+    sh.getRange(1, 1, 1, head.length).setValues([head]); style(sh, head.length);
+    if (rows.length) sh.getRange(2, 1, rows.length, head.length).setNumberFormat('@').setValues(rows);
+    log.push(name + ': ' + rows.length + '줄 넣음');
+  };
+  const cols = function (name, key, names, get) {
+    const sh = ss.getSheetByName(name); ensureHead_(sh, names);
+    const head = head_(sh), n = sh.getLastRow() - 1; if (n < 1) return;
+    const kc = head.indexOf(key) + 1, keys = sh.getRange(2, kc, n, 1).getDisplayValues();
+    let filled = 0;
+    names.forEach(function (nm, j) {
+      const c = head.indexOf(nm) + 1, rng = sh.getRange(2, c, n, 1), cur = rng.getDisplayValues();
+      const out = cur.map(function (r, i) { if (r[0] !== '') return [r[0]]; const v = get(String(keys[i][0]).trim(), j); if (v !== '' && v != null) filled++; return [v == null ? '' : String(v)]; });
+      rng.setNumberFormat('@').setValues(out);
+    });
+    log.push(name + ': 칸 ' + names.length + '개, 값 ' + filled + '개 채움');
+  };
+  tab('줄', ['줄 순서', '과제 묶음', '묶음 이름', '묶음 종류', '줄 이름', '줄 설명', '세부과제 번호', '협업', '0811 번호', '0811 항목', '0811 낸 팀'],
+    SEED.rows.map(function (r) { return [String(r.no), r.g, r.gt, CN[r.c] || '', r.name, r.desc, r.subs, r.co, r.s1, r.s2, r.s3]; }));
+  tab('연도 목표', ['연도', '연도 제목', '연도 주제', '순서', '목표', '핵심', '연결 막대 번호'],
+    SEED.goals.map(function (g) { return [String(g.y), g.t, g.k, String(g.i), g.g, g.o, g.b]; }));
+  tab('2029 모습', ['분류', '내용'], SEED.ends.map(function (e) { return [e.k, e.v]; }));
+  tab('마일스톤', ['월(1~36)', '표시', '내용'], SEED.miles.map(function (m) { return [String(m.m), m.l, m.t]; }));
+  tab('문구', ['열쇠', '글'], SEED.tx.map(function (t) { return [t.k, t.v]; }));
+  cols('막대', '막대 번호', ['줄 안 위치'], function (id) { return SEED.lane[id] == null ? '0' : String(SEED.lane[id]); });
+  cols('세부과제', '세부과제 번호', ['짧은 이름', '설명', '미사본 역할 기호', '미사본 역할', 'AI랩 역할 기호', 'AI랩 역할'], function (id, j) {
+    const x = SEED.sub[id] || {}; return [SEED.subShort[id] || '', x.d || '', x.ms || '', x.mst || '', x.ai || '', x.ait || ''][j];
+  });
+  cols('전략과제', '과제 번호', ['짧은 이름'], function (id) { return SEED.taskShort[id] || ''; });
+  log_(ss, String(Session.getActiveUser().getEmail() || ''), '전체', '코드에 있던 내용을 시트로 옮김', '', log.join(' / '));
+  return log;
+}

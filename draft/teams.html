@@ -111,9 +111,9 @@ td.pr{white-space:nowrap;font:700 14px Arial,sans-serif;color:var(--line2);text-
 <div class="wrap">
 <nav class="fl" aria-label="로드맵 층"><span class="fx">로드맵 층</span><a href="all.html"><b>1</b>10대 과제 전체</a><i>›</i><a href="index.html"><b>2</b>편집2국 로드맵</a><i>›</i><a href="teams.html" aria-current="page"><b>3</b>과목·TFT</a></nav>
 <header class="top"><span id="dbst" class="dbst" role="status">구글 시트 읽는 중…</span>
- <div class="eb">편집2국 3년 로드맵 · 과목·TFT <span class="dr">작업본 · 공개 전</span></div>
- <h1>우리 팀·TFT가 할 일</h1>
- <div class="st">편집2국 로드맵의 막대 가운데 우리가 맡은 것만 모아 보고, 그 아래 세부 실행 항목을 채워 가는 곳이에요.</div>
+ <div class="eb"><span data-tx="3층.머리 위">편집2국 3년 로드맵 · 과목·TFT</span> <span class="dr">작업본 · 공개 전</span></div>
+ <h1 data-tx="3층.제목">우리 팀·TFT가 할 일</h1>
+ <div class="st" data-tx="3층.부제">편집2국 로드맵의 막대 가운데 우리가 맡은 것만 모아 보고, 그 아래 세부 실행 항목을 채워 가는 곳이에요.</div>
 </header>
 <div class="pick">
  <div class="pg" role="group" aria-label="TFT 고르기" id="pt"><span>TFT</span></div>
@@ -122,9 +122,9 @@ td.pr{white-space:nowrap;font:700 14px Arial,sans-serif;color:var(--line2);text-
 <main id="out"></main>
 <dialog id="ind"><form method="dialog" id="inf"></form></dialog>
 <footer class="ft">
- <span>막대와 정의는 ② 편집2국 로드맵과 같은 데이터(data.js)를 써요. 로드맵이 바뀌면 이 화면도 함께 바뀌어요.</span>
- <span>TFT PM은 상무님 1차 안(협의 후 최종 결정)이고, 막대를 어느 TFT에 둘지는 작성자 제안이에요.</span>
- <span>세부 실행 항목은 올린 뒤 팀장·PM이 승인하면 나와요. 진척률 숫자는 아직 예시예요.</span>
+ <span data-tx="3층.바닥 1">막대와 정의는 ② 편집2국 로드맵과 같은 데이터(data.js)를 써요. 로드맵이 바뀌면 이 화면도 함께 바뀌어요.</span>
+ <span data-tx="3층.바닥 2">TFT PM은 상무님 1차 안(협의 후 최종 결정)이고, 막대를 어느 TFT에 둘지는 작성자 제안이에요.</span>
+ <span data-tx="3층.바닥 3">세부 실행 항목은 올린 뒤 팀장·PM이 승인하면 나와요. 진척률 숫자는 아직 예시예요.</span>
 </footer>
 </div>
 <script src="data.js"></script>
@@ -141,7 +141,8 @@ buildBAR();
 const pt=document.getElementById('pt'),ps=document.getElementById('ps'),out=document.getElementById('out');
 function drawT(){pt.querySelectorAll('button').forEach(b=>b.remove());pt.insertAdjacentHTML('beforeend',Object.keys(TN).map(k=>`<button type="button" class="t" data-k="t${k}" aria-pressed="false">TFT${k}<small>${TN[k][1].split('·')[0].replace(/ (부장|차장|과장)$/,'')}${k==='3'?'·김선중':''}</small></button>`).join(''))}
 drawT();
-ps.insertAdjacentHTML('beforeend',TEAMS.map(t=>`<button type="button" class="s" data-k="${t}" aria-pressed="false">${t}</button>`).join(''));
+function drawS(){ps.querySelectorAll('button').forEach(b=>b.remove());ps.insertAdjacentHTML('beforeend',TEAMS.map(t=>`<button type="button" class="s" data-k="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join(''))}
+drawS();
 function idsFor(k){const want=k[0]==='t'&&/^t\d$/.test(k)?k:'sj';return Object.keys(BAR).filter(id=>whoOf(id).includes(want))}
 function pmTags(id){return whoOf(id).filter(w=>w!=='co').map(w=>w==='sj'?'<span class="wt s">과목팀장</span>':`<span class="wt t">TFT${w[1]}</span>`).join(' ')}
 const tx=v=>v==='협의 필요'?'<span class="tbd">협의 필요</span>':esc(v);
@@ -154,7 +155,7 @@ function render(k){CUR=k;
  let h=`<section class="hd"><div><h2><span class="k ${isT?'t':'s'}">${isT?'TFT'+k[1]:'과목'}</span>${isT?esc(TN[k[1]][0]):esc(k)}</h2><p>${isT?`PM <b>${esc(TN[k[1]][1])}</b> · 상무님 1차 안`:`팀장 <b>${esc(TL[k])}</b> · 과목팀 막대의 PM`}</p></div>`+
   `<div class="kp"><div><b>${ids.length}</b><span>맡은 막대</span></div><div><b>${rows.length}</b><span>걸친 과제 줄</span></div><div class="gk">${gauge(tp,64)}<span>${PL[tp.st]} · 기대치 ${tp.exp??'—'}%<br><em>예시</em></span></div></div></section>`;
  const org=isT?'TFT'+k[1]:k,its=DBD?(DBD.items||[]):[],pend=DBD&&DBD.pending&&DBD.pending[org]||0;
- h+=`<div class="ih"><h3>우리 일정표</h3><span class="ia">${pend?`<span class="pw">승인 대기 ${pend}건</span>`:''}${DBD?`<button type="button" class="ib s" data-re="1">새로 고침</button>`:''}${typeof ADMIN_URL!=='undefined'&&ADMIN_URL?`<a class="il" href="${ADMIN_URL}" target="_blank" rel="noopener">팀장·PM 관리 →</a>`:''}</span></div><p>② 편집2국 로드맵의 일정표에서 우리가 맡은 막대만 가져왔어요. 막대 아래 <b>↳</b> 줄이 세부 실행 항목이에요("그래서 난 뭘 해야 하지?"의 답). 같은 막대에 다른 과목·TFT가 올린 항목도 함께 보여요(앞의 딱지가 올린 곳). 막대 이름을 누르면 정의가 펼쳐져요. 구성원이 올리면 팀장·PM이 승인한 뒤 확정돼요.</p><p>${isT?'이 TFT가 PM을 맡는 막대예요. 막대 성격(국 공통 틀·기준 만들기)에 맞춰 배정한 제안이에요.':'과목팀장이 PM인 막대예요. 6개 과목팀이 같은 목록을 받고, 팀마다 할지 말지와 분량은 팀장님이 정해요.'}</p>`;
+ h+=`<div class="ih"><h3>우리 일정표</h3><span class="ia">${pend?`<span class="pw">승인 대기 ${pend}건</span>`:''}${DBD?`<button type="button" class="ib s" data-re="1">새로 고침</button>`:''}${typeof ADMIN_URL!=='undefined'&&ADMIN_URL?`<a class="il" href="${ADMIN_URL}" target="_blank" rel="noopener">팀장·PM 관리 →</a>`:''}</span></div><p>${tx('3층.일정표 안내',`② 편집2국 로드맵의 일정표에서 우리가 맡은 막대만 가져왔어요. 막대 아래 <b>↳</b> 줄이 세부 실행 항목이에요("그래서 난 뭘 해야 하지?"의 답). 같은 막대에 다른 과목·TFT가 올린 항목도 함께 보여요(앞의 딱지가 올린 곳). 막대 이름을 누르면 정의가 펼쳐져요. 구성원이 올리면 팀장·PM이 승인한 뒤 확정돼요.`)}</p><p>${isT?tx('3층.TFT 막대 안내','이 TFT가 PM을 맡는 막대예요. 막대 성격(국 공통 틀·기준 만들기)에 맞춰 배정한 제안이에요.'):tx('3층.과목 막대 안내','과목팀장이 PM인 막대예요. 6개 과목팀이 같은 목록을 받고, 팀마다 할지 말지와 분량은 팀장님이 정해요.')}</p>`;
  if(!ids.length){h+=`<div class="emp">${esc((typeof TX!=='undefined'&&TX[k[1]])||'아직 맡은 막대가 없어요.')}</div>`}
  else{
   const pos=(a,b)=>`left:${(a-1)/36*100}%;width:${(b-a+1)/36*100}%`,per=(a,b)=>`${ym(a)} ~ ${ym(b)}`;
@@ -228,10 +229,11 @@ inf.addEventListener('submit',e=>{e.preventDefault();const d=Object.assign({},MO
   ind.close();toast(d.kind==='item'?'실행 항목을 올렸어요. 팀장·PM 승인 뒤 확정돼요.':'진척을 올렸어요. 팀장·PM 승인 뒤 반영돼요.');
   LP.push(d);const org=MODE.org||((DBD.items||[]).find(x=>x['항목 번호']===MODE.item)||{})['과목·TFT'];if(org){DBD.pending=DBD.pending||{};DBD.pending[org]=(DBD.pending[org]||0)+1;render(CUR)}
  }).catch(()=>{btn.disabled=false;m.className='ms e';m.textContent='연결이 끊겼어요. 다시 눌러 주세요.'})});
-document.getElementById('out').addEventListener('click',e=>{const tgb=e.target.closest('[data-tg]');if(tgb){const el=document.getElementById('gd-'+tgb.dataset.tg);el.hidden=!el.hidden;tgb.setAttribute('aria-expanded',String(!el.hidden))}const ad=e.target.closest('[data-add]');if(ad)openAdd(ad.dataset.add);const re=e.target.closest('[data-re]');if(re){re.disabled=true;re.textContent='읽는 중…';dbLoad().then(d=>{LP.length=0;buildBAR();render(CUR);dbStamp(d,true)}).catch(()=>{render(CUR);dbStamp(null,false)})}const p=e.target.closest('[data-prog]');if(p)openProg(p.dataset.prog)});
+document.getElementById('out').addEventListener('click',e=>{const tgb=e.target.closest('[data-tg]');if(tgb){const el=document.getElementById('gd-'+tgb.dataset.tg);el.hidden=!el.hidden;tgb.setAttribute('aria-expanded',String(!el.hidden))}const ad=e.target.closest('[data-add]');if(ad)openAdd(ad.dataset.add);const re=e.target.closest('[data-re]');if(re){re.disabled=true;re.textContent='읽는 중…';dbLoad().then(d=>{LP.length=0;orgSync(d);buildBAR();drawT();render(CUR);dbStamp(d,true)}).catch(()=>{render(CUR);dbStamp(null,false)})}const p=e.target.closest('[data-prog]');if(p)openProg(p.dataset.prog)});
 document.querySelector('.pick').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)render(b.dataset.k)});
 let CUR=(hk=>(TN[hk[1]]&&/^t\d$/.test(hk)||TEAMS.includes(hk)?hk:'t1'))(decodeURIComponent(location.hash.slice(1)));render(CUR);
-dbLoad().then(d=>{buildBAR();drawT();render(CUR);dbStamp(d,true)}).catch(()=>dbStamp(null,false));
+const orgSync=d=>{const o=(d.org||[]).filter(x=>x['구분']==='과목'&&x['이름']);if(o.length){TEAMS.length=0;for(const k in TL)delete TL[k];o.forEach(x=>{TEAMS.push(x['이름']);TL[x['이름']]=x['PM·팀장']||''});drawS()}};
+dbLoad().then(d=>{orgSync(d);buildBAR();drawT();render(CUR);dbStamp(d,true)}).catch(()=>dbStamp(null,false));
 }
 </script>
 </body>

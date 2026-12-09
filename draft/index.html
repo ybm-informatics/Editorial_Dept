@@ -56,8 +56,8 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
 </style>
 <nav class="fl" aria-label="로드맵 층"><span class="fx">로드맵 층</span><a href="all.html"><b>1</b>10대 과제 전체</a><i>›</i><a href="index.html" aria-current="page"><b>2</b>편집2국 로드맵</a><i>›</i><a href="teams.html"><b>3</b>과목·TFT</a></nav>
 <header class="top"><span id="dbst" class="dbst" role="status">구글 시트 읽는 중…</span><a class="hq" href="guide.html" title="설명서 보기" aria-label="설명서 보기">?</a>
- <div><div class="eb">차기 교과서 10대 과제 · 편집2국 <span style="display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#fde047;color:#111827;font-size:11.5px;font-weight:700">작업본 · 공개 전</span></div><h1>3년 로드맵 : <span class="num">2027 – 2029</span></h1>
- <div class="st">1년 단위 목표를 쌓아 <b>2029년 말 도달 모습</b>까지 가는 편집2국 실행 계획(초안)</div></div>
+ <div><div class="eb"><span data-tx="2층.머리 위">차기 교과서 10대 과제 · 편집2국</span> <span style="display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#fde047;color:#111827;font-size:11.5px;font-weight:700">작업본 · 공개 전</span></div><h1 data-tx="2층.제목">3년 로드맵 : <span class="num">2027 – 2029</span></h1>
+ <div class="st" data-tx="2층.부제">1년 단위 목표를 쌓아 <b>2029년 말 도달 모습</b>까지 가는 편집2국 실행 계획(초안)</div></div>
  <div class="tr"><div class="lg">
   <span><i class="sw" style="background:var(--gray)"></i>기획</span><span><i class="sw" style="background:var(--blue)"></i>개발·제작</span>
   <span><i class="sw" style="background:var(--orange)"></i>적용·오픈</span><span><i class="sw" style="background:var(--mint)"></i>검증·운영·정착</span></div>
@@ -79,7 +79,7 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
 @media(max-width:700px){.tf{flex-direction:column}.tfl{width:auto}}
 </style>
 <section class="tf" aria-label="편집2국 10대 과제">
- <div class="tfl">교과서<br>10대 과제 중<br>편집2국 과제<small>01~03 주관 + 09·10 공통</small></div>
+ <div class="tfl" data-tx="2층.과제 카드 이름">교과서<br>10대 과제 중<br>편집2국 과제<small>01~03 주관 + 09·10 공통</small></div>
  <div class="tcs" id="tasks"></div>
 </section>
 
@@ -92,7 +92,7 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
 @media(max-width:700px){.es{flex-direction:column}.esl{width:auto}}
 </style>
 <section class="es" aria-label="2029년 말 도달 모습">
- <div class="esl">2029년 말<br>편집2국의 모습</div>
+ <div class="esl" data-tx="2층.2029 모습 이름">2029년 말<br>편집2국의 모습</div>
  <div class="esc" id="ends"></div>
 </section>
 
@@ -279,9 +279,9 @@ dialog::backdrop{background:rgba(6,78,59,.4)}
 @media(max-width:600px){.db dl{grid-template-columns:1fr;gap:2px}.db dd{margin-bottom:8px}}
 </style>
 <footer class="ft">
- <span>막대 시점은 통합 일정 시트의 분기를 월로 풀어 잡은 초안이며, 담당 팀 확인 후 확정</span>
- <span>편집 01~03 · 미사본 04~06 · AI랩 07~08 · 09~10 3개 부서 공통 분담 기준(협의 중)</span><span>AI랩 과제 협업 줄과 편집 업무 AX는 AI랩 Y클라우드 3년 로드맵 일정에 맞춤</span>
- <span>KPI 목표값은 2027년 기준선 확정 후 입력</span><span>협업 배지에 마우스를 올리면 그 부서의 역할(주관·공동·지원)과 할 일이 보임 · 협업이 없으면 표시하지 않음</span><span>과제 카드를 누르면 그 과제만, 연도 목표에 마우스를 올리면(누르면 고정) 관련 막대가 강조됨</span><span>막대 안쪽의 진한 부분과 막대 창의 원형 계기판은 진척률(지금은 예시 데이터) · 원 위 눈금은 지금쯤 있어야 할 기대치</span><span>막대를 누르면 정의(무엇을·산출물·완료 기준·측정·PM·근거)가 보임 · 막대 앞 번호는 세부 번호(예: 01-1-2) · 'PM(안)' 열의 이름에 마우스를 올리면 그 PM이 맡는 막대가 강조됨(PM은 상무님 TFT 1차 안, 막대 배정은 제안)</span><span>과제 번호에 마우스를 올리면 편집 시트의 실행 내용·산출물·KPI가, 막대에 올리면 기간이 보임</span><span>수정 모드에서 고친 내용은 원본을 바꾸지 않음 — '수정 요청 보내기'로 보내면 작성자 시트에 접수됨</span>
+ <span data-tx="2층.바닥 1">막대 시점은 통합 일정 시트의 분기를 월로 풀어 잡은 초안이며, 담당 팀 확인 후 확정</span>
+ <span data-tx="2층.바닥 2">편집 01~03 · 미사본 04~06 · AI랩 07~08 · 09~10 3개 부서 공통 분담 기준(협의 중)</span><span data-tx="2층.바닥 3">AI랩 과제 협업 줄과 편집 업무 AX는 AI랩 Y클라우드 3년 로드맵 일정에 맞춤</span>
+ <span data-tx="2층.바닥 4">KPI 목표값은 2027년 기준선 확정 후 입력</span><span data-tx="2층.바닥 5">협업 배지에 마우스를 올리면 그 부서의 역할(주관·공동·지원)과 할 일이 보임 · 협업이 없으면 표시하지 않음</span><span data-tx="2층.바닥 6">과제 카드를 누르면 그 과제만, 연도 목표에 마우스를 올리면(누르면 고정) 관련 막대가 강조됨</span><span data-tx="2층.바닥 7">막대 안쪽의 진한 부분과 막대 창의 원형 계기판은 진척률(지금은 예시 데이터) · 원 위 눈금은 지금쯤 있어야 할 기대치</span><span data-tx="2층.바닥 8">막대를 누르면 정의(무엇을·산출물·완료 기준·측정·PM·근거)가 보임 · 막대 앞 번호는 세부 번호(예: 01-1-2) · 'PM(안)' 열의 이름에 마우스를 올리면 그 PM이 맡는 막대가 강조됨(PM은 상무님 TFT 1차 안, 막대 배정은 제안)</span><span data-tx="2층.바닥 9">과제 번호에 마우스를 올리면 편집 시트의 실행 내용·산출물·KPI가, 막대에 올리면 기간이 보임</span><span data-tx="2층.바닥 10">수정 모드에서 고친 내용은 원본을 바꾸지 않음 — '수정 요청 보내기'로 보내면 작성자 시트에 접수됨</span>
 </footer>
 <section class="rq" id="rq" hidden aria-labelledby="rqT"><h2 id="rqT">수정 요청 현황</h2><p>최근 요청 20건 · 이름은 보이지 않아요 · 반영 여부는 작성자가 시트에서 바꿔요</p><div class="scroll"><table><thead><tr><th>번호</th><th>접수</th><th>팀</th><th>변경</th><th>상태</th></tr></thead><tbody id="rqb"></tbody></table></div></section>
 
@@ -329,16 +329,19 @@ dialog::backdrop{background:rgba(6,78,59,.4)}
 <script src="db.js"></script>
 <script>
 {
+const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T=[
  {n:'01',t:'현장 최적화 교과서 개발',i:[['01-1','교육과정 구현 완성도 강화'],['01-2','교과서 품질관리 체계 고도화'],['01-3','현장 적합성 검증 확대'],['01-4','성취기준 반영 점검·관리']]},
  {n:'02',t:'교사 중심 학습 콘텐츠 생태계',i:[['02-1','만족도 조사·요구 분석 정례화'],['02-2','중점관리학교 교사 참여 확대'],['02-3','학습·수업·평가·AI 통합 개발'],['02-4','최소성취수준·교수평가 일체화 자료']]},
  {n:'03',t:'저자·전문가·고객 네트워크',i:[['03-1','우수 저자·전문가 Pool 확대'],['03-2','교사 모임·온오프라인 연수'],['03-3','교대 MOU·신규 교사 멘토링']]},
  {n:'09',t:'고객 성공 체계 구축',e:'3개 부서 공통 · 편집 몫',co:1,i:[['09-3','수업 지원 자료 상시 업데이트']]},
  {n:'10',t:'AI 기반 교과서 회사',e:'3개 부서 공통 · 편집 몫',co:1,i:[['10-2','편집 업무 AX·Deep Y Creator'],['10-3','AI 활용 비용 절감 측정']]}];
-document.getElementById('tasks').innerHTML=T.map(c=>`<div class="tc${c.co?' co':''}" data-n="${c.n}" data-t="${c.t}" data-ids="${c.i.map(x=>x[0]).join(',')}" role="button" tabindex="0" aria-label="${c.n} ${c.t} 과제만 강조"><h3><span class="num">${c.n}</span>${c.t}${c.e?`<em>${c.e}</em>`:''}</h3><ul>${c.i.map(([a,b])=>`<li data-id="${a}"><b>${a}</b>${b}</li>`).join('')}</ul></div>`).join('');
+function drawT(){document.getElementById('tasks').innerHTML=T.map(c=>`<div class="tc${c.co?' co':''}" data-n="${c.n}" data-t="${esc0(c.t)}" data-ids="${c.i.map(x=>x[0]).join(',')}" role="button" tabindex="0" aria-label="${c.n} ${esc0(c.t)} 과제만 강조"><h3><span class="num">${c.n}</span>${esc0(c.t)}${c.e?`<em>${esc0(c.e)}</em>`:''}</h3><ul>${c.i.map(([a,b])=>`<li data-id="${a}"><b>${a}</b>${esc0(b)}</li>`).join('')}</ul></div>`).join('');}
+drawT();
 
 const E=[['품질','품질 기준서가 갖춰져 있고, 성취기준 반영 점검이 해마다 돌아간다'],['현장','기획·집필·검토 단계마다 교사 검증이 들어간다'],['자료','수업·평가·AI 자료가 한 흐름으로 묶여 상시 갱신된다'],['사람','저자·전문가 Pool이 갖춰져 있고, 교사 모임·연수가 정례로 돌아간다'],['AI','AI 편집·검수가 기본 공정이고, 절감 효과가 숫자로 남아 있다'],['다음','차기 교육과정 개발을 바로 시작할 수 있다']];
-document.getElementById('ends').innerHTML=E.map(([a,b])=>`<div class="e"><b>${a}</b>${b}</div>`).join('');
+function drawE(){document.getElementById('ends').innerHTML=E.map(([a,b])=>`<div class="e"><b>${esc0(a)}</b>${esc0(b)}</div>`).join('')}
+drawE();
 
 const Y=[
  {y:2027,t:'1차 연도 · 기준을 세운다',k:'기준·설계',g:[['성취기준 매핑표·품질 기준서·검수표 확정','o'],['조사 문항·현장 검증 기준 설계'],['중점관리학교 선정, 교사 참여 시작'],['과목별 통합 자료 설계도 완성'],['저자·전문가 후보군 발굴, 교대 멘토링 시작'],['비용·시간 기준선 확정, DYC 베타 적용']]},
@@ -366,16 +369,17 @@ const GL={
  '2029-3':[['편집 업무 AX','AI 편집·검수 공정 표준화'],['편집 업무 AX','절감 효과 보고·확산 결정']],
  '2029-4':[['차기 교육과정 대응','시안 대응·개발 착수 준비']]};
 const C=m=>m+3; /* 월 → 그리드 열 */
-let h='<div class="y1" style="grid-column:1/4"></div><div class="y1" style="grid-column:40"></div><div class="hc note" style="grid-column:1/4">※ 줄 이름 아래 번호(예: 01-1)는 그 줄이 맡는 10대 과제 세부과제</div>';
-h+=Y.map((y,i)=>`<div class="yh" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><span class="y">${y.y}</span><span class="t">${y.t}</span><span class="k">${y.k}</span></div><div class="yg" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><ul class="ys">${y.g.map(([a,o],j)=>`<li class="${o||''}" data-gk="${y.y}-${j}" title="누르면 관련 막대만 강조">${a}</li>`).join('')}</ul></div>`).join('');
-h+=`<div class="msr">${M.map(([m,a,b])=>`<div class="ms" style="left:${(m/36*100).toFixed(3)}%"><span class="num">${a}</span><br>${b}</div>`).join('')}</div>`;
+function mkHead(){let h='<div class="y1" style="grid-column:1/4"></div><div class="y1" style="grid-column:40"></div><div class="hc note" style="grid-column:1/4">※ 줄 이름 아래 번호(예: 01-1)는 그 줄이 맡는 10대 과제 세부과제</div>';
+h+=Y.map((y,i)=>`<div class="yh" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><span class="y">${y.y}</span><span class="t">${esc0(y.t)}</span><span class="k">${esc0(y.k)}</span></div><div class="yg" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><ul class="ys">${y.g.map(([a,o],j)=>`<li class="${o||''}" data-gk="${y.y}-${j}" title="누르면 관련 막대만 강조">${esc0(a)}</li>`).join('')}</ul></div>`).join('');
+h+=`<div class="msr">${M.map(([m,a,b])=>`<div class="ms" style="left:${(m/36*100).toFixed(3)}%"><span class="num">${esc0(a)}</span><br>${esc0(b)}</div>`).join('')}</div>`;
 h+='<div class="hc" style="grid-column:1/3">과제 · 실행 줄</div><div class="hc" style="grid-column:3;padding:0 8px">PM(안)</div>';
 for(let m=1;m<=36;m++)h+=`<div class="mh${(m-1)%12===0?' y0':''}${(m-1)%3===0?' q1':''}" style="grid-column:${C(m)}">${(m-1)%12+1}월</div>`;
-h+='<div class="hc" style="grid-column:40">협업</div>';
+h+='<div class="hc" style="grid-column:40">협업</div>';return h}
+
 
 
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const HEAD=h, ORIG=JSON.parse(JSON.stringify(G)), S=JSON.parse(JSON.stringify(G)), KEY='editorial-roadmap-edits-v1', hist=[];
+let HEAD=mkHead();const ORIG=JSON.parse(JSON.stringify(G)), S=JSON.parse(JSON.stringify(G)), KEY='editorial-roadmap-edits-v1', hist=[];
 const g=document.getElementById('g');
 let editing=false, drag=null, hr=null, hm=null;
 function render(){
@@ -601,7 +605,18 @@ addEventListener('resize',()=>{const y=g.querySelector('.yh');if(y)g.style.setPr
 
 render();
 loadRq();
-dbLoad().then(d=>{const c=JSON.stringify(G);ORIG.length=0;ORIG.push(...JSON.parse(c));S.length=0;S.push(...JSON.parse(c));buildGK();loadEdits();render();dbStamp(d,true)}).catch(()=>dbStamp(null,false));
+function applySheet(d){const sp=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean);
+ if((d.rows||[]).length&&(d.subs||[]).length){const subs={},tk={},ids=[],co={},by={};d.subs.forEach(x=>subs[x['세부과제 번호']]=x);(d.tasks||[]).forEach(t=>tk[t['과제 번호']]=t);
+  d.rows.filter(r=>!['협업','과제 밖'].includes(r['묶음 종류'])).forEach(r=>sp(r['세부과제 번호']).forEach(id=>{if(!ids.includes(id))ids.push(id);if(r['묶음 종류']==='공통')co[id.slice(0,2)]=1}));
+  ids.sort().forEach(id=>{(by[id.slice(0,2)]=by[id.slice(0,2)]||[]).push(id)});
+  T.length=0;Object.keys(by).sort().forEach(n=>{const t=tk[n]||{},o={n,t:t['짧은 이름']||t['전략 과제']||n,i:by[n].map(id=>[id,(subs[id]||{})['짧은 이름']||(subs[id]||{})['세부과제']||''])};if(co[n]){o.e='3개 부서 공통 · 편집 몫';o.co=1}T.push(o)});drawT()}
+ if((d.ends||[]).length){E.length=0;d.ends.forEach(e=>E.push([e['분류'],e['내용']]));drawE()}
+ if((d.goals||[]).length){const bn={};(d.bars||[]).forEach(b=>bn[b['막대 번호']]=[b['줄 이름'],b['막대 이름']]);Y.length=0;for(const k in GL)delete GL[k];
+  [...d.goals].sort((a,b)=>+a['연도']-+b['연도']||+a['순서']-+b['순서']).forEach(x=>{let y=Y.find(v=>v.y===+x['연도']);if(!y){y={y:+x['연도'],t:x['연도 제목'],k:x['연도 주제'],g:[]};Y.push(y)}
+   const i=y.g.length;y.g.push(x['핵심']==='예'?[x['목표'],'o']:[x['목표']]);const l=sp(x['연결 막대 번호']).map(id=>bn[id]).filter(Boolean);if(l.length)GL[y.y+'-'+i]=l})}
+ if((d.miles||[]).length){M.length=0;d.miles.forEach(m=>{if(+m['월(1~36)']>0)M.push([+m['월(1~36)'],m['표시'],m['내용']])})}
+ HEAD=mkHead()}
+dbLoad().then(d=>{applySheet(d);const c=JSON.stringify(G);ORIG.length=0;ORIG.push(...JSON.parse(c));S.length=0;S.push(...JSON.parse(c));buildGK();loadEdits();render();dbStamp(d,true)}).catch(()=>dbStamp(null,false));
 const d=document.getElementById('std');
 document.getElementById('openStd').addEventListener('click',()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}});
 document.getElementById('closeStd').addEventListener('click',()=>d.close());
