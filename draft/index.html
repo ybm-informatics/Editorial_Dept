@@ -79,7 +79,7 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
 @media(max-width:700px){.tf{flex-direction:column}.tfl{width:auto}}
 </style>
 <section class="tf" aria-label="편집2국 10대 과제">
- <div class="tfl" data-tx="2층.과제 카드 이름">교과서<br>10대 과제 중<br>편집2국 과제<small>01~03 주관 + 09·10 공통</small></div>
+ <div class="tfl" data-tx="2층.과제 카드 이름">교과서<br>10대 과제 중<br>편집2국<br>세부 추진 과제<small>01~03 주관 + 09·10 공통</small></div>
  <div class="tcs" id="tasks"></div>
 </section>
 
@@ -149,7 +149,7 @@ body.editing .fbar{bottom:120px}
 .ys{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
 .ys li{font-size:13.5px;font-weight:500;line-height:1.4;display:flex;gap:7px;align-items:baseline}
 .ys li::before{content:"";width:14px;height:4px;border-radius:9px;flex:none;background:var(--acc);transform:translateY(-3px)}
-.ys li.o{font-weight:700}.ys li::before{order:-2}.ys li.o::after{content:"핵심";order:-1;flex:none;font-size:11px;font-weight:700;line-height:1.5;padding:0 6px;border-radius:4px;background:light-dark(#1e293b,#0b1220);color:#fde047;transform:translateY(-1px)}
+.ys li.o{font-weight:700}.ys li::before{order:-2}.ys li.o::after{content:var(--kx,"핵심");order:-1;flex:none;font-size:11px;font-weight:700;line-height:1.5;padding:0 6px;border-radius:4px;background:light-dark(#1e293b,#0b1220);color:#fde047;transform:translateY(-1px)}
 .msr{grid-row:3;grid-column:4/40;position:relative;height:54px}
 .ms{position:absolute;bottom:0;transform:translateX(-50%);text-align:center;font-size:12px;font-weight:700;color:light-dark(#065f46,#a7f3d0);line-height:1.3;white-space:nowrap}
 :root[data-theme=dark] .ms{color:#c9d8f2}
@@ -300,9 +300,9 @@ dialog::backdrop{background:rgba(6,78,59,.4)}
  <div class="db"><dl>
   <dt>틀</dt><dd>상무님 지시에 따라 연도별 목표(1차 2027 → 2차 2028 → 3차 2029)를 먼저 정하고, 2029년 말 도달 모습에서 거꾸로 잡음</dd>
   <dt>연차 주제</dt><dd>2027 기준·설계 / 2028 개발·시범 / 2029 확산·정착 (통합 일정 파일 '운영 기준' 시트)</dd>
-  <dt>분담</dt><dd>10대 과제는 편집·미래교실사업본부(미사본)·AI랩이 함께 협의한 안. 편집2국 01~03, 미사본 04~06, AI랩 07~08, 09~10은 3개 부서 공통으로 보는 기준(협의 중)</dd><dt>줄 구성</dt><dd>01~03의 세부과제 11개를 9줄로 펴고(01-1·01-4, 02-3·02-4는 각각 한 줄), 공통 과제 중 편집 몫(09-3·10-2·10-3)을 붙임. AI랩 과제 중 편집이 일정을 맞춰야 하는 Y클라우드 연계(07-2·07-3·10-1)는 협업 줄로만 표시</dd>
+  <dt>분담</dt><dd>10대 과제는 편집·미래교실사업본부(미사본)·AI랩이 함께 협의한 안. 편집2국 01~03, 미사본 04~06, AI랩 07~08, 09~10은 3개 부서 공통으로 보는 기준(협의 중)</dd><dt>줄 구성</dt><dd>01~03의 세부 추진 과제 11개를 9줄로 펴고(01-1·01-4, 02-3·02-4는 각각 한 줄), 공통 과제 중 편집 몫(09-3·10-2·10-3)을 붙임. AI랩 과제 중 편집이 일정을 맞춰야 하는 Y클라우드 연계(07-2·07-3·10-1)는 협업 줄로만 표시</dd>
   <dt>막대 정의</dt><dd>막대마다 세부 번호(줄 번호-순서)를 붙이고, 무엇을·산출물·완료 기준·측정·PM·근거를 적음. 내용은 「10대 과제에 따른 교과서편집부 팀별 세부계획 수합 후 1차 정리 - 0811」의 팀별 원데이터에서 뽑았고, 근거가 없는 칸은 '협의 필요'로 둠. PM은 상무님이 정한 TFT 1차 안(6개)의 PM과 과목팀장(6개 팀). 막대를 어느 TFT에 둘지는 제안</dd>
-  <dt>과제 번호</dt><dd>「10대 과제 통합 일정」(2026.7.30 통합 정리안 반영) 번호를 씀. <span class="warn">AI랩 로드맵과 번호가 7곳 다름</span>(예: AI랩 7-1 = 통합 07-3, AI랩 9-3 = 통합 09-2, AI랩 10-3 = 통합 10-5) → 번호 통일 필요</dd>
+  <dt>세부 추진 과제 번호</dt><dd>「10대 과제 통합 일정」(2026.7.30 통합 정리안 반영) 번호를 씀. <span class="warn">AI랩 로드맵과 번호가 7곳 다름</span>(예: AI랩 7-1 = 통합 07-3, AI랩 9-3 = 통합 09-2, AI랩 10-3 = 통합 10-5) → 번호 통일 필요</dd>
   <dt>주관 협의</dt><dd><span class="warn">과목별 특화서비스</span>: AI랩 로드맵은 편집팀 주관, 통합 일정(07-2)은 AI랩 주관 → 협의 필요. <span class="warn">Deep Y Creator</span>: AI랩 = 도구 개발·운영, 편집2국 = 요구 정의·실제 원고 적용·효과 검증으로 나누는 안</dd>
   <dt>차기 교육과정</dt><dd>2031년 고시·심의 가정. 2027~2029년에는 검정 제출이 없으므로 이 기간을 차기 개발 준비기로 봄</dd>
   <dt>수정 모드</dt><dd>막대를 끌어 시점·기간을, 글을 두 번 눌러 이름을 고쳐 볼 수 있음. 고친 내용은 보는 사람의 브라우저에만 저장됨. '수정 요청 보내기'로 보내면 작성자의 구글 시트에 접수번호와 함께 쌓이고, 반영 여부는 아래 '수정 요청 현황'에 보임. 시트 연결 전이거나 보내기가 막힌 화면에서는 '바뀐 것 복사'로 전달</dd><dt>시트 기준</dt><dd>막대의 시작·끝은 편집 시트의 시작·종료 분기를 따름. 01-2(품질관리 체계)는 2027년, 03-1(저자·전문가 Pool)은 2028년 6월에 끝남. 차기 집필진 구성처럼 시트에 없는 일정은 넣지 않음(차기 교육과정 대응 줄은 10대 과제 밖)</dd><dt>KPI</dt><dd>원안에 수치 목표가 없어 임의 목표를 만들지 않음. 2027년에 기준선을 확정하고 2028·2029년 목표를 입력</dd>
@@ -326,8 +326,8 @@ dialog::backdrop{background:rgba(6,78,59,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12091722"></script>
-<script src="db.js?v=12091722"></script>
+<script src="data.js?v=12091730"></script>
+<script src="db.js?v=12091730"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -370,10 +370,10 @@ const GL={
  '2029-3':[['편집 업무 AX','AI 편집·검수 공정 표준화'],['편집 업무 AX','절감 효과 보고·확산 결정']],
  '2029-4':[['차기 교육과정 대응','시안 대응·개발 착수 준비']]};
 const C=m=>m+3; /* 월 → 그리드 열 */
-function mkHead(){let h='<div class="y1" style="grid-column:1/4"></div><div class="y1" style="grid-column:40"></div><div class="hc note" style="grid-column:1/4">※ 줄 이름 아래 번호(예: 01-1)는 그 줄이 맡는 10대 과제 세부과제</div>';
+function mkHead(){let h='<div class="y1" style="grid-column:1/4"></div><div class="y1" style="grid-column:40"></div><div class="hc note" style="grid-column:1/4">※ 줄 이름 아래 번호(예: 01-1)는 그 줄이 맡는 세부 추진 과제</div>';
 h+=Y.map((y,i)=>`<div class="yh" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><span class="y">${y.y}</span><span class="t">${esc0(y.t)}</span><span class="k">${esc0(y.k)}</span></div><div class="yg" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><ul class="ys">${y.g.map(([a,o],j)=>`<li class="${o||''}" data-gk="${y.y}-${j}" title="누르면 관련 막대만 강조">${esc0(a)}</li>`).join('')}</ul></div>`).join('');
 h+=`<div class="msr">${M.map(([m,a,b])=>`<div class="ms" style="left:${(m/36*100).toFixed(3)}%"><span class="num">${esc0(a)}</span><br>${esc0(b)}</div>`).join('')}</div>`;
-h+='<div class="hc" style="grid-column:1/3">과제 · 실행 줄</div><div class="hc" style="grid-column:3;padding:0 8px">PM(안)</div>';
+h+='<div class="hc" style="grid-column:1/3">세부 추진 과제 · 실행 줄</div><div class="hc" style="grid-column:3;padding:0 8px">PM(안)</div>';
 for(let m=1;m<=36;m++)h+=`<div class="mh${(m-1)%12===0?' y0':''}${(m-1)%3===0?' q1':''}" style="grid-column:${C(m)}">${(m-1)%12+1}월</div>`;
 h+='<div class="hc" style="grid-column:40">협업</div>';return h}
 
@@ -606,7 +606,7 @@ addEventListener('resize',()=>{const y=g.querySelector('.yh');if(y)g.style.setPr
 
 render();
 loadRq();
-function applySheet(d){const sp=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean);
+function applySheet(d){try{document.documentElement.style.setProperty('--kx',JSON.stringify(txp('2층.핵심 딱지','핵심')))}catch(e){}const sp=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean);
  if((d.rows||[]).length&&(d.subs||[]).length){const subs={},tk={},ids=[],co={},by={};d.subs.forEach(x=>subs[x['세부과제 번호']]=x);(d.tasks||[]).forEach(t=>tk[t['과제 번호']]=t);
   d.rows.filter(r=>!['협업','과제 밖'].includes(r['묶음 종류'])).forEach(r=>sp(r['세부과제 번호']).forEach(id=>{if(!ids.includes(id))ids.push(id);if(r['묶음 종류']==='공통')co[id.slice(0,2)]=1}));
   ids.sort().forEach(id=>{(by[id.slice(0,2)]=by[id.slice(0,2)]||[]).push(id)});
