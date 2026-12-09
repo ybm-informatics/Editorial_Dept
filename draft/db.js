@@ -1,6 +1,6 @@
 /* 구글 시트 「편집2국 로드맵 DB」 읽기 — data.js의 값 위에 시트 내용을 덮어쓴다.
-   시트가 정하는 것: 전략과제·세부과제, 막대의 기간·단계·이름·정의·PM, TFT와 PM.
-   아직 코드에 있는 것: 막대가 놓이는 줄 위치, 줄 설명, 협업 배지, 연도 목표. */
+   시트가 정하는 것: 전략과제·세부과제(이름·산출물·KPI), 과제 묶음 이름, 막대의 기간·단계·이름·정의·PM, TFT와 PM.
+   아직 코드에 있는 것(시트에 칸이 없음): 세부과제 설명글, 부서별 역할 설명, 줄 설명, 협업 배지, 연도 목표, 막대가 놓이는 줄 위치. */
 const DB_URL='https://script.google.com/macros/s/AKfycbxog7kR2HB1wa2Ui3jmExu9ZX-m_Kh7uqpRXrZcRwgA2lJZ1ftdswNP5yC9kTcUQRJB/exec';
 function dbApply(d){
  const K={'기획':'p','개발·제작':'m','적용·확정':'a','검증·운영':'u'},idx={};
@@ -15,6 +15,12 @@ function dbApply(d){
   const pm=[b['PM: TFT'],b['PM: 과목팀장']==='예'?'과목팀':'',b['협업(미사본·AI랩)']==='예'?'미사본·AI랩':''].filter(Boolean).join('+');
   BD[id]=[b['무엇을']||'협의 필요',b['산출물']||'협의 필요',b['완료 기준']||'협의 필요',b['측정 유형']||'—',b['측정 지표']||'—',(pm||'협의 필요')+par,b['근거 팀']||''];
  });
+ const tn={};(d.tasks||[]).forEach(t=>{tn[t['과제 번호']]=t['전략 과제']});
+ (d.subs||[]).forEach(x=>{const id=x['세부과제 번호'];if(!id)return;const o=D[id]=D[id]||{d:''};
+  if(x['세부과제'])o.n=x['세부과제'];if(tn[x['과제 번호']])o.p=x['과제 번호']+' '+tn[x['과제 번호']];
+  if(x['주요 산출물·완료 기준'])o.o=x['주요 산출물·완료 기준'];if(x['연결 KPI'])o.k=x['연결 KPI']});
+ const gt={};(d.bars||[]).forEach(b=>{if(b['과제 묶음']&&b['묶음 이름'])gt[b['과제 묶음']]=b['묶음 이름']});
+ G.forEach(gr=>{if(gt[gr.g])gr.t=gt[gr.g]});
  (d.org||[]).forEach(o=>{const m=String(o['이름']||'').match(/^TFT(\d+)$/);if(o['구분']==='TFT'&&m)TN[m[1]]=[o['맡는 일']||'',o['PM·팀장']||'']});
  for(const k in TN)WN['t'+k]=TN[k][1].split('·').map(x=>x.replace(/ (부장|차장|과장|이사|상무)$/,'')).join('·');
  for(const k in BARS)delete BARS[k];
