@@ -17,7 +17,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR"
 .wrap{max-width:1840px;margin:0 auto;padding:20px max(2.5vw,14px) 28px}
 .num{font-family:Arial,sans-serif}
 button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.dbst{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--line);color:var(--sub)}.dbst.on{background:light-dark(#d1fae5,#064e3b);color:light-dark(#047857,#6ee7b7)}.dbst.off{background:light-dark(#ffedd5,#431407);color:light-dark(#c2410c,#fdba74)}
+.dbst{position:absolute;top:14px;right:16px;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;white-space:nowrap}.dbst::before{content:"";width:9px;height:9px;border-radius:50%;background:#fde047;animation:dbp 1s ease-in-out infinite alternate}.dbst.on::before{background:#4ade80;animation:none;box-shadow:0 0 0 3px rgba(74,222,128,.3)}.dbst.off{background:#fde047;border-color:#fde047;color:#111827}.dbst.off::before{background:#c2410c;animation:none}@keyframes dbp{to{opacity:.25}}@media (max-width:640px){.dbst{position:static;margin-bottom:8px}}@media (prefers-reduced-motion:reduce){.dbst::before{animation:none}}
 .fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px;font-size:14px}
 .fl .fx{color:var(--sub);font-size:12.5px;margin-right:4px}
 .fl a{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line2);color:var(--ink);text-decoration:none;font-weight:700;background:var(--bg)}
@@ -74,7 +74,7 @@ tr[hidden],.tk[hidden]{display:none}
 <body>
 <div class="wrap">
 <nav class="fl" aria-label="로드맵 층"><span class="fx">로드맵 층</span><a href="all.html" aria-current="page"><b>1</b>10대 과제 전체</a><i>›</i><a href="index.html"><b>2</b>편집2국 로드맵</a><i>›</i><a href="teams.html"><b>3</b>과목·TFT</a></nav>
-<header class="top">
+<header class="top"><span id="dbst" class="dbst" role="status">구글 시트 읽는 중…</span>
  <div><div class="eb">차기 교과서 10대 과제 · 3개 부서 전체 <span class="dr">작업본 · 공개 전</span></div>
  <h1>10대 과제 한눈에 보기</h1>
  <div class="st">편집2국 · 미래교실사업본부(미사본) · AI랩이 함께 정한 <b>전략 과제 10개, 세부과제 40개</b></div></div>
@@ -86,7 +86,6 @@ tr[hidden],.tk[hidden]{display:none}
 <div class="lgd"><span>과제 머리 색 = 주관 부서<i class="hb" style="background:linear-gradient(120deg,#065f46,#0d9488)"></i>편집<i class="hb" style="background:linear-gradient(120deg,#4c1d95,#7c3aed)"></i>미사본<i class="hb" style="background:linear-gradient(120deg,#1e3a8a,#2b5cc4)"></i>AI랩<i class="hb" style="background:linear-gradient(110deg,#0f766e,#6d28d9,#1e40af)"></i>공동</span><span>막대 = 2027~2029년 분기(12칸)</span><span>'편집 역할' = 편집이 맡는 몫(주관·공동·지원)</span><span>진척률은 편집 주관 과제만 표시 · 지금은 예시 데이터</span></div>
 <div class="grid" id="grid"></div>
 <footer class="ft">
- <span><span id="dbst" class="dbst">구글 시트 읽는 중…</span></span>
  <span>출처: 「차기 교과서 10대 과제 3개년 통합 부서 일정」의 '10대 과제'·'통합 일정' 시트(2026.7.30 통합 정리안). 문장은 시트 그대로예요.</span>
  <span>편집 주관 세부과제는 이름에 마우스를 올리면 색이 바뀌고, 누르면 ② 편집2국 로드맵에서 그 과제만 강조해 보여 줘요.</span>
  <span>미사본·AI랩 과제의 세부 일정과 진척은 각 부서 자료가 들어오면 채워요.</span>

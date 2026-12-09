@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR"
 .wrap{max-width:1840px;margin:0 auto;padding:20px max(2.5vw,14px) 28px}
 .num{font-family:Arial,sans-serif}
 button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.dbst{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--line);color:var(--sub)}.dbst.on{background:light-dark(#d1fae5,#064e3b);color:light-dark(#047857,#6ee7b7)}.dbst.off{background:light-dark(#ffedd5,#431407);color:light-dark(#c2410c,#fdba74)}
+.dbst{position:absolute;top:14px;right:16px;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;white-space:nowrap}.dbst::before{content:"";width:9px;height:9px;border-radius:50%;background:#fde047;animation:dbp 1s ease-in-out infinite alternate}.dbst.on::before{background:#4ade80;animation:none;box-shadow:0 0 0 3px rgba(74,222,128,.3)}.dbst.off{background:#fde047;border-color:#fde047;color:#111827}.dbst.off::before{background:#c2410c;animation:none}@keyframes dbp{to{opacity:.25}}@media (max-width:640px){.dbst{position:static;margin-bottom:8px}}@media (prefers-reduced-motion:reduce){.dbst::before{animation:none}}
 .ih{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ih h3{margin-bottom:0}.ia{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .ib{border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;background:#065f46;color:#fff}.ib.s{padding:4px 10px;font-size:13px;background:var(--line);color:var(--ink)}.ib:disabled{opacity:.5;cursor:wait}
 .il{font-weight:700;color:light-dark(#065f46,#6ee7b7);text-decoration:none}.pw{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:light-dark(#fef3c7,#422006);color:light-dark(#92400e,#fcd34d)}
@@ -80,7 +80,7 @@ td.pr{white-space:nowrap;font:700 14px Arial,sans-serif;color:var(--line2);text-
 <body>
 <div class="wrap">
 <nav class="fl" aria-label="로드맵 층"><span class="fx">로드맵 층</span><a href="all.html"><b>1</b>10대 과제 전체</a><i>›</i><a href="index.html"><b>2</b>편집2국 로드맵</a><i>›</i><a href="teams.html" aria-current="page"><b>3</b>과목·TFT</a></nav>
-<header class="top">
+<header class="top"><span id="dbst" class="dbst" role="status">구글 시트 읽는 중…</span>
  <div class="eb">편집2국 3년 로드맵 · 과목·TFT <span class="dr">작업본 · 공개 전</span></div>
  <h1>우리 팀·TFT가 할 일</h1>
  <div class="st">편집2국 로드맵의 막대 가운데 우리가 맡은 것만 모아 보고, 그 아래 세부 실행 항목을 채워 가는 곳이에요.</div>
@@ -92,7 +92,6 @@ td.pr{white-space:nowrap;font:700 14px Arial,sans-serif;color:var(--line2);text-
 <main id="out"></main>
 <dialog id="ind"><form method="dialog" id="inf"></form></dialog>
 <footer class="ft">
- <span><span id="dbst" class="dbst">구글 시트 읽는 중…</span></span>
  <span>막대와 정의는 ② 편집2국 로드맵과 같은 데이터(data.js)를 써요. 로드맵이 바뀌면 이 화면도 함께 바뀌어요.</span>
  <span>TFT PM은 상무님 1차 안(협의 후 최종 결정)이고, 막대를 어느 TFT에 둘지는 작성자 제안이에요.</span>
  <span>세부 실행 항목은 올린 뒤 팀장·PM이 승인하면 나와요. 진척률 숫자는 아직 예시예요.</span>

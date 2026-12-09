@@ -33,7 +33,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .fl a:hover{border-color:#0d9488;color:light-dark(#047857,#6ee7b7)}
 .fl a[aria-current=page]{background:#065f46;border-color:#065f46;color:#fff}.fl a[aria-current=page] b{background:#fde047;color:#111827}
 .fl i{color:var(--line2);font-style:normal}
-.dbst{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--line);color:var(--sub)}.dbst.on{background:light-dark(#d1fae5,#064e3b);color:light-dark(#047857,#6ee7b7)}.dbst.off{background:light-dark(#ffedd5,#431407);color:light-dark(#c2410c,#fdba74)}
+.dbst{position:absolute;top:14px;right:58px;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;white-space:nowrap}.dbst::before{content:"";width:9px;height:9px;border-radius:50%;background:#fde047;animation:dbp 1s ease-in-out infinite alternate}.dbst.on::before{background:#4ade80;animation:none;box-shadow:0 0 0 3px rgba(74,222,128,.3)}.dbst.off{background:#fde047;border-color:#fde047;color:#111827}.dbst.off::before{background:#c2410c;animation:none}@keyframes dbp{to{opacity:.25}}@media (max-width:640px){.dbst{position:static;margin-bottom:8px}}@media (prefers-reduced-motion:reduce){.dbst::before{animation:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -55,7 +55,7 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
 .cb{min-height:40px;padding:6px 16px;border:1.5px solid #fff;border-radius:999px;background:#fff;color:#047857;font-weight:700}.cb:hover{background:#d1fae5}
 </style>
 <nav class="fl" aria-label="로드맵 층"><span class="fx">로드맵 층</span><a href="all.html"><b>1</b>10대 과제 전체</a><i>›</i><a href="index.html" aria-current="page"><b>2</b>편집2국 로드맵</a><i>›</i><a href="teams.html"><b>3</b>과목·TFT</a></nav>
-<header class="top"><a class="hq" href="guide.html" title="설명서 보기" aria-label="설명서 보기">?</a>
+<header class="top"><span id="dbst" class="dbst" role="status">구글 시트 읽는 중…</span><a class="hq" href="guide.html" title="설명서 보기" aria-label="설명서 보기">?</a>
  <div><div class="eb">차기 교과서 10대 과제 · 편집2국 <span style="display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#fde047;color:#111827;font-size:11.5px;font-weight:700">작업본 · 공개 전</span></div><h1>3년 로드맵 : <span class="num">2027 – 2029</span></h1>
  <div class="st">1년 단위 목표를 쌓아 <b>2029년 말 도달 모습</b>까지 가는 편집2국 실행 계획(초안)</div></div>
  <div class="tr"><div class="lg">
@@ -279,7 +279,6 @@ dialog::backdrop{background:rgba(6,78,59,.4)}
 @media(max-width:600px){.db dl{grid-template-columns:1fr;gap:2px}.db dd{margin-bottom:8px}}
 </style>
 <footer class="ft">
- <span><span id="dbst" class="dbst">구글 시트 읽는 중…</span></span>
  <span>막대 시점은 통합 일정 시트의 분기를 월로 풀어 잡은 초안이며, 담당 팀 확인 후 확정</span>
  <span>편집 01~03 · 미사본 04~06 · AI랩 07~08 · 09~10 3개 부서 공통 분담 기준(협의 중)</span><span>AI랩 과제 협업 줄과 편집 업무 AX는 AI랩 Y클라우드 3년 로드맵 일정에 맞춤</span>
  <span>KPI 목표값은 2027년 기준선 확정 후 입력</span><span>협업 배지에 마우스를 올리면 그 부서의 역할(주관·공동·지원)과 할 일이 보임 · 협업이 없으면 표시하지 않음</span><span>과제 카드를 누르면 그 과제만, 연도 목표에 마우스를 올리면(누르면 고정) 관련 막대가 강조됨</span><span>막대 안쪽의 진한 부분과 막대 창의 원형 계기판은 진척률(지금은 예시 데이터) · 원 위 눈금은 지금쯤 있어야 할 기대치</span><span>막대를 누르면 정의(무엇을·산출물·완료 기준·측정·PM·근거)가 보임 · 막대 앞 번호는 세부 번호(예: 01-1-2) · 'PM(안)' 열의 이름에 마우스를 올리면 그 PM이 맡는 막대가 강조됨(PM은 상무님 TFT 1차 안, 막대 배정은 제안)</span><span>과제 번호에 마우스를 올리면 편집 시트의 실행 내용·산출물·KPI가, 막대에 올리면 기간이 보임</span><span>수정 모드에서 고친 내용은 원본을 바꾸지 않음 — '수정 요청 보내기'로 보내면 작성자 시트에 접수됨</span>
