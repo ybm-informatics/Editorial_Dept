@@ -51,7 +51,7 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
  <div class="tr"><div class="lg">
   <span><i class="sw" style="background:var(--gray)"></i>기획</span><span><i class="sw" style="background:var(--blue)"></i>개발·제작</span>
   <span><i class="sw" style="background:var(--orange)"></i>적용·오픈</span><span><i class="sw" style="background:var(--mint)"></i>검증·운영·정착</span></div>
-  <button class="cb" id="ebtn" type="button" aria-pressed="false">수정 모드</button><button class="cb" id="openTft" type="button">TFT·PM 보기</button><button class="cb" id="openStd" type="button">로드맵 작성 기준</button></div>
+  <button class="cb" id="ebtn" type="button" aria-pressed="false">수정 모드</button><button class="cb cy" id="openTft" type="button" title="TFT별 맡는 일·PM·로드맵 줄 보기">TFT</button><button class="cb" id="openStd" type="button">로드맵 작성 기준</button></div>
 </header>
 
 <style>
@@ -226,7 +226,7 @@ body.editing #ep{display:flex}body.editing .wrap{padding-bottom:130px}
 #ep button{min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:700;font-size:14px}
 #ep button.pri{background:#f97316;border-color:#f97316}#ep button:disabled{opacity:.4;cursor:default}
 #ep .eh{flex-basis:100%;text-align:center;font-size:12.5px;color:#c9d8f2}
-.cb.on{background:#fb923c;border-color:#fb923c;color:#fff}
+.cb.on{background:#fb923c;border-color:#fb923c;color:#fff}.cb.cy{background:#fde047;border-color:#fde047;color:#111827}.cb.cy:hover{background:#facc15;border-color:#facc15}
 body.editing .bar{cursor:grab;touch-action:none;user-select:none}
 body.editing .bar{padding-right:16px}
 body.editing .bar::after{content:"";position:absolute;right:4px;top:50%;width:4px;height:60%;transform:translateY(-50%);border-radius:2px;background:currentColor;opacity:.45;cursor:ew-resize}
