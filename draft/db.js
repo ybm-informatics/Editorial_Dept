@@ -34,18 +34,16 @@ function dbPost(data){return fetch(DB_URL,{method:'POST',headers:{'Content-Type'
 const ADMIN_URL='https://script.google.com/macros/s/AKfycbzAhHmcmFazARddMcNylTsnwBJPOiDq9GKVdhH4DPd4BhOMq5OWt8dUg8UvzVts_WLO/exec?page=admin';
 function dbStamp(d,ok){dbSkel(false);const el=document.getElementById('dbst');if(!el)return;el.textContent=ok?`구글 시트 연결됨 · ${new Date(d.updated).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} 기준`:'구글 시트를 읽지 못해 저장된 값으로 표시 중';el.className='dbst '+(ok?'on':'off')}
 
-/* 시트를 읽는 동안: 헤드 아래 내용을 가리고 뼈대(스켈레톤)를 보여 준다 */
+/* 시트를 읽는 동안: 실제 화면 배치는 그대로 두고 흐리게(뼈대처럼) 보여 준다 */
 (function(){const st=document.createElement('style');st.textContent=
- '.dbsk{display:none;position:relative;height:0}.dbl .dbsk{display:block}.dbl header.top~*:not(.dbsk){visibility:hidden}'+
- '.dbsk>div{position:absolute;left:0;right:0;top:14px;display:grid;gap:10px}'+
- '.dbsk i{display:block;border-radius:10px;background:linear-gradient(100deg,light-dark(#e5e7eb,#1f2937) 30%,light-dark(#f3f4f6,#374151) 50%,light-dark(#e5e7eb,#1f2937) 70%);background-size:300% 100%;animation:dbsh 1.2s linear infinite}'+
- '.dbsk .t{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.dbsk .t i{height:64px}.dbsk .r{display:grid;grid-template-columns:22% 1fr;gap:10px}.dbsk .r i{height:38px}.dbsk .r i+i{width:var(--w,70%);margin-left:var(--l,0)}'+
- '.dbsk p{margin:0 0 2px;font-size:14px;font-weight:700;color:light-dark(#475569,#94a3b8)}'+
- '@keyframes dbsh{from{background-position:100% 0}to{background-position:-100% 0}}@media (prefers-reduced-motion:reduce){.dbsk i{animation:none}}';
+ '.dbsk{display:none}.dbl .dbsk{display:flex;justify-content:center;margin:10px 0 -4px}'+
+ '.dbsk span{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;border-radius:999px;padding:5px 14px;background:light-dark(#ecfdf5,#06281f);color:light-dark(#065f46,#a7f3d0);border:1px solid light-dark(#a7f3d0,#065f46)}'+
+ '.dbsk span::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:dbsp .8s linear infinite}'+
+ '.dbsk::after{content:"";position:fixed;z-index:50;top:0;left:0;height:3px;width:35%;background:#10b981;animation:dbsl 1.1s ease-in-out infinite}'+
+ '.dbl header.top~*:not(.dbsk){filter:grayscale(1) blur(3.5px);pointer-events:none;user-select:none;animation:dbpu 1s ease-in-out infinite alternate}'+
+ '@keyframes dbsp{to{transform:rotate(360deg)}}@keyframes dbsl{from{transform:translateX(-100%)}to{transform:translateX(300%)}}@keyframes dbpu{from{opacity:.38}to{opacity:.62}}'+
+ '@media (prefers-reduced-motion:reduce){.dbsk span::before,.dbsk::after,.dbl header.top~*:not(.dbsk){animation:none}.dbl header.top~*:not(.dbsk){opacity:.5}}';
  document.head.appendChild(st)})();
 function dbSkel(on){const hd=document.querySelector('header.top');if(!hd)return;let sk=hd.parentNode.querySelector('.dbsk');
- if(!sk){sk=document.createElement('div');sk.className='dbsk';sk.setAttribute('aria-hidden','true');
-  const W=[[0,30],[8,45],[25,20],[0,55],[33,33],[40,50],[5,25],[60,35]];
-  sk.innerHTML='<div><p>구글 시트에서 최신 내용을 읽고 있어요…</p><div class="t"><i></i><i></i><i></i><i></i><i></i><i></i></div>'+W.map(w=>`<div class="r"><i></i><i style="--l:${w[0]}%;--w:${w[1]}%"></i></div>`).join('')+'</div>';
-  hd.insertAdjacentElement('afterend',sk)}
+ if(!sk){sk=document.createElement('div');sk.className='dbsk';sk.setAttribute('role','status');sk.innerHTML='<span>구글 시트에서 최신 내용을 읽고 있어요…</span>';hd.insertAdjacentElement('afterend',sk)}
  hd.parentNode.classList.toggle('dbl',!!on)}
