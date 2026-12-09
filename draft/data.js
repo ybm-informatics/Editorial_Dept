@@ -155,3 +155,21 @@ const G=[
    [1,12,'p',0,'교육과정 동향 모니터링·과목별 개발 방향 초안'],[13,24,'m',0,'과목별 기획안 확정'],[25,36,'m',0,'시안 대응·개발 착수 준비']]]]}];
 
 
+/* ── 진척 시안용 예시 데이터: 실제 시트를 연결하기 전까지만 씀 ── */
+const PROG_DEMO=true,DEMO_NOW=9,DEMO_LABEL='예시 데이터 · 2027년 9월 말 기준으로 꾸민 값';
+const PC={ok:'#10b981',warn:'#eab308',late:'#f97316',none:'#94a3b8',pre:'#cbd5e1'},PL={ok:'정상',warn:'주의',late:'지연',none:'입력 전',pre:'시작 전'};
+const BARS={};G.forEach(gr=>gr.r.forEach(r=>(BI[r[0]]||[]).forEach((id,i)=>{const b=r[4][i];if(b)BARS[id]={s:b[0],e:b[1],row:r[0]}})));
+function progOf(id,s,e){const b=BARS[id]||{};if(s==null){s=b.s;e=b.e}if(s==null)return{st:'none'};if(s>DEMO_NOW)return{st:'pre'};
+ let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%997;
+ const exp=Math.min(1,(DEMO_NOW-s+1)/(e-s+1));if(h%8===0)return{st:'none',exp:Math.round(exp*100)};
+ const f=[1,1,.95,.8,.55,1,.7,.9].at(h%8),p=Math.min(100,Math.round(exp*f*4)*25),n=2+h%5,ok=Math.round(n*p/100),d=exp*100-p;
+ return{st:d>25?'late':d>10?'warn':'ok',p,exp:Math.round(exp*100),n,ok}}
+function avgProg(ids){const a=ids.map(i=>progOf(i)),v=a.filter(o=>o.p!=null);if(!v.length)return{st:a.some(o=>o.st==='none')?'none':'pre',cnt:0};
+ const p=Math.round(v.reduce((x,o)=>x+o.p,0)/v.length),exp=Math.round(v.reduce((x,o)=>x+o.exp,0)/v.length),d=exp-p;
+ return{st:d>25?'late':d>10?'warn':'ok',p,exp,cnt:v.length,late:v.filter(o=>o.st==='late').length}}
+function gauge(o,size){const r=40,C=2*Math.PI*r,col=PC[o.st],has=o.p!=null,t=has&&o.exp!=null?(o.exp/100*360-90)*Math.PI/180:null;
+ return `<svg class="gg" width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-label="진척 ${has?o.p+'%':PL[o.st]}"><circle cx="50" cy="50" r="${r}" fill="none" stroke="${has?'rgba(148,163,184,.28)':col}" stroke-width="10"${has?'':' stroke-dasharray="3 5"'}/>`+
+  (has?`<circle cx="50" cy="50" r="${r}" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*o.p/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/>`:'')+
+  (t!=null?`<line x1="${(50+32*Math.cos(t)).toFixed(1)}" y1="${(50+32*Math.sin(t)).toFixed(1)}" x2="${(50+48*Math.cos(t)).toFixed(1)}" y2="${(50+48*Math.sin(t)).toFixed(1)}" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>`:'')+
+  `<text x="50" y="${has?55:54}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="${has?22:13}" fill="currentColor">${has?o.p+'%':PL[o.st]}</text></svg>`}
+function pfHtml(id,s,e){if(!id)return'';const o=progOf(id,s,e);return o.p==null?'':`<i class="pf${o.st==='late'?' late':''}" style="width:${o.p}%"></i>`}

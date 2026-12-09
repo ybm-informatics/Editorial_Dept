@@ -57,6 +57,7 @@ td.wh{color:var(--ink)}td.ok{font-size:15px}td.ok .tbd,td.wh .tbd{color:var(--or
 td.pm{white-space:nowrap;font-size:14px}
 .wt{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 9px;margin:1px 0}.wt.t{background:light-dark(#334155,#e2e8f0);color:light-dark(#fde047,#1e293b)}.wt.s{background:light-dark(#dcfce7,#052e16);color:light-dark(#166534,#86efac)}
 td.pr{white-space:nowrap;font:700 14px Arial,sans-serif;color:var(--line2);text-align:right;padding-right:14px}
+.kp .gk{display:flex;align-items:center;gap:8px;min-width:0;color:var(--ink)}.kp .gk span{font-size:12px;color:var(--sub);line-height:1.4}.kp .gk em{font-style:normal;background:#fde047;color:#111827;border-radius:99px;padding:0 7px;font-weight:700;font-size:11px}td.pr{color:var(--ink)!important}.pn{font:500 12.5px 'Noto Sans KR',sans-serif;color:var(--sub)}.pd2{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 .emp{padding:18px;border:1px dashed var(--line2);border-radius:12px;color:var(--sub);font-size:14px}
 .ex td{color:var(--sub);font-style:italic}.ex td.lb{font-style:normal;font-weight:700;color:var(--orangeT);font-size:13px;white-space:nowrap}
 .cta{margin-top:10px;border-radius:12px;padding:13px 17px;background:light-dark(#fefce8,#3a3410);border:1px solid light-dark(#fde68a,#713f12);font-size:15px}
@@ -104,8 +105,9 @@ function render(k){
  document.querySelectorAll('.pg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
  const isT=/^t\d$/.test(k),ids=idsFor(k).sort((a,b)=>BAR[a].s-BAR[b].s||a.localeCompare(b));
  const rows=[...new Set(ids.map(id=>BAR[id].row))];
+ const tp=avgProg(ids);
  let h=`<section class="hd"><div><h2><span class="k ${isT?'t':'s'}">${isT?'TFT'+k[1]:'과목'}</span>${isT?esc(TN[k[1]][0]):esc(k)}</h2><p>${isT?`PM <b>${esc(TN[k[1]][1])}</b> · 상무님 1차 안`:`팀장 <b>${esc(TL[k])}</b> · 과목팀 막대의 PM`}</p></div>`+
-  `<div class="kp"><div><b>${ids.length}</b><span>맡은 막대</span></div><div><b>${rows.length}</b><span>걸친 과제 줄</span></div><div class="na"><b>—</b><span>진척률(시트 연결 후)</span></div></div></section>`;
+  `<div class="kp"><div><b>${ids.length}</b><span>맡은 막대</span></div><div><b>${rows.length}</b><span>걸친 과제 줄</span></div><div class="gk">${gauge(tp,76)}<span>${PL[tp.st]} · 기대치 ${tp.exp??'—'}%<br><em>예시</em></span></div></div></section>`;
  h+=`<h3>맡은 막대</h3><p>${isT?'이 TFT가 PM을 맡는 막대예요. 막대 성격(국 공통 틀·기준 만들기)에 맞춰 배정한 제안이에요.':'과목팀장이 PM인 막대예요. 6개 과목팀이 같은 목록을 받고, 팀마다 할지 말지와 분량은 팀장님이 정해요.'}</p>`;
  if(!ids.length){h+=`<div class="emp">${esc((typeof TX!=='undefined'&&TX[k[1]])||'아직 맡은 막대가 없어요.')}</div>`}
  else{let cur='';h+='<div class="tb"><table><thead><tr><th style="padding-left:12px">번호</th><th>막대</th><th>기간</th><th>무엇을</th><th>완료 기준</th><th>PM</th><th style="text-align:right;padding-right:14px">진척</th></tr></thead><tbody>';
@@ -113,7 +115,7 @@ function render(k){
   Object.keys(byRow).sort((a,b)=>byRow[a][0].localeCompare(byRow[b][0])).forEach(r=>{const b0=BAR[byRow[r][0]];
    h+=`<tr class="rg"><td colspan="7">${esc(b0.g?b0.g+' · ':'')}${esc(r)}<small>${esc(b0.gt)}</small></td></tr>`;
    byRow[r].sort((a,b)=>BAR[a].s-BAR[b].s).forEach(id=>{const b=BAR[id],o=BD[id];
-    h+=`<tr><td class="id">${id}</td><td class="bn ${b.k}"><b>${esc(b.x)}</b></td><td class="pd">${ym(b.s)} ~ ${ym(b.e)}</td><td class="wh">${esc(o[0])}</td><td class="ok">${tx(o[2])}</td><td class="pm">${pmTags(id)}</td><td class="pr">—</td></tr>`})});
+    h+=`<tr><td class="id">${id}</td><td class="bn ${b.k}"><b>${esc(b.x)}</b></td><td class="pd">${ym(b.s)} ~ ${ym(b.e)}</td><td class="wh">${esc(o[0])}</td><td class="ok">${tx(o[2])}</td><td class="pm">${pmTags(id)}</td><td class="pr">${(q=>q.p==null?`<span class="pn">${PL[q.st]}</span>`:`<span class="pd2" style="background:${PC[q.st]}"></span>${q.p}%`)(progOf(id))}</td></tr>`})});
   h+='</tbody></table></div>'}
  h+=`<h3>세부 실행 항목</h3><p>막대 하나를 실제로 할 일 여러 줄로 쪼개 적는 칸이에요. 회의에서 상무님이 말씀하신 "그래서 난 뭘 해야 하지?"에 답하는 부분이에요.</p>`+
   `<div class="tb"><table><thead><tr><th style="padding-left:12px">막대 번호</th><th>세부 실행 항목</th><th>담당</th><th>측정(정성·정량)</th><th>목표</th><th>분기별 진척(2027~2029)</th></tr></thead><tbody>`+
