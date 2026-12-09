@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>편집2국 3년 로드맵</title>
+<meta name="claude:search" content="교과서 편집2국의 2027~2029년 3개년 로드맵 페이지입니다. 위쪽에 편집2국이 맡은 10대 과제(01~03과 공통 09·10) 카드(번호에 마우스를 올리면 세부 설명)와 2029년 말 도달 모습을, 아래쪽에 연도별 목표와 과제별로 묶은 36개월 간트 막대·마일스톤을 보여 줍니다. 수정 모드에서 막대를 끌어 일정을 고쳐 보고 수정 요청 글을 복사할 수 있습니다. 단계는 기획·개발·적용·운영 색으로 나뉘며, 작성 기준 창에서 번호·일정 가정을 확인합니다. 프로젝트 로드맵, 간트 차트, 연차 계획표와 비슷한 형식입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE: 사내 보고용 일정표, 맑고 깔끔하게
+   IDEA: AI랩 Y클라우드 3년 로드맵과 같은 틀(과제 띠 → 연도 머리 → 36개월 막대)
+   PICTURE: 실행 단위 7줄의 간트와 마일스톤 마름모
+   COLOUR/TYPE: 남색→파랑 배너, 단계색 회청·파랑·주황·민트(회의실 예약 톤), Noto Sans KR
+   LAYOUT: 위 과제 카드·도달 모습, 아래 가로 스크롤 간트 */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#0f172a);--ink:light-dark(#1e293b,#e2e8f0);--sub:light-dark(#64748b,#94a3b8);--gray:light-dark(#b6c2d1,#7c8aa0);--grayT:light-dark(#64748b,#94a3b8);
+ --dk:light-dark(#475569,#cbd5e1);--card:light-dark(#f8fafc,#1e293b);--line:light-dark(#e2e8f0,#334155);--line2:light-dark(#cbd5e1,#475569);--soft:light-dark(#eff6ff,#1e3a5f);
+ --navy:#1e3a8a;--blue:light-dark(#3b82f6,#60a5fa);--blueT:light-dark(#1d4ed8,#93c5fd);--indigo:light-dark(#4f46e5,#818cf8);--orange:light-dark(#fb923c,#fb923c);--orangeT:light-dark(#c2410c,#fdba74);
+ --mint:light-dark(#34c39a,#34d399);--mintT:light-dark(#047857,#6ee7b7);--purple:light-dark(#7c3aed,#a78bfa);--lane:30px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+.wrap{max-width:1840px;margin:0 auto;padding:20px max(2.5vw,14px) 28px}
+.num{font-family:Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;background:linear-gradient(120deg,#1e3a8a 0%,#2b4fa8 100%);color:#fff;border-radius:14px;padding:20px 24px}
+.eb{font-size:13px;font-weight:700;color:#bfdbfe}
+h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
+.st{margin-top:6px;color:#dbeafe;font-size:15px}.st b{color:#fff}
+.tr{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#334155;background:#fff;border-radius:999px;padding:7px 16px}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:26px;height:6px;border-radius:9px}
+.top{position:relative}
+.hq{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 18px Arial,sans-serif;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5)}
+.hq:hover,.hq:focus-visible{background:#fff;color:#1d4ed8}
+.cb{min-height:40px;padding:6px 16px;border:1.5px solid #fff;border-radius:999px;background:#fff;color:#1d4ed8;font-weight:700}.cb:hover{background:#dbeafe}
+</style>
+<header class="top"><a class="hq" href="guide.html" title="설명서 보기" aria-label="설명서 보기">?</a>
+ <div><div class="eb">차기 교과서 10대 과제 · 편집2국 <span style="display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#fde047;color:#111827;font-size:11.5px;font-weight:700">작업본 · 공개 전</span></div><h1>3년 로드맵 : <span class="num">2027 – 2029</span></h1>
+ <div class="st">1년 단위 목표를 쌓아 <b>2029년 말 도달 모습</b>까지 가는 편집2국 실행 계획(초안)</div></div>
+ <div class="tr"><div class="lg">
+  <span><i class="sw" style="background:var(--gray)"></i>기획</span><span><i class="sw" style="background:var(--blue)"></i>개발·제작</span>
+  <span><i class="sw" style="background:var(--orange)"></i>적용·오픈</span><span><i class="sw" style="background:var(--mint)"></i>검증·운영·정착</span></div>
+  <button class="cb" id="ebtn" type="button" aria-pressed="false">수정 모드</button><button class="cb cy" id="openTft" type="button" title="TFT별 맡는 일·PM·로드맵 줄 보기">TFT</button><button class="cb" id="openStd" type="button">로드맵 작성 기준</button></div>
+</header>
+
+<style>
+.tf{display:flex;gap:8px;margin-top:16px;align-items:stretch}
+.tfl{flex:none;width:128px;background:light-dark(#eef2ff,#1e2a4a);color:light-dark(#1e3a8a,#c7d2fe);border-radius:8px;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.35;display:flex;flex-direction:column;justify-content:center}
+.tfl small{display:block;margin-top:6px;font-weight:400;font-size:12px;color:var(--sub)}
+.tcs{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
+.tc{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg);box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.tc h3{margin:0;background:light-dark(#eff6ff,#1e3a5f);color:var(--blueT);border-bottom:1px solid light-dark(#dbeafe,#1e3a5f);font-size:14px;padding:6px 10px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tc h3 em{font-style:normal;font-size:11.5px;font-weight:500;color:var(--sub)}
+.tc.co h3{background:light-dark(#eef2ff,#25234a);color:var(--indigo);border-bottom-color:light-dark(#e0e7ff,#25234a)}
+.tc ul{list-style:none;margin:0;padding:6px 10px 8px}
+.tc li{font-size:13px;display:flex;gap:8px;line-height:1.5;align-items:baseline}
+.tc li b{color:var(--blueT);flex:none;font-size:13px;font-variant-numeric:tabular-nums;min-width:2.7em}
+@media(max-width:700px){.tf{flex-direction:column}.tfl{width:auto}}
+</style>
+<section class="tf" aria-label="편집2국 10대 과제">
+ <div class="tfl">교과서<br>10대 과제 중<br>편집2국 과제<small>01~03 주관 + 09·10 공통</small></div>
+ <div class="tcs" id="tasks"></div>
+</section>
+
+<style>
+.es{margin-top:12px;display:flex;gap:8px;align-items:stretch}
+.esl{flex:none;width:128px;background:light-dark(#fff7ed,#3b2414);color:var(--orangeT);border:1px solid light-dark(#fed7aa,#7c2d12);border-radius:8px;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.35;display:flex;align-items:center}
+.esc{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px}
+.e{background:var(--soft);border:1px solid light-dark(#dbeafe,#1e3a5f);border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.4;display:flex;gap:10px;align-items:center}
+.e b{flex:none;color:var(--blueT);font-size:13px}
+@media(max-width:700px){.es{flex-direction:column}.esl{width:auto}}
+</style>
+<section class="es" aria-label="2029년 말 도달 모습">
+ <div class="esl">2029년 말<br>편집2국의 모습</div>
+ <div class="esc" id="ends"></div>
+</section>
+
+<style>
+.tc{cursor:pointer;transition:opacity .15s,box-shadow .15s}.tc:hover{box-shadow:0 2px 10px rgba(59,130,246,.15)}
+.tc.on{outline:2px solid var(--blue);outline-offset:1px;box-shadow:0 4px 14px rgba(59,130,246,.2)}.tcs.has-on .tc:not(.on){opacity:.5}
+.tc:focus-visible{outline:3px solid var(--orange)}
+.fbar{position:fixed;left:16px;bottom:16px;z-index:35;display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:calc(100vw - 32px);padding:8px 10px 8px 16px;border-radius:12px;background:light-dark(#eff6ff,#1e3a5f);border:1.5px solid var(--blue);color:var(--blueT);font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(15,23,42,.18)}
+body.editing .fbar{bottom:120px}
+.fbar[hidden]{display:none}
+.fbar button{min-height:36px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--blue);background:var(--bg);color:var(--blueT);font-weight:700}
+.fbar small{font-weight:500;color:var(--sub)}
+.nm.dim,.hp.dim,.wc.dim,.gp.dim,.bk.dim{opacity:.35}.bar.dim{opacity:.18}
+.nm,.hp,.gp,.bk,.bar{transition:opacity .2s}
+.ys li[data-gk]{cursor:pointer;border-radius:5px;padding:0 6px;margin-left:-6px}.ys li[data-gk]:hover,.ys li.on{background:var(--soft)}
+.ys li.on{outline:1.5px solid var(--blue)}
+.g.gl .bar:not(.glow){opacity:.2}.bar.glow{outline:2.5px solid var(--orange);outline-offset:1px;filter:drop-shadow(0 0 8px rgba(251,146,60,.55));z-index:3}
+.mv{display:none}
+.mvt{position:sticky;top:0;z-index:20;display:flex;gap:6px;padding:10px 0;background:var(--bg)}
+.mvt button{flex:1;min-height:44px;border-radius:999px;border:1.5px solid var(--line2);background:var(--bg);font:700 16px Arial,"Noto Sans KR",sans-serif;color:var(--ink)}
+.mvt button[aria-selected=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}
+.mvy{border-left:3px solid var(--blue);padding:4px 0 4px 12px;margin:6px 0 10px}
+.mvy h3{margin:0;font-size:18px;line-height:1.3}.mvy h3 span{color:var(--blue);font-family:Arial,sans-serif;margin-right:6px}
+.mvy .k{display:inline-block;margin-top:2px;font-size:12.5px;color:var(--sub);padding:1px 8px;border-radius:999px;background:var(--soft)}
+.mvy .ys{margin-top:8px}.mvy .ys li{white-space:normal}
+.mvm{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:13.5px}
+.mvm li{display:flex;gap:8px;align-items:baseline}.mvm li::before{content:"";width:9px;height:9px;flex:none;background:var(--orange);transform:rotate(45deg) translateY(-1px)}
+.mvm b{color:var(--blueT);flex:none}
+.mvh{margin:18px 0 6px;padding:6px 12px;border-radius:8px;background:var(--soft);color:var(--blueT);font-weight:700;font-size:15px}
+.mvh.cm{background:light-dark(#eef2ff,#25234a);color:var(--indigo)}.mvh.co,.mvh.ex{background:var(--card);color:var(--grayT)}
+.mvr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--bg)}
+.mvr>b{display:block;font-size:15.5px;line-height:1.3}.mvr .tgs{margin:4px 0 2px}
+.mvs{display:flex;gap:10px;align-items:baseline;margin-top:6px;padding:7px 10px 7px 13px;border-radius:7px;border:1px solid transparent;font-size:13.5px;font-weight:700;line-height:1.35}
+.mvs time{flex:none;min-width:5.2em;font:700 12.5px Arial,"Noto Sans KR",sans-serif;opacity:.9}
+.mvs.glow{outline:2.5px solid var(--orange);outline-offset:1px}
+.mv.gl .mvs:not(.glow){opacity:.3}
+.mvnone{margin:6px 0 0;font-size:13px;color:var(--sub)}
+.mvc{display:none;width:100%;min-height:44px;margin-top:14px;border-radius:999px;border:1.5px solid var(--blue);background:var(--bg);color:var(--blueT);font-weight:700;font-size:15px}
+@media(max-width:760px){
+ .mv{display:block;margin-top:18px}.mvc{display:block}
+ body:not(.gantt-on) .gx{display:none}
+ body.gantt-on #mvbody,body.gantt-on .mvt{display:none}
+ #ebtn{display:none}
+ .top{padding:18px 18px 16px}.top .tr{width:100%}.lg{font-size:12.5px;gap:4px 12px}
+ .hq{top:10px;right:10px}
+}
+.gx{margin-top:22px;min-width:1740px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.g{display:grid;grid-template-columns:78px 226px 100px repeat(36,minmax(0,1fr)) 112px}
+.yh{grid-row:1;position:sticky;top:0;z-index:7;background:var(--bg);padding:10px 12px 8px;border-left:2px solid var(--blue);border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.y1{grid-row:1;position:sticky;top:0;z-index:7;background:var(--bg);border-bottom:1px solid var(--line)}
+.yg{grid-row:2;padding:4px 12px 10px;border-left:2px solid var(--blue)}
+.yh .y{font:700 20px Arial,sans-serif;color:var(--blue)}.yh .t{font-weight:700;font-size:16px;margin-left:6px}
+.yh .k{font-size:12.5px;color:var(--sub);margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--soft)}
+.ys{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.ys li{font-size:13.5px;font-weight:500;line-height:1.4;display:flex;gap:7px;align-items:baseline}
+.ys li::before{content:"";width:14px;height:4px;border-radius:9px;flex:none;background:var(--blue);transform:translateY(-3px)}
+.ys li.o{color:var(--orangeT);font-weight:700}.ys li.o::before{background:var(--orange)}
+.msr{grid-row:3;grid-column:4/40;position:relative;height:54px}
+.ms{position:absolute;bottom:0;transform:translateX(-50%);text-align:center;font-size:12px;font-weight:700;color:light-dark(#1e3a8a,#c7d2fe);line-height:1.3;white-space:nowrap}
+:root[data-theme=dark] .ms{color:#c9d8f2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ms{color:#c9d8f2}}
+.ms .num{color:var(--blue);font-family:inherit}
+.ms::after{content:"";display:block;margin:4px auto 3px;width:11px;height:11px;background:var(--orange);border:2px solid var(--bg);transform:rotate(45deg);box-shadow:0 0 0 1px var(--orange)}
+.mh{grid-row:4;position:sticky;top:var(--yh,44px);z-index:7;height:36px;display:flex;align-items:center;justify-content:center;font:700 13.5px Arial,"Noto Sans KR",sans-serif;color:light-dark(#334155,#cbd5e1);background:light-dark(#f1f5f9,#1e293b);border-top:1px solid var(--line2);border-bottom:2px solid var(--line2);border-left:1px solid var(--line);box-shadow:0 3px 6px -4px rgba(15,23,42,.25)}
+.mh.q1{color:var(--blueT)}
+.mh.y0{border-left:2px solid var(--blue)}
+.hc{grid-row:4;position:sticky;top:var(--yh,44px);z-index:7;display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:700;color:var(--grayT);background:light-dark(#f1f5f9,#1e293b);border-top:1px solid var(--line2);border-bottom:2px solid var(--line2);box-shadow:0 3px 6px -4px rgba(15,23,42,.25)}
+.hc.note{position:static;grid-row:2/4;align-items:flex-end;padding-bottom:8px;border:0;background:none;box-shadow:none;font-weight:500}
+</style>
+<section class="mv" id="mv" aria-label="연도별 목록 보기">
+ <div class="mvt" role="tablist" aria-label="연도 고르기"><button type="button" role="tab" data-y="0" aria-selected="true">2027</button><button type="button" role="tab" data-y="1" aria-selected="false">2028</button><button type="button" role="tab" data-y="2" aria-selected="false">2029</button></div>
+ <div id="mvbody"></div>
+ <button type="button" class="mvc" id="mvc">간트 차트로 보기(옆으로 밀어서 보기)</button>
+</section>
+<div class="fbar" id="fbar" hidden><span id="fbt"></span><small>다른 줄은 흐리게 보여요</small><button type="button" id="fclr">모두 보기</button></div>
+<div class="gx" id="gx"><div class="g" id="g"></div></div>
+
+<style>
+.nm,.hp,.bk,.wc{border-bottom:1px solid var(--line)}
+.gp{grid-column:1;background:light-dark(#eff6ff,#1e3a5f);color:var(--blueT);border-bottom:1px solid var(--line);border-right:1px solid light-dark(#dbeafe,#1e3a5f);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 6px;font-weight:700;font-size:13.5px;line-height:1.3}
+.gp .num{font-size:20px;margin-bottom:4px}
+.gp.cm{background:light-dark(#eef2ff,#25234a);color:var(--indigo)}.gp.co,.gp.ex{background:var(--card);color:var(--grayT)}
+.nm{grid-column:2;background:var(--bg);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.nm b{font-size:16px;line-height:1.25;color:var(--ink)}.nm small{font-size:12.5px;color:var(--sub)}
+.tgs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tg{font:700 11.5px Arial,sans-serif;color:var(--blue);border:1px solid var(--blue);border-radius:4px;padding:1px 6px;background:var(--bg)}
+.bk{grid-column:4/40;background-image:linear-gradient(to right,light-dark(#93c5fd,#3b82f6) 2px,transparent 2px),linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to right,light-dark(#f1f5f9,#1e293b) 1px,transparent 1px);background-size:calc(100%/3) 100%,calc(100%/12) 100%,calc(100%/36) 100%}
+.nm.z,.bk.z,.hp.z,.wc.z{background-color:light-dark(#f8fafc,#131c2e)}
+.gs{border-top:2px solid var(--line2)}
+.nm,.bk,.hp{transition:background-color .12s}
+.nm.hov,.bk.hov,.hp.hov,.wc.hov{background-color:light-dark(#eceff3,#1a2333)!important}
+.nm.hov b{color:var(--blueT)}
+.bar{transition:filter .12s}.bar.hb{filter:drop-shadow(0 2px 4px rgba(15,23,42,.2))}
+.mh.mhov{background:light-dark(#dbeafe,#1e3a5f);color:var(--blueT)}
+.g.tl .bar:not(.tsel){opacity:.25}.bar.tsel{outline:3px solid var(--orange);outline-offset:1px;z-index:3;filter:drop-shadow(0 0 8px rgba(251,146,60,.55))}
+#tftd{max-width:760px;width:calc(100% - 24px)}#tftd .lead{margin:0 0 12px;font-size:13.5px;color:var(--sub);line-height:1.5}
+#tftd table{width:100%;border-collapse:collapse;font-size:14px}#tftd th{text-align:left;font-size:12.5px;color:var(--grayT);padding:6px 8px;border-bottom:2px solid var(--line2)}
+#tftd td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+#tftd .no{font:700 13px Arial,sans-serif;color:light-dark(#fde047,#1e293b);background:light-dark(#334155,#e2e8f0);border-radius:6px;padding:2px 7px;white-space:nowrap}
+#tftd .pm{font-weight:700;white-space:nowrap}#tftd .pm .sp{display:none}#tftd .rw{font-size:13px;color:var(--sub)}#tftd .none{font-size:13px;color:var(--orange);font-weight:700}
+#tftd .go{margin-top:5px;border:1px solid var(--blue);background:none;color:var(--blue);border-radius:6px;font-size:12.5px;font-weight:700;padding:3px 9px;cursor:pointer}
+#tftd .go:hover{background:var(--blue);color:#fff}
+@media(max-width:600px){#tftd thead{display:none}#tftd tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}#tftd td{border:0;padding:0}#tftd td:nth-child(2){order:3;width:100%;font-weight:700}#tftd td:nth-child(4){order:4;width:100%}#tftd .pm br{display:none}#tftd .pm .sp{display:inline}}
+@media(max-width:760px){body:not(.gantt-on) #tftd .go{display:none}}#tftd .sjl{margin:14px 0 0;font-size:13.5px;line-height:1.6}
+.bke{display:flex;height:100%;min-height:54px;align-items:center;padding-left:14px;font-size:13px;color:var(--sub)}
+.wc{grid-column:3;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;padding:0 8px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.wt{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;cursor:help;white-space:nowrap}.wt small{font-weight:500;margin-left:4px;font-size:11px;white-space:nowrap}.wt.wf{white-space:normal;line-height:1.35;border-radius:9px}.wt.wf small{display:block;margin-left:0;opacity:.8}
+.wt.wf{background:light-dark(#334155,#e2e8f0);color:light-dark(#fde047,#1e293b);box-shadow:0 1px 2px rgba(15,23,42,.3)}.wt.wf small{color:light-dark(#cbd5e1,#475569);opacity:1}.wt.sj{background:light-dark(#dcfce7,#052e16);color:light-dark(#166534,#86efac)}.wt.co{background:light-dark(#f1f5f9,#1e293b);color:var(--grayT)}
+.wt:hover,.wt:focus-visible{outline:2px solid currentColor;outline-offset:1px}.bar.wsel{outline:2.5px solid var(--orange);outline-offset:1px;z-index:3}
+.hp{grid-column:40;display:flex;flex-wrap:wrap;align-content:center;gap:5px;padding-left:10px;border-left:1px solid var(--line)}
+.bd{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:light-dark(#dbeafe,#1e3a5f);color:var(--blueT)}
+.bd.sa{background:light-dark(#ede9fe,#2e1f4f);color:light-dark(#6d28d9,#c4b5fd)}
+.bd{border:1.5px solid transparent}
+.bd.ju{background:light-dark(#ffedd5,#3b2414);color:var(--orangeT)}
+.bar .t{overflow-wrap:anywhere}.bar .bid{font:700 10.5px Arial,sans-serif;opacity:.7;margin-right:5px;white-space:nowrap}
+.src{align-self:flex-start;margin-top:5px;font-size:11.5px;color:var(--sub);border-bottom:1px dotted currentColor;cursor:help}
+body:not(.editing) .bar{cursor:pointer}.mvs{cursor:pointer}.mvs .bid{font:700 11px Arial,sans-serif;opacity:.75;margin-right:5px}
+#bdd{max-width:640px;width:calc(100% - 24px)}#bdd .dh small{display:block;font:700 12px Arial,sans-serif;opacity:.85}
+#bdd .who{display:inline-block;font-weight:700;color:var(--blue);margin-right:6px}#bdd .pr{font-size:12px;color:var(--orange);font-weight:700}
+#bdd .tbd{color:var(--orange);font-weight:700}#bdd .bn{margin:12px 0 0;font-size:12.5px;color:var(--sub);line-height:1.5}
+#tip{display:none;position:fixed;z-index:50;max-width:340px;background:#1f2329;color:#fff;border-radius:6px;padding:9px 12px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;line-height:1.45;font-size:13px}
+#tip small{display:block;font-size:12px;color:#c4c9d1}#tip b{display:block;font-size:14px}
+#tip em{font-style:normal;font-family:Arial,sans-serif;margin-right:6px;color:#ffc979}
+#tip p{margin:6px 0 0}#tip i{font-style:normal;font-weight:700;color:#ffc979;margin-right:6px}
+.tg[data-id],.tc li[data-id],.bd[data-dept]{cursor:help}.bd[data-dept]:hover,.bd[data-dept]:focus-visible{outline:2px solid currentColor;outline-offset:1px}.tg[data-id]:hover,.tg[data-id]:focus-visible{background:var(--blue);color:#fff}.tc li[data-id]:hover b{text-decoration:underline}
+.bar{position:relative;align-self:center;margin:5px 3px;min-height:30px!important;display:flex;align-items:center;padding:4px 8px 4px 11px;border-radius:7px;z-index:1;border:1px solid transparent}
+.bar .t{font-size:12.5px;font-weight:700;line-height:1.25;text-wrap:balance}
+.bar .l{display:none}
+.p{background:light-dark(#f1f5f9,#1e293b);border-color:light-dark(#dbe3ec,#334155);color:light-dark(#475569,#cbd5e1);box-shadow:inset 4px 0 0 var(--gray)}
+.m{background:light-dark(#e0ecff,#1e3a5f);border-color:light-dark(#c3d9fe,#1e40af);color:var(--blueT);box-shadow:inset 4px 0 0 var(--blue)}
+.a{background:light-dark(#fff1e3,#3b2414);border-color:light-dark(#fed7aa,#7c2d12);color:var(--orangeT);box-shadow:inset 4px 0 0 var(--orange)}
+.u{background:light-dark(#e3f7ef,#123b2e);border-color:light-dark(#b7ebd6,#065f46);color:var(--mintT);box-shadow:inset 4px 0 0 var(--mint)}
+</style>
+
+<style>
+.ft{margin-top:12px;font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 22px}
+.ft span::before{content:"◆";color:var(--gray);margin-right:5px;font-size:11px}
+#ep{display:none;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:40;background:#1e3a8a;color:#fff;border-radius:12px;padding:8px 12px;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;box-shadow:0 6px 24px rgba(0,0,0,.3);width:max-content;max-width:calc(100vw - 20px)}
+body.editing #ep{display:flex}body.editing .wrap{padding-bottom:130px}
+#ep b{font-size:14px;margin-right:4px}
+#ep button{min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:700;font-size:14px}
+#ep button.pri{background:#f97316;border-color:#f97316}#ep button:disabled{opacity:.4;cursor:default}
+#ep .eh{flex-basis:100%;text-align:center;font-size:12.5px;color:#c9d8f2}
+.cb.on{background:#fb923c;border-color:#fb923c;color:#fff}.cb.cy{background:#fde047;border-color:#fde047;color:#111827}.cb.cy:hover{background:#facc15;border-color:#facc15}
+body.editing .bar{cursor:grab;touch-action:none;user-select:none}
+body.editing .bar{padding-right:16px}
+body.editing .bar::after{content:"";position:absolute;right:4px;top:50%;width:4px;height:60%;transform:translateY(-50%);border-radius:2px;background:currentColor;opacity:.45;cursor:ew-resize}
+body.editing .bar:hover{outline:2px solid light-dark(#bfdbfe,#1e40af)}
+.bar.drag{cursor:grabbing;opacity:.85;z-index:3}
+.bar.chg .t::after{content:" ●";color:var(--orange)}
+body.editing .bar .t[contenteditable=true]{outline:2px solid var(--orange);background:var(--bg);cursor:text;user-select:text}
+#etip{display:none;position:fixed;z-index:60;background:#1e3a8a;color:#fff;font-size:14px;font-weight:700;border-radius:6px;padding:6px 10px;pointer-events:none;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.sf{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.sf label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.sf input,.sf select,.sf textarea{font:16px "Noto Sans KR",sans-serif;padding:8px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.sf textarea{min-height:70px;resize:vertical}.sf .w{grid-column:1/-1}
+.sf ul{margin:6px 0 0;padding-left:18px;max-height:170px;overflow:auto;font-size:13px;color:var(--sub)}
+.sb{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.pbtn{min-height:44px;padding:6px 22px;border:0;border-radius:999px;background:#fb923c;color:#fff;font-weight:700;font-size:15px}.pbtn:disabled{opacity:.5}
+.pbtn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line2)}
+#sds{margin:0;font-weight:700;color:var(--blueT)}#sds.err{color:var(--orangeT)}
+.rq{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--bg)}
+.rq h2{margin:0 0 4px;font-size:16px}.rq p{margin:0 0 8px;font-size:13px;color:var(--sub)}
+.rq table{width:100%;border-collapse:collapse;font-size:14px}.rq th,.rq td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+.rq th{font-size:13px;color:var(--grayT)}.rq td.n{text-align:right;font-family:Arial,sans-serif}
+.sp{display:inline-block;padding:1px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--card);color:var(--grayT);border:1px solid var(--line)}
+.sp.ok{background:light-dark(#e3f7ef,#123b2e);color:var(--mintT);border-color:transparent}.sp.hold{background:light-dark(#fff1e3,#3b2414);color:var(--orangeT);border-color:transparent}
+@media(max-width:600px){.sf{grid-template-columns:1fr}}
+#cpta{width:100%;min-height:170px;font:14px/1.5 "Noto Sans KR",sans-serif;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);resize:vertical}
+#cpm{margin:0 0 8px;font-weight:700;color:var(--blue)}
+dialog{max-width:min(720px,92vw);border:0;border-radius:12px;padding:0;color:var(--ink);background:var(--bg);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(30,58,138,.4)}
+.dh{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,#1e3a8a,#2563eb);color:#fff;padding:12px 18px}
+.dh h2{margin:0;font-size:17px}
+.dx{width:40px;height:40px;border:0;background:none;color:#fff;font-size:22px}
+.db{padding:12px 20px 18px}
+.db dl{margin:0;display:grid;grid-template-columns:7.5em 1fr;gap:10px 14px}
+.db dt{font-weight:700;color:var(--blue)}.db dd{margin:0}
+.db .warn{color:var(--orange);font-weight:700}
+@media(max-width:600px){.db dl{grid-template-columns:1fr;gap:2px}.db dd{margin-bottom:8px}}
+</style>
+<footer class="ft">
+ <span>막대 시점은 통합 일정 시트의 분기를 월로 풀어 잡은 초안이며, 담당 팀 확인 후 확정</span>
+ <span>편집 01~03 · 미사본 04~06 · AI랩 07~08 · 09~10 3개 부서 공통 분담 기준(협의 중)</span><span>AI랩 과제 협업 줄과 편집 업무 AX는 AI랩 Y클라우드 3년 로드맵 일정에 맞춤</span>
+ <span>KPI 목표값은 2027년 기준선 확정 후 입력</span><span>협업 배지에 마우스를 올리면 그 부서의 역할(주관·공동·지원)과 할 일이 보임 · 협업이 없으면 표시하지 않음</span><span>과제 카드를 누르면 그 과제만, 연도 목표에 마우스를 올리면(누르면 고정) 관련 막대가 강조됨</span><span>막대를 누르면 정의(무엇을·산출물·완료 기준·측정·PM·근거)가 보임 · 막대 앞 번호는 세부 번호(예: 01-1-2) · 'PM(안)' 열의 이름에 마우스를 올리면 그 PM이 맡는 막대가 강조됨(PM은 상무님 TFT 1차 안, 막대 배정은 제안)</span><span>과제 번호에 마우스를 올리면 편집 시트의 실행 내용·산출물·KPI가, 막대에 올리면 기간이 보임</span><span>수정 모드에서 고친 내용은 원본을 바꾸지 않음 — '수정 요청 보내기'로 보내면 작성자 시트에 접수됨</span>
+</footer>
+<section class="rq" id="rq" hidden aria-labelledby="rqT"><h2 id="rqT">수정 요청 현황</h2><p>최근 요청 20건 · 이름은 보이지 않아요 · 반영 여부는 작성자가 시트에서 바꿔요</p><div class="scroll"><table><thead><tr><th>번호</th><th>접수</th><th>팀</th><th>변경</th><th>상태</th></tr></thead><tbody id="rqb"></tbody></table></div></section>
+
+
+<dialog id="tftd" aria-labelledby="tftdT">
+ <div class="dh"><h2 id="tftdT">교과서편집부 TFT·PM</h2><button class="dx" id="tftdX" type="button" aria-label="닫기">×</button></div>
+ <div class="db" id="tftdB"></div>
+</dialog>
+<dialog id="bdd" aria-labelledby="bddT">
+ <div class="dh"><h2 id="bddT"></h2><button class="dx" id="bddX" type="button" aria-label="닫기">×</button></div>
+ <div class="db" id="bddB"></div>
+</dialog>
+<dialog id="std" aria-labelledby="stdT">
+ <div class="dh"><h2 id="stdT">로드맵 작성 기준</h2><button class="dx" id="closeStd" type="button" aria-label="닫기">×</button></div>
+ <div class="db"><dl>
+  <dt>틀</dt><dd>상무님 지시에 따라 연도별 목표(1차 2027 → 2차 2028 → 3차 2029)를 먼저 정하고, 2029년 말 도달 모습에서 거꾸로 잡음</dd>
+  <dt>연차 주제</dt><dd>2027 기준·설계 / 2028 개발·시범 / 2029 확산·정착 (통합 일정 파일 '운영 기준' 시트)</dd>
+  <dt>분담</dt><dd>10대 과제는 편집·미래교실사업본부(미사본)·AI랩이 함께 협의한 안. 편집2국 01~03, 미사본 04~06, AI랩 07~08, 09~10은 3개 부서 공통으로 보는 기준(협의 중)</dd><dt>줄 구성</dt><dd>01~03의 세부과제 11개를 9줄로 펴고(01-1·01-4, 02-3·02-4는 각각 한 줄), 공통 과제 중 편집 몫(09-3·10-2·10-3)을 붙임. AI랩 과제 중 편집이 일정을 맞춰야 하는 Y클라우드 연계(07-2·07-3·10-1)는 협업 줄로만 표시</dd>
+  <dt>막대 정의</dt><dd>막대마다 세부 번호(줄 번호-순서)를 붙이고, 무엇을·산출물·완료 기준·측정·PM·근거를 적음. 내용은 「10대 과제에 따른 교과서편집부 팀별 세부계획 수합 후 1차 정리 - 0811」의 팀별 원데이터에서 뽑았고, 근거가 없는 칸은 '협의 필요'로 둠. PM은 상무님이 정한 TFT 1차 안(6개)의 PM과 과목팀장(6개 팀). 막대를 어느 TFT에 둘지는 제안</dd>
+  <dt>과제 번호</dt><dd>「10대 과제 통합 일정」(2026.7.30 통합 정리안 반영) 번호를 씀. <span class="warn">AI랩 로드맵과 번호가 7곳 다름</span>(예: AI랩 7-1 = 통합 07-3, AI랩 9-3 = 통합 09-2, AI랩 10-3 = 통합 10-5) → 번호 통일 필요</dd>
+  <dt>주관 협의</dt><dd><span class="warn">과목별 특화서비스</span>: AI랩 로드맵은 편집팀 주관, 통합 일정(07-2)은 AI랩 주관 → 협의 필요. <span class="warn">Deep Y Creator</span>: AI랩 = 도구 개발·운영, 편집2국 = 요구 정의·실제 원고 적용·효과 검증으로 나누는 안</dd>
+  <dt>차기 교육과정</dt><dd>2031년 고시·심의 가정. 2027~2029년에는 검정 제출이 없으므로 이 기간을 차기 개발 준비기로 봄</dd>
+  <dt>수정 모드</dt><dd>막대를 끌어 시점·기간을, 글을 두 번 눌러 이름을 고쳐 볼 수 있음. 고친 내용은 보는 사람의 브라우저에만 저장됨. '수정 요청 보내기'로 보내면 작성자의 구글 시트에 접수번호와 함께 쌓이고, 반영 여부는 아래 '수정 요청 현황'에 보임. 시트 연결 전이거나 보내기가 막힌 화면에서는 '바뀐 것 복사'로 전달</dd><dt>시트 기준</dt><dd>막대의 시작·끝은 편집 시트의 시작·종료 분기를 따름. 01-2(품질관리 체계)는 2027년, 03-1(저자·전문가 Pool)은 2028년 6월에 끝남. 차기 집필진 구성처럼 시트에 없는 일정은 넣지 않음(차기 교육과정 대응 줄은 10대 과제 밖)</dd><dt>KPI</dt><dd>원안에 수치 목표가 없어 임의 목표를 만들지 않음. 2027년에 기준선을 확정하고 2028·2029년 목표를 입력</dd>
+ </dl></div>
+</dialog>
+
+</div>
+<div id="ep" role="toolbar" aria-label="수정 도구"><b id="ecnt">바뀐 것 0건</b><button id="eundo" type="button">되돌리기</button><button id="esend" class="pri" type="button">수정 요청 보내기</button><button id="ecopy" type="button">바뀐 것 복사</button><button id="ereset" type="button">처음으로</button><button id="eend" type="button">수정 끝</button><span class="eh">막대 끌기: 옮기기 · 막대 오른쪽 끝 끌기: 기간 · 막대 글 두 번 클릭: 이름 고치기 · 다 고쳤으면 '수정 요청 보내기'</span></div>
+<dialog id="sendd" aria-labelledby="sdT">
+ <div class="dh"><h2 id="sdT">수정 요청 보내기</h2><button class="dx" id="sdx" type="button" aria-label="닫기">×</button></div>
+ <div class="db"><form id="sdf" class="sf" novalidate>
+  <label>이름<input id="sdn" maxlength="20" autocomplete="name" placeholder="홍길동"></label>
+  <label>팀<select id="sdt"></select></label>
+  <label class="w">메모(선택)<textarea id="sdm" maxlength="500" placeholder="바꾸는 이유를 적어 주면 반영할 때 도움이 돼요."></textarea></label>
+  <div class="w"><b>보낼 변경 <span id="sdc">0</span>건</b><ul id="sdl"></ul></div>
+  <p id="sds" class="w" role="status"></p>
+  <div class="w sb"><button type="button" id="sdclr" class="pbtn sec" hidden>보낸 수정 지우기</button><button type="submit" id="sdgo" class="pbtn">보내기</button></div>
+ </form></div>
+</dialog>
+<dialog id="cpd" aria-labelledby="cpT">
+ <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
+ <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
+</dialog>
+<script>
+{
+const D={"01-1": {"p": "01 현장 최적화 교과서 개발", "n": "교육과정 구현의 완성도 강화", "d": "교육과정과 성취기준을 단원 목표·교과 내용·평가 활동에 연결하고 교과 내용 완성도를 검토한다.", "o": "성취기준-단원 목표-내용-평가 활동 매핑표와 누락 점검 결과", "k": "성취기준 반영률 · 교과서 만족도"}, "01-2": {"p": "01 현장 최적화 교과서 개발", "n": "교과서 품질관리 체계 고도화", "d": "편집·디자인·콘텐츠 품질 기준을 표준화하고 원고·디자인 검수 절차와 조치 이력을 운영한다.", "o": "편집·디자인·콘텐츠 품질 기준서, 단계별 검수표, 오류 유형 기록", "k": "오류율 · 내용 최신성 · 품질 기준 적용률"}, "01-3": {"p": "01 현장 최적화 교과서 개발", "n": "개발 전 과정에 현장 적합성 검증 확대", "d": "단계별 현장 검증 기준과 검토 과제를 설계하고 결과를 교과서 개발에 반영한다.", "o": "기획·집필·검토 단계별 교사 검증 기록, 의견 조치표, 수정본", "k": "교과서 만족도 · 현장 검토 반영률"}, "01-4": {"p": "01 현장 최적화 교과서 개발", "n": "성취기준 반영 체계 점검 및 관리", "d": "성취기준 반영 여부를 개발 단계별로 점검하고 개정·보완 이력을 관리한다.", "o": "과목별 성취기준 반영표, 변경 이력, 연차별 점검 결과", "k": "성취기준 반영률 · 내용 최신성"}, "02-1": {"p": "02 교사 중심 학습 콘텐츠 개발 생태계 구축", "n": "교사 만족도 조사 및 요구 분석 정례화", "d": "교과·콘텐츠 조사 문항과 개선 과제를 설계하고 조사 결과를 개발계획에 반영한다.", "o": "정례 조사 문항·결과, 과목별 요구 우선순위, 개발 반영 결과", "k": "지원자료 만족도 · 요구 분석·반영률"}, "02-2": {"p": "02 교사 중심 학습 콘텐츠 개발 생태계 구축", "n": "중점관리학교 교사의 개발 과정 참여 확대", "d": "교사 참여 단계와 검토 과제를 설계하고 개발·검토 결과를 반영한다.", "o": "참여 학교·교사 명단, 개발·검토 단계별 참여 기록, 반영표", "k": "지원자료 만족도 · 현장 검토 참여"}, "02-3": {"p": "02 교사 중심 학습 콘텐츠 개발 생태계 구축", "n": "학습·수업·평가·기록·AI 자료를 하나의 흐름으로 개발", "d": "교과서와 지원자료를 수업 흐름에 맞춰 통합 기획·개발한다.", "o": "과목별 통합 자료 설계도, 시범 자료 세트, 교사 검토 반영표", "k": "교수·평가 일체화 구현률 · 지원자료 만족도"}, "02-4": {"p": "02 교사 중심 학습 콘텐츠 개발 생태계 구축", "n": "최소성취수준 자료와 교수·평가 일체화 자료 구축", "d": "성취기준·수업 흐름에 맞춰 최소성취수준 및 교수·평가 연계 자료를 개발한다.", "o": "과목별 최소성취수준 자료와 수업-평가 연계 자료, 구축 현황표", "k": "최소성취수준 자료 구축률 · 교수·평가 일체화 구현률"}, "03-1": {"p": "03 저자·전문가·고객 네트워크 구축", "n": "우수 저자 및 전문가 Pool 확대", "d": "우수 저자·전문가를 발굴하고 집필·검토 체계를 운영한다.", "o": "과목별 저자·전문가 후보군, 섭외·계약·검토 운영 계획", "k": "핵심 저자 확보율 · 저자 만족도 · 전문검토위원 참여율"}, "03-2": {"p": "03 저자·전문가·고객 네트워크 구축", "n": "교사 모임과 온·오프라인 연수로 고객 접점 확장", "d": "교과 콘텐츠와 연계한 모임·연수 자료와 프로그램을 기획한다.", "o": "과목별 모임·연수 프로그램, 운영 일정, 참여·만족 기록", "k": "저자 만족도 · 교사 네트워크 규모·활동률"}, "03-3": {"p": "03 저자·전문가·고객 네트워크 구축", "n": "교대 MOU 및 신규 교사 멘토링 운영", "d": "신규 교사 대상 콘텐츠와 멘토링 운영안을 기획한다.", "o": "교대 협약 실행안, 멘토·멘티 구성, 과목별 멘토링 운영 기록", "k": "저자 만족도 · 과목별 인지도 · 신규 교사 참여"}, "09-3": {"p": "09 고객 성공 체계 구축", "n": "교사 수업 지원 자료 상시 업데이트", "d": "교과서·수업 흐름에 맞춰 지원자료를 지속 개선하고 업데이트한다.", "o": "갱신 기준·일정, 과목별 최신 자료 목록, 게시·활용 확인", "k": "고객 만족도 · 지원자료 만족도"}, "10-2": {"p": "10 AI 기반 교과서 회사", "n": "편집 업무 AX 지원 및 Deep Y Creator 적용 확대", "d": "반복 편집·검수 업무를 선정하고 실제 원고에 적용해 효과와 개선점을 검증한다.", "o": "반복 업무 적용 목록, 실제 원고 적용 결과, Deep Y Creator 절차·샘플·검수 기준", "k": "AI 활용 비용 절감 · AI 기반 편집·검수 프로세스 구축"}, "10-3": {"p": "10 AI 기반 교과서 회사", "n": "AI 활용 비용 절감 측정", "d": "AI 적용 과제를 선정하고 비용·시간 절감 효과를 측정한다.", "o": "공정별 비용·시간 기준선, 적용 과제별 절감 효과, 확산 여부 결정안", "k": "AI 활용 비용 절감 · 개발시간 · 재작업"}, "07-2": {"p": "07 Y클라우드 플랫폼 혁신", "n": "과목 특화 AI 서비스 강화", "d": "교사 심층조사로 과목별 수업·평가 어려움과 AI 수요를 발굴하고 우선 단원·콘텐츠를 제시한다.", "o": "과목별 AI 서비스 우선순위, 시범 서비스, 정확성·활용성 검증 결과", "k": "MAU · 활성회원·반복 이용 · AI 서비스 이용"}, "07-3": {"p": "07 Y클라우드 플랫폼 혁신", "n": "플랫폼 이용 편의 개선", "d": "교과 용어·분류·메타데이터를 정비하고 검색·추천 기준과 대표 자료를 제시한다.", "o": "교과 용어·메타데이터·검색·추천 개선안과 사용성 검증 기록", "k": "자료 다운로드 · 플랫폼 응답속도 · 반복 이용"}, "10-1": {"p": "10 AI 기반 교과서 회사", "n": "교과서 기반 AI 서비스 개발", "d": "AI가 필요한 수업·평가 상황과 우선 과목·단원·원천 데이터·교과 검수 기준을 제시한다.", "o": "서비스 후보·우선순위, 시범 적용, 정확성·활용성·비용·운영성 검토", "k": "AI 서비스 이용 · AI 활용 비용 절감"}};
+const RD={"ms": {"01-1": ["△", "학교 현장 적용 관점의 의견과 교사 요구를 수집해 편집부에 전달한다."], "01-2": ["△", "현장 반응과 채택 활동에서 파악한 품질 의견을 유형별로 전달한다."], "01-3": ["△", "시장조사에 참여할 교사·학교를 섭외하고 검토 일정 운영을 지원한다."], "01-4": ["△", "학교 현장의 교육과정 적용 의견과 변화 사례를 전달한다."], "02-1": ["○", "조사 참여 교사를 섭외하고 현장 의견 수집과 해석에 공동 참여한다."], "02-2": ["△", "중점관리학교와 참여 교사를 발굴·섭외하고 일정 조율을 지원한다."], "02-3": ["△", "현장 수요와 활용 가능성을 확인할 교사를 섭외한다."], "02-4": ["△", "교사 검토 참여자를 섭외하고 현장 활용성과 개선 요구를 전달한다."], "03-1": ["○", "영업저자와 지역 영향력 교사·전문가를 발굴하고 섭외한다."], "03-2": ["○", "쌤크루 운영, 온·오프라인 교사 연수, 지역 모임 섭외와 실행을 지원한다."], "03-3": ["○", "MOU 홍보·마케팅과 참여자 연결을 지원한다."], "07-2": ["△", "현장 수요·도입 장벽을 조사하고 차별화 요소와 검증 대상 교사·학교를 선정한다."], "07-3": ["○", "반복되는 탐색·추천 요구와 경쟁 서비스의 강·약점을 조사한다."], "09-3": ["○", "현장 활용 의견과 자료 수요를 수집해 전달한다."], "10-1": ["○", "현장 수요와 도입 장벽을 파악하고 검증 대상·시범 운영 개선점을 제시한다."], "10-2": ["△", "현장·사업 관점의 적용 의견을 제공한다."], "10-3": ["△", "사업 효과와 현장 활용 가능성을 검토한다."]}, "ai": {"01-1": ["△", "AI 활용 코칭과 교육과정·성취기준 점검 도구 활용을 지원한다."], "01-2": ["△", "AI 활용 코칭을 제공하고 검수 자동화 적용 후보를 함께 살핀다."], "01-3": ["△", "Y클라우드 회원 대상 설문을 시행하고 응답 정리와 분석을 지원한다."], "01-4": ["△", "필요한 경우 성취기준 매핑·누락 점검 도구 활용을 지원한다."], "02-1": ["△", "Y클라우드 회원 대상 설문을 시행하고 응답 데이터 정리를 지원한다."], "02-2": ["△", "Y클라우드 회원을 활용한 조사와 콘텐츠 검증을 지원한다."], "02-3": ["△", "AI 활용 코칭과 서비스 연계 방안을 지원한다."], "02-4": ["△", "AI 학습 지원·콘텐츠 연계 가능성을 검토하고 적용 코칭을 제공한다."], "03-1": ["△", "필요한 경우 전문가 활동·접점 데이터 관리를 지원한다."], "03-2": ["△", "플랫폼 연계와 참여·이용 데이터 확인을 지원한다."], "03-3": ["△", "교대 학생의 Y클라우드 이용 협조와 플랫폼 접점을 지원한다."], "07-2": ["◎", "기존 특화 서비스를 과목별 수업 흐름에 맞게 재구성하고 교과서 기반 AI 서비스 우선 영역을 정한다."], "07-3": ["◎", "검색·추천·자료 이용 불편을 파악하고 AI 기능을 활용한 개선을 실행한다."], "09-3": ["○", "이용 데이터와 VOC를 제공하고 플랫폼 게시·반영을 지원한다."], "10-1": ["◎", "AI 서비스 후보를 정리하고 정확성·활용성·비용·운영 가능성을 평가해 우선 과제를 정한다."], "10-2": ["△", "Deep Y Creator 적용 범위를 확대하고 편집 절차·샘플·검수 기준을 제공한다."], "10-3": ["△", "AI 활용 코칭과 기술 적용을 지원한다."]}};
+const T=[
+ {n:'01',t:'현장 최적화 교과서 개발',i:[['01-1','교육과정 구현 완성도 강화'],['01-2','교과서 품질관리 체계 고도화'],['01-3','현장 적합성 검증 확대'],['01-4','성취기준 반영 점검·관리']]},
+ {n:'02',t:'교사 중심 학습 콘텐츠 생태계',i:[['02-1','만족도 조사·요구 분석 정례화'],['02-2','중점관리학교 교사 참여 확대'],['02-3','학습·수업·평가·AI 통합 개발'],['02-4','최소성취수준·교수평가 일체화 자료']]},
+ {n:'03',t:'저자·전문가·고객 네트워크',i:[['03-1','우수 저자·전문가 Pool 확대'],['03-2','교사 모임·온오프라인 연수'],['03-3','교대 MOU·신규 교사 멘토링']]},
+ {n:'09',t:'고객 성공 체계 구축',e:'3개 부서 공통 · 편집 몫',co:1,i:[['09-3','수업 지원 자료 상시 업데이트']]},
+ {n:'10',t:'AI 기반 교과서 회사',e:'3개 부서 공통 · 편집 몫',co:1,i:[['10-2','편집 업무 AX·Deep Y Creator'],['10-3','AI 활용 비용 절감 측정']]}];
+document.getElementById('tasks').innerHTML=T.map(c=>`<div class="tc${c.co?' co':''}" data-n="${c.n}" data-t="${c.t}" data-ids="${c.i.map(x=>x[0]).join(',')}" role="button" tabindex="0" aria-label="${c.n} ${c.t} 과제만 강조"><h3><span class="num">${c.n}</span>${c.t}${c.e?`<em>${c.e}</em>`:''}</h3><ul>${c.i.map(([a,b])=>`<li data-id="${a}"><b>${a}</b>${b}</li>`).join('')}</ul></div>`).join('');
+
+const E=[['품질','품질 기준서가 갖춰져 있고, 성취기준 반영 점검이 해마다 돌아간다'],['현장','기획·집필·검토 단계마다 교사 검증이 들어간다'],['자료','수업·평가·AI 자료가 한 흐름으로 묶여 상시 갱신된다'],['사람','저자·전문가 Pool이 갖춰져 있고, 교사 모임·연수가 정례로 돌아간다'],['AI','AI 편집·검수가 기본 공정이고, 절감 효과가 숫자로 남아 있다'],['다음','차기 교육과정 개발을 바로 시작할 수 있다']];
+document.getElementById('ends').innerHTML=E.map(([a,b])=>`<div class="e"><b>${a}</b>${b}</div>`).join('');
+
+const Y=[
+ {y:2027,t:'1차 연도 · 기준을 세운다',k:'기준·설계',g:[['성취기준 매핑표·품질 기준서·검수표 확정','o'],['조사 문항·현장 검증 기준 설계'],['중점관리학교 선정, 교사 참여 시작'],['과목별 통합 자료 설계도 완성'],['저자·전문가 후보군 발굴, 교대 멘토링 시작'],['비용·시간 기준선 확정, DYC 베타 적용']]},
+ {y:2028,t:'2차 연도 · 현장에서 써 본다',k:'개발·시범',g:[['개발 단계별 성취기준 반영 점검·이력 관리'],['기획·집필·검토 단계별 교사 검증 운영'],['통합 자료·최소성취수준 자료 제작'],['저자·전문가 Pool 구축 완료','o'],['중점관리학교 교사 참여·교대 멘토링 1주기 완료','o'],['DYC 적용 확대, 절감 효과 측정']]},
+ {y:2029,t:'3차 연도 · 표준으로 굳힌다',k:'확산·정착',g:[['현장 검증이 개발 공정의 고정 단계로','o'],['통합 자료·일체화 자료 구축 완료'],['교사 모임·연수 네트워크 정례 운영'],['AI 편집·검수 공정 표준화, 절감 효과 보고'],['차기 교육과정 개발 착수 준비 완료']]}];
+const M=[[6,'2027년 6월','중점관리학교 선정'],[12,'2027년 12월','성취기준 매핑표·품질 기준서 확정'],[18,'2028년 6월','저자·전문가 Pool 구축'],[24,'2028년 12월','교사 참여·멘토링 1주기 완료'],[30,'2029년 6월','현장 검증 체계 완성'],[36,'2029년 12월','3개년 목표 도달 점검']];
+
+/* 막대 정의 — 0811 수합본(팀별 원데이터) 기준
+   BI: 줄 이름 → 막대 순서대로 세부 번호
+   RS: 줄 이름 → [0811 번호, 0811 세부 과제 이름, 계획을 낸 팀]
+   BD: 세부 번호 → [무엇을, 산출물, 완료 기준, 측정 유형, 측정 지표, 담당(제안), 근거 팀] */
+const BI={
+ '교육과정·성취기준 반영':['01-1-1','01-1-2','01-1-3','01-4-1','01-4-2'],
+ '교과서 품질관리 체계':['01-2-1','01-2-2','01-2-3'],
+ '현장 적합성 검증':['01-3-1','01-3-2','01-3-3','01-3-4'],
+ '교사 만족도·요구 분석':['02-1-1','02-1-2','02-1-3','02-1-4','02-1-5'],
+ '중점관리학교 교사 참여':['02-2-1','02-2-2','02-2-3'],
+ '통합 지원자료':['02-3-1','02-3-2','02-3-3','02-3-4','02-4-1','02-4-2','02-4-3'],
+ '저자·전문가 Pool':['03-1-1','03-1-2','03-1-3'],
+ '교사 모임·연수':['03-2-1','03-2-2','03-2-3'],
+ '교대 MOU·신규 교사 멘토링':['03-3-1','03-3-2','03-3-3'],
+ '수업 지원 자료 상시 업데이트':['09-3-1','09-3-2'],
+ '편집 업무 AX':['10-2-1','10-2-2','10-2-3','10-2-4','10-2-5','10-2-6','10-2-7','10-3-1','10-3-2','10-3-3'],
+ 'Y클라우드 콘텐츠 연계':['07-2-1','07-2-2','07-2-3','07-2-4','07-2-5','07-2-6','07-2-7','07-2-8','07-2-9','07-2-10','07-2-11','07-3-1','07-2-12','07-3-2','10-1-1'],
+ '차기 교육과정 대응':['외-1','외-2','외-3']
+};
+const RS={
+ '교육과정·성취기준 반영':['1','교육과정 구현의 완성도 강화','0811 당시 8개 팀 모두'],
+ '교과서 품질관리 체계':['2','교과서 품질관리 체계 고도화','0811 당시 8개 팀 모두'],
+ '현장 적합성 검증':['3','개발 전 과정의 현장 적합성 검증 확대','0811 당시 8개 팀 모두'],
+ '교사 만족도·요구 분석':['4','교사 만족도 조사 및 요구 분석 정례화','0811 당시 8개 팀 모두'],
+ '중점관리학교 교사 참여':['5','중점관리학교 교사의 개발 참여 확대','0811 당시 8개 팀 모두'],
+ '통합 지원자료':['6','학습·수업·평가·기록·AI 통합 개발','0811 당시 8개 팀 모두'],
+ '저자·전문가 Pool':['7','우수 저자 및 전문가 Pool 확대','0811 당시 8개 팀 모두'],
+ '교사 모임·연수':['8','교사 모임, 온오프라인 연수 지원 등을 통한 고객 접점 확장','0811 당시 8개 팀 모두'],
+ '교대 MOU·신규 교사 멘토링':['9','자사 사용 학교 네트워크 강화','0811 당시 8개 팀 모두'],
+ '수업 지원 자료 상시 업데이트':['29·30','고객 만족도 · NPS(추천지수)','7개 팀(고등영어팀 없음)'],
+ '편집 업무 AX':['32','편집 업무 AX 지원','7개 팀(고등영어팀 없음)'],
+ 'Y클라우드 콘텐츠 연계':['31','교과서 기반 AI 서비스 개발(편집 몫)','6개 팀 · 일정은 AI랩 로드맵'],
+ '차기 교육과정 대응':['','10대 과제 밖','0811에 없음']
+};
+const TN={1:['교사 네트워크 관리·만족도 조사','박기역 부장'],2:['콘텐츠 표준화·CMS·AX','이재직 과장'],3:['교대·사범대 업무 제휴','김혜자 부장·김선중 부장'],4:['교과서 업무 프로세스 개선','고영일 차장'],5:['품질 확보·검인정 심사','이유나 차장'],6:['경기도교육청 RAS','김선중 부장']};
+const SJ='영어팀 · 수학팀 · 음악팀 · 체육팀 · 한문보건팀 · 정보실업팀';
+const WN={sj:'과목팀장',co:'협업'};for(const k in TN)WN['t'+k]=TN[k][1].split('·')[0].replace(/ (부장|차장|과장)$/,'')+(k==='3'?'·김선중':'');
+function whoOf(id){const v=(BD[id]||[])[5]||'',r=[];const m=v.match(/TFT\d/);if(m)r.push('t'+m[0][3]);if(/과목팀/.test(v))r.push('sj');if(/AI랩|미사본/.test(v))r.push('co');return r}
+const RP={},TX={6:'10대 과제 세부계획 밖 업무(고시 외 인정도서)라 로드맵 줄에는 넣지 않았어요'};
+const WO=['t1','t2','t3','t4','t5','t6','sj','co'];
+const BD={
+ '01-1-1':['성취기준–단원–차시–활동–평가를 잇는 매핑 양식과 점검 항목을 편집국 공통으로 정함','공통 매핑 양식(학습맵 코드표 형식 참고), 점검 기준','공통 양식 확정, 과목팀에 배포','산출물','양식 확정 여부','TFT2','정보실업팀, 초등영어팀'],
+ '01-1-2':['과목별로 성취기준 반영 위치·활동·평가를 매핑하고 누락·중복·과소·과잉 반영을 점검함(AI 검수 활용)','과목별 매핑표, 누락·중복 점검 결과','전 과목 매핑표 1차 완성','정량','매핑표 작성 과목 수, 성취기준 반영률','과목팀','초등영어팀, 중학영어팀, 정보실업팀, 보건·한문팀'],
+ '01-1-3':['점검 결과를 반영해 과목별 매핑표를 확정함','확정 매핑표','전 과목 확정(2027년 12월 마일스톤)','산출물','확정 과목 수','과목팀','편집 시트 01-1'],
+ '01-4-1':['체제·집필·검토 단계마다 성취기준 반영도와 누락을 점검하고, 바뀐 내용을 이력으로 남김','단계별 점검 결과, 변경 이력','개발 단계마다 점검 운영','정량','성취기준 반영률, 단계별 점검 횟수','과목팀','정보실업팀, 음악팀, 중학영어팀, 고등영어팀'],
+ '01-4-2':['연차별 점검 결과를 모아 차기 교육과정 개발 기준에 반영함','연차 점검 결과, 차기 개발 기준 반영안','협의 필요','정성','반영안 확정 여부','TFT5','편집 시트 01-4(원데이터 근거 약함)'],
+ '01-2-1':['내용·표현·디자인·저작권·디지털 콘텐츠 품질 기준 항목을 정함','품질 기준 항목안','항목안 확정','산출물','항목안 확정 여부','TFT5','음악팀, 정보실업팀, 초등영어팀'],
+ '01-2-2':['편집부·교과 단위 체크리스트와 단계별 검수표를 만들고, 오탈자·용어·코드·수식·도판을 AI로 1차 검수하는 절차를 붙임','품질 기준서, 단계별 검수표, AI 검수 절차','기준서·검수표 초안 완성','산출물','초안 완성 여부','TFT5+과목팀(교과별 난이도 기준은 과목팀)','정보실업팀, 음악팀, 중학영어팀, 고등영어팀, 수학팀, 보건·한문팀'],
+ '01-2-3':['기준서를 확정하고 오류 유형과 조치 이력을 기록하기 시작함','확정 기준서, 오류 유형 기록','기준서 확정(2027년 12월 마일스톤), 오류 기록 시작','정량','오류율, 품질 기준 적용률','TFT5','초등영어팀(개선 사항 DB화), 편집 시트 01-2'],
+ '01-3-1':['원고·체제·디자인·디지털 자료 단계별 검증 항목과 반영 원칙(채택·보류·미반영 사유 기록)을 정함','단계별 검증 항목표, 반영 원칙','설계안 확정','산출물','설계안 확정 여부','TFT4','초등영어팀, 음악팀, 정보실업팀'],
+ '01-3-2':['기획 단계 원고·체제에 교사 검토를 시범 운영함','시범 검증 기록, 의견 조치표','과목별 시범 운영 완료(횟수 협의 필요)','정량','시범 운영 과목 수','과목팀','초등영어팀, 정보실업팀, 수학팀'],
+ '01-3-3':['기획·집필·검토 단계별로 교사·전문 검토위원 검증을 운영하고 결과를 원고에 반영함(실습 환경 사전 테스트, 설문 AI 분석 포함)','단계별 검증 기록, 의견 조치표, 수정본','단계마다 검증 결과 반영','정량','현장 검토 반영률 · 참고: 중학영어팀 전문 검토위원 50명, 고등영어팀 자문단 10인','과목팀','중학영어팀, 고등영어팀, 수학팀, 체육팀, 정보실업팀'],
+ '01-3-4':['검증 결과를 DB로 쌓고, 반복 지적 항목을 개발 가이드라인에 넣어 고정 공정으로 만듦','검증 이력 DB, 개발 가이드라인 반영본','현장 검증이 개발 공정의 고정 단계로 정착(2029년 6월 마일스톤)','정성','가이드라인 반영 여부','TFT4','초등영어팀'],
+ '02-1-1':['교과별 특성을 반영해 만족도 조사 문항을 표준화함(객관식 중심 규격화)','공통 문항 + 교과별 문항','문항 확정','산출물','문항 확정 여부','TFT1+과목팀','고등영어팀, 정보실업팀, 초등영어팀, 음악팀'],
+ '02-1-2':['분기별(3·6·9·12월) 조사와 방문 조사로 교사 워크사이클과 요구를 파악하고 대시보드로 정리함','조사 결과, 학교급·과목별 대시보드, 요구 우선순위','1차 연도 조사·분석 완료','정량','조사 참여 교사 수, 방문 학교 수 · 참고: 영어팀 2년 200~300개교, 정보실업팀 2028년까지 정보군 200교','과목팀','정보실업팀, 초등영어팀, 중학영어팀, 고등영어팀, 수학팀, 체육팀'],
+ '02-1-3':['조사 → 개선 과제 도출 → 개발 반영 → 재조사 흐름을 운영하고, 반영 결과를 교사에게 안내함(메일링)','개선 과제 목록, 개발 반영 결과, 반영 안내','개선 과제가 개발 계획에 들어감','정량','요구 분석·반영률','과목팀','정보실업팀, 중학영어팀, 고등영어팀, 보건·한문팀'],
+ '02-1-4':['재조사로 반영 효과를 점검함','반영 효과 점검 결과','협의 필요','정량','지원자료 만족도 변화','과목팀(TFT1 취합)','정보실업팀'],
+ '02-1-5':['협업: 미사본은 조사·방문 참여 교사 섭외와 채택교 연락처 공유, AI랩은 Y클라우드 설문·이용 데이터 대시보드','—','—','—','—','미사본·AI랩','0811 4번 협업안'],
+ '02-2-1':['학교를 학교급·공사립·지역·수준별로 묶고, 교사 참여 유형(검토·자문·공동 개발·수업 사례)과 단계를 설계함','중점관리학교 명단, 참여 유형·단계표','학교 선정(2027년 6월 마일스톤)','정량','선정 학교 수 · 참고: 고등영어팀 100개교','TFT1+과목팀','수학팀, 체육팀, 음악팀, 중학영어팀'],
+ '02-2-2':['참여 희망 교사를 교과별로 모집해 기획(아이디어 공모) 단계부터 참여시키고 교사 카드로 관리함','참여 교사 명단, 교사 카드','과목별 참여 시작','정량','참여 교사 수','과목팀','정보실업팀, 초등영어팀'],
+ '02-2-3':['개발·검토 단계에 교사 참여를 운영하고 의견 반영표를 관리하며, 저자 후보도 함께 찾음','단계별 참여 기록, 반영표, 저자 후보 목록','1주기 완료(2028년 12월 마일스톤)','정량','현장 검토 참여 교사 수','과목팀','중학영어팀, 고등영어팀, 정보실업팀, 보건·한문팀'],
+ '02-3-1':['단원별로 교과서·수업안·PPT·활동지·디지털 자료·평가·기록 자료를 한 세트로 잡는 설계도를 만듦','과목별 통합 자료 설계도(통합 개발 템플릿)','설계도 완성','산출물','설계도 완성 과목 수','TFT2(템플릿)+과목팀','초등영어팀, 정보실업팀, 수학팀, 음악팀'],
+ '02-3-2':['시범 단원 세트를 만들고 교사 파일럿 수업으로 흐름이 이어지는지 검증함','시범 자료 세트, 교사 검토 반영표','과목별 시범 세트 검토 완료','정성','교사 검토 의견','과목팀','초등영어팀'],
+ '02-3-3':['설계도대로 단원 패키지를 제작하고, 루브릭·세특 문구는 편집부 공통 AI 도구로 초안을 만듦','단원별 통합 자료 패키지','제작 계획 대비 진척 점검','정량','교수·평가 일체화 구현률','과목팀(AI 도구는 TFT2)','정보실업팀, 보건·한문팀, 중학영어팀, 고등영어팀, 체육팀'],
+ '02-3-4':['통합 자료를 완성함','완성 패키지 목록','통합 자료 완성','정량','교수·평가 일체화 구현률, 지원자료 만족도','과목팀','편집 시트 02-3'],
+ '02-4-1':['최소성취수준 보장 자료의 구조를 정함','자료 구조안','구조안 확정','산출물','구조안 확정 여부','TFT2','고등영어팀, 편집 시트 02-4(원데이터 근거 약함)'],
+ '02-4-2':['성취기준·수업 흐름에 맞춰 최소성취수준 자료와 수업–평가 연계 자료를 만듦','과목별 최소성취수준 자료, 수업–평가 연계 자료','협의 필요','정량','최소성취수준 자료 구축률','과목팀','고등영어팀, 편집 시트 02-4'],
+ '02-4-3':['구축 현황을 점검하고 마무리함','구축 현황표','구축 완료','정량','최소성취수준 자료 구축률','TFT2','편집 시트 02-4'],
+ '03-1-1':['확보한 저자·전문가를 영역·집필력·영향력·영업력으로 나눠 빈 곳을 보이게 하고, SNS·학회·교사 커뮤니티에서 후보를 찾음','저자·전문가 인력풀 DB, 추가 영입 후보 목록','과목별 후보군 확정','정량','후보 수(목표값 협의 필요)','TFT1(DB 양식)+과목팀','정보실업팀, 초등영어팀, 중학영어팀, 체육팀'],
+ '03-1-2':['대표저자·집필진·검토위원을 섭외·계약하고, 저자 역할(집필·영업) 이원화와 인세·러닝개런티를 협의함','섭외·계약 현황, 인세 체계안','협의 필요','정량','핵심 저자 확보율 · 참고: 영어팀 집필 5% + 영업 3%','과목팀(인세 체계는 국 차원 협의)','초등영어팀, 중학영어팀, 고등영어팀, 정보실업팀'],
+ '03-1-3':['저자·전문가 Pool 구축을 마무리함','과목별 확정 Pool','Pool 구축 완료(2028년 6월 마일스톤)','정량','핵심 저자 확보율, 전문검토위원 참여율','TFT1','편집 시트 03-1'],
+ '03-2-1':['학회·연구회·교사 모임 규모별 지원 전략과 온·오프라인 연수 프로그램을 기획함(원격연수원 강의 다양화 검토 포함)','과목별 지원 대상·프로그램안','프로그램안 확정','산출물','프로그램안 확정 여부','TFT1(공통 틀)+과목팀','정보실업팀, 초등영어팀, 체육팀, 음악팀'],
+ '03-2-2':['모임·연수를 시범 운영함(자문단 웨비나 등)','운영 기록, 참여 만족 결과','과목별 시범 운영 완료','정량','참여 교사 수 · 참고: 중학영어팀 자문단 10인·분기별 웨비나','과목팀','중학영어팀, 수학팀'],
+ '03-2-3':['정기 웨비나·연수, 카카오톡 채널·메일링, 커뮤니티 자료 업로드를 정례 운영함','연간 운영 기록, Y클라우드 유입 분석','연간 계획대로 운영','정량','교사 네트워크 규모·활동률 · 참고: 고등영어팀 자문단 100개교','과목팀','고등영어팀, 중학영어팀, 초등영어팀, 보건·한문팀'],
+ '03-3-1':['교대·사범대 MOU 실행안(대상 학교·지원 내용)을 만듦','협약 실행안','실행안 확정','산출물','실행안 확정 여부','TFT3','수학팀, 초등영어팀, 고등영어팀, 체육팀'],
+ '03-3-2':['예비·신규 교사 멘토링과 도움 자료(과목 체험 + 학교 업무 안내)를 시작함','멘토·멘티 구성, 신규 교사 키트·도움 자료','멘토링 시작','정량','참여 신규 교사 수','과목팀','정보실업팀, 중학영어팀, 음악팀, 보건·한문팀'],
+ '03-3-3':['과목별 멘토링·저자 순회 강연·Y클라우드 활용 연수를 운영하고 예비 저자를 찾음','과목별 운영 기록','1주기 완료(2028년 12월 마일스톤)','정량','신규 교사 참여 수','과목팀','초등영어팀, 중학영어팀, 음악팀, 정보실업팀'],
+ '09-3-1':['연간 개발 계획과 시기별(학기 초·중·방학) 자료 업데이트 기준·일정을 세움(채택교 사후관리 로드맵)','갱신 기준, 연간 일정','기준·일정 확정','산출물','확정 여부','TFT1+과목팀','정보실업팀'],
+ '09-3-2':['교사 요구·트렌드·VOC를 반영해 자료를 상시 업데이트하고 진행도를 팀 단위로 점검함(채택 후 30일·90일·학기말 점검)','과목별 최신 자료 목록, 진행도 점검 기록','연간 계획대로 갱신','정량','고객 만족도, 지원자료 만족도, NPS','과목팀','정보실업팀, 체육팀, 보건·한문팀'],
+ '10-2-1':['맞춤법·도판 출처 대조·원고 교정·성취기준 확인·표기 점검·발주 원고 초안 등 반복 업무를 고르고, AI를 쓰지 않을 영역(편집·디자인·표지·감수)을 정함','AI 적용 업무 목록, 제외 영역','목록 확정','산출물','목록 확정 여부','TFT2','정보실업팀, 보건·한문팀, 초등영어팀'],
+ '10-2-2':['Deep Y Creator 개발에 샘플 원고와 교과 검수 기준을 제공함','샘플 원고, 검수 기준','AI랩 일정에 맞춰 제공','산출물','제공 여부','과목팀','초등영어팀, 음악팀 · 일정은 AI랩 로드맵'],
+ '10-2-3':['실제 원고에 적용해 효과와 개선점을 확인함','적용 결과','협의 필요','정성','개선 사항','과목팀','0811 32번 공통'],
+ '10-2-4':['개선 의견을 모아 AI랩에 전달함','고도화 의견서','의견 전달','산출물','전달 여부','TFT2(취합)','정보실업팀 · 일정은 AI랩 로드맵'],
+ '10-2-5':['Deep Y Creator 베타를 실제 업무에 써 봄','베타 적용 기록','베타 적용','정성','적용 의견','과목팀','AI랩 로드맵 일정'],
+ '10-2-6':['적용 과목과 공정을 넓힘','적용 과목·공정 목록','협의 필요','정량','적용 과목 수, 적용 공정 수','과목팀','편집 시트 10-2'],
+ '10-2-7':['AI 제작·검수 기준과 프로세스를 표준으로 굳힘','AI 편집·검수 표준 프로세스, 검수 기준','표준 공정 확정','산출물','표준 확정 여부','TFT2','수학팀, 음악팀, 체육팀, 중학영어팀'],
+ '10-3-1':['개발 단계별 비용·시간 기준선을 잡음','공정별 비용·시간 기준선표','기준선 확정','정량','공정별 비용·시간','TFT2(협조 TFT4)','정보실업팀, 수학팀'],
+ '10-3-2':['AI 적용 과제별 시간·비용 절감율을 측정함','절감 효과 표','협의 필요','정량','AI 활용 비용 절감률 · 참고: 수학팀 개발 기간 18개월 → 12개월','TFT2+과목팀','수학팀, 중학영어팀, 체육팀, 정보실업팀, 보건·한문팀'],
+ '10-3-3':['절감율을 보고 AI 활용 여부와 확산을 결정함','절감 효과 보고, 확산 여부 결정안','결정안 보고','정량','절감률','TFT2','정보실업팀'],
+ '07-2-1':['AI가 필요한 수업·평가 상황과 우선 단원을 조사함','우선 단원·상황 목록','AI랩 일정에 맞춤','—','—','과목팀','초등영어팀, 중학영어팀, 수학팀, 음악팀, 체육팀, 정보실업팀'],
+ '07-2-2':['프로토타입·MVP에 넣을 콘텐츠를 만듦','MVP 콘텐츠','AI랩 일정에 맞춤','—','—','과목팀','AI랩 로드맵 일정'],
+ '07-2-3':['AI랩 MVP 오픈, 편집은 1차 검증에 참여','검증 의견','AI랩 일정에 맞춤','—','—','과목팀','AI랩 로드맵 일정'],
+ '07-2-4':['검증 결과로 콘텐츠를 고도화함','고도화 콘텐츠','AI랩 일정에 맞춤','—','—','과목팀','AI랩 로드맵 일정'],
+ '07-2-5':['2차 검증에 참여함','검증 의견','AI랩 일정에 맞춤','—','—','과목팀','AI랩 로드맵 일정'],
+ '07-2-6':['과목별 베타 콘텐츠를 만듦','과목별 베타 콘텐츠','AI랩 일정에 맞춤','—','—','과목팀','AI랩 로드맵 일정'],
+ '07-2-7':['AI랩 베타(v1) 오픈','—','AI랩 일정','—','—','AI랩','AI랩 로드맵 일정'],
+ '07-2-8':['사용성 검증에 참여하고 v2 콘텐츠를 만듦','검증 의견, v2 콘텐츠','AI랩 일정에 맞춤','—','—','과목팀','AI랩 로드맵 일정'],
+ '07-2-9':['AI랩 베타(v2) 오픈','—','AI랩 일정','—','—','AI랩','AI랩 로드맵 일정'],
+ '07-2-10':['사용성 검증에 참여함','검증 의견','AI랩 일정에 맞춤','—','—','과목팀','AI랩 로드맵 일정'],
+ '07-2-11':['메인 사이트 전환을 준비함','—','AI랩 일정','—','—','AI랩','AI랩 로드맵 일정'],
+ '07-3-1':['교과 용어·분류·메타데이터를 정비하고 전 과목 DB를 정리함','교과 메타데이터, 전 과목 DB','AI랩 일정에 맞춤','—','—','과목팀','AI랩 로드맵 일정'],
+ '07-2-12':['AI 서비스 결과의 정확성 검증에 협업함','검증 의견','AI랩 일정에 맞춤','—','—','과목팀','AI랩 로드맵 일정'],
+ '07-3-2':['정비한 DB를 Y클라우드 사이트에 반영함','—','AI랩 일정','—','—','AI랩','AI랩 로드맵 일정'],
+ '10-1-1':['AI 서비스에 필요한 원천 데이터와 교과 검수 기준을 제공함','원천 데이터, 교과 검수 기준','AI랩 일정에 맞춤','—','—','과목팀','초등영어팀, 중학영어팀, 수학팀, 음악팀, 체육팀, 정보실업팀'],
+ '외-1':['교육과정 개정 동향을 살피고 과목별 개발 방향 초안을 잡음','동향 보고, 개발 방향 초안','협의 필요','정성','—','TFT 협의 필요+과목팀','0811에 없음(2031년 고시·심의 가정)'],
+ '외-2':['과목별 기획안을 확정함','과목별 기획안','협의 필요','산출물','기획안 확정 과목 수','과목팀','0811에 없음'],
+ '외-3':['시안에 대응하고 개발 착수를 준비함','착수 준비 계획','차기 개발 착수 준비 완료(2029 목표)','정성','—','TFT 협의 필요+과목팀','0811에 없음']
+};
+
+/* 묶음: 각 줄 = [이름, 설명, 세부과제 태그, 협업 배지, 막대들]
+   막대 = [시작월, 끝월, 단계(p 기획/m 개발·제작/a 적용·확정/u 검증·운영), 줄, 이름] — 2027년 1월 = 1 */
+const MS=['미사본','sa','ms'],AI=['AI랩','','ai'],MS2=MS,AI2=AI,AI1=AI,MS0=MS;
+const G=[
+ {g:'01',t:'현장 최적화 교과서',r:[
+  ['교육과정·성취기준 반영','단원 목표·내용·평가와 연결',['01-1','01-4'],[MS,AI],[
+   [1,3,'p',0,'매핑 기준 정의'],[4,9,'m',0,'과목별 매핑표 작성·누락 점검'],[10,12,'a',0,'매핑표 확정'],
+   [13,24,'u',0,'개발 단계별 반영 점검·변경 이력 관리'],[25,36,'u',0,'연차 점검·차기 기준 반영']]],
+  ['교과서 품질관리 체계','편집·디자인·콘텐츠 품질 기준',['01-2'],[MS,AI],[
+   [1,3,'p',0,'품질 기준 정의'],[4,9,'m',0,'품질 기준서·단계별 검수표 제작'],[10,12,'a',0,'기준서 확정·오류 기록 시작']]],
+  ['현장 적합성 검증','기획·집필·검토 단계별 교사 검증',['01-3'],[MS,AI],[
+   [4,6,'p',0,'단계별 검증 기준 설계'],[7,12,'a',0,'검증 시범(기획 단계)'],[13,24,'u',0,'기획·집필·검토 단계별 교사 검증 운영'],[25,30,'a',0,'검증 반영 체계 완성']]]]},
+ {g:'02',t:'교사 중심 생태계',r:[
+  ['교사 만족도·요구 분석','정례 조사와 개발 반영',['02-1'],[MS2,AI],[
+   [1,3,'p',0,'문항 표준화'],[4,12,'u',0,'1차 정례 조사·요구 분석'],[13,24,'u',0,'2차 조사·개발 계획 반영'],[25,36,'u',0,'3차 조사·반영 결과 점검'],
+   [1,36,'u',1,'미사본 교사 섭외 · AI랩 동행 설문(찾아가는 Y클라우드)']]],
+  ['중점관리학교 교사 참여','개발·검토 과정에 교사 참여',['02-2'],[MS,AI],[
+   [4,6,'p',0,'학교 선정·참여 단계 설계'],[7,12,'a',0,'교사 참여 시작(기획 검토)'],[13,24,'u',0,'개발·검토 단계 참여 운영·반영표 관리']]],
+  ['통합 지원자료','학습·수업·평가·기록·AI 한 흐름',['02-3','02-4'],[MS,AI],[
+   [1,6,'p',0,'과목별 통합 자료 설계도'],[7,12,'m',0,'시범 자료 세트·교사 검토'],[13,24,'m',0,'통합 자료 제작'],[25,30,'a',0,'통합 자료 완성'],
+   [13,15,'p',1,'최소성취수준 자료 구조'],[16,30,'m',1,'최소성취수준·교수평가 일체화 자료 제작'],[31,36,'a',1,'구축 완료·현황 점검']]]]},
+ {g:'03',t:'저자·전문가·고객 네트워크',r:[
+  ['저자·전문가 Pool','저자·전문가 발굴과 섭외',['03-1'],[MS2,AI],[
+   [1,6,'p',0,'필요 분야 정의·후보군 발굴'],[7,15,'m',0,'섭외·계약·검토 운영'],[16,18,'a',0,'Pool 구축 완료']]],
+  ['교사 모임·연수','온·오프라인 고객 접점',['03-2'],[MS2,AI],[
+   [4,6,'p',0,'프로그램 기획'],[7,12,'a',0,'모임·연수 시범 운영'],[13,36,'u',0,'과목별 교사 모임·온오프라인 연수 정례 운영']]],
+  ['교대 MOU·신규 교사 멘토링','예비·신규 교사 접점',['03-3'],[MS2,AI],[
+   [1,3,'p',0,'협약 실행안'],[4,12,'a',0,'멘토·멘티 구성·멘토링 시작'],[13,24,'u',0,'과목별 멘토링 운영·기록']]]]},
+ {g:'09·10',t:'3개 부서 공통',c:'cm',r:[
+  ['수업 지원 자료 상시 업데이트','교과서·수업 흐름에 맞춘 갱신',['09-3'],[MS2,AI2],[
+   [1,3,'p',0,'갱신 기준·일정'],[4,36,'u',0,'과목별 지원 자료 상시 업데이트·게시 확인']]],
+  ['편집 업무 AX','Deep Y Creator 적용 · 비용 절감 측정',['10-2','10-3'],[AI,MS],[
+   [1,2,'p',0,'업무 선정'],[3,6,'m',0,'샘플 원고·검수 기준 제공'],[7,8,'u',0,'원고 적용'],[9,11,'m',0,'고도화 의견'],[12,13,'a',0,'DYC 베타'],
+   [14,24,'u',0,'적용 과목·공정 확대'],[25,36,'u',0,'AI 편집·검수 공정 표준화'],
+   [1,6,'p',1,'공정별 비용·시간 기준선'],[13,24,'u',1,'절감 효과 측정'],[31,36,'a',1,'절감 효과 보고·확산 결정']]]]},
+ {g:'07',t:'AI랩 과제 협업',c:'co',r:[
+  ['Y클라우드 콘텐츠 연계','과목별 특화서비스 · 교과 DB (AI랩 일정)',['07-2','07-3','10-1'],[AI1,MS2,['주관 협의','ju','jh']],[
+   [1,2,'p',0,'시장조사·기획'],[3,5,'m',1,'프로토·MVP 콘텐츠'],[6,8,'a',0,'MVP 오픈·1차 검증'],[9,10,'m',1,'고도화'],[11,12,'a',0,'2차 검증'],
+   [14,17,'m',1,'과목별 베타 개발'],[18,19,'a',0,'베타(v1)'],[20,24,'u',1,'사용성 검증·v2 개발'],[25,26,'a',0,'베타(v2)'],[27,30,'u',1,'사용성 검증'],[31,36,'u',0,'메인 사이트 전환 준비'],
+   [1,6,'m',2,'교과 메타데이터·전과목 DB 정비'],[4,9,'u',3,'AI 검증 협업'],[10,12,'a',2,'DB 사이트 반영'],[13,36,'u',2,'AI 서비스 원천 데이터·교과 검수 기준 제공']]]]},
+ {g:'',t:'10대 과제 밖',c:'ex',r:[
+  ['차기 교육과정 대응','2031년 고시·심의 가정',['01·03 연계'],[MS0],[
+   [1,12,'p',0,'교육과정 동향 모니터링·과목별 개발 방향 초안'],[13,24,'m',0,'과목별 기획안 확정'],[25,36,'m',0,'시안 대응·개발 착수 준비']]]]}];
+
+
+/* 연도 목표 → 그 목표를 이루는 막대 [줄 이름, 막대 이름] */
+const GL={
+ '2027-0':[['교육과정·성취기준 반영','매핑표 확정'],['교과서 품질관리 체계','기준서 확정·오류 기록 시작']],
+ '2027-1':[['교사 만족도·요구 분석','문항 표준화'],['현장 적합성 검증','단계별 검증 기준 설계']],
+ '2027-2':[['중점관리학교 교사 참여','학교 선정·참여 단계 설계'],['중점관리학교 교사 참여','교사 참여 시작(기획 검토)']],
+ '2027-3':[['통합 지원자료','과목별 통합 자료 설계도']],
+ '2027-4':[['저자·전문가 Pool','필요 분야 정의·후보군 발굴'],['교대 MOU·신규 교사 멘토링','멘토·멘티 구성·멘토링 시작']],
+ '2027-5':[['편집 업무 AX','공정별 비용·시간 기준선'],['편집 업무 AX','DYC 베타']],
+ '2028-0':[['교육과정·성취기준 반영','개발 단계별 반영 점검·변경 이력 관리']],
+ '2028-1':[['현장 적합성 검증','기획·집필·검토 단계별 교사 검증 운영']],
+ '2028-2':[['통합 지원자료','통합 자료 제작'],['통합 지원자료','최소성취수준·교수평가 일체화 자료 제작']],
+ '2028-3':[['저자·전문가 Pool','Pool 구축 완료']],
+ '2028-4':[['중점관리학교 교사 참여','개발·검토 단계 참여 운영·반영표 관리'],['교대 MOU·신규 교사 멘토링','과목별 멘토링 운영·기록']],
+ '2028-5':[['편집 업무 AX','적용 과목·공정 확대'],['편집 업무 AX','절감 효과 측정']],
+ '2029-0':[['현장 적합성 검증','검증 반영 체계 완성']],
+ '2029-1':[['통합 지원자료','통합 자료 완성'],['통합 지원자료','구축 완료·현황 점검']],
+ '2029-2':[['교사 모임·연수','과목별 교사 모임·온오프라인 연수 정례 운영']],
+ '2029-3':[['편집 업무 AX','AI 편집·검수 공정 표준화'],['편집 업무 AX','절감 효과 보고·확산 결정']],
+ '2029-4':[['차기 교육과정 대응','시안 대응·개발 착수 준비']]};
+const C=m=>m+3; /* 월 → 그리드 열 */
+let h='<div class="y1" style="grid-column:1/4"></div><div class="y1" style="grid-column:40"></div><div class="hc note" style="grid-column:1/4">※ 줄 이름 아래 번호(예: 01-1)는 그 줄이 맡는 10대 과제 세부과제</div>';
+h+=Y.map((y,i)=>`<div class="yh" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><span class="y">${y.y}</span><span class="t">${y.t}</span><span class="k">${y.k}</span></div><div class="yg" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><ul class="ys">${y.g.map(([a,o],j)=>`<li class="${o||''}" data-gk="${y.y}-${j}" title="누르면 관련 막대만 강조">${a}</li>`).join('')}</ul></div>`).join('');
+h+=`<div class="msr">${M.map(([m,a,b])=>`<div class="ms" style="left:${(m/36*100).toFixed(3)}%"><span class="num">${a}</span><br>${b}</div>`).join('')}</div>`;
+h+='<div class="hc" style="grid-column:1/3">과제 · 실행 줄</div><div class="hc" style="grid-column:3;padding:0 8px">PM(안)</div>';
+for(let m=1;m<=36;m++)h+=`<div class="mh${(m-1)%12===0?' y0':''}${(m-1)%3===0?' q1':''}" style="grid-column:${C(m)}">${(m-1)%12+1}월</div>`;
+h+='<div class="hc" style="grid-column:40">협업</div>';
+
+
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HEAD=h, ORIG=JSON.parse(JSON.stringify(G)), S=JSON.parse(JSON.stringify(G)), KEY='editorial-roadmap-edits-v1', hist=[];
+const g=document.getElementById('g');
+let editing=false, drag=null, hr=null, hm=null;
+function render(){
+ let h=HEAD,row=5;
+ let rc=0;
+ S.forEach((gr,gi)=>{
+  const g0=row;
+  gr.r.forEach(([t,s,tg,hp,b],ri)=>{
+   const L=b.length?Math.max(...b.map(x=>x[3]))+1:1, end=row+L, span=`grid-row:${row}/${end}`, zc=(rc++%2?' z':'')+(ri===0&&gi>0?' gs':'');
+   h+=`<div class="nm${zc}" data-r="${row}" data-t="${tg.join(',')}" style="${span}"><b>${t}</b><small>${s}</small><div class="tgs">${tg.map(x=>`<span class="tg"${D[x]?` data-id="${x}" tabindex="0"`:''}>${x}</span>`).join('')}</div>${RS[t]&&RS[t][0]?`<span class="src" data-rs="${esc(t)}" tabindex="0">근거: 0811 수합본 ${RS[t][0]}번</span>`:''}</div>`;
+   {const ws={};(BI[t]||[]).forEach(id=>whoOf(id).forEach(w=>ws[w]=1));(RP[t]||[]).forEach(w=>ws[w]=1);h+=`<div class="wc${zc}" data-r="${row}" style="${span}">${WO.filter(w=>ws[w]).map(w=>`<span class="wt ${w[0]==='t'?'wf':w}" data-w="${w}" data-row="${esc(t)}" tabindex="0">${WN[w]}${w[0]==='t'?`<small>TFT${w[1]}</small>`:''}</span>`).join('')}</div>`}
+   h+=`<div class="bk${zc}" data-r="${row}" style="${span}">${b.length?'':'<span class="bke">세부 계획이 정해지면 막대를 넣어요</span>'}</div>`;
+   h+=b.map(([s0,e,k,l,tx],bi)=>{const o=ORIG[gi].r[ri][4][bi],ch=o[0]!==s0||o[1]!==e||o[4]!==tx;
+    return `<div class="bar ${k}${ch?' chg':''}" data-k="${gi}-${ri}-${bi}" data-r="${row}" data-s="${s0}" data-e="${e}" data-x="${esc(tx)}" data-b="${BI[t]?BI[t][bi]:''}" data-row="${esc(t)}" style="grid-column:${C(s0)}/${C(e+1)};grid-row:${row+l};min-height:calc(var(--lane) + 16px)"><span class="t">${BI[t]?`<span class="bid">${BI[t][bi]}</span>`:''}${esc(tx)}</span><span class="l"></span></div>`}).join('');
+   h+=`<div class="hp${zc}" data-r="${row}" style="${span}">${hp.map(([a,c,dp])=>`<span class="bd ${c}" data-dept="${dp}" data-ids="${tg.filter(x=>D[x]).join(',')}" tabindex="0">${a}</span>`).join('')}</div>`;
+   row=end;
+  });
+  h+=`<div class="gp ${gr.c||''}${gi>0?' gs':''}" data-r0="${g0}" data-r1="${row}" style="grid-row:${g0}/${row}">${gr.g?`<span class="num">${gr.g}</span>`:''}${gr.t}</div>`;
+ });
+ g.innerHTML=h;
+ hr=null;
+ if(typeof applyFocus==='function'){applyFocus();setGlow(gLock,true)}
+ if(typeof renderMV==='function')renderMV();
+ const yh0=g.querySelector('.yh');if(yh0)g.style.setProperty('--yh',yh0.offsetHeight+'px');
+ count();
+}
+function each(fn){ORIG.forEach((gr,gi)=>gr.r.forEach((r,ri)=>r[4].forEach((o,bi)=>fn(`${gi}-${ri}-${bi}`,o,S[gi].r[ri][4][bi],gr,r))))}
+function loadEdits(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in o){const [gi,ri,bi]=k.split('-').map(Number),ob=ORIG[gi]&&ORIG[gi].r[ri]&&ORIG[gi].r[ri][4][bi],v=o[k];
+ if(ob&&ob[0]===v.os&&ob[1]===v.oe&&ob[4]===v.ox){const b=S[gi].r[ri][4][bi];b[0]=v.s;b[1]=v.e;b[4]=v.x}}}catch(e){}}
+function saveEdits(){const o={};each((k,ob,b)=>{if(ob[0]!==b[0]||ob[1]!==b[1]||ob[4]!==b[4])o[k]={s:b[0],e:b[1],x:b[4],os:ob[0],oe:ob[1],ox:ob[4]}});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+const yq=m=>`${26+Math.ceil(m/12)}년 ${(m-1)%12+1}월`, span=b=>`${yq(b[0])}~${yq(b[1])}(${b[1]-b[0]+1}개월)`;
+function diffs(){const out=[];each((k,ob,b,gr,r)=>{const ch=[];if(ob[0]!==b[0]||ob[1]!==b[1])ch.push(`${span(ob)} → ${span(b)}`);if(ob[4]!==b[4])ch.push(`이름 "${ob[4]}" → "${b[4]}"`);
+ if(ch.length)out.push(`[${gr.g||'과제 밖'}] ${r[0]} · "${ob[4]}": ${ch.join(', ')}`)});return out}
+function count(){const n=diffs().length;document.getElementById('ecnt').textContent=`바뀐 것 ${n}건`;
+ document.getElementById('eundo').disabled=!hist.length;document.getElementById('ecopy').disabled=!n;document.getElementById('esend').disabled=!n;document.getElementById('ereset').disabled=!n;
+ document.getElementById('ebtn').textContent=n&&!editing?`수정 모드 (${n})`:'수정 모드'}
+function commit(fn){hist.push(JSON.stringify(S));fn();saveEdits();render()}
+function restore(str){const o=JSON.parse(str);o.forEach((gr,gi)=>gr.r.forEach((r,ri)=>r[4].forEach((b,bi)=>{S[gi].r[ri][4][bi]=b})))}
+const etip=document.createElement('div');etip.id='etip';document.body.appendChild(etip);
+const ebtn=document.getElementById('ebtn');
+function setEdit(on){editing=on;document.body.classList.toggle('editing',on);ebtn.classList.toggle('on',on);ebtn.setAttribute('aria-pressed',on);hide();count()}
+ebtn.addEventListener('click',()=>setEdit(!editing));
+document.getElementById('eend').addEventListener('click',()=>setEdit(false));
+document.getElementById('eundo').addEventListener('click',()=>{if(!hist.length)return;restore(hist.pop());saveEdits();render()});
+const rb=document.getElementById('ereset');let rbT=0;
+rb.addEventListener('click',()=>{if(!rbT){rb.textContent='한 번 더 누르면 처음으로';rbT=setTimeout(()=>{rb.textContent='처음으로';rbT=0},3000);return}
+ clearTimeout(rbT);rbT=0;rb.textContent='처음으로';commit(()=>restore(JSON.stringify(ORIG)))});
+const cpd=document.getElementById('cpd'),cpta=document.getElementById('cpta'),cpm=document.getElementById('cpm');
+document.getElementById('ecopy').addEventListener('click',()=>{const l=diffs();if(!l.length)return;const t='편집2국 3년 로드맵 수정 요청\n'+l.map(x=>'- '+x).join('\n');
+ cpta.value=t;cpm.textContent='복사하는 중…';try{cpd.showModal()}catch(e){cpd.setAttribute('open','')}
+ const fb=()=>{cpta.focus();cpta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}cpm.textContent=ok?'복사했어요. 로드맵 작성자에게 붙여 넣어 보내 주세요.':'자동 복사가 막혀 있어요. 아래 글을 전체 선택(Ctrl+A)해 복사(Ctrl+C)해 주세요.'};
+ try{navigator.clipboard.writeText(t).then(()=>{cpm.textContent='복사했어요. 로드맵 작성자에게 붙여 넣어 보내 주세요.'},fb)}catch(e){fb()}});
+document.getElementById('cpx').addEventListener('click',()=>cpd.close());
+cpd.addEventListener('click',ev=>{if(ev.target===cpd)cpd.close()});
+addEventListener('keydown',e=>{if(editing&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.isContentEditable){e.preventDefault();document.getElementById('eundo').click()}});
+const barOf=el=>{const [gi,ri,bi]=el.dataset.k.split('-').map(Number);return S[gi].r[ri][4][bi]};
+g.addEventListener('pointerdown',e=>{if(!editing||e.button!==0)return;const el=e.target.closest('.bar');if(!el||e.target.isContentEditable)return;
+ e.preventDefault();const b=barOf(el),r=el.getBoundingClientRect(),mw=g.querySelector('.mh').getBoundingClientRect().width;
+ drag={el,b,mode:e.clientX>r.right-16?'len':'move',x0:e.clientX,mw,s:b[0],e:b[1],ns:b[0],ne:b[1]};
+ try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('drag');hide()});
+g.addEventListener('pointermove',e=>{if(!drag)return;const dm=Math.round((e.clientX-drag.x0)/drag.mw);let s=drag.s,en=drag.e;
+ if(drag.mode==='move'){const L=en-s;s=Math.min(Math.max(1,s+dm),36-L);en=s+L}else en=Math.min(Math.max(s,en+dm),36);
+ drag.ns=s;drag.ne=en;drag.el.style.gridColumn=`${C(s)}/${C(en+1)}`;
+ etip.textContent=`${yq(s)} ~ ${yq(en)} · ${en-s+1}개월`;etip.style.display='block';etip.style.left=(e.clientX+14)+'px';etip.style.top=(e.clientY-42)+'px'});
+const endDrag=()=>{if(!drag)return;const d0=drag;drag=null;etip.style.display='none';d0.el.classList.remove('drag');
+ if(d0.ns!==d0.s||d0.ne!==d0.e)commit(()=>{d0.b[0]=d0.ns;d0.b[1]=d0.ne})};
+g.addEventListener('pointerup',endDrag);g.addEventListener('pointercancel',endDrag);
+g.addEventListener('dblclick',e=>{if(!editing)return;const br=e.target.closest('.bar'),t=br&&br.querySelector('.t');if(!t||t.isContentEditable)return;const b=barOf(t.parentElement);
+ t.contentEditable='true';t.focus();getSelection().selectAllChildren(t);hide();
+ const fin=ok=>{t.removeEventListener('blur',onb);t.removeEventListener('keydown',onk);t.contentEditable='false';const v=t.textContent.replace(/\s+/g,' ').trim();
+  if(ok&&v&&v!==b[4])commit(()=>{b[4]=v});else render()};
+ const onb=()=>fin(true),onk=ev=>{if(ev.key==='Enter'){ev.preventDefault();t.blur()}else if(ev.key==='Escape'){t.removeEventListener('blur',onb);fin(false)}};
+ t.addEventListener('blur',onb);t.addEventListener('keydown',onk)});
+function setRow(r){if(r===hr)return;g.querySelectorAll('.hov,.hb').forEach(x=>x.classList.remove('hov','hb'));hr=r;if(r){g.querySelectorAll(`.nm[data-r="${r}"],.bk[data-r="${r}"],.hp[data-r="${r}"],.wc[data-r="${r}"]`).forEach(x=>x.classList.add('hov'));g.querySelectorAll(`.bar[data-r="${r}"]`).forEach(x=>x.classList.add('hb'))}}
+function setMonth(m){if(m===hm)return;const ms=g.querySelectorAll('.mh');if(hm)ms[hm-1]&&ms[hm-1].classList.remove('mhov');hm=m;if(m)ms[m-1]&&ms[m-1].classList.add('mhov')}
+g.addEventListener('pointerover',e=>{const c=e.target.closest('[data-r]');setRow(c?c.dataset.r:null)});
+g.addEventListener('pointermove',e=>{const c=e.target.closest('.bk,.bar');if(!c){setMonth(null);return}const f=g.querySelector('.mh'),r=f.getBoundingClientRect(),m=Math.floor((e.clientX-r.left)/r.width)+1;setMonth(m>=1&&m<=36?m:null)});
+g.addEventListener('pointerleave',()=>{setRow(null);setMonth(null)});
+
+const ENDPOINT='https://script.google.com/macros/s/AKfycbxSc07Mo0kvVEAXXOI8xD4S0njZaX2E78tfvHQx0gp1WA6yGCrwCFugQ1HDkx_kT0pj4Q/exec';
+const TEAMS=['영어팀','수학팀','음악팀','체육팀','한문보건팀','정보실업팀','영어참고서팀','수학참고서팀','교과서지원팀','미래교실사업본부','AI랩','기타'];
+const sendd=document.getElementById('sendd'),sdf=document.getElementById('sdf'),sdn=document.getElementById('sdn'),sdt=document.getElementById('sdt'),sdm=document.getElementById('sdm'),sds=document.getElementById('sds'),sdgo=document.getElementById('sdgo'),sdclr=document.getElementById('sdclr');
+sdt.innerHTML=TEAMS.map(t=>`<option>${t}</option>`).join('');
+try{const me=JSON.parse(localStorage.getItem('editorial-roadmap-requester')||'{}');if(me.name)sdn.value=me.name;if(me.team)sdt.value=me.team}catch(e){}
+document.getElementById('esend').addEventListener('click',()=>{const l=diffs();if(!l.length)return;
+ document.getElementById('sdc').textContent=l.length;document.getElementById('sdl').innerHTML=l.map(x=>`<li>${esc(x)}</li>`).join('');
+ sds.textContent=ENDPOINT?'':'요청 수집 시트가 아직 연결되지 않았어요. 지금은 \'바뀐 것 복사\'로 보내 주세요.';sds.className='w'+(ENDPOINT?'':' err');
+ sdgo.disabled=!ENDPOINT;sdclr.hidden=true;try{sendd.showModal()}catch(e){sendd.setAttribute('open','')}if(ENDPOINT&&!sdn.value)sdn.focus()});
+document.getElementById('sdx').addEventListener('click',()=>sendd.close());
+sendd.addEventListener('click',ev=>{if(ev.target===sendd)sendd.close()});
+sdf.addEventListener('submit',e=>{e.preventDefault();if(!ENDPOINT)return;
+ const name=sdn.value.trim(),team=sdt.value,memo=sdm.value.trim(),lines=diffs();
+ if(!name){sds.textContent='이름을 적어 주세요.';sds.className='w err';sdn.focus();return}
+ if(!lines.length){sds.textContent='보낼 변경이 없어요.';sds.className='w err';return}
+ try{localStorage.setItem('editorial-roadmap-requester',JSON.stringify({name,team}))}catch(e){}
+ sdgo.disabled=true;sds.textContent='보내는 중…';sds.className='w';
+ fetch(ENDPOINT,{method:'POST',body:JSON.stringify({name,team,memo,lines})}).then(r=>r.json()).then(j=>{
+  if(j&&j.ok){sds.textContent=`${j.no}번으로 접수됐어요. 반영되면 아래 '수정 요청 현황'의 상태가 바뀌어요.`;sdm.value='';sdclr.hidden=false;loadRq()}
+  else{sds.textContent='접수하지 못했어요: '+((j&&j.error)||'알 수 없는 오류');sds.className='w err';sdgo.disabled=false}
+ }).catch(()=>{sds.textContent='보내지 못했어요. 인터넷 연결을 확인하거나 \'바뀐 것 복사\'로 보내 주세요.';sds.className='w err';sdgo.disabled=false})});
+sdclr.addEventListener('click',()=>{commit(()=>restore(JSON.stringify(ORIG)));sendd.close()});
+function loadRq(){if(!ENDPOINT)return;fetch(ENDPOINT).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;const rows=j.recent||[];
+ document.getElementById('rq').hidden=false;
+ document.getElementById('rqb').innerHTML=rows.length?rows.map(r=>{const st=String(r.status||'대기'),c=st==='반영'?'ok':st==='보류'?'hold':'';
+  return `<tr><td class="n">${esc(r.no)}</td><td>${esc(r.at)}</td><td>${esc(r.team)}</td><td class="n">${esc(r.count)}건</td><td><span class="sp ${c}">${esc(st)}</span></td></tr>`}).join(''):'<tr><td colspan="5">아직 들어온 요청이 없어요.</td></tr>'}).catch(()=>{})}
+
+
+/* ① 과제 카드 → 그 과제만 강조  ② 연도 목표 → 관련 막대 강조 */
+const GK={};for(const k in GL){GK[k]=[];GL[k].forEach(([rt,bt])=>{G.forEach((gr,gi)=>gr.r.forEach((r,ri)=>{if(r[0]===rt)r[4].forEach((b,bi)=>{if(b[4]===bt)GK[k].push(`${gi}-${ri}-${bi}`)})}))})}
+let F=null,FN='',FT='',gLock=null;
+const fbar=document.getElementById('fbar'),tcs=document.getElementById('tasks');
+function applyFocus(){
+ const R2T={};g.querySelectorAll('.nm[data-r]').forEach(n=>{R2T[n.dataset.r]=(n.dataset.t||'').split(',')});
+ const on=r=>!F||(R2T[r]||[]).some(t=>F.has(t));
+ g.querySelectorAll('.nm[data-r],.bk[data-r],.hp[data-r],.wc[data-r],.bar[data-r]').forEach(el=>el.classList.toggle('dim',!on(el.dataset.r)));
+ g.querySelectorAll('.gp[data-r0]').forEach(el=>{let any=false;for(let r=+el.dataset.r0;r<+el.dataset.r1;r++)if(R2T[r]&&on(String(r)))any=true;el.classList.toggle('dim',!any)});
+ tcs.classList.toggle('has-on',!!F);tcs.querySelectorAll('.tc').forEach(c=>c.classList.toggle('on',!!F&&c.dataset.n===FN));
+ fbar.hidden=!F;if(typeof mvFocus==='function')mvFocus();if(F)document.getElementById('fbt').textContent=`${FN} ${FT} 과제만 강조하고 있어요`;
+}
+function setGlow(k,lock){g.classList.toggle('gl',!!k);g.querySelectorAll('.bar.glow').forEach(b=>b.classList.remove('glow'));
+ g.querySelectorAll('.ys li.on').forEach(l=>l.classList.remove('on'));
+ if(k){(GK[k]||[]).forEach(id=>{const b=g.querySelector(`.bar[data-k="${id}"]`);if(b)b.classList.add('glow')});const li=g.querySelector(`.ys li[data-gk="${k}"]`);if(li&&lock)li.classList.add('on')}}
+const smooth=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+function goFirst(sel){const el=g.querySelector(sel);if(!el)return;const y=el.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(g).getPropertyValue('--yh'))||44)-60;scrollTo({top:Math.max(0,y),behavior:smooth})}
+tcs.addEventListener('click',e=>{const c=e.target.closest('.tc');if(!c)return;const n=c.dataset.n;
+ if(gLock){gLock=null;setGlow(null)}mv.classList.remove('gl');mvbody.querySelectorAll('.ys li.on,.mvs.glow').forEach(x=>x.classList.remove('on','glow'));
+ if(FN===n){F=null;FN=''}else{F=new Set(c.dataset.ids.split(','));FN=n;FT=c.dataset.t}
+ applyFocus();if(F){if(matchMedia('(max-width:760px)').matches&&!document.body.classList.contains('gantt-on')){const r=mv.querySelector('.mvr:not([hidden])');if(r)r.scrollIntoView({behavior:smooth,block:'start'})}else goFirst('.nm[data-r]:not(.dim)')}});
+tcs.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('tc')){e.preventDefault();e.target.click()}});
+document.getElementById('fclr').addEventListener('click',()=>{F=null;FN='';applyFocus()});
+g.addEventListener('pointerover',e=>{if(gLock||F)return;const li=e.target.closest('.ys li[data-gk]');setGlow(li?li.dataset.gk:null,false)});
+g.addEventListener('pointerleave',()=>{if(!gLock)setGlow(null)});
+g.addEventListener('click',e=>{const li=e.target.closest('.ys li[data-gk]');if(!li)return;const k=li.dataset.gk;
+ if(gLock===k){gLock=null;setGlow(null)}else{if(F){F=null;FN='';applyFocus()}gLock=k;setGlow(k,true);goFirst('.bar.glow')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!editing){if(gLock){gLock=null;setGlow(null)}if(F){F=null;FN='';applyFocus()}}});
+
+
+/* 휴대폰: 연도 탭 + 목록 보기 */
+const mv=document.getElementById('mv'),mvbody=document.getElementById('mvbody');let MY=0;
+try{const y=+localStorage.getItem('editorial-roadmap-mvyear');if(y>=0&&y<=2)MY=y}catch(e){}
+function renderMV(){
+ const lo=1+MY*12,hi=12+MY*12,yy=Y[MY];
+ let h=`<div class="mvy"><h3><span>${yy.y}</span>${yy.t}</h3><span class="k">${yy.k}</span><ul class="ys">${yy.g.map(([a,o],j)=>`<li class="${o||''}" data-gk="${yy.y}-${j}">${a}</li>`).join('')}</ul>`;
+ const ms=M.filter(([m])=>m>=lo&&m<=hi);
+ if(ms.length)h+=`<ul class="mvm">${ms.map(([m,a,b])=>`<li><b>${(m-1)%12+1}월</b>${b}</li>`).join('')}</ul>`;
+ h+='</div>';
+ S.forEach((gr,gi)=>{
+  let rows='';
+  gr.r.forEach(([t,sx,tg,hp,b],ri)=>{
+   const st=b.map((x,bi)=>[x,bi]).filter(([x])=>x[0]<=hi&&x[1]>=lo).sort((p,q)=>p[0][0]-q[0][0]||p[0][3]-q[0][3]);
+   if(!st.length)return;
+   rows+=`<div class="mvr" data-t="${tg.join(',')}"><b>${t}</b><div class="tgs">${tg.map(x=>`<span class="tg"${D[x]?` data-id="${x}" tabindex="0"`:''}>${x}</span>`).join('')}</div>`+
+    st.map(([x,bi])=>{const a=Math.max(x[0],lo)-MY*12,e2=Math.min(x[1],hi)-MY*12;const tm=(x[0]<lo?'← ':'')+(a===e2?`${a}월`:`${a}~${e2}월`)+(x[1]>hi?' →':'');
+     return `<div class="mvs ${x[2]}" data-k="${gi}-${ri}-${bi}" data-b="${BI[t]?BI[t][bi]:''}" data-row="${esc(t)}" data-s="${x[0]}" data-e="${x[1]}" data-x="${esc(x[4])}" role="button" tabindex="0"><time>${tm}</time><span>${BI[t]?`<span class="bid">${BI[t][bi]}</span>`:''}${esc(x[4])}</span></div>`}).join('')+'</div>';
+  });
+  if(rows)h+=`<div class="mvh ${gr.c||''}">${gr.g?gr.g+' · ':''}${gr.t}</div>`+rows;
+ });
+ mvbody.innerHTML=h;
+ mv.querySelectorAll('.mvt button').forEach(bt=>bt.setAttribute('aria-selected',String(+bt.dataset.y===MY)));
+ mvFocus();
+}
+function mvFocus(){mv.querySelectorAll('.mvr').forEach(r=>{r.hidden=!!F&&!r.dataset.t.split(',').some(t=>F.has(t))});
+ mv.querySelectorAll('.mvh').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&n.classList.contains('mvr')){if(!n.hidden)any=true;n=n.nextElementSibling}h.hidden=!any})}
+mv.querySelector('.mvt').addEventListener('click',e=>{const bt=e.target.closest('button[data-y]');if(!bt)return;MY=+bt.dataset.y;try{localStorage.setItem('editorial-roadmap-mvyear',MY)}catch(_){}
+ mv.classList.remove('gl');renderMV();const top=mv.getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top,behavior:smooth})});
+mvbody.addEventListener('click',e=>{const li=e.target.closest('.ys li[data-gk]');if(!li)return;const k=li.dataset.gk,on=li.classList.contains('on');
+ if(!on&&F){F=null;FN='';applyFocus()}
+ mvbody.querySelectorAll('.ys li.on,.mvs.glow').forEach(x=>x.classList.remove('on','glow'));mv.classList.toggle('gl',!on);
+ if(!on){li.classList.add('on');(GK[k]||[]).forEach(id=>{const st=mvbody.querySelector(`.mvs[data-k="${id}"]`);if(st)st.classList.add('glow')});const f=mvbody.querySelector('.mvs.glow');if(f)f.scrollIntoView({behavior:smooth,block:'center'})}});
+document.getElementById('mvc').addEventListener('click',()=>{const on=document.body.classList.toggle('gantt-on');document.getElementById('mvc').textContent=on?'연도별 목록으로 보기':'간트 차트로 보기(옆으로 밀어서 보기)'});
+
+loadEdits();
+
+const tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+const ym=m=>`${2026+Math.ceil(m/12)}년 ${(m-1)%12+1}월`;
+const pick=t=>t&&t.closest?t.closest('[data-id],.bar[data-s],.bd[data-dept],.src[data-rs],.wt[data-w]'):null;
+const ROLE={'◎':'주관','○':'공동','△':'지원','–':'협업 없음','-':'협업 없음'},DN={ms:'미래교실사업본부(미사본)',ai:'AI랩'};
+function place(x,y){const w=tip.offsetWidth,hh=tip.offsetHeight;let l=Math.min(x+14,innerWidth-w-8),t=y+18;if(t+hh>innerHeight-8)t=y-hh-12;tip.style.left=Math.max(8,l)+'px';tip.style.top=Math.max(8,t)+'px'}
+function show(el,x,y){
+ if(el.dataset.dept){const dp=el.dataset.dept,ids=el.dataset.ids?el.dataset.ids.split(','):[];
+  if(dp==='jh'){tip.innerHTML='<b>주관 협의 필요</b><p>AI랩 로드맵은 과목별 특화서비스를 편집팀 주관으로, 통합 일정(07-2)은 AI랩 주관으로 적고 있어요.</p>'}
+  else if(!ids.length){tip.innerHTML=`<b>${DN[dp]}</b><small>10대 과제 밖 협업</small>`}
+  else{tip.innerHTML=`<b>${DN[dp]}</b>`+ids.map(i=>{const r=(RD[dp]||{})[i];return r?`<p><em>${i}</em><i>${ROLE[r[0]]||r[0]}</i>${r[1]}</p>`:`<p><em>${i}</em><i>협업 없음</i></p>`}).join('')}}
+ else if(el.dataset.id){const o=D[el.dataset.id];if(!o)return;tip.innerHTML=`<small>${o.p}</small><b><em>${el.dataset.id}</em>${o.n}</b><p><i>편집 실행</i>${o.d}</p><p><i>산출물</i>${o.o}</p><p><i>KPI</i>${o.k}</p>`}
+ else if(el.dataset.w){const w=el.dataset.w,row=el.dataset.row,ids=(BI[row]||[]).filter(id=>whoOf(id).includes(w));const nm=id=>{const b=g.querySelector(`.bar[data-b="${id}"]`);return b?b.dataset.x:''};
+  tip.innerHTML=(w[0]==='t'?`<b>PM ${TN[w[1]][1]}</b><small><em>TFT${w[1]}</em>${TN[w[1]][0]} · 상무님 1차 안</small>${ids.length?'<small>강조된 막대 배정은 제안</small>':''}`:w==='sj'?`<b>PM 각 과목팀장</b><small>${SJ}</small>`:`<b>협업</b><small>미사본·AI랩이 하는 일</small>`)+ids.map(id=>`<p><em>${id}</em>${esc(nm(id))}</p>`).join('');
+  g.querySelectorAll('.bar.wsel').forEach(b=>b.classList.remove('wsel'));ids.forEach(id=>{const b=g.querySelector(`.bar[data-b="${id}"]`);if(b)b.classList.add('wsel')})}
+ else if(el.dataset.rs){const r=RS[el.dataset.rs];tip.innerHTML=`<small>0811 수합본</small><b><em>${r[0]}번</em>${r[1]}</b><p><i>계획을 낸 팀</i>${r[2]}</p>`}
+ else{const a=+el.dataset.s,b=+el.dataset.e,o=BD[el.dataset.b];tip.innerHTML=`<b>${el.dataset.b?`<em>${el.dataset.b}</em>`:''}${el.dataset.x}</b><small>${ym(a)} ~ ${ym(b)} · ${b-a+1}개월</small>${o?`<p>${o[0]}</p>${editing?'':'<small>누르면 자세히 보여요</small>'}`:''}`}
+ tip.style.display='block';place(x,y)}
+const hide=()=>{tip.style.display='none';g.querySelectorAll('.bar.wsel').forEach(b=>b.classList.remove('wsel'))};
+document.addEventListener('pointerover',e=>{if(e.pointerType==='touch'||drag)return;const el=pick(e.target);el?show(el,e.clientX,e.clientY):hide()});
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'&&tip.style.display==='block')place(e.clientX,e.clientY)});
+document.addEventListener('click',e=>{if(editing&&e.target.closest('.bar'))return;const br=e.target.closest('.bar[data-b],.mvs[data-b]');if(br&&br.dataset.b){hide();openBD(br);return}const el=pick(e.target);el?show(el,e.clientX,e.clientY):hide()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.mvs[data-b]')){e.preventDefault();openBD(e.target)}});
+const bdd=document.getElementById('bdd'),tftd=document.getElementById('tftd');
+function tftRows(k){const out=[];S.forEach(gr=>gr.r.forEach(r=>{const t=r[0],ids=(BI[t]||[]).filter(id=>whoOf(id).includes(k));if(ids.length||(RP[t]||[]).includes(k))out.push([t,ids])}));return out}
+function openTft(){let h=`<p class="lead">상무님 1차 안이에요(협의 후 최종 결정). 오른쪽 '로드맵에서 맡은 줄'은 막대 정의를 바탕으로 제가 배정한 제안이에요.</p><table><thead><tr><th>TFT</th><th>맡는 일</th><th>PM</th><th>로드맵에서 맡은 줄</th></tr></thead><tbody>`;
+ for(const k in TN){const rows=tftRows('t'+k),n=rows.reduce((a,[,ids])=>a+ids.length,0);
+  h+=`<tr><td><span class="no">TFT${k}</span></td><td>${TN[k][0]}</td><td class="pm">${TN[k][1].replace('·','<span class="sp">, </span><br>')}</td><td>${rows.length?rows.map(([t,ids])=>`<div>${esc(t)} <span class="rw">${ids.length?ids.join(', '):'세부 계획 반영 전'}</span></div>`).join('')+(n?`<button class="go" type="button" data-t="t${k}">간트에서 막대 ${n}개 보기</button>`:''):`<span class="none">${TX[k]||'아직 없음'}</span>`}</td></tr>`}
+ h+=`</tbody></table><p class="sjl"><b>과목팀</b> — ${SJ}<br><span class="rw">과목팀 막대의 PM은 각 과목팀장이에요.</span></p>`;
+ document.getElementById('tftdB').innerHTML=h;try{tftd.showModal()}catch(_){tftd.setAttribute('open','')}}
+document.getElementById('openTft').addEventListener('click',openTft);
+document.getElementById('tftdX').addEventListener('click',()=>tftd.close());tftd.addEventListener('click',ev=>{if(ev.target===tftd)tftd.close()});
+document.getElementById('tftdB').addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;const k=b.dataset.t;tftd.close();
+ if(F){F=null;FN='';applyFocus()}if(gLock){gLock=null;setGlow(null)}
+ g.querySelectorAll('.bar.tsel').forEach(x=>x.classList.remove('tsel'));tftRows(k).forEach(([,ids])=>ids.forEach(id=>{const x=g.querySelector(`.bar[data-b="${id}"]`);if(x)x.classList.add('tsel')}));
+ g.classList.add('tl');goFirst('.bar.tsel');setTimeout(()=>document.addEventListener('click',function off(){g.querySelectorAll('.bar.tsel').forEach(x=>x.classList.remove('tsel'));g.classList.remove('tl');document.removeEventListener('click',off)}),0)});
+function openBD(el){const id=el.dataset.b,o=BD[id],r=RS[el.dataset.row]||[];if(!o)return;const a=+el.dataset.s,b=+el.dataset.e,t=v=>v==='협의 필요'?'<span class="tbd">협의 필요</span>':esc(v);
+ document.getElementById('bddT').innerHTML=`<small>${id} · ${esc(el.dataset.row)}</small>${esc(el.dataset.x)}`;
+ document.getElementById('bddB').innerHTML=`<dl><dt>기간</dt><dd>${ym(a)} ~ ${ym(b)} (${b-a+1}개월)</dd><dt>무엇을</dt><dd>${esc(o[0])}</dd><dt>산출물</dt><dd>${t(o[1])}</dd><dt>완료 기준</dt><dd>${t(o[2])}</dd><dt>측정</dt><dd>${o[3]==='—'?'—':`<span class="who">${o[3]}</span>${t(o[4])}`}</dd><dt>PM</dt><dd>${(()=>{const L=[],v=o[5],m=v.match(/^TFT(\d)/);if(m)L.push(`<span class="who">${TN[m[1]][1]}</span>TFT${m[1]} ${TN[m[1]][0]}`);if(/과목팀/.test(v)&&!(m&&!/\+과목팀/.test(v)))L.push(`<span class="who">각 과목팀장</span><small>${SJ}</small>`);if(/AI랩|미사본/.test(v))L.push(`<span class="who">${esc(v)}</span>`);if(!L.length)L.push(t('협의 필요'));return L.join('<br>')})()}${/\(/.test(o[5])?`<br><small>${esc(o[5])}</small>`:''}<br><span class="pr">TFT PM은 상무님 1차 안(협의 후 최종 결정) · 이 막대를 어느 TFT에 둘지는 제안</span></dd><dt>근거</dt><dd>${r[0]?`0811 수합본 ${r[0]}번 「${esc(r[1])}」<br>`:''}${esc(o[6])}</dd></dl><p class="bn">측정 유형과 목표값은 아직 정하지 않았어요(정성·정량은 팀장 회의에서 결정 예정). '참고' 수치는 팀 계획서에 적힌 값이에요.</p>`;
+ try{bdd.showModal()}catch(_){bdd.setAttribute('open','')}}
+document.getElementById('bddX').addEventListener('click',()=>bdd.close());bdd.addEventListener('click',ev=>{if(ev.target===bdd)bdd.close()});
+document.addEventListener('focusin',e=>{const el=pick(e.target);if(el){const r=el.getBoundingClientRect();show(el,r.left,r.bottom)}});
+document.addEventListener('focusout',hide);
+addEventListener('resize',()=>{const y=g.querySelector('.yh');if(y)g.style.setProperty('--yh',y.offsetHeight+'px')});addEventListener('scroll',hide,{passive:true});
+
+
+render();
+loadRq();
+const d=document.getElementById('std');
+document.getElementById('openStd').addEventListener('click',()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}});
+document.getElementById('closeStd').addEventListener('click',()=>d.close());
+d.addEventListener('click',ev=>{if(ev.target===d)d.close()});
+}
+</script>
+</body>
+</html>
