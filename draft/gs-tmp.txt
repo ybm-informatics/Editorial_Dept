@@ -88,6 +88,17 @@ function nextId_(sh, pre) {
   });
   return pre + ('000' + (max + 1)).slice(-4);
 }
+function ensureHead_(sh, names) {
+  const head = head_(sh);
+  names.forEach(function (n) {
+    if (head.indexOf(n) < 0) {
+      const c = sh.getLastColumn() + 1;
+      sh.getRange(1, c).setValue(n);
+      try { sh.getRange(1, 1).copyFormatToRange(sh, c, c, 1, 1); } catch (e) {}
+      head.push(n);
+    }
+  });
+}
 function append_(sh, obj) {
   const row = head_(sh).map(function (h) { return obj[h] == null ? '' : obj[h]; });
   sh.getRange(sh.getLastRow() + 1, 1, 1, row.length).setNumberFormat('@').setValues([row]);
@@ -121,6 +132,7 @@ function save_(ss, d, status, who, orgs) {
       const st = Math.round(Number(d.start)) || Number(first['시작 월(1~36)']), en = Math.round(Number(d.end)) || Number(first['끝 월(1~36)']);
       need_(st >= 1 && en <= 36 && en >= st, '기간이 맞지 않아요(2027년 1월~2029년 12월 안에서, 끝이 시작보다 뒤).');
       const sh = ss.getSheetByName('실행 항목');
+      ensureHead_(sh, ['시작 월(1~36)', '끝 월(1~36)']);
       if (status === '대기') need_(rows_(ss, '실행 항목').filter(function (o) { return o['상태'] === '대기'; }).length < 300, '대기 중인 항목이 너무 많아요. 승인 후 다시 올려 주세요.');
       const id = nextId_(sh, 'A');
       append_(sh, { '항목 번호': id, '막대 번호(여러 개면 쉼표)': bars.join(', '), '구분': org['구분'], '과목·TFT': d.org, '할 일': clean_(d.todo, 200),
