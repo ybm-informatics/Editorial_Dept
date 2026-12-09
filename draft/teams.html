@@ -17,6 +17,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR"
 .num{font-family:Arial,sans-serif}
 button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .dbst{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--line);color:var(--sub)}.dbst.on{background:light-dark(#d1fae5,#064e3b);color:light-dark(#047857,#6ee7b7)}.dbst.off{background:light-dark(#ffedd5,#431407);color:light-dark(#c2410c,#fdba74)}
+.ih{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ih h3{margin-bottom:0}.ia{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ib{border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;background:#065f46;color:#fff}.ib.s{padding:4px 10px;font-size:13px;background:var(--line);color:var(--ink)}.ib:disabled{opacity:.5;cursor:wait}
+.il{font-weight:700;color:light-dark(#065f46,#6ee7b7);text-decoration:none}.pw{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:light-dark(#fef3c7,#422006);color:light-dark(#92400e,#fcd34d)}
+.qp{display:inline-block;font-size:13px;border-radius:6px;padding:1px 7px;background:var(--line);margin:1px 0;white-space:nowrap}small.lk{display:block;color:var(--sub);font-size:12.5px}
+#ind{border:0;border-radius:14px;padding:0;width:min(560px,92vw);background:var(--card,#fff);color:var(--ink)}#ind::backdrop{background:rgba(0,0,0,.45)}
+#ind form{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:20px 22px}#ind h4{grid-column:1/-1;margin:0;font-size:18px}#ind .f{grid-column:1/-1}
+#ind label{display:block;font-size:13.5px;font-weight:700;color:var(--sub)}#ind input,#ind select{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:transparent;color:inherit}
+#ind .bt{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;align-items:center}#ind .ms{margin-right:auto;font-size:13.5px;font-weight:700}#ind .ms.e{color:#b91c1c}#ind .ms.k{color:light-dark(#047857,#6ee7b7)}
+#ind p{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--sub)}
 .fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px;font-size:14px}
 .fl .fx{color:var(--sub);font-size:12.5px;margin-right:4px}
 .fl a{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line2);color:var(--ink);text-decoration:none;font-weight:700;background:var(--bg)}
@@ -81,11 +90,12 @@ td.pr{white-space:nowrap;font:700 14px Arial,sans-serif;color:var(--line2);text-
  <div class="pg" role="group" aria-label="과목 고르기" id="ps"><span>과목</span></div>
 </div>
 <main id="out"></main>
+<dialog id="ind"><form method="dialog" id="inf"></form></dialog>
 <footer class="ft">
  <span><span id="dbst" class="dbst">구글 시트 읽는 중…</span></span>
  <span>막대와 정의는 ② 편집2국 로드맵과 같은 데이터(data.js)를 써요. 로드맵이 바뀌면 이 화면도 함께 바뀌어요.</span>
  <span>TFT PM은 상무님 1차 안(협의 후 최종 결정)이고, 막대를 어느 TFT에 둘지는 작성자 제안이에요.</span>
- <span>세부 실행 항목과 진척률은 구글 시트를 연결한 뒤 채워요(다음 단계).</span>
+ <span>세부 실행 항목은 올린 뒤 팀장·PM이 승인하면 나와요. 진척률 숫자는 아직 예시예요.</span>
 </footer>
 </div>
 <script src="data.js"></script>
@@ -122,12 +132,52 @@ function render(k){CUR=k;
    byRow[r].sort((a,b)=>BAR[a].s-BAR[b].s).forEach(id=>{const b=BAR[id],o=BD[id];
     h+=`<tr><td class="id">${id}</td><td class="bn ${b.k}"><b>${esc(b.x)}</b></td><td class="pd">${ym(b.s)} ~ ${ym(b.e)}</td><td class="wh">${esc(o[0])}</td><td class="ok">${tx(o[2])}</td><td class="pm">${pmTags(id)}</td><td class="pr">${(q=>q.p==null?`<span class="pn">${PL[q.st]}</span>`:`<span class="pd2" style="background:${PC[q.st]}"></span>${q.p}%`)(progOf(id))}</td></tr>`})});
   h+='</tbody></table></div>'}
- h+=`<h3>세부 실행 항목</h3><p>막대 하나를 실제로 할 일 여러 줄로 쪼개 적는 칸이에요. 회의에서 상무님이 말씀하신 "그래서 난 뭘 해야 하지?"에 답하는 부분이에요.</p>`+
-  `<div class="tb"><table><thead><tr><th style="padding-left:12px">막대 번호</th><th>세부 실행 항목</th><th>담당</th><th>측정(정성·정량)</th><th>목표</th><th>분기별 진척(2027~2029)</th></tr></thead><tbody>`+
-  `<tr class="ex"><td class="lb">예시</td><td>(예) 우리 과목 성취기준 매핑표 작성</td><td>(이름)</td><td>(정량: 작성한 단원 수)</td><td>(목표값)</td><td>(분기마다 % 또는 단계)</td></tr>`+
-  `</tbody></table></div><div class="cta"><b>다음 단계</b> · 이 칸은 구글 시트와 연결해 채워요. 막대 번호(예: ${ids[0]||'01-1-2'})를 열쇠로 한 줄씩 적으면 여기와 ② 편집2국 로드맵, ① 10대 과제 전체의 진척률이 함께 올라가요.</div>`;
+ const org=isT?'TFT'+k[1]:k,its=DBD?(DBD.items||[]).filter(o=>o['과목·TFT']===org):[],pend=DBD&&DBD.pending&&DBD.pending[org]||0;
+ h+=`<div class="ih"><h3>세부 실행 항목</h3><span class="ia">${pend?`<span class="pw">승인 대기 ${pend}건</span>`:''}${DBD&&ids.length?`<button type="button" class="ib" data-add="1">＋ 실행 항목 올리기</button>`:''}${typeof ADMIN_URL!=='undefined'&&ADMIN_URL?`<a class="il" href="${ADMIN_URL}" target="_blank" rel="noopener">팀장·PM 관리 →</a>`:''}</span></div><p>막대 하나를 실제로 할 일 여러 줄로 쪼개 적는 칸이에요. 회의에서 상무님이 말씀하신 "그래서 난 뭘 해야 하지?"에 답하는 부분이에요. 구성원이 올리면 팀장·PM이 승인한 뒤 여기에 나와요.</p>`+
+  `<div class="tb"><table><thead><tr><th style="padding-left:12px">막대 번호</th><th>세부 실행 항목</th><th>측정</th><th>목표</th><th>분기별 진척</th><th></th></tr></thead><tbody>`+
+  (its.length?its.map(o=>{const q=o['측정 유형']==='정량',ps=(DBD.progress||[]).filter(p=>p['항목 번호']===o['항목 번호']).sort((a,b)=>a['분기'].localeCompare(b['분기']));
+    return `<tr><td class="id">${esc(o['막대 번호(여러 개면 쉼표)'])}</td><td><b>${esc(o['할 일'])}</b>${o['2026년 업무와의 연결']?`<small class="lk">2026년 업무: ${esc(o['2026년 업무와의 연결'])}</small>`:''}</td><td>${esc(o['측정 유형'])}</td><td>${q?esc(o['목표값'])+esc(o['단위']):'5단계'}</td><td>${ps.map(p=>`<span class="qp">${esc(p['분기'])} <b>${q?Math.min(100,Math.round(+p['실적값(정량)']/(+o['목표값']||1)*100)):esc(p['진척 단계 %(산출물·정성)'])}%</b></span>`).join(' ')||'<span class="tbd">아직 없음</span>'}</td><td><button type="button" class="ib s" data-prog="${esc(o['항목 번호'])}">진척 올리기</button></td></tr>`}).join('')
+   :`<tr class="ex"><td class="lb">예시</td><td>(예) 우리 과목 성취기준 매핑표 작성</td><td>(정량)</td><td>(목표값)</td><td>(분기마다 % 또는 단계)</td><td></td></tr>`)+
+  `</tbody></table></div>`+(DBD?'':`<div class="cta">구글 시트를 읽는 중이거나 읽지 못했어요. 연결되면 올리기 단추가 나와요.</div>`);
  out.innerHTML=h;try{history.replaceState(null,'','#'+encodeURIComponent(k))}catch(_){}
 }
+const ind=document.getElementById('ind'),inf=document.getElementById('inf');let MODE=null;
+const optq=()=>{const s=(DBD.settings||[]).map(r=>r['분기']).filter(Boolean);return s.map(q=>`<option>${esc(q)}</option>`).join('')};
+function openAdd(){const k=CUR,isT=/^t\d$/.test(k),ids=idsFor(k).sort();MODE={kind:'item',org:isT?'TFT'+k[1]:k};
+ const types=(DBD.settings||[]).map(r=>r['측정 유형']).filter(Boolean);
+ inf.innerHTML=`<h4>실행 항목 올리기 · ${esc(MODE.org)}</h4><p>올리면 '승인 대기'로 들어가고, 팀장·PM이 승인한 뒤 화면에 나와요.</p>`+
+  `<div class="f"><label>어느 막대의 할 일인가요?</label><select name="bars">${ids.map(id=>`<option value="${id}">${id} · ${esc(BAR[id].x)}</option>`).join('')}</select></div>`+
+  `<div class="f"><label>할 일</label><input name="todo" maxlength="200" required placeholder="예: 우리 과목 성취기준 매핑표 작성"></div>`+
+  `<div><label>측정 유형</label><select name="type">${types.map(t=>`<option>${esc(t)}</option>`).join('')}</select></div>`+
+  `<div><label>담당(선택)</label><input name="owner" maxlength="40"></div>`+
+  `<div><label>목표값(정량일 때 숫자)</label><input name="goal" type="number" min="0" step="any"></div>`+
+  `<div><label>단위(예: 개, 교, 명)</label><input name="unit" maxlength="20"></div>`+
+  `<div class="f"><label>2026년 업무와의 연결(선택)</label><input name="link" maxlength="200"></div>`+
+  `<div class="f"><label>입력자 이름</label><input name="by" maxlength="40" required></div>`+foot();
+ try{inf.by.value=localStorage.getItem('rm-by')||''}catch(_){}
+ ind.showModal()}
+function openProg(id){const o=(DBD.items||[]).find(x=>x['항목 번호']===id);if(!o)return;const q=o['측정 유형']==='정량';MODE={kind:'progress',item:id};
+ const steps=(DBD.settings||[]).filter(r=>r['진척 단계 %']!=='').map(r=>[r['진척 단계 %'],o['측정 유형']==='정성'?r['정성 단계']:r['산출물 단계']]);
+ inf.innerHTML=`<h4>진척 올리기</h4><p><b>${esc(o['할 일'])}</b> · ${esc(o['측정 유형'])}${q?` · 목표 ${esc(o['목표값'])}${esc(o['단위'])}`:''}</p>`+
+  `<div><label>분기</label><select name="quarter">${optq()}</select></div>`+
+  (q?`<div><label>실적값(${esc(o['단위'])||'숫자'})</label><input name="value" type="number" min="0" step="any" required></div>`
+    :`<div><label>진척 단계</label><select name="step">${steps.map(s=>`<option value="${esc(s[0])}">${esc(s[0])}% · ${esc(s[1])}</option>`).join('')}</select></div>`)+
+  `<div class="f"><label>근거(선택, 예: 산출물 이름·위치)</label><input name="note" maxlength="300"></div>`+
+  `<div class="f"><label>입력자 이름</label><input name="by" maxlength="40" required></div>`+foot();
+ try{inf.by.value=localStorage.getItem('rm-by')||''}catch(_){}
+ ind.showModal()}
+const foot=()=>`<div class="bt"><span class="ms" id="inm"></span><button type="button" class="ib s" data-x="1">닫기</button><button type="submit" class="ib">올리기</button></div>`;
+inf.addEventListener('click',e=>{if(e.target.closest('[data-x]'))ind.close()});
+inf.addEventListener('submit',e=>{e.preventDefault();const d=Object.assign({},MODE);[...inf.elements].forEach(el=>{if(el.name)d[el.name]=el.value.trim()});
+ const m=document.getElementById('inm'),btn=inf.querySelector('[type=submit]');
+ if(d.kind==='item'&&d.type==='정량'&&!(+d.goal>0)){m.className='ms e';m.textContent='정량 항목은 목표값이 필요해요.';return}
+ try{localStorage.setItem('rm-by',d.by)}catch(_){}
+ btn.disabled=true;m.className='ms';m.textContent='올리는 중…';
+ dbPost(d).then(r=>{btn.disabled=false;if(!r.ok){m.className='ms e';m.textContent=r.error||'올리지 못했어요.';return}
+  m.className='ms k';m.textContent='올렸어요. 승인 뒤 화면에 나와요.';btn.hidden=true;
+  const org=MODE.org||((DBD.items||[]).find(x=>x['항목 번호']===MODE.item)||{})['과목·TFT'];if(org){DBD.pending=DBD.pending||{};DBD.pending[org]=(DBD.pending[org]||0)+1;render(CUR)}
+ }).catch(()=>{btn.disabled=false;m.className='ms e';m.textContent='연결이 끊겼어요. 다시 눌러 주세요.'})});
+document.getElementById('out').addEventListener('click',e=>{if(e.target.closest('[data-add]'))openAdd();const p=e.target.closest('[data-prog]');if(p)openProg(p.dataset.prog)});
 document.querySelector('.pick').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)render(b.dataset.k)});
 let CUR=(hk=>(TN[hk[1]]&&/^t\d$/.test(hk)||TEAMS.includes(hk)?hk:'t1'))(decodeURIComponent(location.hash.slice(1)));render(CUR);
 dbLoad().then(d=>{buildBAR();drawT();render(CUR);dbStamp(d,true)}).catch(()=>dbStamp(null,false));
