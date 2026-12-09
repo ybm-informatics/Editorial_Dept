@@ -130,8 +130,8 @@ td.pr{white-space:nowrap;font:700 14px Arial,sans-serif;color:var(--line2);text-
  <span data-tx="3층.바닥 4">진척률은 승인된 실행 항목이 달린 막대만 평균해요. 실행 항목이 없는 막대는 계산에서 빠지니, 막대마다 실행 항목이 있어야 숫자가 정확해요.</span>
 </footer>
 </div>
-<script src="data.js?v=12091742"></script>
-<script src="db.js?v=12091742"></script>
+<script src="data.js?v=12091806"></script>
+<script src="db.js?v=12091806"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -236,7 +236,7 @@ inf.addEventListener('submit',e=>{e.preventDefault();const d=Object.assign({},MO
  }).catch(()=>{btn.disabled=false;m.className='ms e';m.textContent=txp('3층.오류 연결','연결이 끊겼어요. 다시 눌러 주세요.')})});
 document.getElementById('out').addEventListener('click',e=>{const tgb=e.target.closest('[data-tg]');if(tgb){const el=document.getElementById('gd-'+tgb.dataset.tg);el.hidden=!el.hidden;tgb.setAttribute('aria-expanded',String(!el.hidden))}const ad=e.target.closest('[data-add]');if(ad)openAdd(ad.dataset.add);const re=e.target.closest('[data-re]');if(re){re.disabled=true;re.textContent='읽는 중…';dbLoad(true).then(d=>{LP.length=0;orgSync(d);buildBAR();drawT();render(CUR);dbStamp(d,true)}).catch(()=>{render(CUR);dbStamp(null,false)})}const p=e.target.closest('[data-prog]');if(p)openProg(p.dataset.prog)});
 document.querySelector('.pick').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)render(b.dataset.k)});
-let CUR=(hk=>(hk==='all'||TN[hk[1]]&&/^t\d$/.test(hk)||TEAMS.includes(hk)?hk:'t1'))(decodeURIComponent(location.hash.slice(1)));render(CUR);
+let CUR=(hk=>(hk==='all'||TN[hk[1]]&&/^t\d$/.test(hk)||TEAMS.includes(hk)?hk:'all'))(decodeURIComponent(location.hash.slice(1)));render(CUR);
 const orgSync=d=>{const o=(d.org||[]).filter(x=>x['구분']==='과목'&&x['이름']);if(o.length){TEAMS.length=0;for(const k in TL)delete TL[k];o.forEach(x=>{TEAMS.push(x['이름']);TL[x['이름']]=x['PM·팀장']||''});drawS()}};
 dbLoad().then(d=>{orgSync(d);buildBAR();drawT();render(CUR);dbStamp(d,true)}).catch(()=>dbStamp(null,false));
 }
