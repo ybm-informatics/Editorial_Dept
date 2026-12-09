@@ -36,7 +36,7 @@ tr.it .im{margin-left:8px;font-size:12.5px;color:var(--sub);border:1px solid var
 .tl{position:relative;min-height:34px;border-left:1px solid var(--line);background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px),var(--line) calc(100%/12)),linear-gradient(90deg,transparent calc(100%/3 - 1px),light-dark(#94a3b8,#64748b) calc(100%/3 - 1px),light-dark(#94a3b8,#64748b) calc(100%/3 + 1px),transparent calc(100%/3 + 1px),transparent calc(200%/3 - 1px),light-dark(#94a3b8,#64748b) calc(200%/3 - 1px),light-dark(#94a3b8,#64748b) calc(200%/3 + 1px),transparent calc(200%/3 + 1px))}
 .gh{background:light-dark(#e5efe9,#12261f);font-weight:700;font-size:14px;position:sticky;top:0;z-index:2}.gh .gl small{font-weight:500;color:var(--sub)}.gh .gp{font-size:13.5px}
 .gy{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid var(--line)}.gy>div{text-align:center;border-left:1px solid light-dark(#94a3b8,#64748b)}.gy>div:first-child{border-left:0}.gy b{display:block;padding:4px 0 1px;font-size:14.5px}.gy span{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px;color:var(--sub);padding-bottom:4px}.gy i{font-style:normal}
-.gg .gl{font-size:15.5px;font-weight:700;color:var(--blueT);background:light-dark(#f1f5f9,#172033)}.gg .tl,.gg .gp{background:light-dark(#f1f5f9,#172033);min-height:0}.gg .gl b{margin-right:2px}
+.gg .gl{font-size:15.5px;font-weight:700;color:light-dark(#047857,#6ee7b7);background:light-dark(#f1f5f9,#172033)}.gg .tl,.gg .gp{background:light-dark(#f1f5f9,#172033);min-height:0}.gg .gl b{margin-right:2px}
 .gw .gl{font-weight:700;font-size:15px;padding-left:22px}.gw .gl small{font-weight:500;color:var(--sub);font-size:12.5px}.gw .tl{min-height:26px}
 .mb{position:absolute;top:9px;height:8px;border-radius:4px;background:var(--c,var(--blue));opacity:.28}.mb.on{opacity:1}.mb.p,.bb.p{--c:var(--gray)}.mb.m,.bb.m{--c:var(--blue)}.mb.a,.bb.a{--c:var(--orange)}.mb.u,.bb.u{--c:var(--mint)}
 .gb .gl{padding-left:32px}.gb .nm{all:unset;cursor:pointer;display:inline-flex;align-items:baseline;gap:8px;flex:1 1 200px;min-width:0}.gb .nm b{font-size:15.5px}.gb .nm:hover b,.gb .nm[aria-expanded=true] b{text-decoration:underline}.gb .nm:focus-visible{outline:2px solid var(--blue);border-radius:4px}.gb .id{font-size:13px;font-weight:700;color:var(--sub);white-space:nowrap}
@@ -57,6 +57,7 @@ tr.it .im{margin-left:8px;font-size:12.5px;color:var(--sub);border:1px solid var
 #tst{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#064e3b;color:#fff;font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:92vw}#tst::before{content:"✓ ";color:#fde047}#tst.on{opacity:1;transform:translate(-50%,0)}@media (prefers-reduced-motion:reduce){#tst{transition:none}}
 .og{display:inline-block;font-size:11.5px;font-weight:700;border-radius:5px;padding:0 6px;margin-right:6px;background:var(--line);color:var(--sub);white-space:nowrap;vertical-align:1px}.og.me{background:light-dark(#065f46,#6ee7b7);color:light-dark(#fff,#052e16)}
 .hq{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 18px Arial,sans-serif;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5)}.hq:hover{background:rgba(255,255,255,.28)}.hq:focus-visible{outline:3px solid #fde047;outline-offset:2px}
+.bdw{padding:0 18px}@media(max-width:700px){.bdw{padding:0}}
 .fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px;font-size:14px}
 .fl .fx{color:var(--sub);font-size:12.5px;margin-right:4px}
 .fl a{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line2);color:var(--ink);text-decoration:none;font-weight:700;background:var(--bg)}
@@ -74,7 +75,7 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.15}
 .pg>span{font-size:14px;font-weight:700;color:var(--sub);width:58px}
 .pg button{min-height:42px;padding:5px 15px;border-radius:999px;border:1.5px solid var(--line2);background:var(--bg);color:var(--ink);font-weight:700;font-size:15px}
 .pg button small{font-weight:500;color:var(--sub);margin-left:5px;font-size:13px}
-.pg button:hover{border-color:var(--blue)}
+.pg button:hover{border-color:#10b981}
 .pg button.t[aria-pressed=true]{background:light-dark(#334155,#e2e8f0);border-color:light-dark(#334155,#e2e8f0);color:light-dark(#fde047,#1e293b)}.pg button.t[aria-pressed=true] small{color:light-dark(#cbd5e1,#475569)}
 .pg button.s[aria-pressed=true]{background:light-dark(#dcfce7,#052e16);border-color:light-dark(#16a34a,#86efac);color:light-dark(#166534,#86efac)}
 .hd{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:20px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
@@ -129,8 +130,8 @@ td.pr{white-space:nowrap;font:700 14px Arial,sans-serif;color:var(--line2);text-
  <span data-tx="3층.바닥 4">진척률은 승인된 실행 항목이 달린 막대만 평균해요. 실행 항목이 없는 막대는 계산에서 빠지니, 막대마다 실행 항목이 있어야 숫자가 정확해요.</span>
 </footer>
 </div>
-<script src="data.js?v=12091656"></script>
-<script src="db.js?v=12091656"></script>
+<script src="data.js?v=12091709"></script>
+<script src="db.js?v=12091709"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -156,6 +157,7 @@ function render(k){CUR=k;
  const tp=avgProg(ids);
  let h=`<section class="hd"><div><h2><span class="k ${isT?'t':'s'}">${isT?'TFT'+k[1]:'과목'}</span>${isT?esc(TN[k[1]][0]):esc(k)}</h2><p>${isT?`PM <b>${esc(TN[k[1]][1])}</b> · 상무님 1차 안`:`팀장 <b>${esc(TL[k])}</b> · 과목팀 막대의 PM`}</p></div>`+
   `<div class="kp"><div><b>${ids.length}</b><span>맡은 막대</span></div><div><b>${rows.length}</b><span>걸친 과제 줄</span></div><div class="gk">${gauge(tp,64)}<span>${PL[tp.st]}${tp.exp!=null?` · 기대치 ${tp.exp}%`:''}${PROG_DEMO?'<br><em>예시</em>':tp.cnt?`<br>막대 ${tp.cnt}개 기준`:''}</span></div></div></section>`;
+ h+='<div class="bdw">';
  const org=isT?'TFT'+k[1]:k,its=DBD?(DBD.items||[]):[],pend=DBD&&DBD.pending&&DBD.pending[org]||0;
  h+=`<div class="ih"><h3>${tx('3층.일정표 제목','우리 일정표')}</h3><span class="ia">${pend?`<span class="pw">승인 대기 ${pend}건</span>`:''}${DBD?`<button type="button" class="ib s" data-re="1">새로 고침</button>`:''}${typeof ADMIN_URL!=='undefined'&&ADMIN_URL?`<a class="il" href="${ADMIN_URL}" target="_blank" rel="noopener">팀장·PM 관리 →</a>`:''}</span></div><p>${tx('3층.일정표 안내',`② 편집2국 로드맵의 일정표에서 우리가 맡은 막대만 가져왔어요. 막대 아래 <b>↳</b> 줄이 세부 실행 항목이에요("그래서 난 뭘 해야 하지?"의 답). 같은 막대에 다른 과목·TFT가 올린 항목도 함께 보여요(앞의 딱지가 올린 곳). 막대 이름을 누르면 정의가 펼쳐져요. 구성원이 올리면 팀장·PM이 승인한 뒤 확정돼요.`)}</p><p>${isT?tx('3층.TFT 막대 안내','이 TFT가 PM을 맡는 막대예요. 막대 성격(국 공통 틀·기준 만들기)에 맞춰 배정한 제안이에요.'):tx('3층.과목 막대 안내','과목팀장이 PM인 막대예요. 6개 과목팀이 같은 목록을 받고, 팀마다 할지 말지와 분량은 팀장님이 정해요.')}</p>`;
  if(!ids.length){h+=`<div class="emp">${esc((typeof TX!=='undefined'&&TX[k[1]])||'아직 맡은 막대가 없어요.')}</div>`}
@@ -179,6 +181,7 @@ function render(k){CUR=k;
     LP.filter(l=>l.kind==='item'&&l.org===org&&String(l.bars).split(',').map(v=>v.trim()).includes(id)).forEach(l=>{h+=`<div class="gr gi w"><div class="gl"><span class="ar">↳</span><span class="tn"><b>${esc(l.todo)}</b><span class="im">${esc(l.type)}</span></span></div><div class="tl"><span class="sb w" style="${pos(+l.start||b.s,+l.end||b.e)}"></span></div><div class="gp"><span class="pw">승인 대기</span></div></div>`})})});
   h+='</div>'}
  if(!DBD)h+=`<div class="cta">구글 시트를 읽는 중이거나 읽지 못했어요. 연결되면 실행 항목 올리기 단추가 나와요.</div>`;
+ h+='</div>';
  out.innerHTML=h;try{history.replaceState(null,'','#'+encodeURIComponent(k))}catch(_){}
 }
 const ind=document.getElementById('ind'),inf=document.getElementById('inf');let MODE=null;
