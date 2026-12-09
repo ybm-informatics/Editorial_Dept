@@ -17,8 +17,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR"
 .wrap{max-width:1840px;margin:0 auto;padding:20px max(2.5vw,14px) 28px}
 .num{font-family:Arial,sans-serif}
 button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.dbst{position:absolute;top:14px;right:16px;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;white-space:nowrap}.dbst::before{content:"";width:9px;height:9px;border-radius:50%;background:#fde047;animation:dbp 1s ease-in-out infinite alternate}.dbst.on::before{background:#4ade80;animation:none;box-shadow:0 0 0 3px rgba(74,222,128,.3)}.dbst.off{background:#fde047;border-color:#fde047;color:#111827}.dbst.off::before{background:#c2410c;animation:none}@keyframes dbp{to{opacity:.25}}@media (max-width:640px){.dbst{position:static;margin-bottom:8px}}@media (prefers-reduced-motion:reduce){.dbst::before{animation:none}}
+.dbst{position:absolute;top:14px;right:58px;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;white-space:nowrap}.dbst::before{content:"";width:9px;height:9px;border-radius:50%;background:#fde047;animation:dbp 1s ease-in-out infinite alternate}.dbst.on::before{background:#4ade80;animation:none;box-shadow:0 0 0 3px rgba(74,222,128,.3)}.dbst.off{background:#fde047;border-color:#fde047;color:#111827}.dbst.off::before{background:#c2410c;animation:none}@keyframes dbp{to{opacity:.25}}@media (max-width:640px){.dbst{position:static;margin-bottom:8px}}@media (prefers-reduced-motion:reduce){.dbst::before{animation:none}}
 .ic{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;border-radius:999px;padding:0 8px;background:light-dark(#d1fae5,#064e3b);color:light-dark(#047857,#6ee7b7);white-space:nowrap;vertical-align:1px}
+.hq{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 18px Arial,sans-serif;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5)}.hq:hover{background:rgba(255,255,255,.28)}.hq:focus-visible{outline:3px solid #fde047;outline-offset:2px}
 .fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px;font-size:14px}
 .fl .fx{color:var(--sub);font-size:12.5px;margin-right:4px}
 .fl a{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line2);color:var(--ink);text-decoration:none;font-weight:700;background:var(--bg)}
@@ -75,7 +76,7 @@ tr[hidden],.tk[hidden]{display:none}
 <body>
 <div class="wrap">
 <nav class="fl" aria-label="로드맵 층"><span class="fx">로드맵 층</span><a href="all.html" aria-current="page"><b>1</b>10대 과제 전체</a><i>›</i><a href="index.html"><b>2</b>편집2국 로드맵</a><i>›</i><a href="teams.html"><b>3</b>과목·TFT</a></nav>
-<header class="top"><span id="dbst" class="dbst" role="status">구글 시트 읽는 중…</span>
+<header class="top"><span id="dbst" class="dbst" role="status">구글 시트 읽는 중…</span><a class="hq" href="guide.html" title="설명서 보기" aria-label="설명서 보기">?</a>
  <div><div class="eb"><span data-tx="1층.머리 위">차기 교과서 10대 과제 · 3개 부서 전체</span> <span class="dr">작업본 · 공개 전</span></div>
  <h1 data-tx="1층.제목">10대 과제 한눈에 보기</h1>
  <div class="st" data-tx="1층.부제">편집2국 · 미래교실사업본부(미사본) · AI랩이 함께 정한 <b>전략 과제 10개, 세부과제 40개</b></div></div>
