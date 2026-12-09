@@ -81,7 +81,7 @@ tr[hidden],.tk[hidden]{display:none}
  </div>
 </header>
 <div class="sum" id="sum"></div>
-<div class="lgd"><span>과제 머리 색 = 주관 부서<i class="hb" style="background:linear-gradient(120deg,#065f46,#0d9488)"></i>편집<i class="hb" style="background:linear-gradient(120deg,#4c1d95,#7c3aed)"></i>미사본<i class="hb" style="background:linear-gradient(120deg,#1e3a8a,#2b5cc4)"></i>AI랩<i class="hb" style="background:linear-gradient(110deg,#6d28d9,#0f766e,#1e40af)"></i>공동</span><span>막대 = 2027~2029년 분기(12칸)</span><span>'편집 역할' = 편집이 맡는 몫(주관·공동·지원)</span><span>진척률은 실행 항목 시트가 연결되면 자동으로 채워져요</span></div>
+<div class="lgd"><span>과제 머리 색 = 주관 부서<i class="hb" style="background:linear-gradient(120deg,#065f46,#0d9488)"></i>편집<i class="hb" style="background:linear-gradient(120deg,#4c1d95,#7c3aed)"></i>미사본<i class="hb" style="background:linear-gradient(120deg,#1e3a8a,#2b5cc4)"></i>AI랩<i class="hb" style="background:linear-gradient(110deg,#0f766e,#6d28d9,#1e40af)"></i>공동</span><span>막대 = 2027~2029년 분기(12칸)</span><span>'편집 역할' = 편집이 맡는 몫(주관·공동·지원)</span><span>진척률은 실행 항목 시트가 연결되면 자동으로 채워져요</span></div>
 <div class="grid" id="grid"></div>
 <footer class="ft">
  <span>출처: 「차기 교과서 10대 과제 3개년 통합 부서 일정」의 '10대 과제'·'통합 일정' 시트(2026.7.30 통합 정리안). 문장은 시트 그대로예요.</span>
@@ -95,7 +95,8 @@ const AS=[{"id": "01-1", "n": "교육과정 구현의 완성도 강화", "own": 
 
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PK=o=>String(o).replace(/공동/g,'').split('/').map(x=>x.trim()).filter(Boolean).map(x=>/편집/.test(x)?'e':/영업/.test(x)?'m':/AI랩/.test(x)?'a':'c');
+const PO={e:0,m:1,a:2,c:3};
+const PK=o=>String(o).replace(/공동/g,'').split('/').map(x=>x.trim()).filter(Boolean).map(x=>/편집/.test(x)?'e':/영업/.test(x)?'m':/AI랩/.test(x)?'a':'c').sort((x,y)=>PO[x]-PO[y]);
 const DK=o=>{const p=PK(o);return p.length===1?p[0]:'c'};
 const DN={e:'편집',m:'미사본',a:'AI랩',c:'공동'};
 const RL={'◎':'주관','○':'공동','△':'지원','–':'없음','-':'없음'};
