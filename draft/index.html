@@ -33,6 +33,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .fl a:hover{border-color:#0d9488;color:light-dark(#047857,#6ee7b7)}
 .fl a[aria-current=page]{background:#065f46;border-color:#065f46;color:#fff}.fl a[aria-current=page] b{background:#fde047;color:#111827}
 .fl i{color:var(--line2);font-style:normal}
+.dbst{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--line);color:var(--sub)}.dbst.on{background:light-dark(#d1fae5,#064e3b);color:light-dark(#047857,#6ee7b7)}.dbst.off{background:light-dark(#ffedd5,#431407);color:light-dark(#c2410c,#fdba74)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -278,6 +279,7 @@ dialog::backdrop{background:rgba(6,78,59,.4)}
 @media(max-width:600px){.db dl{grid-template-columns:1fr;gap:2px}.db dd{margin-bottom:8px}}
 </style>
 <footer class="ft">
+ <span><span id="dbst" class="dbst">구글 시트 읽는 중…</span></span>
  <span>막대 시점은 통합 일정 시트의 분기를 월로 풀어 잡은 초안이며, 담당 팀 확인 후 확정</span>
  <span>편집 01~03 · 미사본 04~06 · AI랩 07~08 · 09~10 3개 부서 공통 분담 기준(협의 중)</span><span>AI랩 과제 협업 줄과 편집 업무 AX는 AI랩 Y클라우드 3년 로드맵 일정에 맞춤</span>
  <span>KPI 목표값은 2027년 기준선 확정 후 입력</span><span>협업 배지에 마우스를 올리면 그 부서의 역할(주관·공동·지원)과 할 일이 보임 · 협업이 없으면 표시하지 않음</span><span>과제 카드를 누르면 그 과제만, 연도 목표에 마우스를 올리면(누르면 고정) 관련 막대가 강조됨</span><span>막대 안쪽의 진한 부분과 막대 창의 원형 계기판은 진척률(지금은 예시 데이터) · 원 위 눈금은 지금쯤 있어야 할 기대치</span><span>막대를 누르면 정의(무엇을·산출물·완료 기준·측정·PM·근거)가 보임 · 막대 앞 번호는 세부 번호(예: 01-1-2) · 'PM(안)' 열의 이름에 마우스를 올리면 그 PM이 맡는 막대가 강조됨(PM은 상무님 TFT 1차 안, 막대 배정은 제안)</span><span>과제 번호에 마우스를 올리면 편집 시트의 실행 내용·산출물·KPI가, 막대에 올리면 기간이 보임</span><span>수정 모드에서 고친 내용은 원본을 바꾸지 않음 — '수정 요청 보내기'로 보내면 작성자 시트에 접수됨</span>
@@ -325,6 +327,7 @@ dialog::backdrop{background:rgba(6,78,59,.4)}
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
 <script src="data.js"></script>
+<script src="db.js"></script>
 <script>
 {
 const T=[
@@ -482,7 +485,8 @@ function loadRq(){if(!ENDPOINT)return;fetch(ENDPOINT).then(r=>r.json()).then(j=>
 
 
 /* ① 과제 카드 → 그 과제만 강조  ② 연도 목표 → 관련 막대 강조 */
-const GK={};for(const k in GL){GK[k]=[];GL[k].forEach(([rt,bt])=>{G.forEach((gr,gi)=>gr.r.forEach((r,ri)=>{if(r[0]===rt)r[4].forEach((b,bi)=>{if(b[4]===bt)GK[k].push(`${gi}-${ri}-${bi}`)})}))})}
+const GK={};function buildGK(){for(const k in GK)delete GK[k];for(const k in GL){GK[k]=[];GL[k].forEach(([rt,bt])=>{G.forEach((gr,gi)=>gr.r.forEach((r,ri)=>{if(r[0]===rt)r[4].forEach((b,bi)=>{if(b[4]===bt)GK[k].push(`${gi}-${ri}-${bi}`)})}))})}}
+buildGK();
 let F=null,FN='',FT='',gLock=null;
 const fbar=document.getElementById('fbar'),tcs=document.getElementById('tasks');
 function applyFocus(){
@@ -596,6 +600,7 @@ addEventListener('resize',()=>{const y=g.querySelector('.yh');if(y)g.style.setPr
 
 render();
 loadRq();
+dbLoad().then(d=>{const c=JSON.stringify(G);ORIG.length=0;ORIG.push(...JSON.parse(c));S.length=0;S.push(...JSON.parse(c));buildGK();loadEdits();render();dbStamp(d,true)}).catch(()=>dbStamp(null,false));
 const d=document.getElementById('std');
 document.getElementById('openStd').addEventListener('click',()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}});
 document.getElementById('closeStd').addEventListener('click',()=>d.close());
