@@ -36,12 +36,12 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.15}
 .pg button:hover{border-color:var(--blue)}
 .pg button.t[aria-pressed=true]{background:light-dark(#334155,#e2e8f0);border-color:light-dark(#334155,#e2e8f0);color:light-dark(#fde047,#1e293b)}.pg button.t[aria-pressed=true] small{color:light-dark(#cbd5e1,#475569)}
 .pg button.s[aria-pressed=true]{background:light-dark(#dcfce7,#052e16);border-color:light-dark(#16a34a,#86efac);color:light-dark(#166534,#86efac)}
-.hd{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;justify-content:space-between;margin-top:20px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-.hd h2{margin:0;font-size:24px;line-height:1.25}.hd h2 .k{font:700 14px Arial,sans-serif;border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:3px}
+.hd{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:20px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.hd h2{margin:0;font-size:26px;line-height:1.25}.hd h2 .k{font:700 14px Arial,sans-serif;border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:3px}
 .hd h2 .k.t{background:light-dark(#334155,#e2e8f0);color:light-dark(#fde047,#1e293b)}.hd h2 .k.s{background:light-dark(#dcfce7,#052e16);color:light-dark(#166534,#86efac)}
 .hd p{margin:4px 0 0;color:var(--sub);font-size:15px}.hd p b{color:var(--ink)}
-.kp{display:flex;gap:10px}.kp div{min-width:96px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 12px}
-.kp b{display:block;font:700 22px Arial,sans-serif}.kp span{font-size:12px;color:var(--sub)}.kp .na b{color:var(--line2)}
+.kp{display:flex;gap:10px;align-items:stretch}.kp>div{min-width:104px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 14px;display:flex;flex-direction:column;justify-content:center}.kp>div.gk{flex-direction:row}
+.kp b{display:block;font:700 26px Arial,sans-serif;line-height:1.15}.kp span{font-size:12px;color:var(--sub)}.kp .na b{color:var(--line2)}
 h3{font-size:19px;margin:26px 0 4px}h3+p{margin:0 0 10px;font-size:14.5px;color:var(--sub)}
 .tb{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 table{width:100%;border-collapse:collapse}
@@ -107,7 +107,7 @@ function render(k){
  const rows=[...new Set(ids.map(id=>BAR[id].row))];
  const tp=avgProg(ids);
  let h=`<section class="hd"><div><h2><span class="k ${isT?'t':'s'}">${isT?'TFT'+k[1]:'과목'}</span>${isT?esc(TN[k[1]][0]):esc(k)}</h2><p>${isT?`PM <b>${esc(TN[k[1]][1])}</b> · 상무님 1차 안`:`팀장 <b>${esc(TL[k])}</b> · 과목팀 막대의 PM`}</p></div>`+
-  `<div class="kp"><div><b>${ids.length}</b><span>맡은 막대</span></div><div><b>${rows.length}</b><span>걸친 과제 줄</span></div><div class="gk">${gauge(tp,76)}<span>${PL[tp.st]} · 기대치 ${tp.exp??'—'}%<br><em>예시</em></span></div></div></section>`;
+  `<div class="kp"><div><b>${ids.length}</b><span>맡은 막대</span></div><div><b>${rows.length}</b><span>걸친 과제 줄</span></div><div class="gk">${gauge(tp,64)}<span>${PL[tp.st]} · 기대치 ${tp.exp??'—'}%<br><em>예시</em></span></div></div></section>`;
  h+=`<h3>맡은 막대</h3><p>${isT?'이 TFT가 PM을 맡는 막대예요. 막대 성격(국 공통 틀·기준 만들기)에 맞춰 배정한 제안이에요.':'과목팀장이 PM인 막대예요. 6개 과목팀이 같은 목록을 받고, 팀마다 할지 말지와 분량은 팀장님이 정해요.'}</p>`;
  if(!ids.length){h+=`<div class="emp">${esc((typeof TX!=='undefined'&&TX[k[1]])||'아직 맡은 막대가 없어요.')}</div>`}
  else{let cur='';h+='<div class="tb"><table><thead><tr><th style="padding-left:12px">번호</th><th>막대</th><th>기간</th><th>무엇을</th><th>완료 기준</th><th>PM</th><th style="text-align:right;padding-right:14px">진척</th></tr></thead><tbody>';

@@ -53,7 +53,7 @@ table{width:100%;border-collapse:collapse;margin-top:6px}
 th,td{text-align:left;padding:10px 9px;border-top:1px solid var(--line);vertical-align:middle;font-size:15.5px}
 thead th{font-size:13px;font-weight:700;color:var(--sub);border-top:0;padding-top:6px;padding-bottom:4px}
 td.id{font:700 14px Arial,sans-serif;color:var(--sub);white-space:nowrap;padding-left:16px;width:52px}
-td.nm{line-height:1.4;font-size:17.5px;font-weight:700;color:var(--ink)}td.nm a{color:var(--ink);text-decoration:none}td.nm a:hover{color:var(--blueT);text-decoration:underline}
+td.nm{line-height:1.4;font-size:17.5px;font-weight:700;color:var(--ink)}td.nm a{color:var(--ink);text-decoration:none}td.nm a:hover{color:light-dark(#047857,#6ee7b7);text-decoration:underline}
 td.nm .go{font-size:13px;color:var(--blueT);font-weight:700;white-space:nowrap;margin-left:6px;opacity:.85}
 td.ow{white-space:nowrap;width:1%}
 td.er{font-size:14.5px;color:var(--sub);white-space:nowrap;width:1%}td.er.r1{color:var(--edT);font-weight:700}td.er.r2{color:var(--ink)}
@@ -61,7 +61,7 @@ td.q{width:200px;padding-right:10px}
 .qb{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;height:15px}
 .qb i{background:var(--line);border-radius:2px}.qb i.on{background:light-dark(#14b8a6,#2dd4bf)}.qb i:nth-child(4n){margin-right:3px}
 tr.m .qb i.on{background:light-dark(#a78bfa,#8b5cf6)}tr.a .qb i.on{background:var(--blue)}tr.c .qb i.on{background:light-dark(#94a3b8,#64748b)}
-td.pr{width:132px;font:700 14px Arial,sans-serif;color:var(--line2);text-align:right;padding-right:16px;white-space:nowrap}.pb{display:inline-block;width:64px;height:8px;border-radius:99px;background:var(--line);vertical-align:1px;margin-right:8px;overflow:hidden}.pb i{display:block;height:100%;border-radius:99px}.pn{font:500 12.5px 'Noto Sans KR',sans-serif;color:var(--sub)}.sum .tot{background:#065f46;border-color:#065f46}.sum .tot b{color:#fff}.sum .tot span{color:#d1fae5}.sum .tot em{font-style:normal;background:#fde047;color:#111827;border-radius:99px;padding:0 7px;font-size:11.5px;font-weight:700;margin-left:4px}
+td.pr{width:92px;font:700 14px Arial,sans-serif;color:var(--line2);text-align:right;padding-right:16px;white-space:nowrap}.pb{display:block;width:64px;height:8px;border-radius:99px;background:var(--line);margin:0 0 4px auto;overflow:hidden}.pv{display:block;color:var(--ink);line-height:1.1}.pb i{display:block;height:100%;border-radius:99px}.pn{font:500 12.5px 'Noto Sans KR',sans-serif;color:var(--sub)}.sum .tot{background:#065f46;border-color:#065f46}.sum .tot b{color:#fff}.sum .tot span{color:#d1fae5}.sum .tot em{font-style:normal;background:#fde047;color:#111827;border-radius:99px;padding:0 7px;font-size:11.5px;font-weight:700;margin-left:4px}
 thead th.qh{display:flex;justify-content:space-between;font-family:Arial,sans-serif}
 tr[hidden],.tk[hidden]{display:none}
 .lgd{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:12px;font-size:13px;color:var(--sub)}
@@ -85,7 +85,7 @@ tr[hidden],.tk[hidden]{display:none}
 <div class="grid" id="grid"></div>
 <footer class="ft">
  <span>출처: 「차기 교과서 10대 과제 3개년 통합 부서 일정」의 '10대 과제'·'통합 일정' 시트(2026.7.30 통합 정리안). 문장은 시트 그대로예요.</span>
- <span>편집 주관 세부과제는 이름을 누르면 ② 편집2국 로드맵에서 그 과제만 강조해 보여 줘요.</span>
+ <span>편집 주관 세부과제는 이름에 마우스를 올리면 색이 바뀌고, 누르면 ② 편집2국 로드맵에서 그 과제만 강조해 보여 줘요.</span>
  <span>미사본·AI랩 과제의 세부 일정과 진척은 각 부서 자료가 들어오면 채워요.</span>
 </footer>
 </div>
@@ -106,7 +106,7 @@ function edRole(r){const m=String(r).match(/편집\s*([◎○△–-])/);return 
 const ED=new Set(['01','02','03']);
 const qbar=(s,e)=>'<div class="qb" aria-hidden="true">'+Array.from({length:12},(_,i)=>`<i class="${i+1>=s&&i+1<=e?'on':''}"></i>`).join('')+'</div>';
 const per=(s,e)=>{const f=q=>`${2026+Math.ceil(q/4)}년 ${(q-1)%4+1}분기`;return s===e?f(s):`${f(s)} ~ ${f(e)}`};
-const prCell=id=>{const a=avgProg(Object.keys(BARS).filter(k=>k.startsWith(id+'-')));return a.p==null?`<span class="pn">${PL[a.st]}</span>`:`<span class="pb" title="${PL[a.st]} · 기대치 ${a.exp}%"><i style="width:${a.p}%;background:${PC[a.st]}"></i></span><b style="color:var(--ink)">${a.p}%</b>`};
+const prCell=id=>{const a=avgProg(Object.keys(BARS).filter(k=>k.startsWith(id+'-')));return a.p==null?`<span class="pn">${PL[a.st]}</span>`:`<span class="pb" title="${PL[a.st]} · 기대치 ${a.exp}%"><i style="width:${a.p}%;background:${PC[a.st]}"></i></span><b class="pv">${a.p}%</b>`};
 let h='';
 AT.forEach(t=>{const rows=AS.filter(x=>x.id.slice(0,2)===t.id);const mine=rows.some(x=>/^편집/.test(x.own));
  const st=String(t.st||'').split('/').map(x=>x.trim()).filter(Boolean);
@@ -117,7 +117,7 @@ AT.forEach(t=>{const rows=AS.filter(x=>x.id.slice(0,2)===t.id);const mine=rows.s
   `<div class="ph">${st.map(x=>{const m=x.match(/^(\d{4})\s*(.*)$/);return `<div><b>${m?m[1]:''}</b>${esc(m?m[2]:x)}</div>`}).join('')}</div>`+
   `<table><thead><tr><th style="padding-left:16px">번호</th><th>세부과제</th><th>주관</th><th class="erh">편집 역할</th><th class="qh"><span>2027</span><span>2028</span><span>2029</span></th><th style="text-align:right;padding-right:16px">진척률</th></tr></thead><tbody>`+
   rows.map(x=>{const k=DK(x.own),r=edRole(x.roles),eo=/^편집/.test(x.own);
-   return `<tr class="${k}" data-o="${k}" data-er="${r}" title="${esc(per(x.s,x.e))}${x.out?' · '+esc(x.out):''}"><td class="id">${x.id}</td><td class="nm">${eo?`<a href="index.html#f=${x.id.slice(0,2)}">${esc(x.n)}<span class="go">로드맵 →</span></a>`:esc(x.n)}</td><td class="ow">${own(x.own)}</td><td class="er${r==='◎'?' r1':r==='○'?' r2':''}">${RL[r]||'없음'}</td><td class="q">${qbar(x.s,x.e)}</td><td class="pr">${eo?prCell(x.id):'—'}</td></tr>`}).join('')+
+   return `<tr class="${k}" data-o="${k}" data-er="${r}" title="${esc(per(x.s,x.e))}${x.out?' · '+esc(x.out):''}"><td class="id">${x.id}</td><td class="nm">${eo?`<a href="index.html#f=${x.id.slice(0,2)}">${esc(x.n)}</a>`:esc(x.n)}</td><td class="ow">${own(x.own)}</td><td class="er${r==='◎'?' r1':r==='○'?' r2':''}">${RL[r]||'없음'}</td><td class="q">${qbar(x.s,x.e)}</td><td class="pr">${eo?prCell(x.id):'—'}</td></tr>`}).join('')+
   `</tbody></table></section>`});
 document.getElementById('grid').innerHTML=h;
 const cnt=k=>AS.filter(x=>DK(x.own)===k).length, ej=AS.filter(x=>/[◎○]/.test(edRole(x.roles))).length;
