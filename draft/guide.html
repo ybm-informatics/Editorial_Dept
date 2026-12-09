@@ -12,7 +12,9 @@
  --pp:light-dark(#b6c2d1,#7c8aa0);--pm:#38bdf8;--pa:#fdba74;--pu:light-dark(#4f46e5,#818cf8)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
-.wrap{max-width:980px;margin:0 auto;padding:20px max(4vw,16px) 70px}
+.wrap{max-width:1840px;margin:0 auto;padding:20px max(2.5vw,14px) 70px}
+.bld{grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch}.bld .ar{align-self:center;max-width:150px;text-align:center}
+@media(max-width:1100px){.bld{grid-template-columns:1fr}.bld .ar{max-width:none}}
 a{color:var(--accT)}
 .hero{background:linear-gradient(120deg,#064e3b 0%,#0f766e 100%);color:#fff;border-radius:14px;padding:26px 28px}
 .hero .eb{font-size:13px;font-weight:700;color:#a7f3d0}
@@ -78,12 +80,12 @@ th{background:var(--card);font-size:14px;white-space:nowrap}
 <p>차기 교육과정 10대 전략를 편집2국이 3년 동안 어떻게 해 나갈지 보여 주고, 구성원이 할 일을 올리면 진척이 모이는 사이트예요. 건물처럼 세 층으로 되어 있어요.</p>
 <div class="bld">
 <a href="index.html"><b class="f">1층</b><span><b>10대 전략 전체</b><small>3개 부서의 전략 10개, 세부 추진 과제 40개 · 전체 그림</small></span></a>
-<span class="ar">▼ 이 가운데 편집2국 몫을 3년 일정으로 펼치면</span>
+<span class="ar">▶ 편집2국 몫을 3년 일정으로 펼치면</span>
 <a href="roadmap.html"><b class="f">2층</b><span><b>편집2국 로드맵</b><small>36개월 일정표의 막대 66개 · 팀장 회의에서 정하는 틀</small></span></a>
-<span class="ar">▼ 막대마다 우리 팀이 실제로 할 일을 달면</span>
+<span class="ar">▶ 막대마다 우리 팀이 할 일을 달면</span>
 <a class="me" href="teams.html"><b class="f">3층</b><span><b>과목·TFT</b><small>실행 항목과 진척 · 구성원이 올리고 팀장·PM이 승인 · 실제로 일하는 곳</small></span></a>
 </div>
-<p class="tip">▲ 올린 내용과 진척은 3층 → 2층 → 1층으로 올라가며 모여요.</p>
+<p class="tip">올린 내용과 진척은 거꾸로 3층 → 2층 → 1층으로 모여요.</p>
 <div class="scroll"><table>
 <tr><th>층</th><th>무엇이 보이나요</th><th>누가 주로 쓰나요</th></tr>
 <tr><td><a href="index.html">1층 · 10대 전략 전체</a></td><td>편집·미사본·AI랩 3개 부서의 전략 10개와 세부 추진 과제 40개</td><td>전체 그림을 보고 싶은 사람</td></tr>
