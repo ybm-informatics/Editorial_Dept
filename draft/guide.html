@@ -42,6 +42,25 @@ th{background:var(--card);font-size:14px;white-space:nowrap}
 .fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
 .fl div{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}
 .fl b{display:block;color:var(--accT)}
+.fig{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.fig a{display:block}.fig img{display:block;width:100%;height:auto}
+.fig figcaption{padding:10px 14px;font-size:14.5px;border-top:1px solid var(--line)}
+.fig.sm{max-width:560px}
+.nl{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 18px}
+.nl li{display:flex;gap:8px;align-items:baseline;margin:0}
+.n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#e11d48;color:#fff;font:700 13px Arial;transform:translateY(2px)}
+.bld{display:grid;gap:8px;margin:14px 0}
+.bld a{display:grid;grid-template-columns:70px 1fr;gap:14px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--card)}
+.bld b.f{font:700 22px Arial;color:#fff;background:linear-gradient(120deg,#065f46,#0d9488);border-radius:10px;text-align:center;padding:10px 0}
+.bld a.me{border:2px solid var(--acc);background:var(--soft)}
+.bld small{display:block;color:var(--sub);font-size:14px}
+.bld .ar{justify-self:center;color:var(--sub);font-size:13px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0;counter-reset:s}
+.flow div{position:relative;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);font-size:15px}
+.flow div::before{counter-increment:s;content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font:700 13px Arial;margin-right:6px}
+.flow b{display:inline}.flow small{display:block;color:var(--sub);margin-top:4px;font-size:13.5px}
+.flow .who{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:999px;background:#1e293b;color:#fde047;margin-top:6px}
+.tip{font-size:14px;color:var(--sub)}
 .ft{margin-top:50px;color:var(--sub);font-size:14px}
 </style>
 </head>
@@ -57,6 +76,14 @@ th{background:var(--card);font-size:14px;white-space:nowrap}
 
 <h2 id="what"><small>먼저</small>이 사이트는 무엇인가요</h2>
 <p>차기 교육과정 10대 전략를 편집2국이 3년 동안 어떻게 해 나갈지 보여 주고, 구성원이 할 일을 올리면 진척이 모이는 사이트예요. 건물처럼 세 층으로 되어 있어요.</p>
+<div class="bld">
+<a href="index.html"><b class="f">1층</b><span><b>10대 전략 전체</b><small>3개 부서의 전략 10개, 세부 추진 과제 40개 · 전체 그림</small></span></a>
+<span class="ar">▼ 이 가운데 편집2국 몫을 3년 일정으로 펼치면</span>
+<a href="roadmap.html"><b class="f">2층</b><span><b>편집2국 로드맵</b><small>36개월 일정표의 막대 66개 · 팀장 회의에서 정하는 틀</small></span></a>
+<span class="ar">▼ 막대마다 우리 팀이 실제로 할 일을 달면</span>
+<a class="me" href="teams.html"><b class="f">3층</b><span><b>과목·TFT</b><small>실행 항목과 진척 · 구성원이 올리고 팀장·PM이 승인 · 실제로 일하는 곳</small></span></a>
+</div>
+<p class="tip">▲ 올린 내용과 진척은 3층 → 2층 → 1층으로 올라가며 모여요.</p>
 <div class="scroll"><table>
 <tr><th>층</th><th>무엇이 보이나요</th><th>누가 주로 쓰나요</th></tr>
 <tr><td><a href="index.html">1층 · 10대 전략 전체</a></td><td>편집·미사본·AI랩 3개 부서의 전략 10개와 세부 추진 과제 40개</td><td>전체 그림을 보고 싶은 사람</td></tr>
@@ -64,9 +91,11 @@ th{background:var(--card);font-size:14px;white-space:nowrap}
 <tr><td><a href="teams.html">3층 · 과목·TFT</a></td><td>우리 팀·우리 TFT가 맡은 막대와 그 아래 실행 항목</td><td>구성원 모두(실제로 일하는 곳)</td></tr>
 </table></div>
 <p>세 층은 같은 구글 시트 하나를 읽어요. 그래서 3층에서 올린 것이 승인되면 2층과 1층에도 바로 나타나요.</p>
+<p class="tip">그림은 누르면 크게 볼 수 있어요. 그림 속 숫자는 예시예요.</p>
 <div class="note">화면 오른쪽 위에 <span class="chip">구글 시트 연결됨</span> 표시가 있어요. 방금 고친 내용이 안 보이면 <span class="btn">새로 고침</span>을 누르거나 1~2분 뒤 다시 열어 보세요.</div>
 
 <h2 id="f1"><small>1층</small>10대 전략 전체 보기</h2>
+<figure class="fig"><a href="guide-img/f1.jpg" target="_blank" rel="noopener"><img src="guide-img/f1.jpg" alt="1층 화면" loading="lazy"></a><figcaption><b>1층 화면</b><ul class=nl><li><span class="n">1</span><span>층 메뉴. 누르면 다른 층으로 가요</span></li><li><span class="n">2</span><span>구글 시트 연결 상태와 읽어 온 시각</span></li><li><span class="n">3</span><span>이 설명서를 여는 단추</span></li><li><span class="n">4</span><span>과제 카드. 머리 색이 주관 부서예요</span></li><li><span class="n">5</span><span>세부 추진 과제 표의 머리</span></li><li><span class="n">6</span><span>세부 추진 과제 한 줄. 이름을 누르면 2층으로 가요</span></li></ul></figcaption></figure>
 <ul>
 <li>과제 카드 머리의 색이 주관 부서예요. 초록은 편집, 보라는 미사본, 남색은 AI랩, 여러 색이 섞이면 공동이에요.</li>
 <li>카드 안에는 KPI, 연도별 목표, 세부 추진 과제 표가 있어요. 표의 작은 칸 12개는 2027~2029년의 분기예요.</li>
@@ -75,6 +104,7 @@ th{background:var(--card);font-size:14px;white-space:nowrap}
 </ul>
 
 <h2 id="f2"><small>2층</small>편집2국 로드맵 보기</h2>
+<figure class="fig"><a href="guide-img/f2.jpg" target="_blank" rel="noopener"><img src="guide-img/f2.jpg" alt="2층 화면" loading="lazy"></a><figcaption><b>2층 화면</b><ul class=nl><li><span class="n">1</span><span>범례. 막대 색이 일의 단계예요</span></li><li><span class="n">2</span><span>과제 카드. 누르면 그 과제의 줄만 남아요</span></li><li><span class="n">3</span><span>연도별 목표. <span class="k">핵심</span> 딱지가 핵심 목표예요</span></li><li><span class="n">4</span><span>막대. 일 하나예요. 누르면 설명 창이 열려요</span></li><li><span class="n">5</span><span>협업 부서</span></li></ul></figcaption></figure>
 <p>가로는 36개월, 세로는 과제별 줄이에요. 막대 하나가 일 하나이고, 01-1-2 같은 번호가 붙어 있어요.</p>
 <h3>막대 색은 일의 단계예요</h3>
 <p><i class="sw" style="background:var(--pp)"></i>기획 &nbsp; <i class="sw" style="background:var(--pm)"></i>개발·제작 &nbsp; <i class="sw" style="background:var(--pa)"></i>적용·오픈 &nbsp; <i class="sw" style="background:var(--pu)"></i>검증·운영·정착</p>
@@ -85,10 +115,19 @@ th{background:var(--card);font-size:14px;white-space:nowrap}
 <li><b>PM(안)</b>: TFT 이름을 누르면 그 TFT가 맡은 막대와 3층으로 가는 단추가 나와요.</li>
 <li><b>위쪽 과제 카드</b>: 누르면 그 과제의 줄만 남아요.</li>
 </ul>
+<figure class="fig sm"><a href="guide-img/f2pop.jpg" target="_blank" rel="noopener"><img src="guide-img/f2pop.jpg" alt="막대를 누르면 열리는 창. 무엇을 하는 일인지, 산출물, 완료 기준, 달린 실행 항목이 보여요" loading="lazy"></a><figcaption><b>막대를 누르면 열리는 창. 무엇을 하는 일인지, 산출물, 완료 기준, 달린 실행 항목이 보여요</b></figcaption></figure>
 <div class="note">2층의 틀(줄, 막대, 기간, PM)은 팀장 회의에서 정해요. 구성원이 고치는 곳이 아니에요.</div>
 
 <h2 id="f3"><small>3층</small>실행 항목과 진척 올리기</h2>
 <p>3층은 "그래서 나는 뭘 해야 하지?"에 답하는 곳이에요. 2층 막대 아래에 우리가 실제로 할 일(실행 항목)을 달아요.</p>
+<div class="flow">
+<div><b>올리기</b><small>막대의 ＋ 실행 항목을 눌러 할 일을 적어요</small><span class="who">구성원</span></div>
+<div><b>승인 대기</b><small>아직 어느 화면에도 안 보여요</small></div>
+<div><b>승인</b><small>관리 페이지에서 승인·반려·보완 요청</small><span class="who">팀장·PM</span></div>
+<div><b>화면에 나타남</b><small>3층 막대 아래, 2층 창, 1층 건수</small></div>
+<div><b>진척 올리기</b><small>분기마다 얼마나 했는지 올리고 다시 승인</small><span class="who">구성원</span></div>
+</div>
+<figure class="fig"><a href="guide-img/f3.jpg" target="_blank" rel="noopener"><img src="guide-img/f3.jpg" alt="3층 화면" loading="lazy"></a><figcaption><b>3층 화면</b><ul class=nl><li><span class="n">1</span><span>우리 TFT나 과목팀을 골라요. 전체를 누르면 모든 막대가 보여요</span></li><li><span class="n">2</span><span>할 일을 달 막대의 ＋ 실행 항목을 눌러요</span></li><li><span class="n">3</span><span>승인된 실행 항목. 막대 아래 ↳ 줄로 나타나요</span></li><li><span class="n">4</span><span>승인된 우리 팀 항목의 진척을 올리는 단추</span></li><li><span class="n">5</span><span>승인을 기다리는 건수</span></li></ul></figcaption></figure>
 <h3>실행 항목 올리기</h3>
 <ol>
 <li><a href="teams.html">3층</a>에서 우리 TFT나 과목팀을 골라요.</li>
@@ -96,6 +135,7 @@ th{background:var(--card);font-size:14px;white-space:nowrap}
 <li>이름, 할 일, 기간, 측정 방식을 적어요. 기간은 월 단추로 고르고, 그 막대의 기간 안에서만 고를 수 있어요.</li>
 <li><span class="btn">올리기</span>를 누르면 "승인 대기"로 들어가요. 팀장·PM이 승인하면 막대 아래에 작은 막대로 나타나요.</li>
 </ol>
+<figure class="fig sm"><a href="guide-img/f3form.jpg" target="_blank" rel="noopener"><img src="guide-img/f3form.jpg" alt="＋ 실행 항목을 누르면 열리는 창. 기간은 초록 달 단추로 골라요" loading="lazy"></a><figcaption><b>＋ 실행 항목을 누르면 열리는 창. 기간은 초록 달 단추로 골라요</b></figcaption></figure>
 <div class="scroll"><table>
 <tr><th>측정 방식</th><th>이럴 때 골라요</th><th>진척을 적는 법</th></tr>
 <tr><td>정량</td><td>셀 수 있는 일(학교 방문 200교)</td><td>지금까지의 실적을 누적으로 적어요</td></tr>
