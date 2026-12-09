@@ -27,9 +27,25 @@ function dbApply(d){
  G.forEach(gr=>gr.r.forEach(r=>(BI[r[0]]||[]).forEach((id,i)=>{const b=r[4][i];if(b)BARS[id]={s:b[0],e:b[1],row:r[0]}})));
 }
 let DBD=null;
-function dbLoad(){return fetch(DB_URL).then(r=>r.json()).then(d=>{if(!d||!d.ok)throw new Error(d&&d.error||'시트를 읽지 못함');dbApply(d);DBD=d;return d})}
+function dbLoad(){dbSkel(true);const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);return fetch(DB_URL,{signal:ac.signal}).finally(()=>clearTimeout(tm)).then(r=>r.json()).then(d=>{if(!d||!d.ok)throw new Error(d&&d.error||'시트를 읽지 못함');dbApply(d);DBD=d;return d})}
 /* 화면에서 올리기: 실행 항목·분기 진척을 '대기'로 쌓는다(팀장·PM 승인 뒤 화면에 나옴) */
 function dbPost(data){return fetch(DB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json())}
 /* 팀장·PM 관리 페이지(구글 계정 로그인) */
 const ADMIN_URL='https://script.google.com/macros/s/AKfycbzAhHmcmFazARddMcNylTsnwBJPOiDq9GKVdhH4DPd4BhOMq5OWt8dUg8UvzVts_WLO/exec?page=admin';
-function dbStamp(d,ok){const el=document.getElementById('dbst');if(!el)return;el.textContent=ok?`구글 시트 연결됨 · ${new Date(d.updated).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} 기준`:'구글 시트를 읽지 못해 저장된 값으로 표시 중';el.className='dbst '+(ok?'on':'off')}
+function dbStamp(d,ok){dbSkel(false);const el=document.getElementById('dbst');if(!el)return;el.textContent=ok?`구글 시트 연결됨 · ${new Date(d.updated).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} 기준`:'구글 시트를 읽지 못해 저장된 값으로 표시 중';el.className='dbst '+(ok?'on':'off')}
+
+/* 시트를 읽는 동안: 헤드 아래 내용을 가리고 뼈대(스켈레톤)를 보여 준다 */
+(function(){const st=document.createElement('style');st.textContent=
+ '.dbsk{display:none;position:relative;height:0}.dbl .dbsk{display:block}.dbl header.top~*:not(.dbsk){visibility:hidden}'+
+ '.dbsk>div{position:absolute;left:0;right:0;top:14px;display:grid;gap:10px}'+
+ '.dbsk i{display:block;border-radius:10px;background:linear-gradient(100deg,light-dark(#e5e7eb,#1f2937) 30%,light-dark(#f3f4f6,#374151) 50%,light-dark(#e5e7eb,#1f2937) 70%);background-size:300% 100%;animation:dbsh 1.2s linear infinite}'+
+ '.dbsk .t{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.dbsk .t i{height:64px}.dbsk .r{display:grid;grid-template-columns:22% 1fr;gap:10px}.dbsk .r i{height:38px}.dbsk .r i+i{width:var(--w,70%);margin-left:var(--l,0)}'+
+ '.dbsk p{margin:0 0 2px;font-size:14px;font-weight:700;color:light-dark(#475569,#94a3b8)}'+
+ '@keyframes dbsh{from{background-position:100% 0}to{background-position:-100% 0}}@media (prefers-reduced-motion:reduce){.dbsk i{animation:none}}';
+ document.head.appendChild(st)})();
+function dbSkel(on){const hd=document.querySelector('header.top');if(!hd)return;let sk=hd.parentNode.querySelector('.dbsk');
+ if(!sk){sk=document.createElement('div');sk.className='dbsk';sk.setAttribute('aria-hidden','true');
+  const W=[[0,30],[8,45],[25,20],[0,55],[33,33],[40,50],[5,25],[60,35]];
+  sk.innerHTML='<div><p>구글 시트에서 최신 내용을 읽고 있어요…</p><div class="t"><i></i><i></i><i></i><i></i><i></i><i></i></div>'+W.map(w=>`<div class="r"><i></i><i style="--l:${w[0]}%;--w:${w[1]}%"></i></div>`).join('')+'</div>';
+  hd.insertAdjacentElement('afterend',sk)}
+ hd.parentNode.classList.toggle('dbl',!!on)}
