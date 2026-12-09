@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과목팀·TFT별 로드맵</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#0f172a);--ink:light-dark(#1e293b,#e2e8f0);--sub:light-dark(#64748b,#94a3b8);--card:light-dark(#f8fafc,#1e293b);--line:light-dark(#e2e8f0,#334155);--line2:light-dark(#cbd5e1,#475569);
+ --blue:light-dark(#3b82f6,#60a5fa);--blueT:light-dark(#1d4ed8,#93c5fd);--orange:#fb923c;--orangeT:light-dark(#c2410c,#fdba74);--mint:light-dark(#34c39a,#34d399);--gray:light-dark(#b6c2d1,#7c8aa0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+.wrap{max-width:1400px;margin:0 auto;padding:20px max(2.5vw,14px) 28px}
+.num{font-family:Arial,sans-serif}
+button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px;font-size:14px}
+.fl .fx{color:var(--sub);font-size:12.5px;margin-right:4px}
+.fl a{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line2);color:var(--ink);text-decoration:none;font-weight:700;background:var(--bg)}
+.fl a b{font:700 12px Arial,sans-serif;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--line);color:var(--sub)}
+.fl a:hover{border-color:var(--blue);color:var(--blueT)}
+.fl a[aria-current=page]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.fl a[aria-current=page] b{background:#fde047;color:#111827}
+.fl i{color:var(--line2);font-style:normal}
+
+.top{position:relative;background:linear-gradient(120deg,#1e3a8a 0%,#2b4fa8 100%);color:#fff;border-radius:14px;padding:20px 24px}
+.eb{font-size:13px;font-weight:700;color:#bfdbfe}.dr{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#fde047;color:#111827;font-size:11.5px;font-weight:700}
+h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.15}
+.st{margin-top:6px;color:#dbeafe;font-size:15px}
+.pick{display:grid;gap:10px;margin:16px 0 0}
+.pg{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pg>span{font-size:13px;font-weight:700;color:var(--sub);width:58px}
+.pg button{min-height:40px;padding:5px 14px;border-radius:999px;border:1.5px solid var(--line2);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px}
+.pg button small{font-weight:500;color:var(--sub);margin-left:5px;font-size:12px}
+.pg button:hover{border-color:var(--blue)}
+.pg button.t[aria-pressed=true]{background:light-dark(#334155,#e2e8f0);border-color:light-dark(#334155,#e2e8f0);color:light-dark(#fde047,#1e293b)}.pg button.t[aria-pressed=true] small{color:light-dark(#cbd5e1,#475569)}
+.pg button.s[aria-pressed=true]{background:light-dark(#dcfce7,#052e16);border-color:light-dark(#16a34a,#86efac);color:light-dark(#166534,#86efac)}
+.hd{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;justify-content:space-between;margin-top:20px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.hd h2{margin:0;font-size:22px;line-height:1.25}.hd h2 .k{font:700 14px Arial,sans-serif;border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:3px}
+.hd h2 .k.t{background:light-dark(#334155,#e2e8f0);color:light-dark(#fde047,#1e293b)}.hd h2 .k.s{background:light-dark(#dcfce7,#052e16);color:light-dark(#166534,#86efac)}
+.hd p{margin:4px 0 0;color:var(--sub);font-size:14px}.hd p b{color:var(--ink)}
+.kp{display:flex;gap:10px}.kp div{min-width:96px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 12px}
+.kp b{display:block;font:700 22px Arial,sans-serif}.kp span{font-size:12px;color:var(--sub)}.kp .na b{color:var(--line2)}
+h3{font-size:17px;margin:24px 0 4px}h3+p{margin:0 0 10px;font-size:13.5px;color:var(--sub)}
+.tb{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 10px;border-top:1px solid var(--line);vertical-align:top;font-size:14px;line-height:1.45}
+thead th{font-size:12px;color:var(--sub);border-top:0;background:var(--card)}
+tr.rg td{background:var(--card);font-weight:700;font-size:13.5px;padding:7px 12px;color:var(--blueT)}
+tr.rg td small{font-weight:500;color:var(--sub);margin-left:6px}
+td.id{font:700 12.5px Arial,sans-serif;color:var(--sub);white-space:nowrap;padding-left:12px}
+td.bn b{display:inline-flex;align-items:center;gap:6px}td.bn b::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c,var(--blue))}
+td.bn.p{--c:var(--gray)}td.bn.m{--c:var(--blue)}td.bn.a{--c:var(--orange)}td.bn.u{--c:var(--mint)}
+td.pd{white-space:nowrap;font-size:13px;color:var(--sub)}
+td.wh{color:var(--ink)}td.ok{font-size:13.5px}td.ok .tbd,td.wh .tbd{color:var(--orangeT);font-weight:700}
+td.pm{white-space:nowrap;font-size:12.5px}
+.wt{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin:1px 0}.wt.t{background:light-dark(#334155,#e2e8f0);color:light-dark(#fde047,#1e293b)}.wt.s{background:light-dark(#dcfce7,#052e16);color:light-dark(#166534,#86efac)}
+td.pr{white-space:nowrap;font:700 12.5px Arial,sans-serif;color:var(--line2);text-align:right;padding-right:14px}
+.emp{padding:18px;border:1px dashed var(--line2);border-radius:12px;color:var(--sub);font-size:14px}
+.ex td{color:var(--sub);font-style:italic}.ex td.lb{font-style:normal;font-weight:700;color:var(--orangeT);font-size:12px;white-space:nowrap}
+.cta{margin-top:10px;border-radius:12px;padding:12px 16px;background:light-dark(#fefce8,#3a3410);border:1px solid light-dark(#fde68a,#713f12);font-size:14px}
+.cta b{color:light-dark(#854d0e,#fde047)}
+.nt{margin:10px 0 0;font-size:13px;color:var(--sub)}
+.ft{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--sub);display:grid;gap:4px}
+@media(max-width:760px){thead{display:none}tr:not(.rg){display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 12px;border-top:1px solid var(--line)}td{border:0;padding:0}td.id{grid-row:span 2}td.wh,td.ok,td.pm,td.pr{grid-column:2}td.pr{text-align:left}.pg>span{width:100%}.kp{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="fl" aria-label="로드맵 층"><span class="fx">로드맵 층</span><a href="all.html"><b>1</b>10대 과제 전체</a><i>›</i><a href="index.html"><b>2</b>편집2국 로드맵</a><i>›</i><a href="teams.html" aria-current="page"><b>3</b>과목팀·TFT</a></nav>
+<header class="top">
+ <div class="eb">편집2국 3년 로드맵 · 과목팀·TFT <span class="dr">작업본 · 공개 전</span></div>
+ <h1>우리 팀·TFT가 할 일</h1>
+ <div class="st">편집2국 로드맵의 막대 가운데 우리가 맡은 것만 모아 보고, 그 아래 세부 실행 항목을 채워 가는 곳이에요.</div>
+</header>
+<div class="pick">
+ <div class="pg" role="group" aria-label="TFT 고르기" id="pt"><span>TFT</span></div>
+ <div class="pg" role="group" aria-label="과목팀 고르기" id="ps"><span>과목팀</span></div>
+</div>
+<main id="out"></main>
+<footer class="ft">
+ <span>막대와 정의는 ② 편집2국 로드맵과 같은 데이터(data.js)를 써요. 로드맵이 바뀌면 이 화면도 함께 바뀌어요.</span>
+ <span>TFT PM은 상무님 1차 안(협의 후 최종 결정)이고, 막대를 어느 TFT에 둘지는 작성자 제안이에요.</span>
+ <span>세부 실행 항목과 진척률은 구글 시트를 연결한 뒤 채워요(다음 단계).</span>
+</footer>
+</div>
+<script src="data.js"></script>
+<script>
+{
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TEAMS=['영어팀','수학팀','음악팀','체육팀','한문보건팀','정보실업팀'];
+const TL={'영어팀':'이유나 차장','수학팀':'고영일 차장','음악팀':'김혜자 부장','체육팀':'김선중 부장','한문보건팀':'박기역 부장','정보실업팀':'이재직 과장'};
+const ym=m=>`${2026+Math.ceil(m/12)}.${(m-1)%12+1}`;
+/* 세부 번호 → 막대 */
+const BAR={};G.forEach(gr=>gr.r.forEach(r=>(BI[r[0]]||[]).forEach((id,i)=>{const b=r[4][i];if(b)BAR[id]={row:r[0],g:gr.g,gt:gr.t,s:b[0],e:b[1],k:b[2],x:b[4]}})));
+const pt=document.getElementById('pt'),ps=document.getElementById('ps'),out=document.getElementById('out');
+pt.insertAdjacentHTML('beforeend',Object.keys(TN).map(k=>`<button type="button" class="t" data-k="t${k}" aria-pressed="false">TFT${k}<small>${TN[k][1].split('·')[0].replace(/ (부장|차장|과장)$/,'')}${k==='3'?'·김선중':''}</small></button>`).join(''));
+ps.insertAdjacentHTML('beforeend',TEAMS.map(t=>`<button type="button" class="s" data-k="${t}" aria-pressed="false">${t}</button>`).join(''));
+function idsFor(k){const want=k[0]==='t'&&/^t\d$/.test(k)?k:'sj';return Object.keys(BAR).filter(id=>whoOf(id).includes(want))}
+function pmTags(id){return whoOf(id).filter(w=>w!=='co').map(w=>w==='sj'?'<span class="wt s">과목팀장</span>':`<span class="wt t">TFT${w[1]}</span>`).join(' ')}
+const tx=v=>v==='협의 필요'?'<span class="tbd">협의 필요</span>':esc(v);
+function render(k){
+ document.querySelectorAll('.pg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
+ const isT=/^t\d$/.test(k),ids=idsFor(k).sort((a,b)=>BAR[a].s-BAR[b].s||a.localeCompare(b));
+ const rows=[...new Set(ids.map(id=>BAR[id].row))];
+ let h=`<section class="hd"><div><h2><span class="k ${isT?'t':'s'}">${isT?'TFT'+k[1]:'과목팀'}</span>${isT?esc(TN[k[1]][0]):esc(k)}</h2><p>${isT?`PM <b>${esc(TN[k[1]][1])}</b> · 상무님 1차 안`:`팀장 <b>${esc(TL[k])}</b> · 과목팀 막대의 PM`}</p></div>`+
+  `<div class="kp"><div><b>${ids.length}</b><span>맡은 막대</span></div><div><b>${rows.length}</b><span>걸친 과제 줄</span></div><div class="na"><b>—</b><span>진척률(시트 연결 후)</span></div></div></section>`;
+ h+=`<h3>맡은 막대</h3><p>${isT?'이 TFT가 PM을 맡는 막대예요. 막대 성격(국 공통 틀·기준 만들기)에 맞춰 배정한 제안이에요.':'과목팀장이 PM인 막대예요. 6개 과목팀이 같은 목록을 받고, 팀마다 할지 말지와 분량은 팀장님이 정해요.'}</p>`;
+ if(!ids.length){h+=`<div class="emp">${esc((typeof TX!=='undefined'&&TX[k[1]])||'아직 맡은 막대가 없어요.')}</div>`}
+ else{let cur='';h+='<div class="tb"><table><thead><tr><th style="padding-left:12px">번호</th><th>막대</th><th>기간</th><th>무엇을</th><th>완료 기준</th><th>PM</th><th style="text-align:right;padding-right:14px">진척</th></tr></thead><tbody>';
+  const byRow={};ids.forEach(id=>{(byRow[BAR[id].row]=byRow[BAR[id].row]||[]).push(id)});
+  Object.keys(byRow).sort((a,b)=>byRow[a][0].localeCompare(byRow[b][0])).forEach(r=>{const b0=BAR[byRow[r][0]];
+   h+=`<tr class="rg"><td colspan="7">${esc(b0.g?b0.g+' · ':'')}${esc(r)}<small>${esc(b0.gt)}</small></td></tr>`;
+   byRow[r].sort((a,b)=>BAR[a].s-BAR[b].s).forEach(id=>{const b=BAR[id],o=BD[id];
+    h+=`<tr><td class="id">${id}</td><td class="bn ${b.k}"><b>${esc(b.x)}</b></td><td class="pd">${ym(b.s)} ~ ${ym(b.e)}</td><td class="wh">${esc(o[0])}</td><td class="ok">${tx(o[2])}</td><td class="pm">${pmTags(id)}</td><td class="pr">—</td></tr>`})});
+  h+='</tbody></table></div>'}
+ h+=`<h3>세부 실행 항목</h3><p>막대 하나를 실제로 할 일 여러 줄로 쪼개 적는 칸이에요. 회의에서 상무님이 말씀하신 "그래서 난 뭘 해야 하지?"에 답하는 부분이에요.</p>`+
+  `<div class="tb"><table><thead><tr><th style="padding-left:12px">막대 번호</th><th>세부 실행 항목</th><th>담당</th><th>측정(정성·정량)</th><th>목표</th><th>분기별 진척(2027~2029)</th></tr></thead><tbody>`+
+  `<tr class="ex"><td class="lb">예시</td><td>(예) 우리 과목 성취기준 매핑표 작성</td><td>(이름)</td><td>(정량: 작성한 단원 수)</td><td>(목표값)</td><td>(분기마다 % 또는 단계)</td></tr>`+
+  `</tbody></table></div><div class="cta"><b>다음 단계</b> · 이 칸은 구글 시트와 연결해 채워요. 막대 번호(예: ${ids[0]||'01-1-2'})를 열쇠로 한 줄씩 적으면 여기와 ② 편집2국 로드맵, ① 10대 과제 전체의 진척률이 함께 올라가요.</div>`;
+ out.innerHTML=h;try{history.replaceState(null,'','#'+encodeURIComponent(k))}catch(_){}
+}
+document.querySelector('.pick').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)render(b.dataset.k)});
+const hk=decodeURIComponent(location.hash.slice(1));render(TN[hk[1]]&&/^t\d$/.test(hk)||TEAMS.includes(hk)?hk:'t1');
+}
+</script>
+</body>
+</html>
