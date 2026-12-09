@@ -11,7 +11,7 @@
 :root{color-scheme:light dark;
  --bg:light-dark(#fff,#0f172a);--ink:light-dark(#1e293b,#e2e8f0);--sub:light-dark(#64748b,#94a3b8);--card:light-dark(#f8fafc,#1e293b);--line:light-dark(#e2e8f0,#334155);--line2:light-dark(#cbd5e1,#475569);
  --blue:light-dark(#3b82f6,#60a5fa);--blueT:light-dark(#1d4ed8,#93c5fd);--orange:#fb923c;--orangeT:light-dark(#c2410c,#fdba74);
- --ed:light-dark(#dbeafe,#1e3a5f);--edT:light-dark(#1d4ed8,#93c5fd);--ms:light-dark(#ede9fe,#2e1f4f);--msT:light-dark(#6d28d9,#c4b5fd);--ai:light-dark(#d1fae5,#064e3b);--aiT:light-dark(#047857,#6ee7b7);--cm:light-dark(#f1f5f9,#1e293b);--cmT:light-dark(#475569,#cbd5e1)}
+ --ed:light-dark(#d1fae5,#064e3b);--edT:light-dark(#047857,#6ee7b7);--ms:light-dark(#ede9fe,#2e1f4f);--msT:light-dark(#6d28d9,#c4b5fd);--ai:light-dark(#dbeafe,#1e3a5f);--aiT:light-dark(#1d4ed8,#93c5fd);--cm:light-dark(#f1f5f9,#1e293b);--cmT:light-dark(#475569,#cbd5e1)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
 .wrap{max-width:1560px;margin:0 auto;padding:20px max(2.5vw,14px) 28px}
@@ -21,17 +21,17 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 .fl .fx{color:var(--sub);font-size:12.5px;margin-right:4px}
 .fl a{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line2);color:var(--ink);text-decoration:none;font-weight:700;background:var(--bg)}
 .fl a b{font:700 12px Arial,sans-serif;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--line);color:var(--sub)}
-.fl a:hover{border-color:var(--blue);color:var(--blueT)}
-.fl a[aria-current=page]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.fl a[aria-current=page] b{background:#fde047;color:#111827}
+.fl a:hover{border-color:#0d9488;color:light-dark(#047857,#6ee7b7)}
+.fl a[aria-current=page]{background:#065f46;border-color:#065f46;color:#fff}.fl a[aria-current=page] b{background:#fde047;color:#111827}
 .fl i{color:var(--line2);font-style:normal}
 
-.top{position:relative;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;background:linear-gradient(120deg,#1e3a8a 0%,#2b4fa8 100%);color:#fff;border-radius:14px;padding:20px 24px}
-.eb{font-size:13px;font-weight:700;color:#bfdbfe}.dr{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#fde047;color:#111827;font-size:11.5px;font-weight:700}
+.top{position:relative;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;background:linear-gradient(120deg,#064e3b 0%,#0f766e 100%);color:#fff;border-radius:14px;padding:20px 24px}
+.eb{font-size:13px;font-weight:700;color:#a7f3d0}.dr{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#fde047;color:#111827;font-size:11.5px;font-weight:700}
 h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.15}
-.st{margin-top:6px;color:#dbeafe;font-size:15px}.st b{color:#fff}
+.st{margin-top:6px;color:#d1fae5;font-size:15px}.st b{color:#fff}
 .flt{display:flex;flex-wrap:wrap;gap:6px}
 .flt button{min-height:38px;padding:5px 14px;border:1.5px solid #fff;border-radius:999px;background:transparent;color:#fff;font-weight:700;font-size:14px}
-.flt button:hover{background:rgba(255,255,255,.15)}.flt button[aria-pressed=true]{background:#fff;color:#1d4ed8}
+.flt button:hover{background:rgba(255,255,255,.15)}.flt button[aria-pressed=true]{background:#fff;color:#047857}
 .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:16px 0 4px}
 .sum div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}
 .sum b{display:block;font:700 26px Arial,sans-serif;line-height:1.1}.sum span{font-size:13px;color:var(--sub)}
@@ -46,9 +46,9 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.15}
 .th .ow{margin-left:auto;flex:none;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:45%}
 .dp{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
 .dp.e{background:var(--ed);color:var(--edT)}.dp.m{background:var(--ms);color:var(--msT)}.dp.a{background:var(--ai);color:var(--aiT)}.dp.c{background:var(--cm);color:var(--cmT)}
-.kpi{padding:10px 16px 0;font-size:14px;color:var(--ink);line-height:1.5}.kpi b{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#1e3a8a;border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:1px}
+.kpi{padding:10px 16px 0;font-size:14px;color:var(--ink);line-height:1.5}.kpi b{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#065f46;border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:1px}
 .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 16px 6px}
-.ph div{font-size:14px;font-weight:500;line-height:1.45;border-radius:8px;padding:8px 11px;background:light-dark(#eff6ff,#172554);border-left:4px solid var(--blue);color:var(--ink)}.ph div b{display:block;font:700 14px Arial,sans-serif;color:var(--blueT);margin-bottom:2px}
+.ph div{font-size:14px;font-weight:500;line-height:1.45;border-radius:8px;padding:8px 11px;background:light-dark(#f0fdf9,#06281f);border-left:4px solid #0d9488;color:var(--ink)}.ph div b{display:block;font:700 14px Arial,sans-serif;color:light-dark(#047857,#6ee7b7);margin-bottom:2px}
 table{width:100%;border-collapse:collapse;margin-top:6px}
 th,td{text-align:left;padding:7px 8px;border-top:1px solid var(--line);vertical-align:middle;font-size:14px}
 thead th{font-size:11.5px;font-weight:700;color:var(--sub);border-top:0;padding-top:6px;padding-bottom:4px}
@@ -59,8 +59,8 @@ td.ow{white-space:nowrap;width:1%}
 td.er{font-size:12.5px;color:var(--sub);white-space:nowrap;width:1%}td.er.r1{color:var(--edT);font-weight:700}td.er.r2{color:var(--ink)}
 td.q{width:150px;padding-right:8px}
 .qb{display:grid;grid-template-columns:repeat(12,1fr);gap:1px;height:12px}
-.qb i{background:var(--line);border-radius:2px}.qb i.on{background:var(--blue)}.qb i:nth-child(4n){margin-right:3px}
-tr.m .qb i.on{background:light-dark(#a78bfa,#8b5cf6)}tr.a .qb i.on{background:light-dark(#34d399,#10b981)}tr.c .qb i.on{background:light-dark(#94a3b8,#64748b)}
+.qb i{background:var(--line);border-radius:2px}.qb i.on{background:light-dark(#14b8a6,#2dd4bf)}.qb i:nth-child(4n){margin-right:3px}
+tr.m .qb i.on{background:light-dark(#a78bfa,#8b5cf6)}tr.a .qb i.on{background:var(--blue)}tr.c .qb i.on{background:light-dark(#94a3b8,#64748b)}
 td.pr{width:66px;font:700 12.5px Arial,sans-serif;color:var(--line2);text-align:right;padding-right:16px}
 thead th.qh{display:flex;justify-content:space-between;font-family:Arial,sans-serif}
 tr[hidden],.tk[hidden]{display:none}
@@ -81,7 +81,7 @@ tr[hidden],.tk[hidden]{display:none}
  </div>
 </header>
 <div class="sum" id="sum"></div>
-<div class="lgd"><span>과제 머리 색 = 주관 부서<i class="hb" style="background:linear-gradient(120deg,#1e3a8a,#2b5cc4)"></i>편집<i class="hb" style="background:linear-gradient(120deg,#4c1d95,#7c3aed)"></i>미사본<i class="hb" style="background:linear-gradient(120deg,#065f46,#0d9488)"></i>AI랩<i class="hb" style="background:linear-gradient(110deg,#6d28d9,#1e40af,#0f766e)"></i>공동</span><span>막대 = 2027~2029년 분기(12칸)</span><span>'편집 역할' = 편집이 맡는 몫(주관·공동·지원)</span><span>진척률은 실행 항목 시트가 연결되면 자동으로 채워져요</span></div>
+<div class="lgd"><span>과제 머리 색 = 주관 부서<i class="hb" style="background:linear-gradient(120deg,#065f46,#0d9488)"></i>편집<i class="hb" style="background:linear-gradient(120deg,#4c1d95,#7c3aed)"></i>미사본<i class="hb" style="background:linear-gradient(120deg,#1e3a8a,#2b5cc4)"></i>AI랩<i class="hb" style="background:linear-gradient(110deg,#6d28d9,#0f766e,#1e40af)"></i>공동</span><span>막대 = 2027~2029년 분기(12칸)</span><span>'편집 역할' = 편집이 맡는 몫(주관·공동·지원)</span><span>진척률은 실행 항목 시트가 연결되면 자동으로 채워져요</span></div>
 <div class="grid" id="grid"></div>
 <footer class="ft">
  <span>출처: 「차기 교과서 10대 과제 3개년 통합 부서 일정」의 '10대 과제'·'통합 일정' 시트(2026.7.30 통합 정리안). 문장은 시트 그대로예요.</span>
@@ -107,7 +107,7 @@ const per=(s,e)=>{const f=q=>`${2026+Math.ceil(q/4)}년 ${(q-1)%4+1}분기`;retu
 let h='';
 AT.forEach(t=>{const rows=AS.filter(x=>x.id.slice(0,2)===t.id);const mine=rows.some(x=>/^편집/.test(x.own));
  const st=String(t.st||'').split('/').map(x=>x.trim()).filter(Boolean);
- const HC={e:'#1e3a8a,#2b5cc4',m:'#4c1d95,#7c3aed',a:'#065f46,#0d9488'},HE={e:'#1e40af',m:'#6d28d9',a:'#0f766e'},pk=PK(t.o);
+ const HC={e:'#065f46,#0d9488',m:'#4c1d95,#7c3aed',a:'#1e3a8a,#2b5cc4'},HE={e:'#0f766e',m:'#6d28d9',a:'#1e40af'},pk=PK(t.o);
  const bg=pk.length===1?`linear-gradient(120deg,${HC[pk[0]]})`:`linear-gradient(110deg,${pk.map(k=>HE[k]).join(',')})`;
  h+=`<section class="tk" data-t="${t.id}"><div class="th" style="background:${bg}"><span class="no">${t.id}</span><div><h2>${esc(t.n)}</h2><p>${esc(t.p)}</p></div><div class="ow">${own(t.o)}</div></div>`+
   `<div class="kpi"><b>KPI</b>${esc(t.k)}</div>`+
