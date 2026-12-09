@@ -85,7 +85,7 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
 
 <style>
 .es{margin-top:12px;display:flex;gap:8px;align-items:stretch}
-.esl{flex:none;width:128px;background:light-dark(#fff7ed,#3b2414);color:var(--orangeT);border:1px solid light-dark(#fed7aa,#7c2d12);border-radius:8px;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.35;display:flex;align-items:center}
+.esl{flex:none;width:128px;background:var(--soft);color:var(--accT);border:1px solid light-dark(#a7f3d0,#065f46);border-radius:8px;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.35;display:flex;align-items:center}
 .esc{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px}
 .e{background:light-dark(#f0fdf9,#06281f);border:1px solid light-dark(#d1fae5,#064e3b);border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.4;display:flex;gap:10px;align-items:center}
 .e b{flex:none;color:var(--accT);font-size:13px}
@@ -203,7 +203,7 @@ body.editing .fbar{bottom:120px}
 .wt.wf{background:light-dark(#334155,#e2e8f0);color:light-dark(#fde047,#1e293b);box-shadow:0 1px 2px rgba(15,23,42,.3)}.wt.wf small{color:light-dark(#cbd5e1,#475569);opacity:1}.wt.sj{background:light-dark(#dcfce7,#052e16);color:light-dark(#166534,#86efac)}.wt.co{background:light-dark(#f1f5f9,#1e293b);color:var(--grayT)}
 .wt:hover,.wt:focus-visible{outline:2px solid currentColor;outline-offset:1px}.bar.wsel{outline:2.5px solid var(--orange);outline-offset:1px;z-index:3}
 .hp{grid-column:40;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:5px;padding:0 6px;border-left:1px solid var(--line)}
-.bd{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:light-dark(#d1fae5,#064e3b);color:var(--accT)}
+.bd{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:light-dark(#dbeafe,#1e3a5f);color:light-dark(#1d4ed8,#93c5fd)}
 .bd.sa{background:light-dark(#ede9fe,#2e1f4f);color:light-dark(#6d28d9,#c4b5fd)}
 .bd{border:1.5px solid transparent}
 .bd.ju{background:light-dark(#ffedd5,#3b2414);color:var(--orangeT)}
@@ -326,8 +326,8 @@ dialog::backdrop{background:rgba(6,78,59,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12091732"></script>
-<script src="db.js?v=12091732"></script>
+<script src="data.js?v=12091739"></script>
+<script src="db.js?v=12091739"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
