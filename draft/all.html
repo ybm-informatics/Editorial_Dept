@@ -39,11 +39,10 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.15}
 .note{font-size:13px;color:var(--sub);margin:10px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,680px),1fr));gap:14px;margin-top:14px}
 .tk{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
-.tk.mine{border-color:light-dark(#93c5fd,#1e40af);box-shadow:0 0 0 1px light-dark(#bfdbfe,#1e3a5f)}
 .th{display:flex;gap:12px;align-items:flex-start;padding:14px 16px 12px;background:linear-gradient(120deg,#1e3a8a,#2b4fa8);color:#fff}
 .th .no{flex:none;font:700 24px Arial,sans-serif;color:#fde047;line-height:1.2}
 .th h2{margin:0;font-size:20px;line-height:1.3;color:#fff}.th p{margin:3px 0 0;font-size:14px;color:#dbeafe}
-.tk:not(.mine) .th{background:linear-gradient(120deg,#334155,#475569)}
+.lgd .hb{display:inline-block;width:34px;height:12px;border-radius:4px;vertical-align:-1px;margin:0 4px 0 8px}
 .th .ow{margin-left:auto;flex:none;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:45%}
 .dp{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
 .dp.e{background:var(--ed);color:var(--edT)}.dp.m{background:var(--ms);color:var(--msT)}.dp.a{background:var(--ai);color:var(--aiT)}.dp.c{background:var(--cm);color:var(--cmT)}
@@ -82,7 +81,7 @@ tr[hidden],.tk[hidden]{display:none}
  </div>
 </header>
 <div class="sum" id="sum"></div>
-<div class="lgd"><span><span class="dp e">편집</span> <span class="dp m">미사본</span> <span class="dp a">AI랩</span> 주관 부서</span><span>막대 = 2027~2029년 분기(12칸)</span><span>'편집 역할' = 편집이 맡는 몫(주관·공동·지원)</span><span>진척률은 실행 항목 시트가 연결되면 자동으로 채워져요</span></div>
+<div class="lgd"><span>과제 머리 색 = 주관 부서<i class="hb" style="background:linear-gradient(120deg,#1e3a8a,#2b5cc4)"></i>편집<i class="hb" style="background:linear-gradient(120deg,#4c1d95,#7c3aed)"></i>미사본<i class="hb" style="background:linear-gradient(120deg,#065f46,#0d9488)"></i>AI랩<i class="hb" style="background:linear-gradient(110deg,#6d28d9,#1e40af,#0f766e)"></i>공동</span><span>막대 = 2027~2029년 분기(12칸)</span><span>'편집 역할' = 편집이 맡는 몫(주관·공동·지원)</span><span>진척률은 실행 항목 시트가 연결되면 자동으로 채워져요</span></div>
 <div class="grid" id="grid"></div>
 <footer class="ft">
  <span>출처: 「차기 교과서 10대 과제 3개년 통합 부서 일정」의 '10대 과제'·'통합 일정' 시트(2026.7.30 통합 정리안). 문장은 시트 그대로예요.</span>
@@ -108,7 +107,9 @@ const per=(s,e)=>{const f=q=>`${2026+Math.ceil(q/4)}년 ${(q-1)%4+1}분기`;retu
 let h='';
 AT.forEach(t=>{const rows=AS.filter(x=>x.id.slice(0,2)===t.id);const mine=rows.some(x=>/^편집/.test(x.own));
  const st=String(t.st||'').split('/').map(x=>x.trim()).filter(Boolean);
- h+=`<section class="tk${mine?' mine':''}" data-t="${t.id}"><div class="th"><span class="no">${t.id}</span><div><h2>${esc(t.n)}</h2><p>${esc(t.p)}</p></div><div class="ow">${own(t.o)}</div></div>`+
+ const HC={e:'#1e3a8a,#2b5cc4',m:'#4c1d95,#7c3aed',a:'#065f46,#0d9488'},HE={e:'#1e40af',m:'#6d28d9',a:'#0f766e'},pk=PK(t.o);
+ const bg=pk.length===1?`linear-gradient(120deg,${HC[pk[0]]})`:`linear-gradient(110deg,${pk.map(k=>HE[k]).join(',')})`;
+ h+=`<section class="tk" data-t="${t.id}"><div class="th" style="background:${bg}"><span class="no">${t.id}</span><div><h2>${esc(t.n)}</h2><p>${esc(t.p)}</p></div><div class="ow">${own(t.o)}</div></div>`+
   `<div class="kpi"><b>KPI</b>${esc(t.k)}</div>`+
   `<div class="ph">${st.map(x=>{const m=x.match(/^(\d{4})\s*(.*)$/);return `<div><b>${m?m[1]:''}</b>${esc(m?m[2]:x)}</div>`}).join('')}</div>`+
   `<table><thead><tr><th style="padding-left:16px">번호</th><th>세부과제</th><th>주관</th><th class="erh">편집 역할</th><th class="qh"><span>2027</span><span>2028</span><span>2029</span></th><th style="text-align:right;padding-right:16px">진척률</th></tr></thead><tbody>`+
