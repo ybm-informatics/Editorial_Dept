@@ -43,7 +43,7 @@ const TXT={};
 function txSafe(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/&lt;(\/?)(b|small)&gt;/g,'<$1$2>').replace(/&lt;br\s*\/?&gt;/g,'<br>')}
 function tx(key,fallback){return TXT[key]!=null&&TXT[key]!==''?txSafe(TXT[key]):fallback}
 function dbText(d){(d.texts||[]).forEach(t=>{if(t['열쇠'])TXT[t['열쇠']]=t['글']});document.querySelectorAll('[data-tx]').forEach(el=>{const v=TXT[el.dataset.tx];if(v!=null&&v!=='')el.innerHTML=txSafe(v)})}
-function dbLoad(){dbSkel(true);const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);return fetch(DB_URL,{signal:ac.signal}).finally(()=>clearTimeout(tm)).then(r=>r.json()).then(d=>{if(!d||!d.ok)throw new Error(d&&d.error||'시트를 읽지 못함');dbApply(d);dbText(d);DBD=d;return d})}
+function dbLoad(fresh){dbSkel(true);const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);return fetch(DB_URL+(fresh?'?fresh=1':''),{signal:ac.signal}).finally(()=>clearTimeout(tm)).then(r=>r.json()).then(d=>{if(!d||!d.ok)throw new Error(d&&d.error||'시트를 읽지 못함');dbApply(d);dbText(d);DBD=d;return d})}
 /* 화면에서 올리기: 실행 항목·분기 진척을 '대기'로 쌓는다(팀장·PM 승인 뒤 화면에 나옴) */
 function dbPost(data){return fetch(DB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json())}
 /* 팀장·PM 관리 페이지(구글 계정 로그인) */
