@@ -51,7 +51,7 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.15}
 .ph div{font-size:15px;font-weight:500;line-height:1.45;border-radius:8px;padding:8px 11px;background:light-dark(#f0fdf9,#06281f);border-left:4px solid #0d9488;color:var(--ink)}.ph div b{display:block;font:700 14px Arial,sans-serif;color:light-dark(#047857,#6ee7b7);margin-bottom:2px}
 table{width:100%;border-collapse:collapse;margin-top:6px}
 th,td{text-align:left;padding:10px 9px;border-top:1px solid var(--line);vertical-align:middle;font-size:15.5px}
-thead th{font-size:13px;font-weight:700;color:var(--sub);border-top:0;padding-top:6px;padding-bottom:4px;text-align:center}
+thead th{font-size:13.5px;font-weight:700;color:var(--ink);background:light-dark(#eef2f6,#1e293b);border-top:1px solid var(--line2);border-bottom:2px solid var(--line2);padding:8px 9px;text-align:center;vertical-align:middle;line-height:1.3}
 td.id{font:700 14px Arial,sans-serif;color:var(--sub);white-space:nowrap;width:64px;text-align:center}
 td.nm{line-height:1.4;font-size:17.5px;font-weight:700;color:var(--ink)}td.nm a{color:var(--ink);text-decoration:none}td.nm a:hover{color:light-dark(#047857,#6ee7b7);text-decoration:underline}
 td.nm .go{font-size:13px;color:var(--blueT);font-weight:700;white-space:nowrap;margin-left:6px;opacity:.85}
@@ -62,7 +62,7 @@ td.q{width:200px;padding-right:10px}
 .qb i{background:var(--line);border-radius:2px}.qb i.on{background:light-dark(#14b8a6,#2dd4bf)}.qb i:nth-child(4n){margin-right:3px}
 tr.m .qb i.on{background:light-dark(#a78bfa,#8b5cf6)}tr.a .qb i.on{background:var(--blue)}tr.c .qb i.on{background:light-dark(#94a3b8,#64748b)}
 td.pr{width:100px;font:700 14px Arial,sans-serif;color:var(--line2);text-align:center;padding:0 12px;white-space:nowrap}.pb{display:block;width:64px;height:8px;border-radius:99px;background:var(--line);margin:0 auto 4px;overflow:hidden}.pv{display:block;color:var(--ink);line-height:1.1}.pb i{display:block;height:100%;border-radius:99px}.pn{font:500 12.5px 'Noto Sans KR',sans-serif;color:var(--sub)}.sum .tot{background:#065f46;border-color:#065f46}.sum .tot b{color:#fff}.sum .tot span{color:#d1fae5}.sum .tot em{font-style:normal;background:#fde047;color:#111827;border-radius:99px;padding:0 7px;font-size:11.5px;font-weight:700;margin-left:4px}
-thead th.qh{display:flex;justify-content:space-around;font-family:Arial,sans-serif}
+thead th.qh .qy{display:flex;justify-content:space-around;font-family:Arial,sans-serif}
 tr[hidden],.tk[hidden]{display:none}
 .lgd{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:12px;font-size:13px;color:var(--sub)}
 .ft{margin-top:22px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--sub);display:grid;gap:4px}
@@ -115,7 +115,7 @@ AT.forEach(t=>{const rows=AS.filter(x=>x.id.slice(0,2)===t.id);const mine=rows.s
  h+=`<section class="tk" data-t="${t.id}"><div class="th" style="background:${bg}"><span class="no">${t.id}</span><div><h2>${esc(t.n)}</h2><p>${esc(t.p)}</p></div><div class="ow">${own(t.o)}</div></div>`+
   `<div class="kpi"><b>KPI</b>${esc(t.k)}</div>`+
   `<div class="ph">${st.map(x=>{const m=x.match(/^(\d{4})\s*(.*)$/);return `<div><b>${m?m[1]:''}</b>${esc(m?m[2]:x)}</div>`}).join('')}</div>`+
-  `<table><thead><tr><th>번호</th><th>세부과제</th><th>주관</th><th class="erh">편집 역할</th><th class="qh"><span>2027</span><span>2028</span><span>2029</span></th><th>진척률</th></tr></thead><tbody>`+
+  `<table><thead><tr><th>번호</th><th>세부과제</th><th>주관</th><th class="erh">편집 역할</th><th class="qh"><div class="qy"><span>2027</span><span>2028</span><span>2029</span></div></th><th>진척률</th></tr></thead><tbody>`+
   rows.map(x=>{const k=DK(x.own),r=edRole(x.roles),eo=/^편집/.test(x.own);
    return `<tr class="${k}" data-o="${k}" data-er="${r}" title="${esc(per(x.s,x.e))}${x.out?' · '+esc(x.out):''}"><td class="id">${x.id}</td><td class="nm">${eo?`<a href="index.html#f=${x.id.slice(0,2)}">${esc(x.n)}</a>`:esc(x.n)}</td><td class="ow">${own(x.own)}</td><td class="er${r==='◎'?' r1':r==='○'?' r2':''}">${RL[r]||'없음'}</td><td class="q">${qbar(x.s,x.e)}</td><td class="pr">${eo?prCell(x.id):'—'}</td></tr>`}).join('')+
   `</tbody></table></section>`});
