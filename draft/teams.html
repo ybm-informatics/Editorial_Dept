@@ -26,6 +26,10 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:
 #ind label{display:block;font-size:13.5px;font-weight:700;color:var(--sub)}#ind input,#ind select{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:transparent;color:inherit}
 #ind .bt{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;align-items:center}#ind .ms{margin-right:auto;font-size:13.5px;font-weight:700}#ind .ms.e{color:#b91c1c}#ind .ms.k{color:light-dark(#047857,#6ee7b7)}
 #ind p{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--sub)}
+tr.it td{background:light-dark(#f4faf7,#10201a);border-top:1px dashed var(--line);padding-top:7px;padding-bottom:7px}tr.it td.ar{text-align:right;color:light-dark(#065f46,#6ee7b7);font-weight:700;font-size:16px}
+tr.it .im{margin-left:8px;font-size:12.5px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}tr.it.w td{opacity:.75}.qp.w{background:light-dark(#fef3c7,#422006);color:light-dark(#92400e,#fcd34d)}
+.ib.ad{display:block;margin-top:5px;padding:2px 8px;font-size:12px;opacity:.75}.ib.ad:hover{opacity:1}
+#ind details summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--sub)}#ind .mo{display:grid;gap:10px;margin-top:8px}
 .fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px;font-size:14px}
 .fl .fx{color:var(--sub);font-size:12.5px;margin-right:4px}
 .fl a{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line2);color:var(--ink);text-decoration:none;font-weight:700;background:var(--bg)}
@@ -115,6 +119,7 @@ ps.insertAdjacentHTML('beforeend',TEAMS.map(t=>`<button type="button" class="s" 
 function idsFor(k){const want=k[0]==='t'&&/^t\d$/.test(k)?k:'sj';return Object.keys(BAR).filter(id=>whoOf(id).includes(want))}
 function pmTags(id){return whoOf(id).filter(w=>w!=='co').map(w=>w==='sj'?'<span class="wt s">과목팀장</span>':`<span class="wt t">TFT${w[1]}</span>`).join(' ')}
 const tx=v=>v==='협의 필요'?'<span class="tbd">협의 필요</span>':esc(v);
+const LP=[];
 function render(k){CUR=k;
  document.querySelectorAll('.pg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
  const isT=/^t\d$/.test(k),ids=idsFor(k).sort((a,b)=>BAR[a].s-BAR[b].s||a.localeCompare(b));
@@ -122,37 +127,35 @@ function render(k){CUR=k;
  const tp=avgProg(ids);
  let h=`<section class="hd"><div><h2><span class="k ${isT?'t':'s'}">${isT?'TFT'+k[1]:'과목'}</span>${isT?esc(TN[k[1]][0]):esc(k)}</h2><p>${isT?`PM <b>${esc(TN[k[1]][1])}</b> · 상무님 1차 안`:`팀장 <b>${esc(TL[k])}</b> · 과목팀 막대의 PM`}</p></div>`+
   `<div class="kp"><div><b>${ids.length}</b><span>맡은 막대</span></div><div><b>${rows.length}</b><span>걸친 과제 줄</span></div><div class="gk">${gauge(tp,64)}<span>${PL[tp.st]} · 기대치 ${tp.exp??'—'}%<br><em>예시</em></span></div></div></section>`;
- h+=`<h3>맡은 막대</h3><p>${isT?'이 TFT가 PM을 맡는 막대예요. 막대 성격(국 공통 틀·기준 만들기)에 맞춰 배정한 제안이에요.':'과목팀장이 PM인 막대예요. 6개 과목팀이 같은 목록을 받고, 팀마다 할지 말지와 분량은 팀장님이 정해요.'}</p>`;
+ const org=isT?'TFT'+k[1]:k,its=DBD?(DBD.items||[]).filter(o=>o['과목·TFT']===org):[],pend=DBD&&DBD.pending&&DBD.pending[org]||0;
+ h+=`<div class="ih"><h3>맡은 막대와 세부 실행 항목</h3><span class="ia">${pend?`<span class="pw">승인 대기 ${pend}건</span>`:''}${DBD?`<button type="button" class="ib s" data-re="1">새로 고침</button>`:''}${typeof ADMIN_URL!=='undefined'&&ADMIN_URL?`<a class="il" href="${ADMIN_URL}" target="_blank" rel="noopener">팀장·PM 관리 →</a>`:''}</span></div><p>막대 아래 <b>↳</b> 줄이 세부 실행 항목이에요. 막대 하나를 실제로 할 일 여러 줄로 쪼개 적어요("그래서 난 뭘 해야 하지?"의 답). 구성원이 올리면 팀장·PM이 승인한 뒤 확정돼요.</p><p>${isT?'이 TFT가 PM을 맡는 막대예요. 막대 성격(국 공통 틀·기준 만들기)에 맞춰 배정한 제안이에요.':'과목팀장이 PM인 막대예요. 6개 과목팀이 같은 목록을 받고, 팀마다 할지 말지와 분량은 팀장님이 정해요.'}</p>`;
  if(!ids.length){h+=`<div class="emp">${esc((typeof TX!=='undefined'&&TX[k[1]])||'아직 맡은 막대가 없어요.')}</div>`}
  else{let cur='';h+='<div class="tb"><table><thead><tr><th style="padding-left:12px">번호</th><th>막대</th><th>기간</th><th>무엇을</th><th>완료 기준</th><th>PM</th><th style="text-align:right;padding-right:14px">진척</th></tr></thead><tbody>';
   const byRow={};ids.forEach(id=>{(byRow[BAR[id].row]=byRow[BAR[id].row]||[]).push(id)});
   Object.keys(byRow).sort((a,b)=>byRow[a][0].localeCompare(byRow[b][0])).forEach(r=>{const b0=BAR[byRow[r][0]];
    h+=`<tr class="rg"><td colspan="7">${esc(b0.g?b0.g+' · ':'')}${esc(r)}<small>${esc(b0.gt)}</small></td></tr>`;
    byRow[r].sort((a,b)=>BAR[a].s-BAR[b].s).forEach(id=>{const b=BAR[id],o=BD[id];
-    h+=`<tr><td class="id">${id}</td><td class="bn ${b.k}"><b>${esc(b.x)}</b></td><td class="pd">${ym(b.s)} ~ ${ym(b.e)}</td><td class="wh">${esc(o[0])}</td><td class="ok">${tx(o[2])}</td><td class="pm">${pmTags(id)}</td><td class="pr">${(q=>q.p==null?`<span class="pn">${PL[q.st]}</span>`:`<span class="pd2" style="background:${PC[q.st]}"></span>${q.p}%`)(progOf(id))}</td></tr>`})});
+    h+=`<tr><td class="id">${id}</td><td class="bn ${b.k}"><b>${esc(b.x)}</b>${DBD?`<button type="button" class="ib s ad" data-add="${id}" title="이 막대에 실행 항목 올리기">＋ 실행 항목</button>`:''}</td><td class="pd">${ym(b.s)} ~ ${ym(b.e)}</td><td class="wh">${esc(o[0])}</td><td class="ok">${tx(o[2])}</td><td class="pm">${pmTags(id)}</td><td class="pr">${(q=>q.p==null?`<span class="pn">${PL[q.st]}</span>`:`<span class="pd2" style="background:${PC[q.st]}"></span>${q.p}%`)(progOf(id))}</td></tr>`;
+    its.filter(x=>x['막대 번호(여러 개면 쉼표)'].split(',').map(v=>v.trim()).includes(id)).forEach(x=>{const q=x['측정 유형']==='정량',ps=(DBD.progress||[]).filter(p=>p['항목 번호']===x['항목 번호']).sort((a,b)=>a['분기'].localeCompare(b['분기'])),wp=LP.filter(l=>l.item===x['항목 번호']);
+     h+=`<tr class="it"><td class="ar">↳</td><td colspan="3"><b>${esc(x['할 일'])}</b><span class="im">${esc(x['측정 유형'])}${q?` · 목표 ${esc(x['목표값'])}${esc(x['단위'])}`:''}</span>${x['2026년 업무와의 연결']?`<small class="lk">2026년 업무와의 연결: ${esc(x['2026년 업무와의 연결'])}</small>`:''}</td><td colspan="2">${ps.map(p=>`<span class="qp">${esc(p['분기'])} <b>${q?Math.min(100,Math.round(+p['실적값(정량)']/(+x['목표값']||1)*100)):esc(p['진척 단계 %(산출물·정성)'])}%</b></span>`).join(' ')}${wp.map(l=>`<span class="qp w">${esc(l.quarter)} 승인 대기</span>`).join(' ')||(ps.length?'':'<span class="tbd">진척 아직 없음</span>')}</td><td class="pr"><button type="button" class="ib s" data-prog="${esc(x['항목 번호'])}">진척 올리기</button></td></tr>`});
+    LP.filter(l=>l.kind==='item'&&l.org===org&&l.bars===id).forEach(l=>{h+=`<tr class="it w"><td class="ar">↳</td><td colspan="3"><b>${esc(l.todo)}</b><span class="im">${esc(l.type)}</span></td><td colspan="3"><span class="pw">승인 대기 · 방금 올림</span></td></tr>`})})});
   h+='</tbody></table></div>'}
- const org=isT?'TFT'+k[1]:k,its=DBD?(DBD.items||[]).filter(o=>o['과목·TFT']===org):[],pend=DBD&&DBD.pending&&DBD.pending[org]||0;
- h+=`<div class="ih"><h3>세부 실행 항목</h3><span class="ia">${pend?`<span class="pw">승인 대기 ${pend}건</span>`:''}${DBD&&ids.length?`<button type="button" class="ib" data-add="1">＋ 실행 항목 올리기</button>`:''}${typeof ADMIN_URL!=='undefined'&&ADMIN_URL?`<a class="il" href="${ADMIN_URL}" target="_blank" rel="noopener">팀장·PM 관리 →</a>`:''}</span></div><p>막대 하나를 실제로 할 일 여러 줄로 쪼개 적는 칸이에요. 회의에서 상무님이 말씀하신 "그래서 난 뭘 해야 하지?"에 답하는 부분이에요. 구성원이 올리면 팀장·PM이 승인한 뒤 여기에 나와요.</p>`+
-  `<div class="tb"><table><thead><tr><th style="padding-left:12px">막대 번호</th><th>세부 실행 항목</th><th>측정</th><th>목표</th><th>분기별 진척</th><th></th></tr></thead><tbody>`+
-  (its.length?its.map(o=>{const q=o['측정 유형']==='정량',ps=(DBD.progress||[]).filter(p=>p['항목 번호']===o['항목 번호']).sort((a,b)=>a['분기'].localeCompare(b['분기']));
-    return `<tr><td class="id">${esc(o['막대 번호(여러 개면 쉼표)'])}</td><td><b>${esc(o['할 일'])}</b>${o['2026년 업무와의 연결']?`<small class="lk">2026년 업무: ${esc(o['2026년 업무와의 연결'])}</small>`:''}</td><td>${esc(o['측정 유형'])}</td><td>${q?esc(o['목표값'])+esc(o['단위']):'5단계'}</td><td>${ps.map(p=>`<span class="qp">${esc(p['분기'])} <b>${q?Math.min(100,Math.round(+p['실적값(정량)']/(+o['목표값']||1)*100)):esc(p['진척 단계 %(산출물·정성)'])}%</b></span>`).join(' ')||'<span class="tbd">아직 없음</span>'}</td><td><button type="button" class="ib s" data-prog="${esc(o['항목 번호'])}">진척 올리기</button></td></tr>`}).join('')
-   :`<tr class="ex"><td class="lb">예시</td><td>(예) 우리 과목 성취기준 매핑표 작성</td><td>(정량)</td><td>(목표값)</td><td>(분기마다 % 또는 단계)</td><td></td></tr>`)+
-  `</tbody></table></div>`+(DBD?'':`<div class="cta">구글 시트를 읽는 중이거나 읽지 못했어요. 연결되면 올리기 단추가 나와요.</div>`);
+ if(!DBD)h+=`<div class="cta">구글 시트를 읽는 중이거나 읽지 못했어요. 연결되면 실행 항목 올리기 단추가 나와요.</div>`;
  out.innerHTML=h;try{history.replaceState(null,'','#'+encodeURIComponent(k))}catch(_){}
 }
 const ind=document.getElementById('ind'),inf=document.getElementById('inf');let MODE=null;
 const optq=()=>{const s=(DBD.settings||[]).map(r=>r['분기']).filter(Boolean);return s.map(q=>`<option>${esc(q)}</option>`).join('')};
-function openAdd(){const k=CUR,isT=/^t\d$/.test(k),ids=idsFor(k).sort();MODE={kind:'item',org:isT?'TFT'+k[1]:k};
+function openAdd(pre){const k=CUR,isT=/^t\d$/.test(k),ids=idsFor(k).sort();MODE={kind:'item',org:isT?'TFT'+k[1]:k};
  const types=(DBD.settings||[]).map(r=>r['측정 유형']).filter(Boolean);
- inf.innerHTML=`<h4>실행 항목 올리기 · ${esc(MODE.org)}</h4><p>올리면 '승인 대기'로 들어가고, 팀장·PM이 승인한 뒤 화면에 나와요.</p>`+
-  `<div class="f"><label>어느 막대의 할 일인가요?</label><select name="bars">${ids.map(id=>`<option value="${id}">${id} · ${esc(BAR[id].x)}</option>`).join('')}</select></div>`+
+ inf.innerHTML=`<h4>실행 항목 올리기 · ${esc(MODE.org)}</h4><p>올리면 '승인 대기'로 들어가고, 팀장·PM이 승인하면 확정돼요.</p>`+
+  `<div class="f"><label>어느 막대의 할 일인가요?</label><select name="bars">${ids.map(id=>`<option value="${id}"${id===pre?' selected':''}>${id} · ${esc(BAR[id].x)}</option>`).join('')}</select></div>`+
   `<div class="f"><label>할 일</label><input name="todo" maxlength="200" required placeholder="예: 우리 과목 성취기준 매핑표 작성"></div>`+
-  `<div><label>측정 유형</label><select name="type">${types.map(t=>`<option>${esc(t)}</option>`).join('')}</select></div>`+
-  `<div><label>담당(선택)</label><input name="owner" maxlength="40"></div>`+
-  `<div><label>목표값(정량일 때 숫자)</label><input name="goal" type="number" min="0" step="any"></div>`+
-  `<div><label>단위(예: 개, 교, 명)</label><input name="unit" maxlength="20"></div>`+
-  `<div class="f"><label>2026년 업무와의 연결(선택)</label><input name="link" maxlength="200"></div>`+
-  `<div class="f"><label>입력자 이름</label><input name="by" maxlength="40" required></div>`+foot();
+  `<div><label>어떻게 잴까요?</label><select name="type">${types.map(t=>`<option value="${esc(t)}"${t==='산출물'?' selected':''}>${esc(t)}${t==='정량'?'(숫자로 셈)':t==='산출물'?'(결과물이 나옴)':'(단계로 판단)'}</option>`).join('')}</select></div>`+
+  `<div><label>입력자 이름</label><input name="by" maxlength="40" required></div>`+
+  `<div class="qn" hidden><label>목표값(숫자)</label><input name="goal" type="number" min="0" step="any" placeholder="예: 6"></div>`+
+  `<div class="qn" hidden><label>단위</label><input name="unit" maxlength="20" placeholder="예: 개, 교, 명"></div>`+
+  `<details class="f"><summary>더 적기(선택)</summary><div class="mo"><div><label>담당</label><input name="owner" maxlength="40"></div><div><label>올해(2026년) 하던 일과 이어지면</label><input name="link" maxlength="200" placeholder="예: 올해 만든 학습맵 코드표를 이어서 씀"></div></div></details>`+foot();
+ const tg=()=>inf.querySelectorAll('.qn').forEach(el=>el.hidden=inf.type.value!=='정량');inf.type.addEventListener('change',tg);tg();
  try{inf.by.value=localStorage.getItem('rm-by')||''}catch(_){}
  ind.showModal()}
 function openProg(id){const o=(DBD.items||[]).find(x=>x['항목 번호']===id);if(!o)return;const q=o['측정 유형']==='정량';MODE={kind:'progress',item:id};
@@ -174,9 +177,9 @@ inf.addEventListener('submit',e=>{e.preventDefault();const d=Object.assign({},MO
  btn.disabled=true;m.className='ms';m.textContent='올리는 중…';
  dbPost(d).then(r=>{btn.disabled=false;if(!r.ok){m.className='ms e';m.textContent=r.error||'올리지 못했어요.';return}
   m.className='ms k';m.textContent='올렸어요. 승인 뒤 화면에 나와요.';btn.hidden=true;
-  const org=MODE.org||((DBD.items||[]).find(x=>x['항목 번호']===MODE.item)||{})['과목·TFT'];if(org){DBD.pending=DBD.pending||{};DBD.pending[org]=(DBD.pending[org]||0)+1;render(CUR)}
+  LP.push(d);const org=MODE.org||((DBD.items||[]).find(x=>x['항목 번호']===MODE.item)||{})['과목·TFT'];if(org){DBD.pending=DBD.pending||{};DBD.pending[org]=(DBD.pending[org]||0)+1;render(CUR)}
  }).catch(()=>{btn.disabled=false;m.className='ms e';m.textContent='연결이 끊겼어요. 다시 눌러 주세요.'})});
-document.getElementById('out').addEventListener('click',e=>{if(e.target.closest('[data-add]'))openAdd();const p=e.target.closest('[data-prog]');if(p)openProg(p.dataset.prog)});
+document.getElementById('out').addEventListener('click',e=>{const ad=e.target.closest('[data-add]');if(ad)openAdd(ad.dataset.add);const re=e.target.closest('[data-re]');if(re){re.disabled=true;re.textContent='읽는 중…';dbLoad().then(d=>{LP.length=0;buildBAR();render(CUR);dbStamp(d,true)}).catch(()=>{render(CUR);dbStamp(null,false)})}const p=e.target.closest('[data-prog]');if(p)openProg(p.dataset.prog)});
 document.querySelector('.pick').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)render(b.dataset.k)});
 let CUR=(hk=>(TN[hk[1]]&&/^t\d$/.test(hk)||TEAMS.includes(hk)?hk:'t1'))(decodeURIComponent(location.hash.slice(1)));render(CUR);
 dbLoad().then(d=>{buildBAR();drawT();render(CUR);dbStamp(d,true)}).catch(()=>dbStamp(null,false));
