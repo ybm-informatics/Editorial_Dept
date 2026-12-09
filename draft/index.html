@@ -158,8 +158,8 @@ body.editing .fbar{bottom:120px}
 .mh{grid-row:4;position:sticky;top:var(--yh,44px);z-index:7;height:36px;display:flex;align-items:center;justify-content:center;font:700 13.5px Arial,"Noto Sans KR",sans-serif;color:light-dark(#334155,#cbd5e1);background:light-dark(#f1f5f9,#1e293b);border-top:1px solid var(--line2);border-bottom:2px solid var(--line2);border-left:1px solid var(--line);box-shadow:0 3px 6px -4px rgba(15,23,42,.25)}
 .mh.q1{color:var(--blueT)}
 .mh.y0{border-left:2px solid var(--blue)}
-.hc{grid-row:4;position:sticky;top:var(--yh,44px);z-index:7;display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:700;color:var(--grayT);background:light-dark(#f1f5f9,#1e293b);border-top:1px solid var(--line2);border-bottom:2px solid var(--line2);box-shadow:0 3px 6px -4px rgba(15,23,42,.25)}
-.hc.note{position:static;grid-row:2/4;align-items:flex-end;padding-bottom:8px;border:0;background:none;box-shadow:none;font-weight:500}
+.hc{grid-row:4;position:sticky;top:var(--yh,44px);z-index:7;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10px;font-size:13px;font-weight:700;color:var(--grayT);background:light-dark(#f1f5f9,#1e293b);border-top:1px solid var(--line2);border-bottom:2px solid var(--line2);box-shadow:0 3px 6px -4px rgba(15,23,42,.25)}
+.hc.note{justify-content:flex-start;text-align:left;position:static;grid-row:2/4;align-items:flex-end;padding-bottom:8px;border:0;background:none;box-shadow:none;font-weight:500}
 </style>
 <section class="mv" id="mv" aria-label="연도별 목록 보기">
  <div class="mvt" role="tablist" aria-label="연도 고르기"><button type="button" role="tab" data-y="0" aria-selected="true">2027</button><button type="button" role="tab" data-y="1" aria-selected="false">2028</button><button type="button" role="tab" data-y="2" aria-selected="false">2029</button></div>
@@ -197,11 +197,11 @@ body.editing .fbar{bottom:120px}
 @media(max-width:600px){#tftd thead{display:none}#tftd tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}#tftd td{border:0;padding:0}#tftd td:nth-child(2){order:3;width:100%;font-weight:700}#tftd td:nth-child(4){order:4;width:100%}#tftd .pm br{display:none}#tftd .pm .sp{display:inline}}
 @media(max-width:760px){body:not(.gantt-on) #tftd .go{display:none}}#tftd .sjl{margin:14px 0 0;font-size:13.5px;line-height:1.6}
 .bke{display:flex;height:100%;min-height:54px;align-items:center;padding-left:14px;font-size:13px;color:var(--sub)}
-.wc{grid-column:3;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;padding:0 8px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.wc{grid-column:3;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:5px;padding:0 8px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
 .wt{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;cursor:help;white-space:nowrap}.wt small{font-weight:500;margin-left:4px;font-size:11px;white-space:nowrap}.wt.wf{white-space:normal;line-height:1.35;border-radius:9px}.wt.wf small{display:block;margin-left:0;opacity:.8}
 .wt.wf{background:light-dark(#334155,#e2e8f0);color:light-dark(#fde047,#1e293b);box-shadow:0 1px 2px rgba(15,23,42,.3)}.wt.wf small{color:light-dark(#cbd5e1,#475569);opacity:1}.wt.sj{background:light-dark(#dcfce7,#052e16);color:light-dark(#166534,#86efac)}.wt.co{background:light-dark(#f1f5f9,#1e293b);color:var(--grayT)}
 .wt:hover,.wt:focus-visible{outline:2px solid currentColor;outline-offset:1px}.bar.wsel{outline:2.5px solid var(--orange);outline-offset:1px;z-index:3}
-.hp{grid-column:40;display:flex;flex-wrap:wrap;align-content:center;gap:5px;padding-left:10px;border-left:1px solid var(--line)}
+.hp{grid-column:40;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:5px;padding:0 6px;border-left:1px solid var(--line)}
 .bd{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:light-dark(#dbeafe,#1e3a5f);color:var(--blueT)}
 .bd.sa{background:light-dark(#ede9fe,#2e1f4f);color:light-dark(#6d28d9,#c4b5fd)}
 .bd{border:1.5px solid transparent}
