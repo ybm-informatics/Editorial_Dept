@@ -1,6 +1,6 @@
 /* 구글 시트 「편집2국 로드맵 DB」 읽기 — data.js의 값 위에 시트 내용을 덮어쓴다.
    시트가 정하는 것: 전략과제·세부과제(이름·설명·역할·산출물·KPI), 줄 구성, 막대(기간·단계·이름·정의·PM·줄 안 위치),
-   TFT·과목팀과 PM·팀장, 연도 목표·2029 모습·마일스톤, 화면 문구.
+   TF·과목팀과 PM·팀장, 연도 목표·2029 모습·마일스톤, 화면 문구.
    data.js의 값은 시트를 못 읽을 때만 쓰는 예비 값이다. */
 const DB_URL='https://script.google.com/macros/s/AKfycbxog7kR2HB1wa2Ui3jmExu9ZX-m_Kh7uqpRXrZcRwgA2lJZ1ftdswNP5yC9kTcUQRJB/exec';
 function dbApply(d){
@@ -32,7 +32,7 @@ function dbApply(d){
   if(typeof RD!=='undefined'){if(x['미사본 역할']||x['미사본 역할 기호'])RD.ms[id]=[x['미사본 역할 기호']||'',x['미사본 역할']||''];if(x['AI랩 역할']||x['AI랩 역할 기호'])RD.ai[id]=[x['AI랩 역할 기호']||'',x['AI랩 역할']||'']}});
  const gt={};(d.bars||[]).forEach(b=>{if(b['과제 묶음']&&b['묶음 이름'])gt[b['과제 묶음']]=b['묶음 이름']});
  G.forEach(gr=>{if(gt[gr.g])gr.t=gt[gr.g]});
- (d.org||[]).forEach(o=>{const m=String(o['이름']||'').match(/^TFT(\d+)$/);if(o['구분']==='TFT'&&m)TN[m[1]]=[o['맡는 일']||'',o['PM·팀장']||'']});
+ (d.org||[]).forEach(o=>{const m=String(o['이름']||'').match(/^TFT?(\d+)$/);if(/^TFT?$/.test(o['구분'])&&m)TN[m[1]]=[o['맡는 일']||'',o['PM·팀장']||'']});
  for(const k in TN)WN['t'+k]=TN[k][1].split('·').map(x=>x.replace(/ (부장|차장|과장|이사|상무)$/,'')).join('·');
  for(const k in BARS)delete BARS[k];
  G.forEach(gr=>gr.r.forEach(r=>(BI[r[0]]||[]).forEach((id,i)=>{const b=r[4][i];if(b)BARS[id]={s:b[0],e:b[1],row:r[0]}})));
