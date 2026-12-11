@@ -125,13 +125,13 @@ td.pr{white-space:nowrap;font:700 14px Arial,sans-serif;color:var(--line2);text-
 <dialog id="ind"><form method="dialog" id="inf"></form></dialog>
 <footer class="ft">
  <span data-tx="3층.바닥 1">막대와 정의는 ② 편집2국 로드맵과 같은 구글 시트를 읽어요. 로드맵이 바뀌면 이 화면도 함께 바뀌어요.</span>
- <span data-tx="3층.바닥 2">TFT PM은 상무님 1차 안(협의 후 최종 결정)이고, 막대를 어느 TFT에 둘지는 작성자 제안이에요.</span>
+ <span data-tx="3층.바닥 2">TFT PM은 12. 11. 팀장 회의에서 정했고, 막대를 어느 TFT에 둘지는 작성자 제안이에요.</span>
  <span data-tx="3층.바닥 3">세부 실행 항목은 올린 뒤 팀장·PM이 승인하면 나와요. 진척률은 승인된 실행 항목으로 계산해요.</span>
  <span data-tx="3층.바닥 4">진척률은 승인된 실행 항목이 달린 막대만 평균해요. 실행 항목이 없는 막대는 계산에서 빠지니, 막대마다 실행 항목이 있어야 숫자가 정확해요.</span>
 </footer>
 </div>
-<script src="data.js?v=12111214"></script>
-<script src="db.js?v=12111214"></script>
+<script src="data.js?v=12111227"></script>
+<script src="db.js?v=12111227"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -155,7 +155,7 @@ function render(k){CUR=k;
  const isA=k==='all',isT=/^t\d$/.test(k),ids=(isA?Object.keys(BAR):idsFor(k)).sort((a,b)=>BAR[a].s-BAR[b].s||a.localeCompare(b));
  const rows=[...new Set(ids.map(id=>BAR[id].row))];
  const tp=avgProg(ids);
- let h=`<section class="hd"><div><h2><span class="k ${isA||isT?'t':'s'}">${isA?'전체':isT?'TFT'+k[1]:'과목'}</span>${isA?tx('3층.전체 제목','편집2국 전체 일정표'):isT?esc(TN[k[1]][0]):esc(k)}</h2><p>${isA?tx('3층.전체 부제','모든 TFT와 과목팀의 막대, 실행 항목을 한꺼번에 봐요.'):isT?`PM <b>${esc(TN[k[1]][1])}</b> · 상무님 1차 안`:`팀장 <b>${esc(TL[k])}</b> · 과목팀 막대의 PM`}</p></div>`+
+ let h=`<section class="hd"><div><h2><span class="k ${isA||isT?'t':'s'}">${isA?'전체':isT?'TFT'+k[1]:'과목'}</span>${isA?tx('3층.전체 제목','편집2국 전체 일정표'):isT?esc(TN[k[1]][0]):esc(k)}</h2><p>${isA?tx('3층.전체 부제','모든 TFT와 과목팀의 막대, 실행 항목을 한꺼번에 봐요.'):isT?`PM <b>${esc(TN[k[1]][1])}</b> · 12. 11. 팀장 회의`:`팀장 <b>${esc(TL[k])}</b> · 과목팀 막대의 PM`}</p></div>`+
   `<div class="kp"><div><b>${ids.length}</b><span>${isA?'전체 막대':'맡은 막대'}</span></div><div><b>${rows.length}</b><span>걸친 세부 추진 과제 줄</span></div><div class="gk">${gauge(tp,64)}<span>${PL[tp.st]}${tp.exp!=null?` · 기대치 ${tp.exp}%`:''}${PROG_DEMO?'<br><em>예시</em>':tp.cnt?`<br>막대 ${tp.cnt}개 기준`:''}</span></div></div></section>`;
  h+=`<div class="bdw${isA?' all':''}">`;
  const org=isA?'':isT?'TFT'+k[1]:k,its=DBD?(DBD.items||[]):[],pend=DBD&&DBD.pending?(isA?Object.values(DBD.pending).reduce((a,b)=>a+(+b||0),0):DBD.pending[org]||0):0;
