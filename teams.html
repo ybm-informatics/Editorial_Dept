@@ -142,7 +142,7 @@ const ym=m=>`${2026+Math.ceil(m/12)}.${(m-1)%12+1}`;
 const BAR={};function buildBAR(){for(const k in BAR)delete BAR[k];G.forEach(gr=>gr.r.forEach(r=>(BI[r[0]]||[]).forEach((id,i)=>{const b=r[4][i];if(b)BAR[id]={row:r[0],g:gr.g,gt:gr.t,s:b[0],e:b[1],k:b[2],x:b[4]}})));}
 buildBAR();
 const pt=document.getElementById('pt'),ps=document.getElementById('ps'),out=document.getElementById('out');
-function drawT(){pt.querySelectorAll('button').forEach(b=>b.remove());pt.insertAdjacentHTML('beforeend','<button type="button" class="t" data-k="all" aria-pressed="false">전체<small>모든 막대</small></button>'+Object.keys(TN).map(k=>`<button type="button" class="t" data-k="t${k}" aria-pressed="false">TFT${k}<small>${TN[k][1].split('·')[0].replace(/ (부장|차장|과장)$/,'')}${k==='3'?'·김선중':''}</small></button>`).join(''))}
+function drawT(){pt.querySelectorAll('button').forEach(b=>b.remove());pt.insertAdjacentHTML('beforeend','<button type="button" class="t" data-k="all" aria-pressed="false">전체<small>모든 막대</small></button>'+Object.keys(TN).map(k=>`<button type="button" class="t" data-k="t${k}" aria-pressed="false">TFT${k}<small>${TN[k][1].split('·')[0].replace(/ (부장|차장|과장)$/,'')}</small></button>`).join(''))}
 drawT();
 function drawS(){ps.querySelectorAll('button').forEach(b=>b.remove());ps.insertAdjacentHTML('beforeend',TEAMS.map(t=>`<button type="button" class="s" data-k="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join(''))}
 drawS();

@@ -37,7 +37,7 @@ const RS={
 };
 const TN={1: ["교사 네트워크 관리·만족도 조사 등", "박기역 부장"], 2: ["AX(콘텐츠 표준화·CMS·Y클라우드 자료·UI·UX 등)", "이재직 과장"], 3: ["예비교원 확보(교대·사범대 업무 제휴 등)", "김혜자 부장"], 4: ["교과서 업무 프로세스 개선 등", "고영일 차장"], 5: ["품질 확보·검인정 심사", "이유나 차장"], 6: ["신규 프로젝트(고시 외 교과서, 연구회·기관 협업 등)", "김선중 부장"]};
 const SJ='영어팀 · 수학팀 · 음악팀 · 체육팀 · 한문보건팀 · 정보실업팀';
-const WN={sj:'과목팀장',co:'협업'};for(const k in TN)WN['t'+k]=TN[k][1].split('·')[0].replace(/ (부장|차장|과장)$/,'')+(k==='3'?'·김선중':'');
+const WN={sj:'과목팀장',co:'협업'};for(const k in TN)WN['t'+k]=TN[k][1].split('·')[0].replace(/ (부장|차장|과장)$/,'');
 function whoOf(id){const v=(BD[id]||[])[5]||'',r=[];const m=v.match(/TFT\d/);if(m)r.push('t'+m[0][3]);if(/과목팀/.test(v))r.push('sj');if(/AI랩|미사본/.test(v))r.push('co');return r}
 const RP={},TX={6:'10대 전략 세부계획 밖 업무(고시 외 인정도서)라 로드맵 줄에는 넣지 않았어요'};
 const WO=['t1','t2','t3','t4','t5','t6','sj','co'];
