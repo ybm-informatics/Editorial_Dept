@@ -73,6 +73,18 @@ header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!importan
 .hx2 .bd0 .ok b{background:#4ade80;color:#0b5a72;border-radius:4px;padding:3px 9px;font-size:13px}
 .hx2 .bd0 .em{font-size:14px;font-weight:500;color:#d6f5fb}
 @keyframes bdb{50%{opacity:.2}}
+section.tf .tfl{display:none!important}section.tf{display:block!important;margin-top:14px!important}
+#tasks.tcs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+#tasks .tc{position:relative;overflow:visible;border-radius:8px;border:1px solid var(--line);background:var(--bg);box-shadow:none;padding:9px 12px}
+#tasks .tc h3{all:unset;display:block;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tasks .tc h3 .num{color:light-dark(#0e7490,#8fd6e6);font:700 14px Arial,sans-serif;margin-right:7px}#tasks .tc h3 em{display:none}
+#tasks .tc .mt{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--sub);margin-top:6px;white-space:nowrap}#tasks .tc .mt b{color:var(--ink);font:700 12px Arial,sans-serif}
+#tasks .tc .mb{height:5px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}#tasks .tc .mb i{display:block;height:100%;background:#2a9fba;border-radius:3px;width:0}
+#tasks .tc ul{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:30;min-width:100%;width:max-content;max-width:360px;margin:0;padding:10px 14px;background:#1f2329;color:#f3f4f6;border-radius:8px;box-shadow:0 10px 28px rgba(0,0,0,.28);list-style:none}
+#tasks .tc ul li{font-size:13.5px;line-height:1.6;color:#f3f4f6}#tasks .tc ul li b{color:#fde047;margin-right:8px;font-family:Arial,sans-serif}
+#tasks .tc:hover ul,#tasks .tc:focus-visible ul{display:block}
+#tasks .tc>:not(h3):not(ul):not(.mt):not(.mb){display:none}
+
 @media (max-width:980px){.hx2 .hr2{flex-wrap:wrap;gap:14px}.hx2 .hr2 h1{flex-basis:100%}.hx2 .bslot{flex:1 1 280px}}
 @media (max-width:640px){.hx2 .gk2>div{padding:0 10px;min-width:0}.hx2 .gk2 b{font-size:22px}.hx2 .bslot{flex-basis:100%}.hx2 .tb1{gap:4px 16px;overflow-x:auto;flex-wrap:nowrap}}
 @media (prefers-reduced-motion:reduce){.hx2 .bd0 .rl{transition:none}.hx2 .bd0 .bh::before{animation:none}}
@@ -365,8 +377,8 @@ dialog::backdrop{background:rgba(14,116,144,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12170045"></script>
-<script src="db.js?v=12170045"></script>
+<script src="data.js?v=12170048"></script>
+<script src="db.js?v=12170048"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

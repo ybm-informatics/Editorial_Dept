@@ -82,7 +82,7 @@ function dbLoad(fresh){dbSkel(true);let p=0;dbProg(0);const crawl=setInterval(()
 function dbPost(data){return fetch(DB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json())}
 /* 팀장·PM 관리 페이지(구글 계정 로그인) */
 const ADMIN_URL='https://script.google.com/macros/s/AKfycbzAhHmcmFazARddMcNylTsnwBJPOiDq9GKVdhH4DPd4BhOMq5OWt8dUg8UvzVts_WLO/exec?page=admin';
-function dbStamp(d,ok){dbSkel(false);try{hxFill(ok?d:null)}catch(e){console.warn(e)}if(window.gnbToc)setTimeout(gnbToc,0);if(!window.__mv){window.__mv=1;requestAnimationFrame(dbMotion)}const el=document.getElementById('dbst');if(!el)return;el.style.removeProperty('--p');dbstTxt(el,ok?(()=>{const t=new Date(d.updated),z=n=>String(n).padStart(2,'0');return `데이터 연결됨 · ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} 기준`})():'데이터를 읽지 못해 저장된 값으로 표시 중',ok?'':'!');el.title=ok?'':'구글 시트를 읽지 못해 저장된 값으로 보여 주고 있어요';el.className='dbst '+(ok?'on':'off')}
+function dbStamp(d,ok){dbSkel(false);if(window.tcFill)try{tcFill()}catch(e){}try{hxFill(ok?d:null)}catch(e){console.warn(e)}if(window.gnbToc)setTimeout(gnbToc,0);if(!window.__mv){window.__mv=1;requestAnimationFrame(dbMotion)}const el=document.getElementById('dbst');if(!el)return;el.style.removeProperty('--p');dbstTxt(el,ok?(()=>{const t=new Date(d.updated),z=n=>String(n).padStart(2,'0');return `데이터 연결됨 · ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} 기준`})():'데이터를 읽지 못해 저장된 값으로 표시 중',ok?'':'!');el.title=ok?'':'구글 시트를 읽지 못해 저장된 값으로 보여 주고 있어요';el.className='dbst '+(ok?'on':'off')}
 
 /* 시트를 읽는 동안: 실제 화면 배치는 그대로 두고 흐리게(뼈대처럼) 보여 준다 */
 (function(){const st=document.createElement('style');st.textContent=
@@ -305,4 +305,20 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
  g.classList.add('qw');const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const t=en.target;io.unobserve(t);const w=window.__mvT&&performance.now()-window.__mvT<900?Math.max(0,650-(performance.now()-window.__mvT)):0;setTimeout(()=>t.classList.add('qv'),w)}}),{threshold:.15});
  const watch=()=>g.querySelectorAll('.tk:not(.qv)').forEach(t=>io.observe(t));new MutationObserver(watch).observe(g,{childList:true});watch();
  document.addEventListener('click',e=>{if(!e.target.closest('header.top button[data-f], .dpb .sg'))return;setTimeout(()=>g.querySelectorAll('.tk:not([hidden])').forEach(t=>{t.classList.remove('qv');void t.offsetWidth;t.classList.add('qv')}),0)});
+})();
+
+/* 2층: 전략 카드 = 세부 수 · 실행 과제 수 · 진척률 막대(마우스를 올리면 세부 추진 과제 목록) */
+(function(){const box=document.getElementById('tasks');if(!box)return;let anim=false;
+ function fill(){const C=typeof GRP!=='undefined'?GRP:{c:{},s:{}},P=typeof GPR!=='undefined'?GPR:{};
+  box.querySelectorAll('.tc').forEach(t=>{const ids=String(t.dataset.ids||'').split(',').filter(Boolean),n=t.querySelectorAll('ul li').length;
+   const cg=[],sg=[];ids.forEach(id=>{(C.c[id]||[]).forEach(g=>cg.push(g));(C.s[id]||[]).forEach(g=>sg.push(g))});
+   const ps=cg.map(g=>P[g.id]?P[g.id].p:0),avg=cg.length?Math.round(ps.reduce((a,b)=>a+b,0)/cg.length):null;
+   const lab=cg.length?`실행 과제 ${cg.length}`:sg.length?`제안 ${sg.length}`:'실행 과제 0';
+   let mt=t.querySelector('.mt');if(!mt){t.querySelector('h3').insertAdjacentHTML('afterend','<div class="mt"><span></span><b></b></div><div class="mb"><i></i></div>');mt=t.querySelector('.mt')}
+   mt.firstChild.textContent=`세부 ${n} · ${lab}`;mt.lastChild.textContent=avg==null?'—':avg+'%';
+   const bar=t.querySelector('.mb i'),w=(avg||0)+'%';
+   if(!anim&&typeof DBD!=='undefined'&&DBD&&!matchMedia('(prefers-reduced-motion:reduce)').matches){bar.style.width=w;bar.animate([{width:'0%'},{width:w}],{duration:900,delay:300,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}else bar.style.width=w});
+  if(typeof DBD!=='undefined'&&DBD)anim=true}
+ new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.classList&&n.classList.contains('tc'))))fill()}).observe(box,{childList:true});fill();
+ window.tcFill=fill;
 })();
