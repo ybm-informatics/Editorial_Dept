@@ -41,6 +41,12 @@ function dbApply(d){
  for(const k in BARS)delete BARS[k];
  G.forEach(gr=>gr.r.forEach(r=>(BI[r[0]]||[]).forEach((id,i)=>{const b=r[4][i];if(b)BARS[id]={s:b[0],e:b[1],row:r[0]}})));
 }
+
+/* 묶음(3층에서 정리): GRP.c = 확정, GRP.s = Claude 제안. 세부 추진 과제 번호별 목록 */
+const GRP={c:{},s:{}};let GMODE='auto';
+function grpBuild(d){GRP.c={};GRP.s={};const cnt={};(d.pool||[]).forEach(x=>{['묶음','제안 묶음'].forEach(k=>{const g=x[k];if(g)cnt[g]=(cnt[g]||0)+1})});
+ (d.groups||[]).forEach(g=>{const k=g['구분']==='확정'?'c':g['구분']==='제안'?'s':'';if(!k)return;const sid=String(g['세부 추진 과제 번호']||'').trim();(GRP[k][sid]=GRP[k][sid]||[]).push({id:g['묶음 번호'],sub:sid,name:g['묶음 이름'],owner:g['맡을 곳']||'',s:+g['시작 월(1~36)']||0,e:+g['끝 월(1~36)']||0,n:cnt[g['묶음 번호']]||0})})}
+function gmode(){return GMODE==='auto'?(Object.keys(GRP.c).length?'c':'s'):GMODE}
 let DBD=null;
 /* 문구 탭: data-tx="열쇠"가 붙은 자리의 글을 시트 글로 바꾼다. 굵게(<b>)·줄 바꿈(<br>)·작게(<small>)만 허용 */
 const TXT={};
@@ -48,7 +54,7 @@ function txSafe(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt
 function tx(key,fallback){return TXT[key]!=null&&TXT[key]!==''?txSafe(TXT[key]):fallback}
 function txp(key,fallback){return TXT[key]!=null&&TXT[key]!==''?String(TXT[key]):fallback}
 function dbText(d){(d.texts||[]).forEach(t=>{if(t['열쇠'])TXT[t['열쇠']]=t['글']});if(typeof PL!=='undefined'){const m={ok:'정상',warn:'주의',late:'지연',none:'입력 전',pre:'시작 전'};for(const k in m){const v=TXT['공통.진척 '+m[k]];if(v)PL[k]=v}}document.querySelectorAll('[data-tx]').forEach(el=>{const v=TXT[el.dataset.tx];if(v!=null&&v!=='')el.innerHTML=txSafe(v)})}
-function dbLoad(fresh){dbSkel(true);const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);return fetch(DB_URL+(fresh?'?fresh=1':''),{signal:ac.signal}).finally(()=>clearTimeout(tm)).then(r=>r.json()).then(d=>{if(!d||!d.ok)throw new Error(d&&d.error||'시트를 읽지 못함');dbApply(d);if(typeof progBuild==='function')progBuild(d);dbText(d);DBD=d;return d})}
+function dbLoad(fresh){dbSkel(true);const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);return fetch(DB_URL+(fresh?'?fresh=1':''),{signal:ac.signal}).finally(()=>clearTimeout(tm)).then(r=>r.json()).then(d=>{if(!d||!d.ok)throw new Error(d&&d.error||'시트를 읽지 못함');dbApply(d);grpBuild(d);if(typeof progBuild==='function')progBuild(d);dbText(d);DBD=d;return d})}
 /* 화면에서 올리기: 실행 항목·분기 진척을 '대기'로 쌓는다(팀장·PM 승인 뒤 화면에 나옴) */
 function dbPost(data){return fetch(DB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json())}
 /* 팀장·PM 관리 페이지(구글 계정 로그인) */
