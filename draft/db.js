@@ -69,11 +69,12 @@ function dbSkel(on){const hd=document.querySelector('header.top');if(!hd)return;
  if(!sk){sk=document.createElement('div');sk.className='dbsk';sk.setAttribute('role','status');sk.innerHTML='<span>구글 시트에서 최신 내용을 읽고 있어요…</span>';hd.insertAdjacentElement('afterend',sk)}
  hd.parentNode.classList.toggle('dbl',!!on)}
 
-function subMode(d){const tk={},tn={};(d.tasks||[]).forEach(t=>{tk[t['과제 번호']]=t['짧은 이름']||t['전략 과제'];tn[t['과제 번호']]=t['전략 과제']});
+const DRAFT={};
+function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=>{const id=String(b['막대 번호']||''),m=id.match(/^(\d{2}-\d+)-/),s=+b['시작 월(1~36)'],e=+b['끝 월(1~36)'];if(m&&s>=1&&e>=s)(DRAFT[m[1]]=DRAFT[m[1]]||[]).push([s,e,b['막대 이름']||id,id])});const tk={},tn={};(d.tasks||[]).forEach(t=>{tk[t['과제 번호']]=t['짧은 이름']||t['전략 과제'];tn[t['과제 번호']]=t['전략 과제']});
  G.length=0;for(const k in BI)delete BI[k];for(const k in RS)delete RS[k];for(const k in BD)delete BD[k];
  (d.subs||[]).filter(x=>x['세부과제 번호']&&String(x['주관 부서']||'').includes('편집')).sort((a,b)=>String(a['세부과제 번호']).localeCompare(String(b['세부과제 번호']),undefined,{numeric:true})).forEach(x=>{
   const id=String(x['세부과제 번호']).trim(),g=String(x['과제 번호']||id.slice(0,2)),qs=+x['시작 분기(1~12)']||1,qe=+x['종료 분기(1~12)']||12,s=(qs-1)*3+1,e=Math.min(36,qe*3),nm=x['짧은 이름']||x['세부과제'];
   let gr=G.find(o=>o.g===g);if(!gr){gr={g,t:tk[g]||'',r:[]};G.push(gr)}
   gr.r.push([id+' '+nm,x['설명']||'',[id],[],[[s,e,'m',0,x['세부과제']||nm]]]);BI[id+' '+nm]=[id];
-  BD[id]=[x['설명']||'—',x['주요 산출물·완료 기준']||'—','—','—',x['연결 KPI']||'—','과목팀','3개년 실행 일정']});
+  BD[id]=[x['설명']||'—',x['주요 산출물·완료 기준']||'—','','',x['연결 KPI']||'—','과목팀','3개년 실행 일정']});
  G.sort((a,b)=>a.g.localeCompare(b.g))}

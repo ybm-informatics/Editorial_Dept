@@ -36,6 +36,8 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .dbst{position:absolute;top:14px;right:58px;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;white-space:nowrap}.dbst::before{content:"";width:9px;height:9px;border-radius:50%;background:#fde047;animation:dbp 1s ease-in-out infinite alternate}.dbst.on::before{background:#4ade80;animation:none;box-shadow:0 0 0 3px rgba(74,222,128,.3)}.dbst.off{background:#fde047;border-color:#fde047;color:#111827}.dbst.off::before{background:#c2410c;animation:none}@keyframes dbp{to{opacity:.25}}@media (max-width:640px){.dbst{position:static;margin-bottom:8px}}@media (prefers-reduced-motion:reduce){.dbst::before{animation:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html.sm section:has(#ends),html.sm .ys,html.sm .yg,html.sm .msr,html.sm .wc,html.sm .yh .t,html.sm .yh .k{display:none!important}
+html.sm #drt{display:inline-flex}#drt{display:none}#drt[aria-pressed=true]{background:#fde047;color:#1e293b;border-color:#fde047}
+.dbar{position:relative;z-index:2;align-self:center;margin:3px 2px;min-height:26px;display:flex;align-items:center;gap:6px;padding:2px 8px;border:1.5px dashed light-dark(#64748b,#94a3b8);border-radius:7px;background:light-dark(rgba(255,255,255,.85),rgba(15,23,42,.7));font-size:12.5px;font-weight:600;color:light-dark(#334155,#cbd5e1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dbar .bid{flex:none;font-size:11px;color:var(--sub);font-weight:700}.dbar .dt{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -62,7 +64,7 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
  <div class="tr"><div class="lg">
   <span><i class="sw" style="background:var(--gray)"></i><span data-tx="2층.범례 기획">기획</span></span><span><i class="sw" style="background:var(--pm)"></i><span data-tx="2층.범례 개발·제작">개발·제작</span></span>
   <span><i class="sw" style="background:var(--pa)"></i><span data-tx="2층.범례 적용·오픈">적용·오픈</span></span><span><i class="sw" style="background:var(--pu)"></i><span data-tx="2층.범례 검증·운영·정착">검증·운영·정착</span></span></div>
-  <button class="cb" id="ebtn" type="button" aria-pressed="false">수정 모드</button><button class="cb cy" id="openTft" type="button" title="TF별 맡는 일·PM·로드맵 줄 보기">TF</button><button class="cb" id="openStd" type="button">로드맵 작성 기준</button></div>
+  <button class="cb" id="ebtn" type="button" aria-pressed="false">수정 모드</button><button class="cb cy" id="openTft" type="button" title="TF별 맡는 일·PM·로드맵 줄 보기">TF</button><button class="cb" id="drt" type="button" aria-pressed="false" title="원래 자료에 없는, 제가 나눠 본 단계 막대를 점선으로 겹쳐 봐요">단계 초안 보기</button><button class="cb" id="openStd" type="button">로드맵 작성 기준</button></div>
 </header>
 
 <style>
@@ -327,8 +329,8 @@ dialog::backdrop{background:rgba(6,78,59,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12161623"></script>
-<script src="db.js?v=12161623"></script>
+<script src="data.js?v=12161648"></script>
+<script src="db.js?v=12161648"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -384,18 +386,22 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let HEAD=mkHead();const ORIG=JSON.parse(JSON.stringify(G)), S=JSON.parse(JSON.stringify(G)), KEY='editorial-roadmap-edits-v1', hist=[];
 const g=document.getElementById('g');
 let editing=false, drag=null, hr=null, hm=null;
+let SHOWDR=false;
+document.getElementById('drt').addEventListener('click',e=>{SHOWDR=!SHOWDR;e.currentTarget.setAttribute('aria-pressed',String(SHOWDR));e.currentTarget.textContent=SHOWDR?'단계 초안 숨기기':'단계 초안 보기';render()});
 function render(){
  let h=HEAD,row=5;
  let rc=0;
  S.forEach((gr,gi)=>{
   const g0=row;
   gr.r.forEach(([t,s,tg,hp,b],ri)=>{
-   const L=b.length?Math.max(...b.map(x=>x[3]))+1:1, end=row+L, span=`grid-row:${row}/${end}`, zc=(rc++%2?' z':'')+(ri===0&&gi>0?' gs':'');
+   const dr=(typeof SUBMODE!=='undefined'&&SUBMODE&&SHOWDR&&typeof DRAFT!=='undefined'&&DRAFT[tg[0]])?DRAFT[tg[0]].slice().sort((p,q)=>p[0]-q[0]):[],dl=[],DL=dr.map(x=>{let k=0;while((dl[k]||[]).some(y=>!(x[1]<y[0]||x[0]>y[1])))k++;(dl[k]=dl[k]||[]).push(x);return k});
+   const L0=b.length?Math.max(...b.map(x=>x[3]))+1:1, L=L0+dl.length, end=row+L, span=`grid-row:${row}/${end}`, zc=(rc++%2?' z':'')+(ri===0&&gi>0?' gs':'');
    h+=`<div class="nm${zc}" data-r="${row}" data-t="${tg.join(',')}" style="${span}"><b>${t}</b><small>${s}</small><div class="tgs">${tg.map(x=>`<span class="tg"${D[x]?` data-id="${x}" tabindex="0"`:''}>${x}</span>`).join('')}</div>${RS[t]&&RS[t][0]?`<span class="src" data-rs="${esc(t)}" tabindex="0">근거: 0811 수합본 ${RS[t][0]}번</span>`:''}</div>`;
    {const ws={};(BI[t]||[]).forEach(id=>whoOf(id).forEach(w=>ws[w]=1));(RP[t]||[]).forEach(w=>ws[w]=1);h+=`<div class="wc${zc}" data-r="${row}" style="${span}">${WO.filter(w=>ws[w]).map(w=>`<span class="wt ${w[0]==='t'?'wf':w}" data-w="${w}" data-row="${esc(t)}" tabindex="0">${WN[w]}${w[0]==='t'?`<small>TF${w[1]}</small>`:''}</span>`).join('')}</div>`}
    h+=`<div class="bk${zc}" data-r="${row}" style="${span}">${b.length?'':'<span class="bke">세부 계획이 정해지면 막대를 넣어요</span>'}</div>`;
    h+=b.map(([s0,e,k,l,tx],bi)=>{const o=ORIG[gi].r[ri][4][bi],ch=o[0]!==s0||o[1]!==e||o[4]!==tx;
     return `<div class="bar ${k}${ch?' chg':''}" data-k="${gi}-${ri}-${bi}" data-r="${row}" data-s="${s0}" data-e="${e}" data-x="${esc(tx)}" data-b="${BI[t]?BI[t][bi]:''}" data-row="${esc(t)}" style="grid-column:${C(s0)}/${C(e+1)};grid-row:${row+l};min-height:calc(var(--lane) + 16px)">${pfHtml(BI[t]&&BI[t][bi],s0,e)}<span class="t">${BI[t]?`<span class="bid">${BI[t][bi]}</span>`:''}${esc(tx)}</span><span class="l"></span></div>`}).join('');
+   h+=dr.map((x,i)=>`<div class="dbar" style="grid-column:${C(x[0])}/${C(x[1]+1)};grid-row:${row+L0+DL[i]}" title="단계 초안 · ${esc(x[3])} ${esc(x[2])}">${x[1]-x[0]>=4?`<span class="bid">${esc(x[3])}</span>`:''}<span class="dt">${esc(x[2])}</span></div>`).join('');
    h+=`<div class="hp${zc}" data-r="${row}" style="${span}">${hp.map(([a,c,dp])=>`<span class="bd ${c}" data-dept="${dp}" data-ids="${tg.filter(x=>D[x]).join(',')}" tabindex="0">${a}</span>`).join('')}</div>`;
    row=end;
   });

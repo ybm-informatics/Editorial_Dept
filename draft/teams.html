@@ -130,6 +130,13 @@ td.pr{white-space:nowrap;font:700 14px Arial,sans-serif;color:var(--line2);text-
 .mx .c{display:inline-block;min-width:30px;border-radius:5px;padding:1px 0;font-weight:700}.mx .c0{color:var(--sub);font-weight:400}.mx button.c{all:unset;display:inline-block;min-width:30px;border-radius:5px;padding:1px 0;font-weight:700;cursor:pointer;text-align:center}
 .mx .c.l1{background:light-dark(#ecfdf5,#06281f);color:light-dark(#065f46,#a7f3d0)}.mx .c.l2{background:light-dark(#a7f3d0,#065f46);color:light-dark(#064e3b,#ecfdf5)}.mx .c.l3{background:light-dark(#059669,#34d399);color:light-dark(#fff,#052e16)}.mx td.t{color:var(--sub);font-weight:700}
 .mn2{font-size:12.5px;color:var(--sub);margin:6px 0 0}.bdw.all .pl{margin:0 0 26px}
+.pick{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 14px}.pick .pg>span{width:auto!important;font-size:13px;margin-right:2px}#pa>span{display:none}.pick .pg+.pg{border-left:1.5px solid var(--line2);padding-left:14px}
+.mxb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 16px;border-radius:12px;border:1.5px solid light-dark(#065f46,#6ee7b7);background:light-dark(#ecfdf5,#06281f);color:light-dark(#065f46,#a7f3d0);font-weight:800;font-size:15.5px;margin-left:auto}.mxb small{font-weight:600;font-size:12.5px;color:var(--sub)}.mxb:hover{background:light-dark(#d1fae5,#064e3b)}
+#mxd{border:0;border-radius:16px;padding:0;width:min(1100px,94vw);max-height:88vh;background:var(--card);color:var(--ink)}#mxd::backdrop{background:rgba(15,23,42,.45)}.mxw{position:relative;padding:18px 22px 20px;max-height:88vh;overflow:auto}.mxx{position:sticky;top:0;float:right;border:0;background:var(--line);border-radius:999px;width:34px;height:34px;font-size:16px}#mxc .ih{margin-top:0}
+.pi .gl{grid-column:1/3;padding:9px 14px 9px 44px}.pi .gl .tn b{font-size:15.5px;font-weight:500;line-height:1.6}.pi .tl{display:none}.pi .nd{position:static;display:inline-block;margin-left:8px;vertical-align:2px}.pi .og{font-size:12.5px}
+.gd{display:grid!important;background:light-dark(#f0fdf4,#0b2a1f);border-top:1px solid light-dark(#bbf7d0,#14532d);padding:12px 16px 14px 44px;gap:10px 22px;font-size:15px;line-height:1.6}.gd b{display:inline-block!important;font-size:12.5px;font-weight:800;color:light-dark(#fff,#052e16);background:light-dark(#047857,#6ee7b7);border-radius:6px;padding:1px 8px;margin-bottom:4px}
+.gb .nm{cursor:default}.gb .nm:hover b{text-decoration:none}
+.ck{margin:12px 12px 14px;border:1.5px solid light-dark(#a7f3d0,#065f46);border-radius:14px;overflow:hidden;min-width:1060px;background:var(--card);box-shadow:0 2px 8px light-dark(rgba(15,23,42,.06),rgba(0,0,0,.3))}.ck>.gr:first-child{border-top:0}.ck .gb .gl{padding-left:18px}.ck .gb{background:light-dark(#f8fafc,#101a17)}.ck.lf{border-style:dashed}
 </style>
 </head>
 <body>
@@ -146,6 +153,7 @@ td.pr{white-space:nowrap;font:700 14px Arial,sans-serif;color:var(--line2);text-
  <div class="pg" role="group" aria-label="과목 고르기" id="ps"><span>과목</span></div>
 </div>
 <main id="out"></main>
+<dialog id="mxd" aria-label="할 일 한눈에 보기"><div class="mxw"><button type="button" class="mxx" data-mxx="1" aria-label="닫기">✕</button><div id="mxc"></div></div></dialog>
 <dialog id="ind"><form method="dialog" id="inf"></form></dialog>
 <footer class="ft">
  <span data-tx="3층.바닥 1">막대와 정의는 ② 편집2국 로드맵과 같은 구글 시트를 읽어요. 로드맵이 바뀌면 이 화면도 함께 바뀌어요.</span>
@@ -154,11 +162,12 @@ td.pr{white-space:nowrap;font:700 14px Arial,sans-serif;color:var(--line2);text-
  <span data-tx="3층.바닥 4">진척률은 승인된 실행 항목이 달린 막대만 평균해요. 실행 항목이 없는 막대는 계산에서 빠지니, 막대마다 실행 항목이 있어야 숫자가 정확해요.</span>
 </footer>
 </div>
-<script src="data.js?v=12161623"></script>
-<script src="db.js?v=12161623"></script>
+<script src="data.js?v=12161648"></script>
+<script src="db.js?v=12161648"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let MXH='';
 const TEAMS=['영어팀','수학팀','음악팀','체육팀','한문보건팀','정보실업팀'];
 const TL={'영어팀':'이유나 차장','수학팀':'고영일 차장','음악팀':'김혜자 부장','체육팀':'김선중 부장','한문보건팀':'박기역 부장','정보실업팀':'이재직 과장'};
 const ym=m=>`${2026+Math.ceil(m/12)}.${(m-1)%12+1}`;
@@ -180,7 +189,7 @@ function render(k){CUR=k;
  const rows=[...new Set(ids.map(id=>BAR[id].row))];
  const tp=avgProg(ids);
  let h=`<section class="hd"><div><h2><span class="k ${isA?'a':isT?'t':'s'}">${isA?'전체':isT?'TF'+k[1]:'과목'}</span>${isA?tx('3층.전체 제목','편집2국 전체 일정표'):isT?esc(TN[k[1]][0]):esc(k)}</h2><p>${isA?tx('3층.전체 부제','모든 TF와 과목팀의 막대, 실행 항목을 한꺼번에 봐요.'):isT?`PM <b>${esc(TN[k[1]][1])}</b> · 12. 11. 팀장 회의`:`팀장 <b>${esc(TL[k])}</b> · 과목팀 막대의 PM`}</p></div>`+
-  `<div class="kp"><div><b>${ids.length}</b><span>${isA?'전체 막대':'맡은 막대'}</span></div><div><b>${rows.length}</b><span>걸친 세부 추진 과제 줄</span></div><div class="gk">${gauge(tp,64)}<span>${PL[tp.st]}${tp.exp!=null?` · 기대치 ${tp.exp}%`:''}${PROG_DEMO?'<br><em>예시</em>':tp.cnt?`<br>막대 ${tp.cnt}개 기준`:''}</span></div></div></section>`;
+  `${DBD&&DBD.pool&&DBD.pool.length?`<button type="button" class="mxb" data-mx="1">할 일 한눈에 보기<small>세부 추진 과제 × 팀 · ${DBD.pool.length}개</small></button>`:''}<div class="kp"><div><b>${ids.length}</b><span>${isA?'전체 막대':'맡은 막대'}</span></div><div><b>${rows.length}</b><span>걸친 세부 추진 과제 줄</span></div><div class="gk">${gauge(tp,64)}<span>${PL[tp.st]}${tp.exp!=null?` · 기대치 ${tp.exp}%`:''}${PROG_DEMO?'<br><em>예시</em>':tp.cnt?`<br>막대 ${tp.cnt}개 기준`:''}</span></div></div></section>`;
  h+=`<div class="bdw${isA?' all':''}">`;const mxAt=h.length;
  const org=isA?'':isT?'TF'+k[1]:k,its=DBD?(DBD.items||[]):[],pend=DBD&&DBD.pending?(isA?Object.values(DBD.pending).reduce((a,b)=>a+(+b||0),0):DBD.pending[org]||0):0;
  h+=`<div class="ih"><h3>${tx('3층.일정표 제목','우리 일정표')}</h3><span class="ia">${pend?`<span class="pw">승인 대기 ${pend}건</span>`:''}${DBD?`<button type="button" class="ib s" data-re="1">새로 고침</button>`:''}${typeof ADMIN_URL!=='undefined'&&ADMIN_URL?`<a class="il" href="${ADMIN_URL}" target="_blank" rel="noopener">팀장·PM 관리 →</a>`:''}</span></div><p>${tx('3층.일정표 안내',`② 편집2국 로드맵의 일정표에서 우리가 맡은 막대만 가져왔어요. 막대 아래 <b>↳</b> 줄이 세부 실행 항목이에요("그래서 난 뭘 해야 하지?"의 답). 같은 막대에 다른 과목·TF가 올린 항목도 함께 보여요(앞의 딱지가 올린 곳). 막대 이름을 누르면 정의가 펼쳐져요. 구성원이 올리면 팀장·PM이 승인한 뒤 확정돼요.`)}</p><p>${isA?tx('3층.전체 안내','실행 항목과 진척은 자기 팀·TF 화면에서 올려요. 여기는 보기만 해요.'):isT?tx('3층.TFT 막대 안내','이 TF가 PM을 맡는 막대예요. 막대 성격(국 공통 틀·기준 만들기)에 맞춰 배정한 제안이에요.'):tx('3층.과목 막대 안내','과목팀장이 PM인 막대예요. 6개 과목팀이 같은 목록을 받고, 팀마다 할지 말지와 분량은 팀장님이 정해요.')}</p>`;
@@ -189,7 +198,7 @@ function render(k){CUR=k;
  const src=v=>String(v||'').replace(/^0811 /,'').replace('정보실업팀 · 실행형 세부과제','').replace(/^(수학팀|음악팀|체육팀|정보실업팀)$/,'').replace('보건·한문팀 · ','').replace(/^(초등|중학|고등)영어팀/,'$1');
  const RO={};G.forEach(gr=>gr.r.forEach(r=>(r[2]||[]).forEach(n=>{n=String(n).trim();if(n&&!(n in RO))RO[n]=r[0]})));
  const PR={},left=[];pool.forEach(x=>{const rn=RO[String(x['세부 추진 과제 번호']||'').trim()];if(rn&&Object.keys(BAR).some(id=>BAR[id].row===rn))(PR[rn]=PR[rn]||[]).push(x);else left.push(x)});
- const TC=t=>{const i=TEAMS.indexOf(t);return i<0?'':' tc'+i};const pline=x=>{const st=STL[x['상태']]||[x['상태'],''],sc=src(x['원데이터 출처']),n=String(x['세부 추진 과제 번호']||'');return `<div class="gr gi pi"><div class="gl"><span class="ar">↳</span><span class="tn">${isA?`<span class="og${TC(x['과목·TFT'])}">${esc(x['과목·TFT'])}</span>`:''}${sc?`<span class="og">${esc(sc)}</span>`:''}<b>${esc(x['할 일'])}</b></span></div><div class="tl"><span class="nd">일정 미정</span></div><div class="gp"><span class="st2 ${st[1]}">${esc(st[0])}</span></div></div>`};
+ const TC=t=>{const i=TEAMS.indexOf(t);return i<0?'':' tc'+i};const pline=x=>{const st=STL[x['상태']]||[x['상태'],''],sc=src(x['원데이터 출처']),n=String(x['세부 추진 과제 번호']||'');return `<div class="gr gi pi"><div class="gl"><span class="ar">↳</span><span class="tn">${isA?`<span class="og${TC(x['과목·TFT'])}">${esc(x['과목·TFT'])}</span>`:''}${sc?`<span class="og">${esc(sc)}</span>`:''}<b>${esc(x['할 일'])}</b><span class="nd">일정 미정</span></span></div><div class="gp"><span class="st2 ${st[1]}">${esc(st[0])}</span></div></div>`};
  let pti=0;const plist=pr=>{if(!isA)return pr.map(pline).join('');const by={};pr.forEach(x=>by[x['과목·TFT']]=(by[x['과목·TFT']]||0)+1);pti++;return `<div class="gr gi pt"><div class="gl"><span class="ar">↳</span><button type="button" class="ptb" data-pt="${pti}" aria-expanded="false">할 일 ${pr.length}개 <small>${Object.keys(by).sort((a,b)=>TEAMS.indexOf(a)-TEAMS.indexOf(b)).map(t=>esc(t)+' '+by[t]).join(' · ')}</small> <span>펼치기</span></button></div><div class="tl"></div><div class="gp"></div></div><div id="pt-${pti}" hidden>${pr.map(pline).join('')}</div>`};
  if(!ids.length&&!pool.length){h+=`<div class="emp">${esc((typeof TX!=='undefined'&&TX[k[1]])||'아직 맡은 막대가 없어요.')}</div>`}
  else{
@@ -203,13 +212,13 @@ function render(k){CUR=k;
    if(!(typeof SUBMODE!=='undefined'&&SUBMODE))h+=`<div class="gr gw"><div class="gl">${esc(r)}<small>${isA?'줄 전체 흐름':byRow[r].length?tx('3층.흐름 안내','줄 전체 흐름 · 진한 것이 우리 막대'):'우리 막대는 없고 할 일만 있어요'}</small></div><div class="tl">${all.map(x=>`<span class="mb ${BAR[x].k}${byRow[r].includes(x)?' on':''}" style="${pos(BAR[x].s,BAR[x].e)}" title="${x} ${esc(BAR[x].x)} · ${per(BAR[x].s,BAR[x].e)}"></span>`).join('')}</div><div class="gp"></div></div>`;
    const SM_=typeof SUBMODE!=='undefined'&&SUBMODE,sk=id=>{if(SM_)return id;const m=String(id).match(/^(\d{2}-\d+)-/);return m?m[1]:''},sn_=x=>String(x['세부 추진 과제 번호']||'').trim(),prA=PR[r]||[];
    const subs=[...new Set([...byRow[r].map(sk),...prA.map(sn_)])].sort((a,b)=>(a||'zz').localeCompare(b||'zz',undefined,{numeric:true}));
-   subs.forEach(sn=>{const bs=byRow[r].filter(id=>sk(id)===sn).sort((a,b)=>BAR[a].s-BAR[b].s),pr=prA.filter(x=>sn_(x)===sn);
+   subs.forEach(sn=>{if(SM_)h+='<div class="ck">';const bs=byRow[r].filter(id=>sk(id)===sn).sort((a,b)=>BAR[a].s-BAR[b].s),pr=prA.filter(x=>sn_(x)===sn);
    if(sn&&!SM_)h+=`<div class="gr gs"><div class="gl"><span class="sid">${esc(sn)}</span>${esc(SN[sn]||'')}${pr.length&&!bs.length&&!isA?'<small>우리 막대 없음 · 할 일만</small>':''}</div><div class="tl"></div><div class="gp"></div></div>`;
    if(pr.length&&!SM_)h+=plist(pr);
    bs.forEach(id=>{const b=BAR[id],o=BD[id],q=progOf(id);
     h+=`<div class="gr gb"><div class="gl"><button type="button" class="nm" data-tg="${id}" aria-expanded="false"><span class="id">${id}</span><b>${esc(b.x)}</b></button><span class="gm">${pmTags(id)}${DBD&&!isA?`<button type="button" class="ib s ad" data-add="${id}">＋ 실행 항목</button>`:''}</span></div>`+
      `<div class="tl"><span class="bb ${b.k}" style="${pos(b.s,b.e)}" title="${per(b.s,b.e)}">${b.e-b.s>=5?`<em>${per(b.s,b.e)}</em>`:''}</span>${b.e-b.s>=5?'':`<span class="bo" style="${b.e>30?`right:${(36-b.s+1)/36*100}%`:`left:${b.e/36*100}%`}">${per(b.s,b.e)}</span>`}</div><div class="gp">${q.p==null?`<span class="pn">${PL[q.st]}</span>`:`<span class="pd2" style="background:${PC[q.st]}"></span>${q.p}%`}</div></div>`+
-     `<div class="gd" id="gd-${id}" hidden><div><b>무엇을</b>${esc(o[0])}</div><div><b>산출물</b>${tbdx(o[1])}</div><div><b>완료 기준</b>${tbdx(o[2])}</div><div><b>측정</b>${esc(o[3])} · ${esc(o[4])}</div></div>`;
+     `<div class="gd" id="gd-${id}"><div><b>무엇을</b>${esc(o[0])}</div><div><b>${o[2]?'산출물':'산출물·완료 기준'}</b>${tbdx(o[1])}</div>${o[2]?`<div><b>완료 기준</b>${tbdx(o[2])}</div>`:''}<div><b>측정</b>${o[3]&&o[3]!=='—'?esc(o[3])+' · ':''}${esc(o[4])}</div></div>`;
     its.filter(x=>x['막대 번호(여러 개면 쉼표)'].split(',').map(v=>v.trim()).includes(id)).forEach(x=>{const qn=x['측정 유형']==='정량',ps=(DBD.progress||[]).filter(p=>p['항목 번호']===x['항목 번호']).sort((a,c)=>a['분기'].localeCompare(c['분기'])),wp=LP.filter(l=>l.item===x['항목 번호']);
      const hasP=+x['시작 월(1~36)']>0,first=x['막대 번호(여러 개면 쉼표)'].split(',')[0].trim()===id;let s0=+x['시작 월(1~36)']||b.s,e0=+x['끝 월(1~36)']||b.e;if(hasP){const cs=Math.max(s0,b.s),ce=Math.min(e0,b.e);if(cs<=ce){s0=cs;e0=ce}else if(!first)return}
      const last=ps[ps.length-1],pc=last?(qn?Math.min(100,Math.round(+last['실적값(정량)']/(+x['목표값']||1)*100)):+last['진척 단계 %(산출물·정성)']):null,multi=x['막대 번호(여러 개면 쉼표)'].includes(',');
@@ -217,29 +226,27 @@ function render(k){CUR=k;
       `<div class="tl"><span class="sb" style="${pos(s0,e0)}" title="${per(s0,e0)}${ps.length?' · '+ps.map(p=>p['분기']).join(', ')+' 진척 있음':''}"><i style="width:${pc||0}%"></i></span></div><div class="gp">${pc==null?(wp.length?'<span class="pw">대기</span>':'<span class="pn">입력 전</span>'):`${pc}%`+(wp.length?' <span class="pw">대기</span>':'')}</div></div>`});
     LP.filter(l=>l.kind==='item'&&l.org===org&&String(l.bars).split(',').map(v=>v.trim()).includes(id)).forEach(l=>{h+=`<div class="gr gi w"><div class="gl"><span class="ar">↳</span><span class="tn"><b>${esc(l.todo)}</b><span class="im">${esc(l.type)}</span></span></div><div class="tl"><span class="sb w" style="${pos(+l.start||b.s,+l.end||b.e)}"></span></div><div class="gp"><span class="pw">승인 대기</span></div></div>`})});
    if(pr.length&&SM_)h+=plist(pr);
+   if(SM_)h+='</div>';
    });
   });
   if(left.length){const LT={};left.forEach(x=>{const n=String(x['세부 추진 과제 번호']||''),t=n.slice(0,2);LT[t]=LT[t]||{};(LT[t][n]=LT[t][n]||[]).push(x)});
    Object.keys(LT).sort().forEach(t=>{h+=`<div class="gr gg"><div class="gl"><b>${esc(t)}</b> ${esc(TK[t]||'')}<small class="xr">2층 일정표에 줄 없음</small></div><div class="tl"></div><div class="gp"></div></div>`;
-    Object.keys(LT[t]).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).forEach(n=>{h+=`<div class="gr gw"><div class="gl">${esc(n)} ${esc(SN[n]||'')}<small>할 일만 있어요</small></div><div class="tl"></div><div class="gp"></div></div>`+plist(LT[t][n])})})}
+    Object.keys(LT[t]).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).forEach(n=>{h+=`<div class="ck lf"><div class="gr gw"><div class="gl">${esc(n)} ${esc(SN[n]||'')}<small>할 일만 있어요</small></div><div class="tl"></div><div class="gp"></div></div>`+plist(LT[t][n])+'</div>'})})}
   h+='</div>'}
  {const h0=h;h='';
- const bot=isA?pool:[];
+ const bot=DBD&&DBD.pool?DBD.pool:[];
  if(bot.length){
   const cnt=a=>{const w=a.filter(x=>x['상태']==='대기').length;return `${a.length}개${w?` · 검토 전 ${w}`:''}`};
-  h+=`<div class="ih pl"><h3>${tx('3층.모음 제목','할 일 한눈에 보기')}<small>${tx('3층.모음 딱지','세부 추진 과제 × 팀')}</small></h3><span class="ia"><span class="pw">${cnt(bot)}</span></span></div><p>${!isA?'세부 추진 과제가 아직 2층 일정표의 어느 줄에도 들어 있지 않아 여기 따로 모았어요. ':''}${tx('3층.모음 안내','0811 수합본 「팀별 원데이터」에서 팀마다 적은 할 일이에요. 원데이터에 일정이 없어서 \'일정 미정\'으로 두었어요. 막대에 붙이고 기간을 정하는 일은 다음 단계에서 해요.')}</p>`;
-  if(isA){const M={},tot={};pool.forEach(x=>{const n=String(x['세부 추진 과제 번호']||''),t=x['과목·TFT'];M[n]=M[n]||{};M[n][t]=(M[n][t]||0)+1;tot[t]=(tot[t]||0)+1});
+  h+=`<div class="ih pl"><h3>${tx('3층.모음 제목','할 일 한눈에 보기')}<small>${tx('3층.모음 딱지','세부 추진 과제 × 팀')}</small></h3><span class="ia"><span class="pw">${cnt(bot)}</span></span></div><p class="mn2">${tx('3층.모음 안내','0811 수합본 「팀별 원데이터」에서 팀마다 적은 할 일이에요. 원데이터에 일정이 없어서 \'일정 미정\'으로 두었어요. 막대에 붙이고 기간을 정하는 일은 다음 단계에서 해요.')}</p>`;
+  {const pool=bot;const M={},tot={};pool.forEach(x=>{const n=String(x['세부 추진 과제 번호']||''),t=x['과목·TFT'];M[n]=M[n]||{};M[n][t]=(M[n][t]||0)+1;tot[t]=(tot[t]||0)+1});
    const ts=TEAMS.filter(t=>tot[t]).concat(Object.keys(tot).filter(t=>!TEAMS.includes(t))),lv=v=>!v?'c0':v>=7?'l3':v>=4?'l2':'l1';let lg='';
    h+=`<table class="mx"><colgroup><col style="width:40%">${ts.map(()=>'<col>').join('')}<col style="width:7%"></colgroup><thead><tr><th style="text-align:left;padding-left:12px">세부 추진 과제</th>${ts.map(t=>`<th><span class="og${TC(t)}">${esc(t.replace(/팀$/,''))}</span></th>`).join('')}<th>계</th></tr></thead><tbody>`;
    Object.keys(M).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).forEach(n=>{const g=n.slice(0,2);if(g!==lg){lg=g;h+=`<tr class="g"><td colspan="${ts.length+2}">${esc(g)} ${esc(TK[g]||'')}</td></tr>`}
     const sum=ts.reduce((a,t)=>a+(M[n][t]||0),0);
     h+=`<tr><td class="n"><span class="sid">${esc(n)}</span>${esc(SN[n]||'')}</td>${ts.map(t=>{const v=M[n][t]||0;return `<td>${v?`<button type="button" class="c ${lv(v)}" data-go="${esc(t)}" title="${esc(t)} 화면으로">${v}</button>`:'<span class="c c0">–</span>'}</td>`}).join('')}<td class="t">${sum}</td></tr>`});
    h+=`<tr><td class="n" style="font-weight:700">계</td>${ts.map(t=>`<td class="t">${tot[t]}</td>`).join('')}<td class="t">${pool.length}</td></tr></tbody></table><p class="mn2">진할수록 할 일이 많아요. 숫자를 누르면 그 팀 화면으로 가요. 영어팀은 초·중·고 세 팀 자료를, 한문보건팀은 보건·한문 자료를 합친 숫자예요. 빈칸(–)은 0811 때 적지 않은 곳이에요.</p>`}
-  else{const byT={};left.forEach(x=>{const n=String(x['세부 추진 과제 번호']||'');(byT[n.slice(0,2)]=byT[n.slice(0,2)]||[]).push(x)});
-   Object.keys(byT).sort().forEach(tk=>{const a=byT[tk],bs={};a.forEach(x=>(bs[x['세부 추진 과제 번호']]=bs[x['세부 추진 과제 번호']]||[]).push(x));
-    h+=`<details class="pc"><summary><span>${esc(tk)}</span>${esc(TK[tk]||'')}<span class="n">${cnt(a)}</span></summary><div class="ps">${Object.keys(bs).sort((p,q)=>p.localeCompare(q,undefined,{numeric:true})).map(n=>`<h4><span>${esc(n)}</span>${esc(SN[n]||'')}</h4><ul>${bs[n].map(x=>{const st=STL[x['상태']]||[x['상태'],''],sc=src(x['원데이터 출처']);return `<li><span class="st2 ${st[1]}">${esc(st[0])}</span>${sc?`<span class="og">${esc(sc)}</span>`:''}<span class="tx">${esc(x['할 일'])}</span></li>`}).join('')}</ul>`).join('')}</div></details>`})}
  }
- if(h){const pl=h;h=h0.slice(0,mxAt)+pl+h0.slice(mxAt)}else h=h0;}
+ MXH=h;h=h0;}
  if(!DBD)h+=`<div class="cta">구글 시트를 읽는 중이거나 읽지 못했어요. 연결되면 실행 항목 올리기 단추가 나와요.</div>`;
  h+='</div>';
  out.innerHTML=h;try{history.replaceState(null,'','#'+encodeURIComponent(k))}catch(_){}
@@ -294,7 +301,8 @@ inf.addEventListener('submit',e=>{e.preventDefault();const d=Object.assign({},MO
   ind.close();toast(d.kind==='item'?txp('3층.알림 항목 올림','실행 항목을 올렸어요. 팀장·PM 승인 뒤 확정돼요.'):txp('3층.알림 진척 올림','진척을 올렸어요. 팀장·PM 승인 뒤 반영돼요.'));
   LP.push(d);const org=MODE.org||((DBD.items||[]).find(x=>x['항목 번호']===MODE.item)||{})['과목·TFT'];if(org){DBD.pending=DBD.pending||{};DBD.pending[org]=(DBD.pending[org]||0)+1;render(CUR)}
  }).catch(()=>{btn.disabled=false;m.className='ms e';m.textContent=txp('3층.오류 연결','연결이 끊겼어요. 다시 눌러 주세요.')})});
-document.getElementById('out').addEventListener('click',e=>{const ptb=e.target.closest('[data-pt]');if(ptb){const el=document.getElementById('pt-'+ptb.dataset.pt),op=el.hidden;el.hidden=!op;ptb.setAttribute('aria-expanded',String(op));ptb.querySelector('span').textContent=op?'접기':'펼치기';return}const gob=e.target.closest('[data-go]');if(gob){render(gob.dataset.go);scrollTo({top:0,behavior:'smooth'});return}const tgb=e.target.closest('[data-tg]');if(tgb){const el=document.getElementById('gd-'+tgb.dataset.tg);el.hidden=!el.hidden;tgb.setAttribute('aria-expanded',String(!el.hidden))}const ad=e.target.closest('[data-add]');if(ad)openAdd(ad.dataset.add);const re=e.target.closest('[data-re]');if(re){re.disabled=true;re.textContent='읽는 중…';dbLoad(true).then(d=>{LP.length=0;orgSync(d);buildBAR();drawT();render(CUR);dbStamp(d,true)}).catch(()=>{render(CUR);dbStamp(null,false)})}const p=e.target.closest('[data-prog]');if(p)openProg(p.dataset.prog)});
+document.getElementById('out').addEventListener('click',e=>{const mxb=e.target.closest('[data-mx]');if(mxb){document.getElementById('mxc').innerHTML=MXH;document.getElementById('mxd').showModal();return}const ptb=e.target.closest('[data-pt]');if(ptb){const el=document.getElementById('pt-'+ptb.dataset.pt),op=el.hidden;el.hidden=!op;ptb.setAttribute('aria-expanded',String(op));ptb.querySelector('span').textContent=op?'접기':'펼치기';return}const gob=e.target.closest('[data-go]');if(gob){render(gob.dataset.go);scrollTo({top:0,behavior:'smooth'});return}const tgb=e.target.closest('[data-tg]');if(tgb){return}const ad=e.target.closest('[data-add]');if(ad)openAdd(ad.dataset.add);const re=e.target.closest('[data-re]');if(re){re.disabled=true;re.textContent='읽는 중…';dbLoad(true).then(d=>{LP.length=0;orgSync(d);buildBAR();drawT();render(CUR);dbStamp(d,true)}).catch(()=>{render(CUR);dbStamp(null,false)})}const p=e.target.closest('[data-prog]');if(p)openProg(p.dataset.prog)});
+document.getElementById('mxd').addEventListener('click',e=>{const d=document.getElementById('mxd');if(e.target===d||e.target.closest('[data-mxx]')){d.close();return}const g=e.target.closest('[data-go]');if(g){d.close();render(g.dataset.go);scrollTo({top:0,behavior:'smooth'})}});
 document.querySelector('.pick').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)render(b.dataset.k)});
 let CUR=(hk=>(hk==='all'||TN[hk[1]]&&/^t\d$/.test(hk)||TEAMS.includes(hk)?hk:'all'))(decodeURIComponent(location.hash.slice(1)));render(CUR);
 const orgSync=d=>{const o=(d.org||[]).filter(x=>x['구분']==='과목'&&x['이름']);if(o.length){TEAMS.length=0;for(const k in TL)delete TL[k];o.forEach(x=>{TEAMS.push(x['이름']);TL[x['이름']]=x['PM·팀장']||''});drawS()}};
