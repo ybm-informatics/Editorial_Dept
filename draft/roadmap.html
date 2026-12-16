@@ -77,7 +77,7 @@ html.sm #g .yh{justify-content:center;background:light-dark(#d9f1f7,#123b48);bor
 html.sm #g .yh .y{color:light-dark(#0b5f78,#b9e6f0);font-size:22px}
 html.sm #g .y1{background:light-dark(#d9f1f7,#123b48);border-bottom:1px solid #8fd6e6}
 html.sm #g .y1.ylab{z-index:8;display:flex;align-items:center;justify-content:center;padding:0 16px;font-size:20px;font-weight:800;letter-spacing:-.01em;color:light-dark(#0b5f78,#b9e6f0);border-bottom:1px solid #8fd6e6}
-html.sm #g .hc.hcd{border-right:1px solid light-dark(#b9dde7,#2a4652)}html.sm #g .y1.ylab{border-right:1px solid light-dark(#b9dde7,#2a4652)}
+html.sm .g{grid-template-columns:78px 326px 0px repeat(36,minmax(0,1fr)) 112px}html.sm #g .hc.hcd{border-right:1px solid light-dark(#b9dde7,#2a4652)}html.sm #g .y1.ylab{border-right:1px solid light-dark(#b9dde7,#2a4652)}
 html.sm #g .mh{background:light-dark(#ecf8fb,#1a2f38);color:light-dark(#1e3a46,#d6f5fb)}
 
 section.tf .tfl{display:none!important}section.tf{display:block!important;margin-top:14px!important}
@@ -384,8 +384,8 @@ dialog::backdrop{background:rgba(14,116,144,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12170104"></script>
-<script src="db.js?v=12170104"></script>
+<script src="data.js?v=12170106"></script>
+<script src="db.js?v=12170106"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -431,7 +431,7 @@ const C=m=>m+3; /* 월 → 그리드 열 */
 function mkHead(){const SM=typeof SUBMODE!=='undefined'&&SUBMODE;if(SM){let h='<div class="y1 ylab" style="grid-column:1/4">세부 추진 과제별 실행 일정</div><div class="y1" style="grid-column:40"></div>';
 h+=Y.map((y,i)=>`<div class="yh" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><span class="y">${y.y}</span></div>`).join('');
 for(let m=1;m<=36;m++)h+=`<div class="mh${(m-1)%12===0?' y0':''}${(m-1)%3===0?' q1':''}" style="grid-column:${C(m)}">${(m-1)%12+1}월</div>`;
-h+='<div class="hc hcd" style="grid-column:1">전략</div><div class="hc hcd" style="grid-column:2">세부 추진 과제</div><div class="hc hcd" style="grid-column:3">협업 부서</div><div class="hc" style="grid-column:40">협업</div>';return h}
+h+='<div class="hc hcd" style="grid-column:1">전략</div><div class="hc hcd" style="grid-column:2/4">세부 추진 과제</div><div class="hc" style="grid-column:40">협업 부서</div>';return h}
 let h='<div class="y1" style="grid-column:1/4"></div><div class="y1" style="grid-column:40"></div><div class="hc note" style="grid-column:1/4">'+(typeof SUBMODE!=='undefined'&&SUBMODE?'※ 일정 하나 = 세부 추진 과제 하나(「3개년 실행 일정」의 기간 그대로)':'※ 줄 이름 아래 번호(예: 01-1)는 그 줄이 맡는 세부 추진 과제')+'</div>';
 h+=Y.map((y,i)=>`<div class="yh" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><span class="y">${y.y}</span><span class="t">${esc0(y.t)}</span><span class="k">${esc0(y.k)}</span></div><div class="yg" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><ul class="ys">${y.g.map(([a,o],j)=>`<li class="${o||''}" data-gk="${y.y}-${j}" title="누르면 관련 일정만 강조">${esc0(a)}</li>`).join('')}</ul></div>`).join('');
 h+=`<div class="msr">${M.map(([m,a,b])=>`<div class="ms" style="left:${(m/36*100).toFixed(3)}%"><span class="num">${esc0(a)}</span><br>${esc0(b)}</div>`).join('')}</div>`;
