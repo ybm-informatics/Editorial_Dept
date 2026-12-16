@@ -112,6 +112,8 @@ th{background:var(--card);font-size:14px;white-space:nowrap}
 .steps div b{display:block;color:var(--accT)}.steps div.now{border:2px solid var(--acc);background:var(--soft)}
 @media print{.toc,.hero .gos,.mbar button{display:none}body.pm .wrap>*:not(#meet):not(.hero){display:none!important}.meet{border:0;padding:0}.dc{break-inside:avoid}}
 .ft{margin-top:50px;color:var(--sub);font-size:14px}
+.dcmp td,.dcmp th{vertical-align:top}.dcmp .rec{background:var(--soft)}
+.crit{margin:8px 0 0;padding-left:20px}.crit li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -122,7 +124,7 @@ th{background:var(--card);font-size:14px;white-space:nowrap}
  <p>사이트를 어떻게 보고, 실행 방안을 어떻게 올리고, 어떻게 승인하는지 알려 드려요. 필요한 부분만 골라 읽어도 돼요.</p>
  <div class="gos"><a class="go" href="index.html">1층 · 10대 전략</a><a class="go" href="roadmap.html">2층 · 3개년 실행 일정</a><a class="go" href="teams.html">3층 · 팀·TF별 실행 방안</a><a class="go d" href="https://script.google.com/macros/s/AKfycbzAhHmcmFazARddMcNylTsnwBJPOiDq9GKVdhH4DPd4BhOMq5OWt8dUg8UvzVts_WLO/exec?page=admin">팀장·PM 관리</a></div>
 </header>
-<nav class="toc"><a href="#what">이 사이트는</a><a href="#f1">1층 보기</a><a href="#f2">2층 보기</a><a href="#f3">3층에서 올리기</a><a href="#adm">팀장·PM 승인</a><a href="#prog">진척 계산</a><a href="#map">구조와 데이터</a><a href="#sheet">내용 고치기</a><a href="#faq">자주 묻는 질문</a></nav>
+<nav class="toc"><a href="#what">이 사이트는</a><a href="#f1">1층 보기</a><a href="#f2">2층 보기</a><a href="#f3">3층에서 올리기</a><a href="#adm">팀장·PM 승인</a><a href="#prog">진척 계산</a><a href="#decide">정할 것</a><a href="#map">구조와 데이터</a><a href="#sheet">내용 고치기</a><a href="#faq">자주 묻는 질문</a></nav>
 
 <h2 id="what"><small>먼저</small>이 사이트는 무엇인가요</h2>
 <p>차기 교육과정 10대 전략을 편집2국이 3년 동안 어떻게 해 나갈지 보여 주고, 구성원이 실행 방안을 올리면 진척이 모이는 사이트예요. 건물처럼 세 층으로 되어 있어요.</p>
@@ -212,11 +214,13 @@ th{background:var(--card);font-size:14px;white-space:nowrap}
 <div class="note warn">처음 들어갈 때 구글이 "확인되지 않은 앱" 화면과 권한 허용을 물을 수 있어요. 편집2국에서 만든 페이지이니 "고급 → 이동"을 눌러 허용하면 돼요. 안 열리면 관리자(정보실업팀 이재직 과장, 내선 520)에게 Gmail 주소를 알려 주세요.</div>
 
 <h2 id="prog"><small>숫자 읽기</small>진척은 어떻게 계산하나요</h2>
-<div class="note warn">아래 방식은 제안 단계예요. 팀장 회의에서 검토해 확정해요.</div>
+<div class="note warn">아래 방식은 제안 단계예요. 진척을 어디서 넣을지는 <a href="#decide">팀장 회의에서 정할 것</a>을 보세요.</div>
 <ol>
-<li><b>실행 방안</b>의 진척은 승인된 분기 진척 가운데 가장 최근 값이에요.</li>
-<li><b>일정</b>의 진척은 그 일정에 달린 승인된 항목들의 평균이에요. TF든 과목팀이든 한 곳의 항목만 있어도 계산돼요.</li>
-<li><b>세부 추진 과제와 편집2국 전체</b>는 항목이 달린 일정들의 평균이에요. 항목이 없는 일정은 계산에서 빠져요.</li>
+<li><b>실행 과제</b>의 진척은 팀장·PM이 '진척 체크'에서 분기마다 넣어요. 과목팀 전체가 맡은 실행 과제는 팀마다 넣고 평균을 내요.
+ <ul><li>단계형: 그 실행 과제의 막대 중 몇 개가 끝났는지 골라요. 막대 3개 중 1개면 33%예요. 막대가 하나뿐이면 0·25·50·75·100% 중에서 골라요.</li>
+ <li>정량형: 목표 대비 실적이에요. 20종 중 9종이면 45%예요.</li></ul></li>
+<li><b>세부 추진 과제</b>의 진척은 그 안 확정된 실행 과제 진척의 평균이에요.</li>
+<li><b>10대 전략과 편집2국 전체</b>는 세부 추진 과제 진척의 평균이에요.</li>
 </ol>
 <div class="scroll"><table>
 <tr><th>표시</th><th>뜻</th></tr>
@@ -227,6 +231,24 @@ th{background:var(--card);font-size:14px;white-space:nowrap}
 <tr><td>시작 전</td><td>아직 시작 시점이 오지 않음</td></tr>
 </table></div>
 <p>기대치는 기간으로 계산해요. 6개월짜리 일이 3개월 지났으면 50%쯤 되어 있어야 한다고 봐요. 로드맵이 2027년 1월에 시작하므로 그 전에는 모두 "시작 전"으로 보여요.</p>
+
+<h2 id="decide"><small>팀장 회의</small>정할 것: 진척을 어디서 넣을까요</h2>
+<p>지금은 팀장·PM이 <b>실행 과제</b> 단위로 진척을 넣어요. 팀원이 올린 <b>실행 방안</b>(팀별 원데이터)마다 체크하고 그걸 모아 실행 과제 진척으로 삼는 방법도 있어요. 셋 중에서 정해 주세요.</p>
+<div class="scroll"><table class="dcmp">
+<tr><th></th><th>가. 실행 과제에서 바로 입력 (지금)</th><th>나. 실행 방안 체크를 모음</th><th>다. 섞기</th></tr>
+<tr><td>진척 숫자</td><td>팀장·PM이 넣은 값</td><td>완료한 실행 방안의 비율</td><td class="rec">팀장·PM이 넣은 값</td></tr>
+<tr><td>실행 방안 체크</td><td>없음</td><td>있음 (그대로 숫자가 됨)</td><td class="rec">있음 (참고로만 보임)</td></tr>
+<tr><td>입력하는 사람</td><td>팀장·PM</td><td>팀원</td><td class="rec">팀원은 완료 체크, 팀장·PM은 진척</td></tr>
+<tr><td>진척 체크 화면</td><td>단계·실적만 고름</td><td>—</td><td class="rec">'실행 방안 10개 중 4개 완료'를 보면서 단계·실적을 고름</td></tr>
+<tr><td>걸리는 점</td><td>팀원이 한 일이 숫자에 바로 안 보임</td><td>입력이 많음(최대 415개), 크기가 다른 실행 방안도 1개로 똑같이 셈</td><td class="rec">체크와 진척이 다르면 팀장·PM이 설명해야 함</td></tr>
+</table></div>
+<p><b>판단 기준</b></p>
+<ol class="crit">
+<li><b>누가 진척을 책임지나요?</b> 팀장·PM이면 가나 다, 팀원 각자면 나예요.</li>
+<li><b>입력을 감당할 수 있나요?</b> 실행 방안을 분기마다 하나하나 체크하는 게 현실적인지 봐요.</li>
+<li><b>실행 방안 크기가 비슷한가요?</b> '회의 1번'과 '교과서 매핑 전체'가 똑같이 1개로 세지면 나의 숫자가 흔들려요.</li>
+</ol>
+<div class="note">제안: <b>다</b>. 팀원이 한 일은 체크로 보이고, 공식 진척은 팀장·PM이 판단해서 넣어요. 상무님 말씀대로 아래(실행 방안)에서 위(실행 과제)로 올라가면서도 숫자가 덜 흔들려요.</div>
 
 <h2 id="map"><small>한눈에</small>사이트 구조와 데이터 관계</h2>
 <p>세 층 화면은 모두 구글 시트 하나를 읽어요. 그 사이에 창구가 둘 있어요. 보는 화면은 누구나 열 수 있어야 하고 승인은 본인 확인이 필요해서 나눴어요.</p>
