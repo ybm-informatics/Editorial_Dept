@@ -420,7 +420,7 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
   /* 세부 추진 과제 진척: 번호 딱지 옆 한 줄 막대(확정 실행 과제 평균, 10대 전략 카드와 같은 계산) */
   {const tgs=nm.querySelector('.tgs');if(tgs){let r=nm.querySelector('.srow');if(!r){r=document.createElement('div');r.className='srow';tgs.before(r);r.append(tgs);r.insertAdjacentHTML('beforeend','<div class="smb"><i></i></div><b class="smp"></b>')}
    const cg=[];ids.forEach(id=>(GRP.c[id]||[]).forEach(x=>cg.push(x)));const P=typeof GPR!=='undefined'?GPR:{},avg=cg.length?Math.round(cg.map(x=>P[x.id]?P[x.id].p:0).reduce((a,c)=>a+c,0)/cg.length):null;
-   r.querySelector('.smb i').style.width=(avg||0)+'%';const pb=r.querySelector('.smp');pb.textContent=avg==null?'—':avg+'%';pb.classList.toggle('e',avg==null);r.title=cg.length?`확정 실행 과제 ${cg.length}개 평균 진척 ${avg}%`:'확정된 실행 과제가 아직 없어요'}}
+   r.querySelector('.smb i').style.width=(avg||0)+'%';const pb=r.querySelector('.smp');pb.textContent=avg==null?'—':avg+'%';pb.classList.toggle('nz',avg==null);r.title=cg.length?`확정 실행 과제 ${cg.length}개 평균 진척 ${avg}%`:'확정된 실행 과제가 아직 없어요'}}
   if(!wc.querySelector('.wt.wf,.own,.wt.co'))wc.insertAdjacentHTML('beforeend','<span class="wnone">담당 미정</span>')})}
  new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.classList&&n.classList.contains('wc'))))fill()}).observe(g,{childList:true});fill();window.wcFill=fill;
 })();
