@@ -167,6 +167,9 @@ html.sm #out .gr{grid-template-columns:minmax(0,1fr);min-width:0}html.sm #out .t
 .kq .sgb{display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;border:2px dashed var(--line2);font-size:12px;font-weight:800;color:var(--sub);text-align:center;line-height:1.2}.kq .sgb small{font-size:10px;font-weight:600;color:var(--sub)}
 .kq .qn{color:var(--ink)!important}.kq .qn::before{color:#0e7490!important}
 .kbx{margin:8px 10px 10px 14px;border:1.5px solid light-dark(#8fd6e6,#0e7490);border-left:6px solid #0e7490;border-radius:12px;overflow:hidden;background:var(--card)}.kbx>.kq{box-shadow:none!important;border-bottom:1px solid light-dark(#b9e6f0,#155e75)}.kbx .pi{background:light-dark(#fbfeff,#0b1f26)}
+html.sm .pi .gl{padding-top:10px;padding-bottom:10px}html.sm .pi .tn{line-height:1.7}html.sm .pi .tn b{font-size:15px;font-weight:500;color:var(--ink)}
+html.sm .pi .og.gr2{background:none!important;color:var(--sub);padding:0;margin:0 6px 0 2px;font-weight:600}html.sm .pi .og.gr2::after{content:' ·'}
+.stx{margin-left:8px;font-size:12px;color:var(--sub);white-space:nowrap}html.sm .pi+.pi{border-top:1px solid light-dark(#eef2f6,#1e293b)}
 </style>
 <style id="hxcss">
 header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!important;overflow:hidden}
@@ -223,8 +226,8 @@ header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!importan
  <span data-tx="3층.바닥 4">진척은 승인된 실행 방안이 달린 일정만 평균해요. 실행 방안이 없는 일정은 계산에서 빠지니, 일정마다 실행 방안이 있어야 숫자가 정확해요.</span>
 </footer>
 </div>
-<script src="data.js?v=12170818"></script>
-<script src="db.js?v=12170818"></script>
+<script src="data.js?v=12170825"></script>
+<script src="db.js?v=12170825"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -259,7 +262,7 @@ function render(k){CUR=k;
  const src=v=>String(v||'').replace(/^0811 /,'').replace('정보실업팀 · 실행형 세부과제','').replace(/^(수학팀|음악팀|체육팀|정보실업팀)$/,'').replace('보건·한문팀 · ','').replace(/^(초등|중학|고등)영어팀/,'$1');
  const RO={};G.forEach(gr=>gr.r.forEach(r=>(r[2]||[]).forEach(n=>{n=String(n).trim();if(n&&!(n in RO))RO[n]=r[0]})));
  const PR={},left=[];pool.forEach(x=>{const rn=RO[String(x['세부 추진 과제 번호']||'').trim()];if(rn&&Object.keys(BAR).some(id=>BAR[id].row===rn))(PR[rn]=PR[rn]||[]).push(x);else left.push(x)});
- const TC=t=>{const i=TEAMS.indexOf(t);return i<0?(/^TFT?\d/.test(String(t))?' tf':''):' tc'+i};const pline=x=>{const st=STL[x['상태']]||[x['상태'],''],sc=src(x['원데이터 출처']),n=String(x['세부 추진 과제 번호']||'');return `<div class="gr gi pi"><div class="gl"><span class="ar"><i class="ln"></i></span><span class="tn">${isA?`<span class="og${TC(x['과목·TFT'])}">${esc(x['과목·TFT'])}</span>`:''}${sc?`<span class="og">${esc(sc)}</span>`:''}${x['나눈 원본']?`<span class="og">${esc(x['나눈 원본'])}에서 나눔</span>`:''}<b>${esc(x['할 일'])}</b>${GM==='c'&&x['단계']?String(x['단계']).split(',').filter(Boolean).map(k=>{const g=GST.find(y=>y[0]===k);return g?`<span class="stc ${g[1]}">${esc(SHT[k]||k)}</span>`:''}).join(''):'<span class="nd">일정 미정</span>'}${SMq&&x['상태']!=='승인'?`<span class="st2 ${st[1]}">${esc(st[0])}</span>`:''}</span></div><div class="gp">${x['상태']==='승인'?'':`<span class="st2 ${st[1]}">${esc(st[0])}</span>`}</div></div>`};
+ const TC=t=>{const i=TEAMS.indexOf(t);return i<0?(/^TFT?\d/.test(String(t))?' tf':''):' tc'+i};const pline=x=>{const st=STL[x['상태']]||[x['상태'],''],sc=src(x['원데이터 출처']),n=String(x['세부 추진 과제 번호']||'');return `<div class="gr gi pi"><div class="gl"><span class="ar"><i class="ln"></i></span><span class="tn">${isA?`<span class="og${TC(x['과목·TFT'])}">${esc(x['과목·TFT'])}</span>`:''}${sc?`<span class="og${SMq?' gr2':''}">${esc(sc)}</span>`:''}${x['나눈 원본']?`<span class="og">${esc(x['나눈 원본'])}에서 나눔</span>`:''}<b>${esc(x['할 일'])}</b>${GM==='c'&&x['단계']?(SMq?`<span class="stx">${String(x['단계']).split(',').filter(k=>GST.some(y=>y[0]===k)).map(k=>esc(SHT[k]||k)).join(' → ')}</span>`:String(x['단계']).split(',').filter(Boolean).map(k=>{const g=GST.find(y=>y[0]===k);return g?`<span class="stc ${g[1]}">${esc(SHT[k]||k)}</span>`:''}).join('')):'<span class="nd">일정 미정</span>'}${SMq&&x['상태']!=='승인'?`<span class="st2 ${st[1]}">${esc(st[0])}</span>`:''}</span></div><div class="gp">${x['상태']==='승인'?'':`<span class="st2 ${st[1]}">${esc(st[0])}</span>`}</div></div>`};
  const GM=typeof gmode==='function'?gmode():'',gpos=(a,b)=>`left:${(a-1)/36*100}%;width:${(b-a+1)/36*100}%`;
  const gpc=g=>{const r=typeof GPR!=='undefined'&&GPR[g.id];if(!r)return '<span class="gpn">입력 전</span>';const v=!isA&&!/^TF/.test(g.owner)&&r.u[org]!=null?r.u[org]:r.p;return `<span class="gpv" title="${r.q?'실적 '+esc(r.q)+' · ':''}${Object.keys(r.u).map(u=>esc(u)+' '+(r.q?r.v[u]:r.u[u]+'%')).join(' · ')}">${v}%</span>`};
  const SMq=typeof SUBMODE!=='undefined'&&SUBMODE,gaugeH=(p,on)=>{const r=24,c=2*Math.PI*r,o=c*(1-(p||0)/100),col=!on?'var(--sub)':p>=100?'#10b981':'#0e7490';return `<svg class="ggv" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="진척 ${on?p+'%':'입력 전'}"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--line)" stroke-width="7"/>${on?`<circle cx="32" cy="32" r="${r}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${o.toFixed(1)}" transform="rotate(-90 32 32)"/>`:''}<text x="32" y="36.5" text-anchor="middle" font-size="${on?13.5:10.5}" font-weight="800" fill="${col}">${on?p+'%':'입력 전'}</text></svg>`},
