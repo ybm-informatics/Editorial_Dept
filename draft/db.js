@@ -410,6 +410,8 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
   if(allT)wc.insertAdjacentHTML('beforeend',`<span class="og own" title="${ALL.map(t=>t+(own[t]?' '+own[t]:'')).join(' · ')}">과목팀 전체</span>`);
   else teams.forEach(o=>wc.insertAdjacentHTML('beforeend',`<span class="og own tc${ALL.indexOf(o)}" title="확정된 실행 과제 ${own[o]}개 담당">${es(o)}</span>`));
   other.forEach(o=>{const m=o.match(/^TF(\d)/),pm=m&&typeof WN!=='undefined'&&WN['t'+m[1]];wc.insertAdjacentHTML('beforeend',m?`<span class="wt wf own" title="확정된 실행 과제 ${own[o]}개 담당">TF${m[1]}${pm?`<small>${es(pm)}</small>`:''}</span>`:`<span class="og own" title="확정된 실행 과제 ${own[o]}개 담당">${es(o)}</span>`)});
+  {nm.querySelector('.smp')?.remove();const P=typeof GPR!=='undefined'?GPR:{},cg=[];ids.forEach(id=>(GRP.c[id]||[]).forEach(x=>cg.push(x)));const av=cg.length?Math.round(cg.map(x=>P[x.id]?P[x.id].p:0).reduce((a,c)=>a+c,0)/cg.length):null;
+   const tgs=nm.querySelector('.tgs'),h=`<div class="smp"><div class="smt"><span>실행 과제 ${cg.length}</span><b>${av==null?'—':av+'%'}</b></div><div class="smb"><i style="width:${av||0}%"></i></div></div>`;if(tgs)tgs.insertAdjacentHTML('beforebegin',h);else nm.insertAdjacentHTML('beforeend',h)}
   const src=nm.querySelector('.src'),nb=nm.querySelector('b');if(src&&nb&&!nb.title)nb.title=src.textContent.trim();
   if(!wc.querySelector('.wt.wf,.own,.wt.co'))wc.insertAdjacentHTML('beforeend','<span class="wnone">담당 미정</span>')})}
  new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.classList&&n.classList.contains('wc'))))fill()}).observe(g,{childList:true});fill();window.wcFill=fill;
