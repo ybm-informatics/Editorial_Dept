@@ -167,6 +167,8 @@ html.sm #out .gr{grid-template-columns:minmax(0,1fr);min-width:0}html.sm #out .t
 .kq .sgt{display:inline-block;margin-right:8px;font-size:11.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:light-dark(#ede9fe,#3b0764);color:light-dark(#6d28d9,#ddd6fe);vertical-align:2px}
 .kq .sgb{display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;border:2px dashed light-dark(#c4b5fd,#7c3aed);font-size:12px;font-weight:800;color:light-dark(#6d28d9,#ddd6fe);text-align:center;line-height:1.2}.kq .sgb small{font-size:10px;font-weight:600;color:var(--sub)}
 .kq .qn{color:var(--ink)!important}.kq .qn::before{color:#0e7490!important}.kq.ksg .qn::before{color:#7c3aed!important}
+.kbx{margin:8px 10px 10px 14px;border:1.5px solid light-dark(#8fd6e6,#0e7490);border-left:6px solid #0e7490;border-radius:12px;overflow:hidden;background:var(--card)}.kbx>.kq{box-shadow:none!important;border-bottom:1px solid light-dark(#b9e6f0,#155e75)}.kbx .pi{background:light-dark(#fbfeff,#0b1f26)}
+.kbx.ksg{border-color:light-dark(#c4b5fd,#5b21b6);border-left-color:#7c3aed;border-style:dashed;border-left-style:solid}.kbx.ksg>.kq{border-bottom-color:light-dark(#ddd6fe,#4c1d95)}
 </style>
 <style id="hxcss">
 header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!important;overflow:hidden}
@@ -223,8 +225,8 @@ header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!importan
  <span data-tx="3층.바닥 4">진척은 승인된 실행 방안이 달린 일정만 평균해요. 실행 방안이 없는 일정은 계산에서 빠지니, 일정마다 실행 방안이 있어야 숫자가 정확해요.</span>
 </footer>
 </div>
-<script src="data.js?v=12170814"></script>
-<script src="db.js?v=12170814"></script>
+<script src="data.js?v=12170815"></script>
+<script src="db.js?v=12170815"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -273,7 +275,7 @@ function render(k){CUR=k;
  const segH=st=>{const sl=[],o=st.slice().sort((p,q)=>p[0]-q[0]).map(x=>{let k=0;while((sl[k]||[]).some(y=>!(x[1]<y[0]||x[0]>y[1])))k++;(sl[k]=sl[k]||[]).push(x);return [x,k]});const n=sl.length,top=k=>`calc(50% - ${n*6.5}px + ${k*13}px)`;return o.map(([x,k])=>`<span class="sg2 ${x[2]}" style="${gpos(x[0],x[1])};top:${top(k)}" title="${esc(x[3])}${x[4]?' — '+esc(x[4]):''} · ${ym(x[0])} ~ ${ym(x[1])}"></span>`).join('')};
  const grpList=(pr,sid)=>{if(!GM||GM==='n')return pr.map(pline).join('');const key=GM==='c'?'묶음':'제안 묶음',gs=((GRP[GM]||{})[sid]||[]),by={};pr.forEach(x=>{const g=String(x[key]||'').trim();(by[g]=by[g]||[]).push(x)});
   let o='';gs.forEach(g=>{const a=by[g.id]||[];if(!a.length)return;const bt={};a.forEach(x=>bt[x['과목·TFT']]=(bt[x['과목·TFT']]||0)+1);
-   o+=SMq&&(GM==='c'||GM==='s')?`<div class="gr gq kq${GM==='s'?' ksg':''}"><div class="gl">${kqH(g,a.length,GM==='s')}</div><div class="tl"></div><div class="gp"></div></div>`+a.slice().sort((p,q)=>sOrd(p)-sOrd(q)).map(pline).join(''):`<div class="gr gq${GM==='s'?' sg':''}"><div class="gl"><span class="qn">${esc(g.name)}</span>${g.owner?String(g.owner).split(/[,·\/]/).map(o=>o.trim()).filter(Boolean).map(o=>`<span class="og own${o==='과목팀'?'':TC(o)}">${esc(o==='과목팀'?'과목팀 전체':o)}</span>`).join(''):'<span class="gow un">담당 미정</span>'}<span class="qc">${a.length}개${isA?' · '+Object.keys(bt).sort((p,q)=>TEAMS.indexOf(p)-TEAMS.indexOf(q)).map(t=>esc(t.replace(/팀$/,''))+' '+bt[t]).join(' · '):''}</span></div><div class="tl">${(g.st||[]).length?segH(g.st):g.s&&g.e?`<span class="sb2" style="${gpos(g.s,g.e)}"></span>`:'<span class="nd" style="position:absolute;left:6px;top:50%;transform:translateY(-50%)">일정 미정</span>'}</div><div class="gp">${GM==='s'?'<span class="sgt">제안</span>':gpc(g)}</div></div>`+(GM==='c'?a.slice().sort((p,q)=>sOrd(p)-sOrd(q)):a).map(pline).join('')});
+   o+=SMq&&(GM==='c'||GM==='s')?`<div class="kbx${GM==='s'?' ksg':''}"><div class="gr gq kq${GM==='s'?' ksg':''}"><div class="gl">${kqH(g,a.length,GM==='s')}</div><div class="tl"></div><div class="gp"></div></div>`+a.slice().sort((p,q)=>sOrd(p)-sOrd(q)).map(pline).join('')+'</div>':`<div class="gr gq${GM==='s'?' sg':''}"><div class="gl"><span class="qn">${esc(g.name)}</span>${g.owner?String(g.owner).split(/[,·\/]/).map(o=>o.trim()).filter(Boolean).map(o=>`<span class="og own${o==='과목팀'?'':TC(o)}">${esc(o==='과목팀'?'과목팀 전체':o)}</span>`).join(''):'<span class="gow un">담당 미정</span>'}<span class="qc">${a.length}개${isA?' · '+Object.keys(bt).sort((p,q)=>TEAMS.indexOf(p)-TEAMS.indexOf(q)).map(t=>esc(t.replace(/팀$/,''))+' '+bt[t]).join(' · '):''}</span></div><div class="tl">${(g.st||[]).length?segH(g.st):g.s&&g.e?`<span class="sb2" style="${gpos(g.s,g.e)}"></span>`:'<span class="nd" style="position:absolute;left:6px;top:50%;transform:translateY(-50%)">일정 미정</span>'}</div><div class="gp">${GM==='s'?'<span class="sgt">제안</span>':gpc(g)}</div></div>`+(GM==='c'?a.slice().sort((p,q)=>sOrd(p)-sOrd(q)):a).map(pline).join('')});
   const rest=Object.keys(by).filter(k=>!gs.some(g=>g.id===k)).reduce((m,k)=>m.concat(by[k]),[]);
   if(rest.length)o+=`<div class="gr gq rs"><div class="gl"><span class="qn">묶이지 않은 실행 방안</span><span class="qc">${rest.length}개</span></div><div class="tl"></div><div class="gp"></div></div>`+rest.map(pline).join('');
   return o};
