@@ -39,6 +39,8 @@ html.sm section:has(#ends),html.sm .ys,html.sm .yg,html.sm .msr,html.sm .wc,html
 html.sm #lay{display:inline-flex}#lay{display:none;font-weight:700;padding:0 12px;cursor:pointer}
 .gbar{position:relative;z-index:2;align-self:center;margin:3px 2px;min-height:28px;display:flex;align-items:center;gap:6px;padding:2px 8px;border-radius:7px;background:light-dark(#d1fae5,#064e3b);border:1.5px solid light-dark(#10b981,#34d399);font-size:12.5px;font-weight:700;color:light-dark(#064e3b,#d1fae5);white-space:nowrap;overflow:hidden}.gbar.s{background:light-dark(#ede9fe,#2e1065);border-color:light-dark(#8b5cf6,#a78bfa);color:light-dark(#4c1d95,#ede9fe)}.gbar.un{background:transparent;border-style:dashed;border-color:light-dark(#94a3b8,#64748b);color:var(--ink)}.gbar .dt{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}.gbar small{font-weight:600;color:var(--sub)}.gow{flex:none;border-radius:999px;padding:0 7px;font-size:11px;font-weight:800;background:#334155;color:#fde047}.gow.sj{background:#047857;color:#fff}
 .dbar{position:relative;z-index:2;align-self:center;margin:3px 2px;min-height:26px;display:flex;align-items:center;gap:6px;padding:2px 8px;border:1.5px dashed light-dark(#64748b,#94a3b8);border-radius:7px;background:light-dark(rgba(255,255,255,.85),rgba(15,23,42,.7));font-size:12.5px;font-weight:600;color:light-dark(#334155,#cbd5e1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dbar .bid{flex:none;font-size:11px;color:var(--sub);font-weight:700}.dbar .dt{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}
+.gbar.st{color:#fff;border-color:transparent}.gbar.st.p{background:var(--gray,#94a3b8)}.gbar.st.m{background:var(--pm,#38bdf8);color:#062033}.gbar.st.a{background:var(--pa,#fdba74);color:#431407}.gbar.st.u{background:var(--pu,#4f46e5)}.gbar.s.st{opacity:.85;border:1.5px dashed rgba(255,255,255,.7)}
+.glab .gow{text-shadow:none}.glab{position:relative;z-index:3;align-self:center;display:flex;align-items:center;gap:6px;padding:0 8px;pointer-events:none;font-size:12.5px;font-weight:800;color:light-dark(#0f172a,#f8fafc);white-space:nowrap;text-shadow:0 0 3px light-dark(#fff,#000),0 0 3px light-dark(#fff,#000),0 0 5px light-dark(#fff,#000)}.gbar.st{min-height:22px}
 </style>
 </head>
 <body>
@@ -330,8 +332,8 @@ dialog::backdrop{background:rgba(6,78,59,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12161715"></script>
-<script src="db.js?v=12161715"></script>
+<script src="data.js?v=12161732"></script>
+<script src="db.js?v=12161732"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -389,8 +391,16 @@ const g=document.getElementById('g');
 let editing=false, drag=null, hr=null, hm=null;
 let LAYER='auto';
 function layerBars(sid){if(typeof SUBMODE==='undefined'||!SUBMODE)return[];const L=LAYER==='auto'?(typeof gmode==='function'?gmode():''):LAYER;
- if(L==='old')return (typeof DRAFT!=='undefined'&&DRAFT[sid]?DRAFT[sid]:[]).slice().sort((p,q)=>p[0]-q[0]).map(x=>[x[0],x[1],x[2],x[3],'old','',0]);
- if(L!=='c'&&L!=='s')return[];const b=BARS[sid]||{};return ((GRP[L]||{})[sid]||[]).map(g=>{const un=!(g.s&&g.e);return [un?b.s||1:g.s,un?b.e||36:g.e,g.name,g.id,L,g.owner,un]}).sort((p,q)=>p[6]-q[6]||p[0]-q[0])}
+ if(L==='old')return (typeof DRAFT!=='undefined'&&DRAFT[sid]?DRAFT[sid]:[]).slice().sort((p,q)=>p[0]-q[0]).map(x=>({s:x[0],e:x[1],t:x[2],id:x[3],kind:'old'}));
+ if(L!=='c'&&L!=='s')return[];const b=BARS[sid]||{},out=[];let lane=0;
+ ((GRP[L]||{})[sid]||[]).slice().sort((p,q)=>(p.st.length?0:1)-(q.st.length?0:1)||(p.s||99)-(q.s||99)).forEach(g=>{
+  if(!g.st.length){out.push({s:b.s||1,e:b.e||36,t:g.name+' (일정 미정)',id:g.id,kind:L,owner:g.owner,un:1,lane:lane++});return}
+  const sl=[],segs=g.st.slice().sort((p,q)=>p[0]-q[0]).map(x=>{let k=0;while((sl[k]||[]).some(y=>!(x[1]<y[0]||x[0]>y[1])))k++;(sl[k]=sl[k]||[]).push(x);return {x,k}});
+  let big=segs[0];segs.forEach(v=>{if(v.x[1]-v.x[0]>big.x[1]-big.x[0])big=v});
+  segs.forEach(v=>out.push({s:v.x[0],e:v.x[1],t:'',id:g.id,kind:L,owner:'',stg:v.x[2],stn:v.x[3],gname:g.name,lane:lane+v.k}));
+  out.push({lab:1,s:g.s,e:36,t:g.name,owner:g.owner,kind:L,lane});
+  lane+=sl.length});
+ return out}
 document.getElementById('lay').addEventListener('change',e=>{LAYER=e.currentTarget.value;render()});
 function render(){
  let h=HEAD,row=5;
@@ -398,14 +408,14 @@ function render(){
  S.forEach((gr,gi)=>{
   const g0=row;
   gr.r.forEach(([t,s,tg,hp,b],ri)=>{
-   const dr=layerBars(tg[0]),dl=[],DL=dr.map(x=>{let k=0;while((dl[k]||[]).some(y=>!(x[1]<y[0]||x[0]>y[1])))k++;(dl[k]=dl[k]||[]).push(x);return k});
+   const dr=layerBars(tg[0]),dl=[],DL=dr.map(x=>{if(x.lane!=null){dl[x.lane]=1;return x.lane}let k=0;while((dl[k]||[]).some&&(dl[k]||[]).some(y=>!(x.e<y.s||x.s>y.e)))k++;(dl[k]=dl[k]||[]).push(x);return k});
    const L0=b.length?Math.max(...b.map(x=>x[3]))+1:1, L=L0+dl.length, end=row+L, span=`grid-row:${row}/${end}`, zc=(rc++%2?' z':'')+(ri===0&&gi>0?' gs':'');
    h+=`<div class="nm${zc}" data-r="${row}" data-t="${tg.join(',')}" style="${span}"><b>${t}</b><small>${s}</small><div class="tgs">${tg.map(x=>`<span class="tg"${D[x]?` data-id="${x}" tabindex="0"`:''}>${x}</span>`).join('')}</div>${RS[t]&&RS[t][0]?`<span class="src" data-rs="${esc(t)}" tabindex="0">근거: 0811 수합본 ${RS[t][0]}번</span>`:''}</div>`;
    {const ws={};(BI[t]||[]).forEach(id=>whoOf(id).forEach(w=>ws[w]=1));(RP[t]||[]).forEach(w=>ws[w]=1);h+=`<div class="wc${zc}" data-r="${row}" style="${span}">${WO.filter(w=>ws[w]).map(w=>`<span class="wt ${w[0]==='t'?'wf':w}" data-w="${w}" data-row="${esc(t)}" tabindex="0">${WN[w]}${w[0]==='t'?`<small>TF${w[1]}</small>`:''}</span>`).join('')}</div>`}
    h+=`<div class="bk${zc}" data-r="${row}" style="${span}">${b.length?'':'<span class="bke">세부 계획이 정해지면 막대를 넣어요</span>'}</div>`;
    h+=b.map(([s0,e,k,l,tx],bi)=>{const o=ORIG[gi].r[ri][4][bi],ch=o[0]!==s0||o[1]!==e||o[4]!==tx;
     return `<div class="bar ${k}${ch?' chg':''}" data-k="${gi}-${ri}-${bi}" data-r="${row}" data-s="${s0}" data-e="${e}" data-x="${esc(tx)}" data-b="${BI[t]?BI[t][bi]:''}" data-row="${esc(t)}" style="grid-column:${C(s0)}/${C(e+1)};grid-row:${row+l};min-height:calc(var(--lane) + 16px)">${pfHtml(BI[t]&&BI[t][bi],s0,e)}<span class="t">${BI[t]?`<span class="bid">${BI[t][bi]}</span>`:''}${esc(tx)}</span><span class="l"></span></div>`}).join('');
-   h+=dr.map((x,i)=>`<div class="${x[4]==='old'?'dbar':'gbar'+(x[4]==='s'?' s':'')+(x[6]?' un':'')}" style="grid-column:${C(x[0])}/${C(x[1]+1)};grid-row:${row+L0+DL[i]}" title="${x[4]==='old'?'단계 초안':x[4]==='c'?'확정 묶음':'Claude 제안 묶음'} · ${esc(x[2])}${x[5]?' · '+esc(x[5]):''}${x[6]?' · 일정 미정':''}">${x[5]?`<span class="gow${x[5]==='과목팀'?' sj':''}">${esc(x[5])}</span>`:''}<span class="dt">${esc(x[2])}${x[6]?' <small>(일정 미정)</small>':''}</span></div>`).join('');
+   h+=dr.map((x,i)=>x.lab?`<div class="glab" style="grid-column:${C(x.s)}/${C(37)};grid-row:${row+L0+DL[i]}">${x.owner?`<span class="gow${x.owner==='과목팀'?' sj':''}">${esc(x.owner)}</span>`:''}<span>${esc(x.t)}</span></div>`:`<div class="${x.kind==='old'?'dbar':'gbar'+(x.kind==='s'?' s':'')+(x.un?' un':'')+(x.stg?' st '+x.stg:'')}" style="grid-column:${C(x.s)}/${C(x.e+1)};grid-row:${row+L0+DL[i]}" title="${x.kind==='old'?'단계 초안':x.kind==='c'?'확정 묶음':'Claude 제안 묶음'} · ${esc(x.gname||x.t)}${x.stn?' · '+esc(x.stn):''} · ${ym(x.s)}~${ym(x.e)}">${x.owner?`<span class="gow${x.owner==='과목팀'?' sj':''}">${esc(x.owner)}</span>`:''}<span class="dt">${esc(x.t)}</span></div>`).join('');
    h+=`<div class="hp${zc}" data-r="${row}" style="${span}">${hp.map(([a,c,dp])=>`<span class="bd ${c}" data-dept="${dp}" data-ids="${tg.filter(x=>D[x]).join(',')}" tabindex="0">${a}</span>`).join('')}</div>`;
    row=end;
   });

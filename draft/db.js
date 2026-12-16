@@ -43,9 +43,10 @@ function dbApply(d){
 }
 
 /* 묶음(3층에서 정리): GRP.c = 확정, GRP.s = Claude 제안. 세부 추진 과제 번호별 목록 */
+const GST=[['기획','p'],['개발·제작','m'],['적용·오픈','a'],['검증·운영·정착','u']];
 const GRP={c:{},s:{}};let GMODE='auto';
 function grpBuild(d){GRP.c={};GRP.s={};const cnt={};(d.pool||[]).forEach(x=>{['묶음','제안 묶음'].forEach(k=>{const g=x[k];if(g)cnt[g]=(cnt[g]||0)+1})});
- (d.groups||[]).forEach(g=>{const k=g['구분']==='확정'?'c':g['구분']==='제안'?'s':'';if(!k)return;const sid=String(g['세부 추진 과제 번호']||'').trim();(GRP[k][sid]=GRP[k][sid]||[]).push({id:g['묶음 번호'],sub:sid,name:g['묶음 이름'],owner:g['맡을 곳']||'',s:+g['시작 월(1~36)']||0,e:+g['끝 월(1~36)']||0,n:cnt[g['묶음 번호']]||0})})}
+ (d.groups||[]).forEach(g=>{const k=g['구분']==='확정'?'c':g['구분']==='제안'?'s':'';if(!k)return;const sid=String(g['세부 추진 과제 번호']||'').trim();const st=GST.map(([nm,c])=>[+g[nm+' 시작']||0,+g[nm+' 끝']||0,c,nm]).filter(x=>x[0]&&x[1]>=x[0]),ss=st.map(x=>x[0]),ee=st.map(x=>x[1]);(GRP[k][sid]=GRP[k][sid]||[]).push({id:g['묶음 번호'],sub:sid,name:g['묶음 이름'],owner:g['맡을 곳']||'',st,s:ss.length?Math.min(...ss):(+g['시작 월(1~36)']||0),e:ee.length?Math.max(...ee):(+g['끝 월(1~36)']||0),n:cnt[g['묶음 번호']]||0})})}
 function gmode(){return GMODE==='auto'?(Object.keys(GRP.c).length?'c':'s'):GMODE}
 let DBD=null;
 /* 문구 탭: data-tx="열쇠"가 붙은 자리의 글을 시트 글로 바꾼다. 굵게(<b>)·줄 바꿈(<br>)·작게(<small>)만 허용 */
