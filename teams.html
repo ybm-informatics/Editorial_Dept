@@ -107,6 +107,15 @@ td.pr{white-space:nowrap;font:700 14px Arial,sans-serif;color:var(--line2);text-
 .nt{margin:10px 0 0;font-size:13px;color:var(--sub)}
 .ft{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--sub);display:grid;gap:4px}
 @media(max-width:760px){thead{display:none}tr:not(.rg){display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 12px;border-top:1px solid var(--line)}td{border:0;padding:0}td.id{grid-row:span 2}td.wh,td.ok,td.pm,td.pr{grid-column:2}td.pr{text-align:left}.pg>span{width:100%}.kp{width:100%}}
+.pl{margin-top:30px}.pl h3 small{font-size:13px;font-weight:600;color:var(--sub);margin-left:6px}
+.pc{border:1px solid var(--line);border-radius:12px;margin-top:10px;background:var(--card);overflow:hidden}
+.pc>summary{cursor:pointer;padding:11px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:baseline;list-style:none}
+.pc>summary::-webkit-details-marker{display:none}.pc>summary::before{content:'▸';color:var(--sub);transition:transform .15s}.pc[open]>summary::before{transform:rotate(90deg)}
+.pc>summary .n{margin-left:auto;font-size:13px;color:var(--sub);font-weight:600;white-space:nowrap}
+.ps{padding:2px 16px 12px 40px;border-top:1px dashed var(--line)}.ps h4{font-size:14px;margin:12px 0 6px;color:var(--ink)}.ps h4 span{color:var(--sub);font-weight:600;margin-right:6px}
+.ps ul{margin:0;padding-left:0;list-style:none}.ps li{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.55}.ps li:last-child{border-bottom:0}
+.ps li .tx{flex:1}.st2{font-size:11.5px;font-weight:700;border-radius:5px;padding:0 6px;white-space:nowrap;background:light-dark(#fef3c7,#422006);color:light-dark(#92400e,#fcd34d)}.st2.ok{background:light-dark(#d1fae5,#064e3b);color:light-dark(#065f46,#a7f3d0)}.st2.re{background:light-dark(#fee2e2,#450a0a);color:light-dark(#991b1b,#fecaca)}
+.pt2{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}.pt2 th,.pt2 td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left}.pt2 td.r,.pt2 th.r{text-align:right}.pt2 button{all:unset;cursor:pointer;color:light-dark(#065f46,#6ee7b7);font-weight:700}
 </style>
 </head>
 <body>
@@ -130,8 +139,8 @@ td.pr{white-space:nowrap;font:700 14px Arial,sans-serif;color:var(--line2);text-
  <span data-tx="3층.바닥 4">진척률은 승인된 실행 항목이 달린 막대만 평균해요. 실행 항목이 없는 막대는 계산에서 빠지니, 막대마다 실행 항목이 있어야 숫자가 정확해요.</span>
 </footer>
 </div>
-<script src="data.js?v=12111231"></script>
-<script src="db.js?v=12111231"></script>
+<script src="data.js?v=12161540"></script>
+<script src="db.js?v=12161540"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -180,6 +189,17 @@ function render(k){CUR=k;
       `<div class="tl"><span class="sb" style="${pos(s0,e0)}" title="${per(s0,e0)}${ps.length?' · '+ps.map(p=>p['분기']).join(', ')+' 진척 있음':''}"><i style="width:${pc||0}%"></i></span></div><div class="gp">${pc==null?(wp.length?'<span class="pw">대기</span>':'<span class="pn">입력 전</span>'):`${pc}%`+(wp.length?' <span class="pw">대기</span>':'')}</div></div>`});
     LP.filter(l=>l.kind==='item'&&l.org===org&&String(l.bars).split(',').map(v=>v.trim()).includes(id)).forEach(l=>{h+=`<div class="gr gi w"><div class="gl"><span class="ar">↳</span><span class="tn"><b>${esc(l.todo)}</b><span class="im">${esc(l.type)}</span></span></div><div class="tl"><span class="sb w" style="${pos(+l.start||b.s,+l.end||b.e)}"></span></div><div class="gp"><span class="pw">승인 대기</span></div></div>`})})});
   h+='</div>'}
+ const pool=DBD&&DBD.pool?DBD.pool.filter(x=>isA||x['과목·TFT']===org):[];
+ if(pool.length){const SN={},TK={},STL={'대기':['검토 전',''],'승인':['확정','ok'],'보완 요청':['보완 요청','re']};(DBD.subs||[]).forEach(s=>SN[s['세부과제 번호']]=s['세부과제']);(DBD.tasks||[]).forEach(t=>TK[t['과제 번호']]=t['전략 과제']);
+  const src=v=>String(v||'').replace(/^0811 /,'').replace('정보실업팀 · 실행형 세부과제','').replace(/^(수학팀|음악팀|체육팀|정보실업팀)$/,'').replace('보건·한문팀 · ','').replace(/^(초등|중학|고등)영어팀/,'$1');
+  const cnt=a=>{const w=a.filter(x=>x['상태']==='대기').length;return `${a.length}개${w?` · 검토 전 ${w}`:''}`};
+  h+=`<div class="ih pl"><h3>${tx('3층.모음 제목','할 일 모음')}<small>${tx('3층.모음 딱지','막대 연결 전')}</small></h3><span class="ia"><span class="pw">${cnt(pool)}</span></span></div><p>${tx('3층.모음 안내','0811 수합본 「팀별 원데이터」에서 팀마다 적은 할 일을 그대로 옮겨 왔어요. 팀장·PM이 관리 페이지에서 승인하면 \'확정\'으로 바뀌어요. 일정표 막대에 붙이는 일은 검토가 끝난 뒤에 해요.')}</p>`;
+  if(isA){const by={};pool.forEach(x=>(by[x['과목·TFT']]=by[x['과목·TFT']]||[]).push(x));
+   h+=`<table class="pt2"><thead><tr><th>과목·TF</th><th class="r">할 일</th><th class="r">검토 전</th><th class="r">확정</th></tr></thead><tbody>${Object.keys(by).sort((a,b)=>TEAMS.indexOf(a)-TEAMS.indexOf(b)).map(t=>`<tr><td><button type="button" class="pgo" data-go="${esc(t)}">${esc(t)}</button></td><td class="r">${by[t].length}</td><td class="r">${by[t].filter(x=>x['상태']==='대기').length}</td><td class="r">${by[t].filter(x=>x['상태']==='승인').length}</td></tr>`).join('')}</tbody></table>`}
+  else{const byT={};pool.forEach(x=>{const n=String(x['세부 추진 과제 번호']||'');(byT[n.slice(0,2)]=byT[n.slice(0,2)]||[]).push(x)});
+   Object.keys(byT).sort().forEach(tk=>{const a=byT[tk],bs={};a.forEach(x=>(bs[x['세부 추진 과제 번호']]=bs[x['세부 추진 과제 번호']]||[]).push(x));
+    h+=`<details class="pc"><summary><span>${esc(tk)}</span>${esc(TK[tk]||'')}<span class="n">${cnt(a)}</span></summary><div class="ps">${Object.keys(bs).sort((p,q)=>p.localeCompare(q,undefined,{numeric:true})).map(n=>`<h4><span>${esc(n)}</span>${esc(SN[n]||'')}</h4><ul>${bs[n].map(x=>{const st=STL[x['상태']]||[x['상태'],''],sc=src(x['원데이터 출처']);return `<li><span class="st2 ${st[1]}">${esc(st[0])}</span>${sc?`<span class="og">${esc(sc)}</span>`:''}<span class="tx">${esc(x['할 일'])}</span></li>`}).join('')}</ul>`).join('')}</div></details>`})}
+ }
  if(!DBD)h+=`<div class="cta">구글 시트를 읽는 중이거나 읽지 못했어요. 연결되면 실행 항목 올리기 단추가 나와요.</div>`;
  h+='</div>';
  out.innerHTML=h;try{history.replaceState(null,'','#'+encodeURIComponent(k))}catch(_){}
@@ -234,7 +254,7 @@ inf.addEventListener('submit',e=>{e.preventDefault();const d=Object.assign({},MO
   ind.close();toast(d.kind==='item'?txp('3층.알림 항목 올림','실행 항목을 올렸어요. 팀장·PM 승인 뒤 확정돼요.'):txp('3층.알림 진척 올림','진척을 올렸어요. 팀장·PM 승인 뒤 반영돼요.'));
   LP.push(d);const org=MODE.org||((DBD.items||[]).find(x=>x['항목 번호']===MODE.item)||{})['과목·TFT'];if(org){DBD.pending=DBD.pending||{};DBD.pending[org]=(DBD.pending[org]||0)+1;render(CUR)}
  }).catch(()=>{btn.disabled=false;m.className='ms e';m.textContent=txp('3층.오류 연결','연결이 끊겼어요. 다시 눌러 주세요.')})});
-document.getElementById('out').addEventListener('click',e=>{const tgb=e.target.closest('[data-tg]');if(tgb){const el=document.getElementById('gd-'+tgb.dataset.tg);el.hidden=!el.hidden;tgb.setAttribute('aria-expanded',String(!el.hidden))}const ad=e.target.closest('[data-add]');if(ad)openAdd(ad.dataset.add);const re=e.target.closest('[data-re]');if(re){re.disabled=true;re.textContent='읽는 중…';dbLoad(true).then(d=>{LP.length=0;orgSync(d);buildBAR();drawT();render(CUR);dbStamp(d,true)}).catch(()=>{render(CUR);dbStamp(null,false)})}const p=e.target.closest('[data-prog]');if(p)openProg(p.dataset.prog)});
+document.getElementById('out').addEventListener('click',e=>{const gob=e.target.closest('[data-go]');if(gob){render(gob.dataset.go);scrollTo({top:0,behavior:'smooth'});return}const tgb=e.target.closest('[data-tg]');if(tgb){const el=document.getElementById('gd-'+tgb.dataset.tg);el.hidden=!el.hidden;tgb.setAttribute('aria-expanded',String(!el.hidden))}const ad=e.target.closest('[data-add]');if(ad)openAdd(ad.dataset.add);const re=e.target.closest('[data-re]');if(re){re.disabled=true;re.textContent='읽는 중…';dbLoad(true).then(d=>{LP.length=0;orgSync(d);buildBAR();drawT();render(CUR);dbStamp(d,true)}).catch(()=>{render(CUR);dbStamp(null,false)})}const p=e.target.closest('[data-prog]');if(p)openProg(p.dataset.prog)});
 document.querySelector('.pick').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)render(b.dataset.k)});
 let CUR=(hk=>(hk==='all'||TN[hk[1]]&&/^t\d$/.test(hk)||TEAMS.includes(hk)?hk:'all'))(decodeURIComponent(location.hash.slice(1)));render(CUR);
 const orgSync=d=>{const o=(d.org||[]).filter(x=>x['구분']==='과목'&&x['이름']);if(o.length){TEAMS.length=0;for(const k in TL)delete TL[k];o.forEach(x=>{TEAMS.push(x['이름']);TL[x['이름']]=x['PM·팀장']||''});drawS()}};
