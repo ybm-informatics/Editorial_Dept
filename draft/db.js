@@ -203,7 +203,8 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
  (d.subs||[]).filter(x=>x['세부과제 번호']&&String(x['주관 부서']||'').includes('편집')).sort((a,b)=>String(a['세부과제 번호']).localeCompare(String(b['세부과제 번호']),undefined,{numeric:true})).forEach(x=>{
   const id=String(x['세부과제 번호']).trim(),g=String(x['과제 번호']||id.slice(0,2)),qs=+x['시작 분기(1~12)']||1,qe=+x['종료 분기(1~12)']||12,s=(qs-1)*3+1,e=Math.min(36,qe*3),nm=x['짧은 이름']||x['세부과제'];
   let gr=G.find(o=>o.g===g);if(!gr){gr={g,t:tk[g]||'',r:[]};G.push(gr)}
-  gr.r.push([id+' '+nm,x['설명']||'',[id],[],[[s,e,'m',0,x['세부과제']||nm]]]);BI[id+' '+nm]=[id];
+  const has=k=>{const v=String(x[k]||'').trim();return v&&!/^[-–—]$/.test(v)},hp=[];if(has('미사본 역할 기호'))hp.push(['미사본','sa','ms']);if(has('AI랩 역할 기호'))hp.push(['AI랩','','ai']);
+  gr.r.push([id+' '+nm,x['설명']||'',[id],hp,[[s,e,'m',0,x['세부과제']||nm]]]);BI[id+' '+nm]=[id];
   BD[id]=[x['설명']||'—',x['주요 산출물·완료 기준']||'—','','',x['연결 KPI']||'—','과목팀','3개년 실행 일정']});
  G.sort((a,b)=>a.g.localeCompare(b.g))}
 
