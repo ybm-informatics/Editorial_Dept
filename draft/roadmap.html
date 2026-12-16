@@ -236,7 +236,7 @@ body.editing .fbar{bottom:120px}
 .nm{grid-column:2;background:var(--bg);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .nm b{font-size:16px;line-height:1.25;color:var(--ink)}.nm small{font-size:12.5px;color:var(--sub)}
 .tgs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.tg{font:700 11.5px Arial,sans-serif;color:var(--acc);border:1px solid var(--acc);border-radius:4px;padding:1px 6px;background:var(--bg)}
+.tg{font:700 11.5px Arial,sans-serif;color:light-dark(#0b5f78,#b9e6f0);border:1px solid light-dark(#8fd6e6,#2a6f82);border-radius:4px;padding:1px 6px;background:light-dark(#e0f4f9,#123b48)}
 .bk{grid-column:4/40;background-image:linear-gradient(to right,light-dark(#8fd6e6,#0891b2) 2px,transparent 2px),linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to right,light-dark(#f1f5f9,#1e293b) 1px,transparent 1px);background-size:calc(100%/3) 100%,calc(100%/12) 100%,calc(100%/36) 100%}
 .nm.z,.bk.z,.hp.z,.wc.z{background-color:light-dark(#f8fafc,#131c2e)}
 .gs{border-top:2px solid var(--line2)}
@@ -384,8 +384,8 @@ dialog::backdrop{background:rgba(14,116,144,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12170100"></script>
-<script src="db.js?v=12170100"></script>
+<script src="data.js?v=12170101"></script>
+<script src="db.js?v=12170101"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
