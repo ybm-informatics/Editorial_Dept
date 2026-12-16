@@ -41,6 +41,8 @@ html.sm #lay{display:inline-flex}#lay{display:none;font-weight:700;padding:0 12p
 .dbar{position:relative;z-index:2;align-self:center;margin:3px 2px;min-height:26px;display:flex;align-items:center;gap:6px;padding:2px 8px;border:1.5px dashed light-dark(#64748b,#94a3b8);border-radius:7px;background:light-dark(rgba(255,255,255,.85),rgba(15,23,42,.7));font-size:12.5px;font-weight:600;color:light-dark(#334155,#cbd5e1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dbar .bid{flex:none;font-size:11px;color:var(--sub);font-weight:700}.dbar .dt{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}
 .gbar.st{color:#fff;border-color:transparent}.gbar.st.p{background:var(--gray,#94a3b8)}.gbar.st.m{background:var(--pm,#38bdf8);color:#062033}.gbar.st.a{background:var(--pa,#fdba74);color:#431407}.gbar.st.u{background:var(--pu,#4f46e5)}.gbar.s.st{opacity:.85;border:1.5px dashed rgba(255,255,255,.7)}
 .glab .gow{text-shadow:none}.glab{position:relative;z-index:3;align-self:center;display:flex;align-items:center;gap:6px;padding:0 8px;pointer-events:none;font-size:12.5px;font-weight:800;color:light-dark(#0f172a,#f8fafc);white-space:nowrap;text-shadow:0 0 3px light-dark(#fff,#000),0 0 3px light-dark(#fff,#000),0 0 5px light-dark(#fff,#000)}.gbar.st{min-height:22px}
+
+.bar.gq{cursor:default;padding-right:8px}.bar.gq.sg{border-style:dashed}.bar.gq>.pf{position:absolute;inset:0 auto 0 0;border-radius:6px;background:currentColor;opacity:.16;pointer-events:none}
 </style>
 <style id="hxcss">
 header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!important;overflow:hidden}
@@ -384,8 +386,8 @@ dialog::backdrop{background:rgba(14,116,144,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12170137"></script>
-<script src="db.js?v=12170137"></script>
+<script src="data.js?v=12170148"></script>
+<script src="db.js?v=12170148"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -450,12 +452,10 @@ function layerBars(sid){if(typeof SUBMODE==='undefined'||!SUBMODE)return[];const
  if(L==='old')return (typeof DRAFT!=='undefined'&&DRAFT[sid]?DRAFT[sid]:[]).slice().sort((p,q)=>p[0]-q[0]).map(x=>({s:x[0],e:x[1],t:x[2],id:x[3],kind:'old'}));
  if(L!=='c'&&L!=='s')return[];const b=BARS[sid]||{},out=[];let lane=0;
  ((GRP[L]||{})[sid]||[]).slice().sort((p,q)=>(p.st.length?0:1)-(q.st.length?0:1)||(p.s||99)-(q.s||99)).forEach(g=>{
-  if(!g.st.length){out.push({s:b.s||1,e:b.e||36,t:g.name+' (일정 미정)',id:g.id,kind:L,owner:g.owner,un:1,lane:lane++});return}
-  const sl=[],segs=g.st.slice().sort((p,q)=>p[0]-q[0]).map(x=>{let k=0;while((sl[k]||[]).some(y=>!(x[1]<y[0]||x[0]>y[1])))k++;(sl[k]=sl[k]||[]).push(x);return {x,k}});
-  let big=segs[0];segs.forEach(v=>{if(v.x[1]-v.x[0]>big.x[1]-big.x[0])big=v});
-  segs.forEach(v=>out.push({s:v.x[0],e:v.x[1],t:v.x[4]||'',id:g.id,kind:L,owner:'',stg:v.x[2],stn:v.x[3],gname:g.name,lane:lane+(g.st.some(x=>x[4])?1:0)+v.k}));
-  out.push({lab:1,s:g.s,e:36,t:g.name+(L==='c'&&typeof GPR!=='undefined'&&GPR[g.id]?' · '+GPR[g.id].p+'%':''),owner:g.owner,kind:L,lane});
-  lane+=sl.length+(g.st.some(x=>x[4])?1:0)});
+  if(!g.st.length){out.push({s:b.s||1,e:b.e||36,t:g.name+' (일정 미정)',id:g.id,kind:L,owner:g.owner,un:1});return}
+  g.st.forEach(x=>out.push({s:x[0],e:x[1],t:x[4]||(g.st.length>1?g.name+' · '+(x[3]||''):g.name),id:g.id,kind:L,owner:g.owner,stg:x[2],stn:x[3],gname:g.name,dbar:1}))});
+ /* 예전 초안처럼: 세부 번호 뒤에 차례 번호(01-1-1, 01-1-2 …)를 시작 순서대로 붙이고, 겹치지 않으면 한 줄에 이어 놓음 */
+ out.filter(x=>x.dbar).sort((p,q)=>p.s-q.s||p.e-q.e).forEach((x,i)=>x.num=sid+'-'+(i+1));
  return out}
 document.getElementById('lay').addEventListener('change',e=>{LAYER=e.currentTarget.value;render()});
 document.getElementById('propT').addEventListener('click',e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));LAYER=on?'auto':'c';document.getElementById('lay').value=LAYER;render()});
@@ -466,13 +466,13 @@ function render(){
   const g0=row;
   gr.r.forEach(([t,s,tg,hp,b],ri)=>{
    const dr=layerBars(tg[0]),dl=[],DL=dr.map(x=>{if(x.lane!=null){dl[x.lane]=1;return x.lane}let k=0;while((dl[k]||[]).some&&(dl[k]||[]).some(y=>!(x.e<y.s||x.s>y.e)))k++;(dl[k]=dl[k]||[]).push(x);return k});
-   const L0=b.length?Math.max(...b.map(x=>x[3]))+1:1, L=L0+dl.length, end=row+L, span=`grid-row:${row}/${end}`, zc=(rc++%2?' z':'')+(ri===0&&gi>0?' gs':'');
+   const hideB=typeof SUBMODE!=='undefined'&&SUBMODE&&dr.length>0, L0=hideB?0:(b.length?Math.max(...b.map(x=>x[3]))+1:1), L=Math.max(1,L0+dl.length), end=row+L, span=`grid-row:${row}/${end}`, zc=(rc++%2?' z':'')+(ri===0&&gi>0?' gs':'');
    h+=`<div class="nm${zc}" data-r="${row}" data-t="${tg.join(',')}" style="${span}"><b>${t}</b><small>${s}</small><div class="tgs">${tg.map(x=>`<span class="tg"${D[x]?` data-id="${x}" tabindex="0"`:''}>${x}</span>`).join('')}</div>${RS[t]&&RS[t][0]?`<span class="src" data-rs="${esc(t)}" tabindex="0">근거: 0811 수합본 ${RS[t][0]}번</span>`:''}</div>`;
    {const ws={};(BI[t]||[]).forEach(id=>whoOf(id).forEach(w=>ws[w]=1));(RP[t]||[]).forEach(w=>ws[w]=1);h+=`<div class="wc${zc}" data-r="${row}" style="${span}">${WO.filter(w=>ws[w]).map(w=>`<span class="wt ${w[0]==='t'?'wf':w}" data-w="${w}" data-row="${esc(t)}" tabindex="0">${w[0]==='t'?`TF${w[1]}<small>${WN[w]}</small>`:WN[w]}</span>`).join('')}</div>`}
    h+=`<div class="bk${zc}" data-r="${row}" style="${span}">${b.length?'':'<span class="bke">세부 계획이 정해지면 일정을 넣어요</span>'}</div>`;
-   h+=b.map(([s0,e,k,l,tx],bi)=>{const o=ORIG[gi].r[ri][4][bi],ch=o[0]!==s0||o[1]!==e||o[4]!==tx;
+   h+=(hideB?[]:b).map(([s0,e,k,l,tx],bi)=>{const o=ORIG[gi].r[ri][4][bi],ch=o[0]!==s0||o[1]!==e||o[4]!==tx;
     return `<div class="bar ${k}${ch?' chg':''}" data-k="${gi}-${ri}-${bi}" data-r="${row}" data-s="${s0}" data-e="${e}" data-x="${esc(tx)}" data-b="${BI[t]?BI[t][bi]:''}" data-row="${esc(t)}" style="grid-column:${C(s0)}/${C(e+1)};grid-row:${row+l};min-height:calc(var(--lane) + 16px)">${pfHtml(BI[t]&&BI[t][bi],s0,e)}<span class="t">${BI[t]?`<span class="bid">${BI[t][bi]}</span>`:''}${esc(tx)}</span><span class="l"></span></div>`}).join('');
-   h+=dr.map((x,i)=>x.lab?`<div class="glab" style="grid-column:${C(x.s)}/${C(37)};grid-row:${row+L0+DL[i]}"><span>${esc(x.t)}</span></div>`:`<div class="${x.kind==='old'?'dbar':'gbar'+(x.kind==='s'?' s':'')+(x.un?' un':'')+(x.stg?' st '+x.stg:'')}"${x.id?` data-gid="${esc(x.id)}"`:''} style="grid-column:${C(x.s)}/${C(x.e+1)};grid-row:${row+L0+DL[i]}" title="${x.kind==='old'?'단계 초안':x.kind==='c'?'실행 과제':'제안 실행 과제'} · ${esc(x.gname||x.t)}${x.stn?' · '+esc(x.stn)+(x.t&&x.stg?' — '+esc(x.t):''):''} · ${ym(x.s)}~${ym(x.e)}">${x.kind==='c'&&typeof GPR!=='undefined'&&GPR[x.id]&&GPR[x.id].p>0?`<i class="pf" style="width:${Math.min(100,GPR[x.id].p)}%"></i>`:''}<span class="dt">${esc(x.t)}</span></div>`).join('');
+   h+=dr.map((x,i)=>x.dbar?`<div class="bar ${x.stg||'m'} gq${x.kind==='s'?' sg':''}" data-gid="${esc(x.id)}" style="grid-column:${C(x.s)}/${C(x.e+1)};grid-row:${row+L0+DL[i]};min-height:calc(var(--lane) + 16px)" title="${x.kind==='c'?'실행 과제':'제안 실행 과제'} · ${esc(x.gname)}${x.stn?' · '+esc(x.stn):''}${x.kind==='c'&&typeof GPR!=='undefined'&&GPR[x.id]?' · 진척 '+GPR[x.id].p+'%':''} · ${ym(x.s)}~${ym(x.e)}">${x.kind==='c'&&typeof GPR!=='undefined'&&GPR[x.id]&&GPR[x.id].p>0?`<i class="pf" style="width:${Math.min(100,GPR[x.id].p)}%"></i>`:''}<span class="t"><span class="bid">${esc(x.num)}</span>${esc(x.t)}</span></div>`:x.lab?`<div class="glab" style="grid-column:${C(x.s)}/${C(37)};grid-row:${row+L0+DL[i]}"><span>${esc(x.t)}</span></div>`:`<div class="${x.kind==='old'?'dbar':'gbar'+(x.kind==='s'?' s':'')+(x.un?' un':'')+(x.stg?' st '+x.stg:'')}"${x.id?` data-gid="${esc(x.id)}"`:''} style="grid-column:${C(x.s)}/${C(x.e+1)};grid-row:${row+L0+DL[i]}" title="${x.kind==='old'?'단계 초안':x.kind==='c'?'실행 과제':'제안 실행 과제'} · ${esc(x.gname||x.t)}${x.stn?' · '+esc(x.stn)+(x.t&&x.stg?' — '+esc(x.t):''):''} · ${ym(x.s)}~${ym(x.e)}">${x.kind==='c'&&typeof GPR!=='undefined'&&GPR[x.id]&&GPR[x.id].p>0?`<i class="pf" style="width:${Math.min(100,GPR[x.id].p)}%"></i>`:''}<span class="dt">${esc(x.t)}</span></div>`).join('');
    h+=`<div class="hp${zc}" data-r="${row}" style="${span}">${hp.map(([a,c,dp])=>`<span class="bd ${c}" data-dept="${dp}" data-ids="${tg.filter(x=>D[x]).join(',')}" tabindex="0">${a}</span>`).join('')}</div>`;
    row=end;
   });

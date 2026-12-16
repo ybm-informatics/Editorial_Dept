@@ -391,7 +391,7 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
 
 /* 2층 진척 채움: 실행 과제 진척률을 단계 막대마다 같은 비율로 칠하지 않고, 단계를 이어 붙인 전체 기간에서 앞에서부터 채움 */
 (function(){const g=document.getElementById('g');if(!g)return;let q=0;
- function fix(){q=0;const by={};g.querySelectorAll('.gbar[data-gid]').forEach(b=>(by[b.dataset.gid]=by[b.dataset.gid]||[]).push(b));
+ function fix(){q=0;const by={};g.querySelectorAll('.gbar[data-gid],.bar[data-gid]').forEach(b=>(by[b.dataset.gid]=by[b.dataset.gid]||[]).push(b));
   Object.values(by).forEach(bs=>{const f=bs.find(b=>b.querySelector(':scope>.pf'));if(!f)return;const pf=f.querySelector(':scope>.pf');const p=pf.dataset.p!=null?+pf.dataset.p:parseFloat(pf.style.width)||0;
    const L=bs.map(b=>{const cs=getComputedStyle(b);return{b,s:parseInt(cs.gridColumnStart)||0,n:Math.max(1,(parseInt(cs.gridColumnEnd)||0)-(parseInt(cs.gridColumnStart)||0))}}).sort((a,c)=>a.s-c.s);
    const tot=L.reduce((a,x)=>a+x.n,0);let left=p/100*tot;
