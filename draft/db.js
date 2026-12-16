@@ -287,3 +287,16 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
     out.animate([{transform:`translateX(${60*dir}px)`,opacity:0},{transform:'none',opacity:1}],o)},0)},true);
  });
 })();
+
+/* 1층: 숫자 상자 대신 부서 비율 막대(누르면 그 부서만 거름) */
+(function(){const sum=document.getElementById('sum');if(!sum)return;
+ function build(){const v=re=>{const e=[...sum.children].find(x=>re.test(x.textContent));return e?+e.querySelector('b').textContent||0:0};
+  const tot=v(/세부 추진 과제 전체/),E=v(/^\s*\d+\s*편집 주관/),M=v(/미사본 주관/),A=v(/AI랩 주관/),C=v(/공동 주관/),EJ=v(/편집이 주관·공동/);if(!tot)return;
+  const S=[['e','편집 주관',E,'linear-gradient(120deg,#065f46,#0d9488)'],['m','미사본 주관',M,'linear-gradient(120deg,#4c1d95,#7c3aed)'],['a','AI랩 주관',A,'linear-gradient(120deg,#1e3a8a,#2b5cc4)'],['c','공동 주관',C,'linear-gradient(110deg,#0f766e,#6d28d9,#1e40af)']].filter(x=>x[2]>0);
+  let box=document.querySelector('.dpb');if(!box){box=document.createElement('div');box.className='dpb';sum.after(box)}
+  box.innerHTML=`<div class="tp"><b>세부 추진 과제 ${tot}개 · 주관 부서</b><span class="hw" tabindex="0" title="일정 = 2027~2029년 분기(12칸) · '편집 역할' = 편집이 맡는 몫(주관·공동·지원) · 진척은 편집 주관 과제만, 승인된 실행 방안으로 계산">읽는 법</span></div><div class="bar">${S.map(([k,l,n,bg])=>`<button type="button" class="sg" data-f="${k}" style="flex-grow:${n};background:${bg}" title="${l} ${n}개 · 누르면 이 부서만" aria-label="${l} ${n}개만 보기"><b>${n}</b>${n/tot>=.08?l:''}</button>`).join('')}</div><div class="ej"><i style="width:${(EJ/tot*100).toFixed(1)}%"></i><span>편집이 주관·공동으로 맡는 일 ${EJ}개</span></div>`;
+  box.querySelectorAll('.sg').forEach(s=>s.onclick=()=>{const cur=document.querySelector('header.top button[data-f][aria-pressed=true]'),f=s.dataset.f==='c'||(cur&&cur.dataset.f===s.dataset.f)?'all':s.dataset.f,b=document.querySelector(`header.top button[data-f="${f}"]`);if(b)b.click()});sync()}
+ function sync(){const cur=document.querySelector('header.top button[data-f][aria-pressed=true]'),f=cur?cur.dataset.f:'all';document.querySelectorAll('.dpb .sg').forEach(x=>x.classList.toggle('dim',f!=='all'&&f!=='ej'&&x.dataset.f!==f))}
+ new MutationObserver(build).observe(sum,{childList:true});build();
+ document.addEventListener('click',e=>{if(e.target.closest('header.top button[data-f]'))setTimeout(sync,0)});
+})();
