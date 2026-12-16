@@ -418,7 +418,7 @@ button.b.g{background:#e8f0ec;color:#12241c}button.b.r{background:#fee2e2;color:
 
 body{background:#f3f7f5!important}.bar{background:#f3f7f5!important}.card,.g{box-shadow:0 1px 3px rgba(15,23,42,.06)}.tr .h{border-color:#0f766e!important}.tr{border:1px solid #d5e3dc}.nv{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.nv a{padding:8px 18px;border-radius:999px;border:1px solid #d5e3dc;background:#fff;color:#33463d;font-weight:800;text-decoration:none;font-size:15px}.nv a b{font-size:15.5px}.nv a small{font-size:12.5px;font-weight:600;opacity:.8}.nv a[aria-current]{background:#047857;color:#fff;border-color:#047857}
 </style></head><body><div class="w">
-<header><h1>실행 과제·일정</h1><p id="who">불러오는 중…</p><p>팀이 적은 실행 방안을 비슷한 것끼리 묶고, 담당(TF·과목팀)과 기간을 정해요. 정한 실행 과제는 3층과 2층 간트에 바로 나와요.</p></header><nav class="nv"><a href="__NA__">① 실행 방안 승인</a><a href="__NG__" aria-current="page">② 실행 과제·일정</a><a href="__NP__">③ 진척 체크</a></nav>
+<header><h1>실행 과제 정리</h1><p id="who">불러오는 중…</p><p>팀이 적은 실행 방안을 비슷한 것끼리 묶고, 담당(TF·과목팀)과 기간을 정해요. 정한 실행 과제는 3층과 2층 간트에 바로 나와요.</p></header><nav class="nv"><a href="__NA__">① 실행 방안 승인</a><a href="__NG__" aria-current="page">② 실행 과제 정리</a><a href="__NP__">③ 진척 체크</a></nav>
 <div id="msg"></div>
 <div class="bar"><select id="sub"></select><select id="tf"><option value="">모든 팀</option></select><span class="cnt" id="sc"></span></div>
 <div class="cols"><div id="L"></div><div id="R"></div></div>
@@ -608,7 +608,7 @@ details{margin-top:14px}summary{cursor:pointer;color:#5b6f66;font-weight:700}
 @media(max-width:900px){.g{grid-template-columns:1fr}}
 body{background:#f3f7f5!important}.bar{background:#f3f7f5!important}.card,.g{box-shadow:0 1px 3px rgba(15,23,42,.06)}.tr .h{border-color:#0f766e!important}.tr{border:1px solid #d5e3dc}.nv{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.nv a{padding:8px 18px;border-radius:999px;border:1px solid #d5e3dc;background:#fff;color:#33463d;font-weight:800;text-decoration:none;font-size:15px}.nv a b{font-size:15.5px}.nv a small{font-size:12.5px;font-weight:600;opacity:.8}.nv a[aria-current]{background:#047857;color:#fff;border-color:#047857}
 </style></head><body><div class="w">
-<header><h1>진척 체크</h1><p id="who">불러오는 중…</p><p>우리 팀·TF가 맡은 실행 과제의 진척을 분기마다 넣어요. 팀장·PM이 넣으면 바로 사이트에 반영돼요.</p></header><nav class="nv"><a href="__NA__">① 실행 방안 승인</a><a href="__NG__">② 실행 과제·일정</a><a href="__NP__" aria-current="page">③ 진척 체크</a></nav>
+<header><h1>진척 체크</h1><p id="who">불러오는 중…</p><p>우리 팀·TF가 맡은 실행 과제의 진척을 분기마다 넣어요. 팀장·PM이 넣으면 바로 사이트에 반영돼요.</p></header><nav class="nv"><a href="__NA__">① 실행 방안 승인</a><a href="__NG__">② 실행 과제 정리</a><a href="__NP__" aria-current="page">③ 진척 체크</a></nav>
 <div id="msg"></div>
 <div class="bar"><label>담당 <select id="unit"></select></label><label>분기 <select id="q"></select></label></div>
 <div id="L"></div>
@@ -881,7 +881,7 @@ td.nw{white-space:nowrap}td.c{text-align:center}td.pg span.pq{display:inline-blo
 @media(max-width:640px){form{grid-template-columns:1fr}}
 body{background:#f3f7f5!important}.bar{background:#f3f7f5!important}.card,.g{box-shadow:0 1px 3px rgba(15,23,42,.06)}.tr .h{border-color:#0f766e!important}.tr{border:1px solid #d5e3dc}.nv{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.nv a{padding:8px 18px;border-radius:999px;border:1px solid #d5e3dc;background:#fff;color:#33463d;font-weight:800;text-decoration:none;font-size:15px}.nv a b{font-size:15.5px}.nv a small{font-size:12.5px;font-weight:600;opacity:.8}.nv a[aria-current]{background:#047857;color:#fff;border-color:#047857}
 </style></head><body><div class="w">
-<header><h1>실행 방안 승인</h1><p id="who">확인하는 중…</p><div id="orgs"></div></header><nav class="nv"><a href="__NA__" aria-current="page">① 실행 방안 승인</a><a href="__NG__">② 실행 과제·일정</a><a href="__NP__">③ 진척 체크</a></nav>
+<header><h1>실행 방안 승인</h1><p id="who">확인하는 중…</p><div id="orgs"></div></header><nav class="nv"><a href="__NA__" aria-current="page">① 실행 방안 승인</a><a href="__NG__">② 실행 과제 정리</a><a href="__NP__">③ 진척 체크</a></nav>
 <div id="msg"></div><div id="app"></div>
 </div><script>
 var S=null,TAB='wait';
@@ -922,7 +922,7 @@ function draw(){
 
    '<div class="f"><label>2026년 업무와의 연결(선택)</label><input name="link" maxlength="200"></div>'+
    '<div class="f"><button class="b" type="submit">바로 넣기</button></div></form></div>'+
-   '<div class="meta" style="margin:8px 2px">넣은 실행 방안은 ② 실행 과제 정리에서 묶고, 진척은 ③ 진척 입력에서 실행 과제 단위로 넣어요.</div>'}
+   '<div class="meta" style="margin:8px 2px">넣은 실행 방안은 ② 실행 과제 정리에서 묶고, 진척은 ③ 진척 체크에서 실행 과제 단위로 넣어요.</div>'}
  $('app').innerHTML=h;
  }
 function acts(kind,id){return '<div class="act" data-k="'+kind+'" data-id="'+esc(id)+'"><input placeholder="반려·보완 요청일 때 사유" maxlength="200"><button class="b" data-d="승인">승인</button><button class="b g" data-d="보완 요청">보완 요청</button><button class="b r" data-d="반려">반려</button></div>'}
