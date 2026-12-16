@@ -444,11 +444,12 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
   else if(e.matches('.ck')){e.classList.remove('fxw');e.classList.add('fxk')}
   else if(e.matches('.kbx')){e.classList.add('fxk')}
  }),{threshold:.2});
+ const io2=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const e=en.target;io2.unobserve(e);e.classList.remove('fxw');e.classList.add('fxk')}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
  function arm(root){if(RM())return;
   root.querySelectorAll('svg.ggv:not([data-to])').forEach(s=>{const c=s.querySelectorAll('circle')[1];if(!c)return;const full=c.getAttribute('stroke-dasharray'),to=c.getAttribute('stroke-dashoffset'),t=s.querySelector('text');s.dataset.to=to;s.dataset.p=parseInt(t&&t.textContent)||0;c.style.strokeDashoffset=full;if(t&&+s.dataset.p>0)t.textContent='0%';io.observe(s)});
   root.querySelectorAll('.sjb i:not([data-w])').forEach(i=>{i.dataset.w=i.style.width||'0%';i.style.width='0';io.observe(i)});
   root.querySelectorAll('.kbx:not([data-fx])').forEach(k=>{k.dataset.fx=1;if(k.offsetParent)io.observe(k)});
-  let ci=0;root.querySelectorAll('#out .ck:not([data-fx])').forEach(k=>{k.dataset.fx=1;const r=k.getBoundingClientRect();k.style.setProperty('--i',r.top<innerHeight?ci++:0);k.classList.add('fxw');io.observe(k)})}
+  let ci=0;root.querySelectorAll('#out .ck:not([data-fx])').forEach(k=>{k.dataset.fx=1;const r=k.getBoundingClientRect();k.style.setProperty('--i',r.top<innerHeight?ci++:0);k.classList.add('fxw');io2.observe(k)})}
  new MutationObserver(ms=>{let re=false;ms.forEach(m=>{if(m.type==='childList'&&!(m.target.closest&&m.target.closest('svg')))re=true;
    if(m.type==='attributes'&&m.attributeName==='hidden'&&m.target.classList.contains('ptl')&&!m.target.hidden&&!RM()){
     [...m.target.querySelectorAll(':scope>.pi,:scope>.kbx,:scope>.gr,:scope>.ih')].slice(0,40).forEach((r,i)=>{r.classList.remove('fxr');void r.offsetWidth;r.style.setProperty('--i',i);r.classList.add('fxr')});
