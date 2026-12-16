@@ -163,6 +163,8 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
   BD[id]=[x['설명']||'—',x['주요 산출물·완료 기준']||'—','','',x['연결 KPI']||'—','과목팀','3개년 실행 일정']});
  G.sort((a,b)=>a.g.localeCompare(b.g))}
 
+/* 공용 팀 딱지(.og, 팀 색 tc0~tc5): 3층 정의를 여기 한 곳에 두고 2층·3층이 함께 씀 */
+(function(){const st=document.createElement('style');st.id='og-shared';st.textContent='.og{display:inline-block;font-size:12.5px;font-weight:700;border-radius:5px;padding:0 6px;margin-right:6px;background:var(--line);color:var(--sub);white-space:nowrap;vertical-align:1px}.og.tc0{background:light-dark(#dbeafe,#172554);color:light-dark(#1e40af,#bfdbfe)}.og.tc1{background:light-dark(#ede9fe,#2e1065);color:light-dark(#5b21b6,#ddd6fe)}.og.tc2{background:light-dark(#fce7f3,#500724);color:light-dark(#9d174d,#fbcfe8)}.og.tc3{background:light-dark(#ffedd5,#431407);color:light-dark(#9a3412,#fed7aa)}.og.tc4{background:light-dark(#fef08a,#422006);color:light-dark(#713f12,#fde68a)}.og.tc5{background:light-dark(#dcfce7,#052e16);color:light-dark(#166534,#b9e6f0)}';document.head.appendChild(st)})();
 /* 왼쪽 사이드바(GNB): 평소엔 좁은 줄, 마우스를 올리면 펼쳐져 지금 층의 목차까지 보임. 휴대폰에선 아래 탭 줄 */
 (function(){
  /* 휴대폰에서 PC 화면으로 보기: 화면 폭을 1280px로 잡고 확대해서 봄. 고른 값은 기억해 둠 */
@@ -355,9 +357,9 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
   const es=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ALL=['영어팀','수학팀','음악팀','체육팀','한문보건팀','정보실업팀'],teams=Object.keys(own).filter(o=>ALL.includes(o)),other=Object.keys(own).filter(o=>!ALL.includes(o)&&o!=='과목팀');
   const allT=own['과목팀']||ALL.every(t=>own[t]);
-  if(allT)wc.insertAdjacentHTML('beforeend',`<span class="wt sj own" title="${ALL.map(t=>t+(own[t]?' '+own[t]:'')).join(' · ')}">과목팀 전체</span>`);
-  else teams.forEach(o=>wc.insertAdjacentHTML('beforeend',`<span class="wt sj own tc${ALL.indexOf(o)}" title="확정된 실행 과제 ${own[o]}개 담당">${es(o)}</span>`));
-  other.forEach(o=>wc.insertAdjacentHTML('beforeend',`<span class="wt sj own" title="확정된 실행 과제 ${own[o]}개 담당">${es(o)}</span>`));
-  if(!wc.querySelector('.wt.wf,.wt.own,.wt.co'))wc.insertAdjacentHTML('beforeend','<span class="wnone">담당 미정</span>')})}
+  if(allT)wc.insertAdjacentHTML('beforeend',`<span class="og own" title="${ALL.map(t=>t+(own[t]?' '+own[t]:'')).join(' · ')}">과목팀 전체</span>`);
+  else teams.forEach(o=>wc.insertAdjacentHTML('beforeend',`<span class="og own tc${ALL.indexOf(o)}" title="확정된 실행 과제 ${own[o]}개 담당">${es(o)}</span>`));
+  other.forEach(o=>wc.insertAdjacentHTML('beforeend',`<span class="og own" title="확정된 실행 과제 ${own[o]}개 담당">${es(o)}</span>`));
+  if(!wc.querySelector('.wt.wf,.own,.wt.co'))wc.insertAdjacentHTML('beforeend','<span class="wnone">담당 미정</span>')})}
  new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.classList&&n.classList.contains('wc'))))fill()}).observe(g,{childList:true});fill();window.wcFill=fill;
 })();
