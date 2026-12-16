@@ -67,7 +67,7 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
  <div class="tr"><div class="lg">
   <span><i class="sw" style="background:var(--gray)"></i><span data-tx="2층.범례 기획">기획</span></span><span><i class="sw" style="background:var(--pm)"></i><span data-tx="2층.범례 개발·제작">개발·제작</span></span>
   <span><i class="sw" style="background:var(--pa)"></i><span data-tx="2층.범례 적용·오픈">적용·오픈</span></span><span><i class="sw" style="background:var(--pu)"></i><span data-tx="2층.범례 검증·운영·정착">검증·운영·정착</span></span></div>
-  <button class="cb" id="ebtn" type="button" aria-pressed="false">수정 모드</button><button class="cb cy" id="openTft" type="button" title="TF별 맡는 일·PM·로드맵 줄 보기">TF</button><select class="cb" id="lay" aria-label="일정 아래에 겹쳐 볼 것"><option value="auto">실행 과제 일정(확정, 없으면 제안)</option><option value="c">실행 과제</option><option value="s">Claude 제안 실행 과제</option><option value="">세부 추진 과제만</option><option value="old">옛 단계 초안</option></select><button class="cb" id="openStd" type="button">로드맵 작성 기준</button></div>
+  <button class="cb" id="ebtn" type="button" aria-pressed="false">수정 모드</button><button class="cb cy" id="openTft" type="button" title="TF별 맡는 일·PM·로드맵 줄 보기">TF</button><select class="cb" id="lay" aria-label="일정 아래에 겹쳐 볼 것"><option value="auto">실행 과제 일정(확정, 없으면 제안)</option><option value="c">실행 과제</option><option value="s">제안 실행 과제</option><option value="">세부 추진 과제만</option><option value="old">옛 단계 초안</option></select><button class="cb" id="openStd" type="button">로드맵 작성 기준</button></div>
 </header>
 
 <style>
@@ -332,8 +332,8 @@ dialog::backdrop{background:rgba(6,78,59,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12162030"></script>
-<script src="db.js?v=12162030"></script>
+<script src="data.js?v=12162035"></script>
+<script src="db.js?v=12162035"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -415,7 +415,7 @@ function render(){
    h+=`<div class="bk${zc}" data-r="${row}" style="${span}">${b.length?'':'<span class="bke">세부 계획이 정해지면 일정을 넣어요</span>'}</div>`;
    h+=b.map(([s0,e,k,l,tx],bi)=>{const o=ORIG[gi].r[ri][4][bi],ch=o[0]!==s0||o[1]!==e||o[4]!==tx;
     return `<div class="bar ${k}${ch?' chg':''}" data-k="${gi}-${ri}-${bi}" data-r="${row}" data-s="${s0}" data-e="${e}" data-x="${esc(tx)}" data-b="${BI[t]?BI[t][bi]:''}" data-row="${esc(t)}" style="grid-column:${C(s0)}/${C(e+1)};grid-row:${row+l};min-height:calc(var(--lane) + 16px)">${pfHtml(BI[t]&&BI[t][bi],s0,e)}<span class="t">${BI[t]?`<span class="bid">${BI[t][bi]}</span>`:''}${esc(tx)}</span><span class="l"></span></div>`}).join('');
-   h+=dr.map((x,i)=>x.lab?`<div class="glab" style="grid-column:${C(x.s)}/${C(37)};grid-row:${row+L0+DL[i]}">${x.owner?`<span class="gow${x.owner==='과목팀'?' sj':''}">${esc(x.owner)}</span>`:''}<span>${esc(x.t)}</span></div>`:`<div class="${x.kind==='old'?'dbar':'gbar'+(x.kind==='s'?' s':'')+(x.un?' un':'')+(x.stg?' st '+x.stg:'')}" style="grid-column:${C(x.s)}/${C(x.e+1)};grid-row:${row+L0+DL[i]}" title="${x.kind==='old'?'단계 초안':x.kind==='c'?'확정 묶음':'Claude 제안 실행 과제'} · ${esc(x.gname||x.t)}${x.stn?' · '+esc(x.stn)+(x.t&&x.stg?' — '+esc(x.t):''):''} · ${ym(x.s)}~${ym(x.e)}">${x.owner?`<span class="gow${x.owner==='과목팀'?' sj':''}">${esc(x.owner)}</span>`:''}<span class="dt">${esc(x.t)}</span></div>`).join('');
+   h+=dr.map((x,i)=>x.lab?`<div class="glab" style="grid-column:${C(x.s)}/${C(37)};grid-row:${row+L0+DL[i]}">${x.owner?`<span class="gow${x.owner==='과목팀'?' sj':''}">${esc(x.owner)}</span>`:''}<span>${esc(x.t)}</span></div>`:`<div class="${x.kind==='old'?'dbar':'gbar'+(x.kind==='s'?' s':'')+(x.un?' un':'')+(x.stg?' st '+x.stg:'')}" style="grid-column:${C(x.s)}/${C(x.e+1)};grid-row:${row+L0+DL[i]}" title="${x.kind==='old'?'단계 초안':x.kind==='c'?'실행 과제':'제안 실행 과제'} · ${esc(x.gname||x.t)}${x.stn?' · '+esc(x.stn)+(x.t&&x.stg?' — '+esc(x.t):''):''} · ${ym(x.s)}~${ym(x.e)}">${x.owner?`<span class="gow${x.owner==='과목팀'?' sj':''}">${esc(x.owner)}</span>`:''}<span class="dt">${esc(x.t)}</span></div>`).join('');
    h+=`<div class="hp${zc}" data-r="${row}" style="${span}">${hp.map(([a,c,dp])=>`<span class="bd ${c}" data-dept="${dp}" data-ids="${tg.filter(x=>D[x]).join(',')}" tabindex="0">${a}</span>`).join('')}</div>`;
    row=end;
   });
@@ -589,7 +589,7 @@ function show(el,x,y){
   else{tip.innerHTML=`<b>${DN[dp]}</b>`+ids.map(i=>{const r=(RD[dp]||{})[i];return r?`<p><em>${i}</em><i>${ROLE[r[0]]||r[0]}</i>${r[1]}</p>`:`<p><em>${i}</em><i>협업 없음</i></p>`}).join('')}}
  else if(el.dataset.id){const o=D[el.dataset.id];if(!o)return;tip.innerHTML=`<small>${o.p}</small><b><em>${el.dataset.id}</em>${o.n}</b><p><i>편집 실행</i>${o.d}</p><p><i>산출물</i>${o.o}</p><p><i>KPI</i>${o.k}</p>`}
  else if(el.dataset.w){const w=el.dataset.w,row=el.dataset.row,ids=(BI[row]||[]).filter(id=>whoOf(id).includes(w));const nm=id=>{const b=g.querySelector(`.bar[data-b="${id}"]`);return b?b.dataset.x:''};
-  tip.innerHTML=(w[0]==='t'?`<b>PM ${TN[w[1]][1]}</b><small><em>TF${w[1]}</em>${TN[w[1]][0]} · 12. 11. 팀장 회의</small>${ids.length?'<small>강조된 막대 배정은 제안</small>':''}`:w==='sj'?`<b>PM 각 과목팀장</b><small>${SJ}</small>`:`<b>협업</b><small>미사본·AI랩이 하는 일</small>`)+ids.map(id=>`<p><em>${id}</em>${esc(nm(id))}</p>`).join('');
+  tip.innerHTML=(w[0]==='t'?`<b>PM ${TN[w[1]][1]}</b><small><em>TF${w[1]}</em>${TN[w[1]][0]} · 12. 11. 팀장 회의</small>${ids.length?'<small>강조된 일정 배정은 제안</small>':''}`:w==='sj'?`<b>PM 각 과목팀장</b><small>${SJ}</small>`:`<b>협업</b><small>미사본·AI랩이 하는 일</small>`)+ids.map(id=>`<p><em>${id}</em>${esc(nm(id))}</p>`).join('');
   g.querySelectorAll('.bar.wsel').forEach(b=>b.classList.remove('wsel'));ids.forEach(id=>{const b=g.querySelector(`.bar[data-b="${id}"]`);if(b)b.classList.add('wsel')})}
  else if(el.dataset.rs){const r=RS[el.dataset.rs];tip.innerHTML=`<small>0811 수합본</small><b><em>${r[0]}번</em>${r[1]}</b><p><i>계획을 낸 팀</i>${r[2]}</p>`}
  else{const a=+el.dataset.s,b=+el.dataset.e,o=BD[el.dataset.b];tip.innerHTML=`<b>${el.dataset.b?`<em>${el.dataset.b}</em>`:''}${el.dataset.x}</b><small>${ym(a)} ~ ${ym(b)} · ${b-a+1}개월</small>${o?`<p>${o[0]}</p>${editing?'':'<small>누르면 자세히 보여요</small>'}`:''}`}
