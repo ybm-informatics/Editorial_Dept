@@ -211,8 +211,8 @@ header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!importan
  <span data-tx="3층.바닥 4">진척은 승인된 실행 방안이 달린 일정만 평균해요. 실행 방안이 없는 일정은 계산에서 빠지니, 일정마다 실행 방안이 있어야 숫자가 정확해요.</span>
 </footer>
 </div>
-<script src="data.js?v=12170209"></script>
-<script src="db.js?v=12170209"></script>
+<script src="data.js?v=12170210"></script>
+<script src="db.js?v=12170210"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -247,7 +247,7 @@ function render(k){CUR=k;
  const src=v=>String(v||'').replace(/^0811 /,'').replace('정보실업팀 · 실행형 세부과제','').replace(/^(수학팀|음악팀|체육팀|정보실업팀)$/,'').replace('보건·한문팀 · ','').replace(/^(초등|중학|고등)영어팀/,'$1');
  const RO={};G.forEach(gr=>gr.r.forEach(r=>(r[2]||[]).forEach(n=>{n=String(n).trim();if(n&&!(n in RO))RO[n]=r[0]})));
  const PR={},left=[];pool.forEach(x=>{const rn=RO[String(x['세부 추진 과제 번호']||'').trim()];if(rn&&Object.keys(BAR).some(id=>BAR[id].row===rn))(PR[rn]=PR[rn]||[]).push(x);else left.push(x)});
- const TC=t=>{const i=TEAMS.indexOf(t);return i<0?(/^TFT?\d/.test(String(t))?' tf':''):' tc'+i};const pline=x=>{const st=STL[x['상태']]||[x['상태'],''],sc=src(x['원데이터 출처']),n=String(x['세부 추진 과제 번호']||'');return `<div class="gr gi pi"><div class="gl"><span class="ar"><i class="ln"></i></span><span class="tn">${isA?`<span class="og${TC(x['과목·TFT'])}">${esc(x['과목·TFT'])}</span>`:''}${sc?`<span class="og">${esc(sc)}</span>`:''}${x['나눈 원본']?`<span class="og">${esc(x['나눈 원본'])}에서 나눔</span>`:''}<b>${esc(x['할 일'])}</b>${GM==='c'&&x['단계']?String(x['단계']).split(',').filter(Boolean).map(k=>{const g=GST.find(y=>y[0]===k);return g?`<span class="stc ${g[1]}">${esc(SHT[k]||k)}</span>`:''}).join(''):'<span class="nd">일정 미정</span>'}</span></div><div class="gp"><span class="st2 ${st[1]}">${esc(st[0])}</span></div></div>`};
+ const TC=t=>{const i=TEAMS.indexOf(t);return i<0?(/^TFT?\d/.test(String(t))?' tf':''):' tc'+i};const pline=x=>{const st=STL[x['상태']]||[x['상태'],''],sc=src(x['원데이터 출처']),n=String(x['세부 추진 과제 번호']||'');return `<div class="gr gi pi"><div class="gl"><span class="ar"><i class="ln"></i></span><span class="tn">${isA?`<span class="og${TC(x['과목·TFT'])}">${esc(x['과목·TFT'])}</span>`:''}${sc?`<span class="og">${esc(sc)}</span>`:''}${x['나눈 원본']?`<span class="og">${esc(x['나눈 원본'])}에서 나눔</span>`:''}<b>${esc(x['할 일'])}</b>${GM==='c'&&x['단계']?String(x['단계']).split(',').filter(Boolean).map(k=>{const g=GST.find(y=>y[0]===k);return g?`<span class="stc ${g[1]}">${esc(SHT[k]||k)}</span>`:''}).join(''):'<span class="nd">일정 미정</span>'}</span></div><div class="gp">${x['상태']==='승인'?'':`<span class="st2 ${st[1]}">${esc(st[0])}</span>`}</div></div>`};
  const GM=typeof gmode==='function'?gmode():'',gpos=(a,b)=>`left:${(a-1)/36*100}%;width:${(b-a+1)/36*100}%`;
  const gpc=g=>{const r=typeof GPR!=='undefined'&&GPR[g.id];if(!r)return '<span class="gpn">입력 전</span>';const v=!isA&&!/^TF/.test(g.owner)&&r.u[org]!=null?r.u[org]:r.p;return `<span class="gpv" title="${r.q?'실적 '+esc(r.q)+' · ':''}${Object.keys(r.u).map(u=>esc(u)+' '+(r.q?r.v[u]:r.u[u]+'%')).join(' · ')}">${v}%</span>`};
  const SHT={'기획':'기획','개발·제작':'제작','적용·오픈':'적용','검증·운영·정착':'정착'},sOrd=x=>{const k=String(x['단계']||'').split(',')[0];const i=GST.findIndex(y=>y[0]===k);return i<0?9:i};
