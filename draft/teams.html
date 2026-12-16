@@ -142,6 +142,7 @@ td.pr{white-space:nowrap;font:700 14px Arial,sans-serif;color:var(--line2);text-
 .gg .gl{font-size:20px!important;padding-top:12px;padding-bottom:12px}.gg .gl b{font-size:20px}
 .gb .nm b{font-size:18.5px!important}.gb .id{font-size:15px!important}.ck .gb .gl{padding-top:10px;padding-bottom:10px}
 .gb .gm .ptb2{margin:0 6px 0 0;white-space:nowrap}
+.bb.ot{background:repeating-linear-gradient(135deg,light-dark(#94a3b8,#475569) 0 7px,light-dark(#b6c2d1,#334155) 7px 14px)}.dpc{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:light-dark(#e2e8f0,#334155);color:light-dark(#334155,#e2e8f0);white-space:nowrap}.pw0{color:var(--sub)}
 </style>
 </head>
 <body>
@@ -167,8 +168,8 @@ td.pr{white-space:nowrap;font:700 14px Arial,sans-serif;color:var(--line2);text-
  <span data-tx="3층.바닥 4">진척률은 승인된 실행 항목이 달린 막대만 평균해요. 실행 항목이 없는 막대는 계산에서 빠지니, 막대마다 실행 항목이 있어야 숫자가 정확해요.</span>
 </footer>
 </div>
-<script src="data.js?v=12161655"></script>
-<script src="db.js?v=12161655"></script>
+<script src="data.js?v=12161659"></script>
+<script src="db.js?v=12161659"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -234,9 +235,12 @@ function render(k){CUR=k;
    if(SM_)h+='</div>';
    });
   });
-  if(left.length){const LT={};left.forEach(x=>{const n=String(x['세부 추진 과제 번호']||''),t=n.slice(0,2);LT[t]=LT[t]||{};(LT[t][n]=LT[t][n]||[]).push(x)});
-   Object.keys(LT).sort().forEach(t=>{h+=`<div class="gr gg"><div class="gl"><b>${esc(t)}</b> ${esc(TK[t]||'')}<small class="xr">2층 일정표에 줄 없음</small></div><div class="tl"></div><div class="gp"></div></div>`;
-    Object.keys(LT[t]).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).forEach(n=>{h+=`<div class="ck lf"><div class="gr gw"><div class="gl">${esc(n)} ${esc(SN[n]||'')}<small>할 일만 있어요</small></div><div class="tl"></div><div class="gp"></div></div>`+plist(LT[t][n])+'</div>'})})}
+  if(left.length){const LT={},SX={};(DBD&&DBD.subs||[]).forEach(x=>SX[x['세부과제 번호']]=x);left.forEach(x=>{const n=String(x['세부 추진 과제 번호']||''),t=n.slice(0,2);LT[t]=LT[t]||{};(LT[t][n]=LT[t][n]||[]).push(x)});
+   Object.keys(LT).sort().forEach(t=>{h+=`<div class="gr gg"><div class="gl"><b>${esc(t)}</b> ${esc(TK[t]||'')}<small class="xr">2층 일정표에 없음 · 다른 부서 주관</small></div><div class="tl"></div><div class="gp"></div></div>`;
+    Object.keys(LT[t]).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).forEach(n=>{const x=SX[n]||{},pr=LT[t][n],qs=+x['시작 분기(1~12)']||1,qe=+x['종료 분기(1~12)']||12,s0=(qs-1)*3+1,e0=Math.min(36,qe*3),pid=isA?++pti:0,dp=String(x['주관 부서']||'').trim();
+     h+=`<div class="ck"><div class="gr gb"><div class="gl"><span class="nm"><span class="id">${esc(n)}</span><b>${esc(SN[n]||'')}</b></span><span class="gm">${pid?`<button type="button" class="ptb2" data-pt="${pid}" aria-expanded="false">할 일 ${pr.length}개 펼쳐 보기 ▾</button>`:''}${dp?`<span class="dpc">${esc(dp)} 주관</span>`:''}</span></div><div class="tl"><span class="bb ot" style="${pos(s0,e0)}" title="${per(s0,e0)}">${e0-s0>=5?`<em>${per(s0,e0)}</em>`:''}</span></div><div class="gp"><span class="pw0">—</span></div></div>`;
+     h+=`<div class="gd"><div><b>무엇을</b>${esc(x['설명']||'—')}</div><div><b>산출물·완료 기준</b>${esc(x['주요 산출물·완료 기준']||'—')}</div><div><b>측정</b>${esc(x['연결 KPI']||'—')}</div>${pid?gdt(pr,pid):''}</div>`;
+     h+=(pid?`<div class="ptl" id="pt-${pid}" hidden>${pr.map(pline).join('')}</div>`:pr.map(pline).join(''))+'</div>'})})}
   h+='</div>'}
  {const h0=h;h='';
  const bot=DBD&&DBD.pool?DBD.pool:[];
