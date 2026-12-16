@@ -165,7 +165,7 @@ let PROG_REAL={};
 function progBuild(d){PROG_REAL={};const by={};(d.progress||[]).forEach(p=>{(by[p['항목 번호']]=by[p['항목 번호']]||[]).push(p)});
  (d.items||[]).forEach(x=>{const ps=(by[x['항목 번호']]||[]).sort((a,b)=>String(a['분기']).localeCompare(String(b['분기']))),l=ps[ps.length-1];
   const pc=!l?0:x['측정 유형']==='정량'?Math.max(0,Math.min(100,Math.round(+l['실적값(정량)']/(+x['목표값']||1)*100))):Math.max(0,Math.min(100,+l['진척 단계 %(산출물·정성)']||0));
-  String(x['막대 번호(여러 개면 쉼표)']||'').split(',').map(v=>v.trim()).filter(Boolean).forEach(id=>{const r=PROG_REAL[id]=PROG_REAL[id]||{sum:0,n:0,ok:0};r.sum+=pc;r.n++;if(pc>=100)r.ok++})});
+  (String(x['막대 번호(여러 개면 쉼표)']||'').split(',').map(v=>v.trim()).filter(Boolean).concat(typeof SUBMODE!=='undefined'&&SUBMODE&&x['세부 추진 과제 번호']?[String(x['세부 추진 과제 번호']).trim()]:[])).forEach(id=>{const r=PROG_REAL[id]=PROG_REAL[id]||{sum:0,n:0,ok:0};r.sum+=pc;r.n++;if(pc>=100)r.ok++})});
  for(const k in PROG_REAL)PROG_REAL[k].p=Math.round(PROG_REAL[k].sum/PROG_REAL[k].n)}
 function progOf(id,s,e){const b=BARS[id]||{};if(s==null){s=b.s;e=b.e}if(s==null)return{st:'none'};
  if(!PROG_DEMO){const r=PROG_REAL[id],on=s<=NOW_M,exp=on?Math.round(Math.min(1,(NOW_M-s+1)/(e-s+1))*100):0;

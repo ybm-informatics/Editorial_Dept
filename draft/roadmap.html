@@ -35,6 +35,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .fl i{color:var(--line2);font-style:normal}
 .dbst{position:absolute;top:14px;right:58px;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;white-space:nowrap}.dbst::before{content:"";width:9px;height:9px;border-radius:50%;background:#fde047;animation:dbp 1s ease-in-out infinite alternate}.dbst.on::before{background:#4ade80;animation:none;box-shadow:0 0 0 3px rgba(74,222,128,.3)}.dbst.off{background:#fde047;border-color:#fde047;color:#111827}.dbst.off::before{background:#c2410c;animation:none}@keyframes dbp{to{opacity:.25}}@media (max-width:640px){.dbst{position:static;margin-bottom:8px}}@media (prefers-reduced-motion:reduce){.dbst::before{animation:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html.sm section:has(#ends),html.sm .ys,html.sm .yg,html.sm .msr,html.sm .wc,html.sm .yh .t,html.sm .yh .k{display:none!important}
 </style>
 </head>
 <body>
@@ -326,8 +327,8 @@ dialog::backdrop{background:rgba(6,78,59,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12161615"></script>
-<script src="db.js?v=12161615"></script>
+<script src="data.js?v=12161623"></script>
+<script src="db.js?v=12161623"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -370,10 +371,10 @@ const GL={
  '2029-3':[['편집 업무 AX','AI 편집·검수 공정 표준화'],['편집 업무 AX','절감 효과 보고·확산 결정']],
  '2029-4':[['차기 교육과정 대응','시안 대응·개발 착수 준비']]};
 const C=m=>m+3; /* 월 → 그리드 열 */
-function mkHead(){let h='<div class="y1" style="grid-column:1/4"></div><div class="y1" style="grid-column:40"></div><div class="hc note" style="grid-column:1/4">※ 줄 이름 아래 번호(예: 01-1)는 그 줄이 맡는 세부 추진 과제</div>';
+function mkHead(){let h='<div class="y1" style="grid-column:1/4"></div><div class="y1" style="grid-column:40"></div><div class="hc note" style="grid-column:1/4">'+(typeof SUBMODE!=='undefined'&&SUBMODE?'※ 막대 하나 = 세부 추진 과제 하나(「3개년 실행 일정」의 기간 그대로)':'※ 줄 이름 아래 번호(예: 01-1)는 그 줄이 맡는 세부 추진 과제')+'</div>';
 h+=Y.map((y,i)=>`<div class="yh" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><span class="y">${y.y}</span><span class="t">${esc0(y.t)}</span><span class="k">${esc0(y.k)}</span></div><div class="yg" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><ul class="ys">${y.g.map(([a,o],j)=>`<li class="${o||''}" data-gk="${y.y}-${j}" title="누르면 관련 막대만 강조">${esc0(a)}</li>`).join('')}</ul></div>`).join('');
 h+=`<div class="msr">${M.map(([m,a,b])=>`<div class="ms" style="left:${(m/36*100).toFixed(3)}%"><span class="num">${esc0(a)}</span><br>${esc0(b)}</div>`).join('')}</div>`;
-h+='<div class="hc" style="grid-column:1/3">세부 추진 과제 · 실행 줄</div><div class="hc" style="grid-column:3;padding:0 8px">PM(안)</div>';
+h+='<div class="hc" style="grid-column:1/3">세부 추진 과제 · 실행 줄</div><div class="hc" style="grid-column:3;padding:0 8px">'+(typeof SUBMODE!=='undefined'&&SUBMODE?'':'PM(안)')+'</div>';
 for(let m=1;m<=36;m++)h+=`<div class="mh${(m-1)%12===0?' y0':''}${(m-1)%3===0?' q1':''}" style="grid-column:${C(m)}">${(m-1)%12+1}월</div>`;
 h+='<div class="hc" style="grid-column:40">협업</div>';return h}
 

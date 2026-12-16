@@ -154,8 +154,8 @@ td.pr{white-space:nowrap;font:700 14px Arial,sans-serif;color:var(--line2);text-
  <span data-tx="3층.바닥 4">진척률은 승인된 실행 항목이 달린 막대만 평균해요. 실행 항목이 없는 막대는 계산에서 빠지니, 막대마다 실행 항목이 있어야 숫자가 정확해요.</span>
 </footer>
 </div>
-<script src="data.js?v=12161615"></script>
-<script src="db.js?v=12161615"></script>
+<script src="data.js?v=12161623"></script>
+<script src="db.js?v=12161623"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -171,7 +171,7 @@ drawT();
 function drawS(){ps.querySelectorAll('button').forEach(b=>b.remove());ps.insertAdjacentHTML('beforeend',TEAMS.map(t=>`<button type="button" class="s" data-k="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join(''))}
 drawS();
 function idsFor(k){const want=k[0]==='t'&&/^t\d$/.test(k)?k:'sj';return Object.keys(BAR).filter(id=>whoOf(id).includes(want))}
-function pmTags(id){return whoOf(id).filter(w=>w!=='co').map(w=>w==='sj'?'<span class="wt s">과목팀장</span>':`<span class="wt t">TF${w[1]}</span>`).join(' ')}
+function pmTags(id){if(typeof SUBMODE!=='undefined'&&SUBMODE)return '';return whoOf(id).filter(w=>w!=='co').map(w=>w==='sj'?'<span class="wt s">과목팀장</span>':`<span class="wt t">TF${w[1]}</span>`).join(' ')}
 const tbdx=v=>v==='협의 필요'?'<span class="tbd">협의 필요</span>':esc(v);
 const LP=[];
 function render(k){CUR=k;
@@ -200,12 +200,12 @@ function render(k){CUR=k;
   let lastG='';
   Object.keys(byRow).sort((a,b)=>fk(a).localeCompare(fk(b))).forEach(r=>{const b0=BAR[byRow[r][0]||fk(r)],all=Object.keys(BAR).filter(x=>BAR[x].row===r);
    if(b0.g!==lastG){lastG=b0.g;h+=`<div class="gr gg"><div class="gl"><b>${esc(b0.g)}</b> ${esc(b0.gt)}</div><div class="tl"></div><div class="gp"></div></div>`}
-   h+=`<div class="gr gw"><div class="gl">${esc(r)}<small>${isA?'줄 전체 흐름':byRow[r].length?tx('3층.흐름 안내','줄 전체 흐름 · 진한 것이 우리 막대'):'우리 막대는 없고 할 일만 있어요'}</small></div><div class="tl">${all.map(x=>`<span class="mb ${BAR[x].k}${byRow[r].includes(x)?' on':''}" style="${pos(BAR[x].s,BAR[x].e)}" title="${x} ${esc(BAR[x].x)} · ${per(BAR[x].s,BAR[x].e)}"></span>`).join('')}</div><div class="gp"></div></div>`;
-   const sk=id=>{const m=String(id).match(/^(\d{2}-\d+)-/);return m?m[1]:''},sn_=x=>String(x['세부 추진 과제 번호']||'').trim(),prA=PR[r]||[];
+   if(!(typeof SUBMODE!=='undefined'&&SUBMODE))h+=`<div class="gr gw"><div class="gl">${esc(r)}<small>${isA?'줄 전체 흐름':byRow[r].length?tx('3층.흐름 안내','줄 전체 흐름 · 진한 것이 우리 막대'):'우리 막대는 없고 할 일만 있어요'}</small></div><div class="tl">${all.map(x=>`<span class="mb ${BAR[x].k}${byRow[r].includes(x)?' on':''}" style="${pos(BAR[x].s,BAR[x].e)}" title="${x} ${esc(BAR[x].x)} · ${per(BAR[x].s,BAR[x].e)}"></span>`).join('')}</div><div class="gp"></div></div>`;
+   const SM_=typeof SUBMODE!=='undefined'&&SUBMODE,sk=id=>{if(SM_)return id;const m=String(id).match(/^(\d{2}-\d+)-/);return m?m[1]:''},sn_=x=>String(x['세부 추진 과제 번호']||'').trim(),prA=PR[r]||[];
    const subs=[...new Set([...byRow[r].map(sk),...prA.map(sn_)])].sort((a,b)=>(a||'zz').localeCompare(b||'zz',undefined,{numeric:true}));
    subs.forEach(sn=>{const bs=byRow[r].filter(id=>sk(id)===sn).sort((a,b)=>BAR[a].s-BAR[b].s),pr=prA.filter(x=>sn_(x)===sn);
-   if(sn)h+=`<div class="gr gs"><div class="gl"><span class="sid">${esc(sn)}</span>${esc(SN[sn]||'')}${pr.length&&!bs.length&&!isA?'<small>우리 막대 없음 · 할 일만</small>':''}</div><div class="tl"></div><div class="gp"></div></div>`;
-   if(pr.length)h+=plist(pr);
+   if(sn&&!SM_)h+=`<div class="gr gs"><div class="gl"><span class="sid">${esc(sn)}</span>${esc(SN[sn]||'')}${pr.length&&!bs.length&&!isA?'<small>우리 막대 없음 · 할 일만</small>':''}</div><div class="tl"></div><div class="gp"></div></div>`;
+   if(pr.length&&!SM_)h+=plist(pr);
    bs.forEach(id=>{const b=BAR[id],o=BD[id],q=progOf(id);
     h+=`<div class="gr gb"><div class="gl"><button type="button" class="nm" data-tg="${id}" aria-expanded="false"><span class="id">${id}</span><b>${esc(b.x)}</b></button><span class="gm">${pmTags(id)}${DBD&&!isA?`<button type="button" class="ib s ad" data-add="${id}">＋ 실행 항목</button>`:''}</span></div>`+
      `<div class="tl"><span class="bb ${b.k}" style="${pos(b.s,b.e)}" title="${per(b.s,b.e)}">${b.e-b.s>=5?`<em>${per(b.s,b.e)}</em>`:''}</span>${b.e-b.s>=5?'':`<span class="bo" style="${b.e>30?`right:${(36-b.s+1)/36*100}%`:`left:${b.e/36*100}%`}">${per(b.s,b.e)}</span>`}</div><div class="gp">${q.p==null?`<span class="pn">${PL[q.st]}</span>`:`<span class="pd2" style="background:${PC[q.st]}"></span>${q.p}%`}</div></div>`+
@@ -216,6 +216,7 @@ function render(k){CUR=k;
      h+=`<div class="gr gi"><div class="gl"><span class="ar">↳</span><span class="tn"><span class="og${x['과목·TFT']===org?' me':''}">${esc(x['과목·TFT'])}</span><b>${esc(x['할 일'])}</b><span class="im">${esc(x['측정 유형'])}${qn?` · 목표 ${esc(x['목표값'])}${esc(x['단위'])}`:''}</span>${multi?`<span class="im">여러 막대: ${esc(x['막대 번호(여러 개면 쉼표)'])}</span>`:''}${x['2026년 업무와의 연결']?`<small class="lk">올해 하던 일: ${esc(x['2026년 업무와의 연결'])}</small>`:''}</span>${x['과목·TFT']===org?`<button type="button" class="ib s" data-prog="${esc(x['항목 번호'])}">진척 올리기</button>`:''}</div>`+
       `<div class="tl"><span class="sb" style="${pos(s0,e0)}" title="${per(s0,e0)}${ps.length?' · '+ps.map(p=>p['분기']).join(', ')+' 진척 있음':''}"><i style="width:${pc||0}%"></i></span></div><div class="gp">${pc==null?(wp.length?'<span class="pw">대기</span>':'<span class="pn">입력 전</span>'):`${pc}%`+(wp.length?' <span class="pw">대기</span>':'')}</div></div>`});
     LP.filter(l=>l.kind==='item'&&l.org===org&&String(l.bars).split(',').map(v=>v.trim()).includes(id)).forEach(l=>{h+=`<div class="gr gi w"><div class="gl"><span class="ar">↳</span><span class="tn"><b>${esc(l.todo)}</b><span class="im">${esc(l.type)}</span></span></div><div class="tl"><span class="sb w" style="${pos(+l.start||b.s,+l.end||b.e)}"></span></div><div class="gp"><span class="pw">승인 대기</span></div></div>`})});
+   if(pr.length&&SM_)h+=plist(pr);
    });
   });
   if(left.length){const LT={};left.forEach(x=>{const n=String(x['세부 추진 과제 번호']||''),t=n.slice(0,2);LT[t]=LT[t]||{};(LT[t][n]=LT[t][n]||[]).push(x)});

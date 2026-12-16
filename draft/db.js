@@ -2,6 +2,9 @@
    시트가 정하는 것: 전략과제·세부과제(이름·설명·역할·산출물·KPI), 줄 구성, 막대(기간·단계·이름·정의·PM·줄 안 위치),
    TF·과목팀과 PM·팀장, 연도 목표·2029 모습·마일스톤, 화면 문구.
    data.js의 값은 시트를 못 읽을 때만 쓰는 예비 값이다. */
+/* 세부 추진 과제 모드: 2층 막대를 「3개년 실행 일정」의 세부 추진 과제(편집 주관) 하나씩으로 그린다. 막대 탭(단계별 초안)은 쓰지 않는다. */
+const SUBMODE=true;
+if(SUBMODE)document.documentElement.classList.add('sm');
 const DB_URL='https://script.google.com/macros/s/AKfycbxog7kR2HB1wa2Ui3jmExu9ZX-m_Kh7uqpRXrZcRwgA2lJZ1ftdswNP5yC9kTcUQRJB/exec';
 function dbApply(d){
  const K={'기획':'p','개발·제작':'m','적용·확정':'a','검증·운영':'u'},idx={},sp=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean);
@@ -34,6 +37,7 @@ function dbApply(d){
  G.forEach(gr=>{if(gt[gr.g])gr.t=gt[gr.g]});
  (d.org||[]).forEach(o=>{const m=String(o['이름']||'').match(/^TFT?(\d+)$/);if(/^TFT?$/.test(o['구분'])&&m)TN[m[1]]=[o['맡는 일']||'',o['PM·팀장']||'']});
  for(const k in TN)WN['t'+k]=TN[k][1].split('·').map(x=>x.replace(/ (부장|차장|과장|이사|상무)$/,'')).join('·');
+ if(SUBMODE)subMode(d);
  for(const k in BARS)delete BARS[k];
  G.forEach(gr=>gr.r.forEach(r=>(BI[r[0]]||[]).forEach((id,i)=>{const b=r[4][i];if(b)BARS[id]={s:b[0],e:b[1],row:r[0]}})));
 }
@@ -64,3 +68,12 @@ function dbStamp(d,ok){dbSkel(false);const el=document.getElementById('dbst');if
 function dbSkel(on){const hd=document.querySelector('header.top');if(!hd)return;let sk=hd.parentNode.querySelector('.dbsk');
  if(!sk){sk=document.createElement('div');sk.className='dbsk';sk.setAttribute('role','status');sk.innerHTML='<span>구글 시트에서 최신 내용을 읽고 있어요…</span>';hd.insertAdjacentElement('afterend',sk)}
  hd.parentNode.classList.toggle('dbl',!!on)}
+
+function subMode(d){const tk={},tn={};(d.tasks||[]).forEach(t=>{tk[t['과제 번호']]=t['짧은 이름']||t['전략 과제'];tn[t['과제 번호']]=t['전략 과제']});
+ G.length=0;for(const k in BI)delete BI[k];for(const k in RS)delete RS[k];for(const k in BD)delete BD[k];
+ (d.subs||[]).filter(x=>x['세부과제 번호']&&String(x['주관 부서']||'').includes('편집')).sort((a,b)=>String(a['세부과제 번호']).localeCompare(String(b['세부과제 번호']),undefined,{numeric:true})).forEach(x=>{
+  const id=String(x['세부과제 번호']).trim(),g=String(x['과제 번호']||id.slice(0,2)),qs=+x['시작 분기(1~12)']||1,qe=+x['종료 분기(1~12)']||12,s=(qs-1)*3+1,e=Math.min(36,qe*3),nm=x['짧은 이름']||x['세부과제'];
+  let gr=G.find(o=>o.g===g);if(!gr){gr={g,t:tk[g]||'',r:[]};G.push(gr)}
+  gr.r.push([id+' '+nm,x['설명']||'',[id],[],[[s,e,'m',0,x['세부과제']||nm]]]);BI[id+' '+nm]=[id];
+  BD[id]=[x['설명']||'—',x['주요 산출물·완료 기준']||'—','—','—',x['연결 KPI']||'—','과목팀','3개년 실행 일정']});
+ G.sort((a,b)=>a.g.localeCompare(b.g))}
