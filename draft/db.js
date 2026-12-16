@@ -432,3 +432,23 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
  document.head.appendChild(st);
  const set=()=>{const pad=Math.max(innerWidth*.025,14),gw=document.body.classList.contains('hg')&&innerWidth>760?68:0;document.documentElement.style.setProperty('--vwc',Math.min(1840-2*pad,document.documentElement.clientWidth-gw-2*pad)+'px')};
  set();addEventListener('resize',set)})();
+
+/* 3층 움직임: 계기판이 차오르고 숫자가 세어지며, 세부 평균 막대가 늘어나고, 실행 방안을 펼치면 한 줄씩 올라옴 */
+(function(){const out=document.getElementById('out');if(!out||!('IntersectionObserver' in window))return;
+ const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const st=document.createElement('style');st.textContent='.fxg{transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}.sjb i.fxb{transition:width .9s cubic-bezier(.2,.8,.2,1)}.fxr{animation:fxr .38s ease-out both;animation-delay:calc(var(--i,0)*35ms)}@keyframes fxr{from{opacity:0;transform:translateY(8px)}}.kbx.fxk{animation:fxk .45s ease-out both}@keyframes fxk{from{opacity:0;transform:translateY(10px)}}@media (prefers-reduced-motion:reduce){.fxr,.kbx.fxk{animation:none}.fxg,.sjb i.fxb{transition:none}}';document.head.appendChild(st);
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const e=en.target;io.unobserve(e);
+  if(e.matches('svg.ggv')){const c=e.querySelectorAll('circle')[1],t=e.querySelector('text'),to=+e.dataset.to,p=+e.dataset.p;if(c){c.classList.add('fxg');requestAnimationFrame(()=>c.style.strokeDashoffset=to)}
+   if(t&&p>0){const t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/1000),v=Math.round(p*(1-Math.pow(1-k,3)));t.textContent=v+'%';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
+  else if(e.matches('.sjb i')){e.classList.add('fxb');requestAnimationFrame(()=>e.style.width=e.dataset.w)}
+  else if(e.matches('.kbx')){e.classList.add('fxk')}
+ }),{threshold:.2});
+ function arm(root){if(RM())return;
+  root.querySelectorAll('svg.ggv:not([data-to])').forEach(s=>{const c=s.querySelectorAll('circle')[1];if(!c)return;const full=c.getAttribute('stroke-dasharray'),to=c.getAttribute('stroke-dashoffset'),t=s.querySelector('text');s.dataset.to=to;s.dataset.p=parseInt(t&&t.textContent)||0;c.style.strokeDashoffset=full;if(t&&+s.dataset.p>0)t.textContent='0%';io.observe(s)});
+  root.querySelectorAll('.sjb i:not([data-w])').forEach(i=>{i.dataset.w=i.style.width||'0%';i.style.width='0';io.observe(i)});
+  root.querySelectorAll('.kbx:not([data-fx])').forEach(k=>{k.dataset.fx=1;if(k.offsetParent)io.observe(k)})}
+ new MutationObserver(ms=>{let re=false;ms.forEach(m=>{if(m.type==='childList')re=true;
+   if(m.type==='attributes'&&m.attributeName==='hidden'&&m.target.classList.contains('ptl')&&!m.target.hidden&&!RM()){
+    [...m.target.querySelectorAll(':scope>.pi,:scope>.kbx,:scope>.gr,:scope>.ih')].slice(0,40).forEach((r,i)=>{r.classList.remove('fxr');void r.offsetWidth;r.style.setProperty('--i',i);r.classList.add('fxr')});
+    arm(m.target)}});if(re)requestAnimationFrame(()=>arm(out))}).observe(out,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+ arm(out)})();
