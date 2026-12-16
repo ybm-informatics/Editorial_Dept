@@ -65,7 +65,8 @@ function tx(key,fallback){const k=TXK(key);return TXT[k]!=null&&TXT[k]!==''?txSa
 function txp(key,fallback){const k=TXK(key);return TXT[k]!=null&&TXT[k]!==''?String(TXT[k]):fallback}
 function dbText(d){(d.texts||[]).forEach(t=>{if(t['열쇠'])TXT[t['열쇠']]=t['글']});if(typeof PL!=='undefined'){const m={ok:'정상',warn:'주의',late:'지연',none:'입력 전',pre:'시작 전'};for(const k in m){const v=TXT[TXK('공통.진척 '+m[k])];if(v)PL[k]=v}}document.querySelectorAll('[data-tx]').forEach(el=>{const v=TXT[TXK(el.dataset.tx)];if(v!=null&&v!=='')el.innerHTML=txSafe(v)})}
 /* 불러오는 정도: 1 연결(0~10%) → 2 받기(10~90%, 실제 받은 양 ÷ 지난번 크기) → 3 화면 그리기(90~100%) */
-function dbProg(p){const el=document.getElementById('dbst');if(!el)return;p=Math.max(0,Math.min(100,p));el.className='dbst ld';el.style.setProperty('--p',p+'%');el.textContent='데이터 불러오는 중… '+Math.round(p)+'%';dbSkelProg(p)}
+function dbstTxt(el,full,short){const f=el.querySelector('.sf');if(f){f.textContent=full;el.querySelector('.ss').textContent=short}else el.textContent=full}
+function dbProg(p){const el=document.getElementById('dbst');if(!el)return;p=Math.max(0,Math.min(100,p));el.className='dbst ld';el.style.setProperty('--p',p+'%');dbstTxt(el,'데이터 불러오는 중… '+Math.round(p)+'%',Math.round(p)+'%');dbSkelProg(p)}
 function dbLoad(fresh){dbSkel(true);let p=0;dbProg(0);const crawl=setInterval(()=>{p+=(10-p)*.12;dbProg(p)},150);
  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);let est=180000;try{est=+localStorage.getItem('dbSize')||est}catch(e){}
  return fetch(DB_URL+(fresh?'?fresh=1':''),{signal:ac.signal}).then(async r=>{clearInterval(crawl);
@@ -81,7 +82,7 @@ function dbLoad(fresh){dbSkel(true);let p=0;dbProg(0);const crawl=setInterval(()
 function dbPost(data){return fetch(DB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json())}
 /* 팀장·PM 관리 페이지(구글 계정 로그인) */
 const ADMIN_URL='https://script.google.com/macros/s/AKfycbzAhHmcmFazARddMcNylTsnwBJPOiDq9GKVdhH4DPd4BhOMq5OWt8dUg8UvzVts_WLO/exec?page=admin';
-function dbStamp(d,ok){dbSkel(false);if(window.gnbToc)setTimeout(gnbToc,0);const el=document.getElementById('dbst');if(!el)return;el.style.removeProperty('--p');el.textContent=ok?`데이터 연결됨 · ${new Date(d.updated).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} 기준`:'데이터를 읽지 못해 저장된 값으로 표시 중';el.className='dbst '+(ok?'on':'off')}
+function dbStamp(d,ok){dbSkel(false);if(window.gnbToc)setTimeout(gnbToc,0);const el=document.getElementById('dbst');if(!el)return;el.style.removeProperty('--p');dbstTxt(el,ok?(()=>{const t=new Date(d.updated),z=n=>String(n).padStart(2,'0');return `데이터 연결됨 · ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} 기준`})():'데이터를 읽지 못해 저장된 값으로 표시 중',ok?'':'!');el.title=ok?'':'구글 시트를 읽지 못해 저장된 값으로 보여 주고 있어요';el.className='dbst '+(ok?'on':'off')}
 
 /* 시트를 읽는 동안: 실제 화면 배치는 그대로 두고 흐리게(뼈대처럼) 보여 준다 */
 (function(){const st=document.createElement('style');st.textContent=
@@ -126,7 +127,7 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
  const IC={ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',grp:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/>',bar:'<path d="M5 19V13M12 19V8M19 19V4"/>',q:'<path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17.5v.01"/>'};
  const svg=k=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
  const st=document.createElement('style');st.textContent=
- 'body.hg{padding-left:68px}body.hg .fl{display:none!important}body.hg .top .hq,body.hg .top .eb{display:none!important}body.hg .dbst{right:18px}body.hg .fbar{left:84px;max-width:calc(100vw - 100px)}'+
+ 'body.hg{padding-left:68px}body.hg .fl{display:none!important}body.hg .top .hq,body.hg .top .eb{display:none!important}body.hg .fbar{left:84px;max-width:calc(100vw - 100px)}'+
  '.gnb{position:fixed;inset:0 auto 0 0;width:68px;background:#064e3b;color:#d1fae5;display:flex;flex-direction:column;z-index:45;overflow:hidden auto;scrollbar-width:none;transition:width .18s ease,box-shadow .18s}'+
  '.gnb:hover,.gnb:focus-within{width:248px;box-shadow:8px 0 28px rgba(0,0,0,.22)}'+
  '.gnb .gnb-br{height:74px;flex:none;display:flex;align-items:center;gap:12px;padding-left:14px;border-bottom:1px solid #0b6b52;color:#fff;text-decoration:none}'+
@@ -143,9 +144,9 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
  '.gnb .gnb-t,.gnb .gnb-tc,.gnb .gnb-br small,.gnb .gnb-sc span{opacity:0;transition:opacity .12s}'+
  '.gnb:hover .gnb-t,.gnb:hover .gnb-tc,.gnb:hover .gnb-br small,.gnb:hover .gnb-sc span,.gnb:focus-within .gnb-t,.gnb:focus-within .gnb-tc,.gnb:focus-within .gnb-br small,.gnb:focus-within .gnb-sc span{opacity:1}'+
  '.gnb:not(:hover):not(:focus-within) .gnb-tc{display:none}.gnb:not(:hover):not(:focus-within) .gnb-sc{height:1px;padding:0;margin:10px 14px 4px;background:#0b6b52}'+
- '@media (max-width:760px){body.hg{padding-left:0;padding-bottom:64px}body.hg .fbar{left:16px;bottom:72px}'+
+ '.gnb .gnb-ft{margin-top:auto;flex:none;padding:12px 10px 16px;border-top:1px solid #0b6b52}'+'.gnb .dbst{position:static!important;display:flex;align-items:center;gap:7px;width:100%;box-sizing:border-box;min-width:0!important;justify-content:center;font-size:12.5px;padding:5px 8px;white-space:nowrap;overflow:hidden}'+'.gnb .dbst .sf{display:none}.gnb:hover .dbst .sf,.gnb:focus-within .dbst .sf{display:inline}.gnb:hover .dbst .ss,.gnb:focus-within .dbst .ss{display:none}.gnb:hover .dbst,.gnb:focus-within .dbst{justify-content:flex-start}'+'.gnb .dbst.on{background:transparent;border-color:transparent}.gnb .dbst .ss:empty{display:none}'+'@media (max-width:760px){body.hg{padding-left:0;padding-bottom:64px}body.hg .fbar{left:16px;bottom:72px}'+
  '.gnb,.gnb:hover,.gnb:focus-within{inset:auto 0 0 0;width:auto;height:58px;flex-direction:row;justify-content:space-around;overflow:hidden;box-shadow:0 -4px 14px rgba(0,0,0,.15)}'+
- '.gnb .gnb-br,.gnb .gnb-sc,.gnb .gnb-tc{display:none!important}.gnb .gnb-sm{display:contents}.gnb a.gnb-i{flex-direction:column;gap:2px;margin:5px 0;padding:4px 6px;font-size:10.5px!important;font-weight:500}'+
+ '.gnb .gnb-br,.gnb .gnb-sc,.gnb .gnb-tc{display:none!important}.gnb .gnb-ft{position:fixed;top:10px;right:10px;padding:0;border:0}.gnb .dbst{width:auto;background:#064e3b!important;box-shadow:0 2px 8px rgba(0,0,0,.2)}.gnb .dbst.on{display:none}'+'.gnb .dbst .sf{display:inline}.gnb .dbst .ss{display:none}.gnb .gnb-sm{display:contents}.gnb a.gnb-i{flex-direction:column;gap:2px;margin:5px 0;padding:4px 6px;font-size:10.5px!important;font-weight:500}'+
  '.gnb .gnb-n{margin:0;width:28px;height:24px}.gnb .gnb-t{opacity:1!important;max-width:64px;overflow:hidden;text-overflow:ellipsis}.gnb a.gnb-i.on{background:transparent;color:#fff}}';
  document.head.appendChild(st);
  const pg=(location.pathname.split('/').pop()||'index.html');const A=(typeof ADMIN_URL!=='undefined'?ADMIN_URL:'');
@@ -154,7 +155,7 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
   g.innerHTML=`<a class="gnb-br" href="index.html" title="편집2국 3년 로드맵"><b>편집<br>2국</b><small>3년 로드맵<br>작업본</small></a>
 <div class="gnb-sc"><span>로드맵 층</span></div>${it('index.html',1,'10대 전략',pg==='index.html')}<div class="gnb-tc" data-for="index.html"></div>${it('roadmap.html',2,'3개년 실행 일정',pg==='roadmap.html')}<div class="gnb-tc" data-for="roadmap.html"></div>${it('teams.html',3,'팀·TF별 실행 방안',pg==='teams.html')}<div class="gnb-tc" data-for="teams.html"></div>
 <div class="gnb-sc"><span>관리 페이지 (팀장·PM)</span></div><div class="gnb-sm">${it(A,svg('ok'),'실행 방안 승인',false,' target="_blank" rel="noopener"')}${it(A.replace('page=admin','page=group'),svg('grp'),'실행 과제 정리',false,' target="_blank" rel="noopener"')}${it(A.replace('page=admin','page=prog'),svg('bar'),'진척 체크',false,' target="_blank" rel="noopener"')}${it('guide.html',svg('q'),'설명서',pg==='guide.html')}</div>`;
-  document.body.prepend(g);document.body.classList.add('hg');g.querySelectorAll('.gnb-tc').forEach(t=>{if(t.dataset.for!==pg)t.remove()});gnbToc()}
+  g.insertAdjacentHTML('beforeend','<div class="gnb-ft"></div>');const ds=document.getElementById('dbst');if(ds){const t=ds.textContent;ds.innerHTML='<span class="sf"></span><span class="ss"></span>';ds.querySelector('.sf').textContent=t;g.querySelector('.gnb-ft').appendChild(ds)}document.body.prepend(g);document.body.classList.add('hg');g.querySelectorAll('.gnb-tc').forEach(t=>{if(t.dataset.for!==pg)t.remove()});gnbToc()}
  window.gnbToc=function(){const box=document.querySelector('.gnb .gnb-tc');if(!box)return;let L=[];
   if(pg==='roadmap.html')L=[...document.querySelectorAll('#g .gp')].map(e=>({t:((e.querySelector('.num')?.textContent||'')+' '+[...e.childNodes].filter(n=>!(n.classList&&n.classList.contains('num'))).map(n=>n.textContent).join('')).trim(),go:()=>e.scrollIntoView({behavior:'smooth',block:'start'})}));
   else if(pg==='index.html')L=[...document.querySelectorAll('#grid .tk')].map(e=>({t:(e.querySelector('.no')?.textContent||'')+' '+(e.querySelector('h2')?.textContent||''),go:()=>e.scrollIntoView({behavior:'smooth',block:'start'})}));
