@@ -64,26 +64,34 @@ const TXK=key=>(typeof SUBMODE!=='undefined'&&SUBMODE?'B '+key:key);
 function tx(key,fallback){const k=TXK(key);return TXT[k]!=null&&TXT[k]!==''?txSafe(TXT[k]):fallback}
 function txp(key,fallback){const k=TXK(key);return TXT[k]!=null&&TXT[k]!==''?String(TXT[k]):fallback}
 function dbText(d){(d.texts||[]).forEach(t=>{if(t['열쇠'])TXT[t['열쇠']]=t['글']});if(typeof PL!=='undefined'){const m={ok:'정상',warn:'주의',late:'지연',none:'입력 전',pre:'시작 전'};for(const k in m){const v=TXT[TXK('공통.진척 '+m[k])];if(v)PL[k]=v}}document.querySelectorAll('[data-tx]').forEach(el=>{const v=TXT[TXK(el.dataset.tx)];if(v!=null&&v!=='')el.innerHTML=txSafe(v)})}
-function dbLoad(fresh){dbSkel(true);const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);return fetch(DB_URL+(fresh?'?fresh=1':''),{signal:ac.signal}).finally(()=>clearTimeout(tm)).then(r=>r.json()).then(d=>{if(!d||!d.ok)throw new Error(d&&d.error||'시트를 읽지 못함');dbApply(d);grpBuild(d);if(typeof progBuild==='function')progBuild(d);gprogBuild(d);dbText(d);DBD=d;return d})}
+/* 불러오는 정도: 1 연결(0~10%) → 2 받기(10~90%, 실제 받은 양 ÷ 지난번 크기) → 3 화면 그리기(90~100%) */
+function dbProg(p){const el=document.getElementById('dbst');if(!el)return;p=Math.max(0,Math.min(100,p));el.className='dbst ld';el.style.setProperty('--p',p+'%');el.textContent='데이터 불러오는 중… '+Math.round(p)+'%'}
+function dbLoad(fresh){dbSkel(true);let p=0;dbProg(0);const crawl=setInterval(()=>{p+=(10-p)*.12;dbProg(p)},150);
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);let est=180000;try{est=+localStorage.getItem('dbSize')||est}catch(e){}
+ return fetch(DB_URL+(fresh?'?fresh=1':''),{signal:ac.signal}).then(async r=>{clearInterval(crawl);
+  if(!r.body||!r.body.getReader)return r.text();
+  const cl=+r.headers.get('content-length');if(cl>0)est=cl;const rd=r.body.getReader(),parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;dbProg(10+Math.min(79,got/est*80))}
+  try{localStorage.setItem('dbSize',String(got))}catch(e){}
+  const buf=new Uint8Array(got);let o=0;parts.forEach(v=>{buf.set(v,o);o+=v.length});return new TextDecoder().decode(buf)})
+ .finally(()=>{clearTimeout(tm);clearInterval(crawl)})
+ .then(t=>{dbProg(92);return new Promise(res=>requestAnimationFrame(()=>setTimeout(()=>res(t),30)))})
+ .then(t=>{const d=JSON.parse(t);if(!d||!d.ok)throw new Error(d&&d.error||'시트를 읽지 못함');dbApply(d);grpBuild(d);if(typeof progBuild==='function')progBuild(d);gprogBuild(d);dbText(d);DBD=d;dbProg(100);return d})}
 /* 화면에서 올리기: 실행 방안·분기 진척을 '대기'로 쌓는다(팀장·PM 승인 뒤 화면에 나옴) */
 function dbPost(data){return fetch(DB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json())}
 /* 팀장·PM 관리 페이지(구글 계정 로그인) */
 const ADMIN_URL='https://script.google.com/macros/s/AKfycbzAhHmcmFazARddMcNylTsnwBJPOiDq9GKVdhH4DPd4BhOMq5OWt8dUg8UvzVts_WLO/exec?page=admin';
-function dbStamp(d,ok){dbSkel(false);const el=document.getElementById('dbst');if(!el)return;el.textContent=ok?`구글 시트 연결됨 · ${new Date(d.updated).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} 기준`:'구글 시트를 읽지 못해 저장된 값으로 표시 중';el.className='dbst '+(ok?'on':'off')}
+function dbStamp(d,ok){dbSkel(false);const el=document.getElementById('dbst');if(!el)return;el.style.removeProperty('--p');el.textContent=ok?`데이터 연결됨 · ${new Date(d.updated).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} 기준`:'데이터를 읽지 못해 저장된 값으로 표시 중';el.className='dbst '+(ok?'on':'off')}
 
 /* 시트를 읽는 동안: 실제 화면 배치는 그대로 두고 흐리게(뼈대처럼) 보여 준다 */
 (function(){const st=document.createElement('style');st.textContent=
- '.dbsk{display:none}.dbl .dbsk{display:flex;justify-content:center;margin:10px 0 -4px}'+
- '.dbsk span{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;border-radius:999px;padding:5px 14px;background:light-dark(#ecfdf5,#06281f);color:light-dark(#065f46,#a7f3d0);border:1px solid light-dark(#a7f3d0,#065f46)}'+
- '.dbsk span::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:dbsp .8s linear infinite}'+
- '.dbsk::after{content:"";position:fixed;z-index:50;top:0;left:0;height:3px;width:35%;background:#10b981;animation:dbsl 1.1s ease-in-out infinite}'+
- '.dbl header.top~*:not(.dbsk){filter:grayscale(1) blur(3.5px);pointer-events:none;user-select:none;animation:dbpu 1s ease-in-out infinite alternate}'+
- '@keyframes dbsp{to{transform:rotate(360deg)}}@keyframes dbsl{from{transform:translateX(-100%)}to{transform:translateX(300%)}}@keyframes dbpu{from{opacity:.38}to{opacity:.62}}'+
- '@media (prefers-reduced-motion:reduce){.dbsk span::before,.dbsk::after,.dbl header.top~*:not(.dbsk){animation:none}.dbl header.top~*:not(.dbsk){opacity:.5}}';
+ '@property --p{syntax:"<length-percentage>";inherits:false;initial-value:0%}'+
+ '.dbst.ld{background:linear-gradient(90deg,rgba(16,185,129,.9) var(--p),rgba(255,255,255,.16) var(--p));transition:--p .25s ease-out;font-variant-numeric:tabular-nums;min-width:12.5em}'+
+ '.dbl header.top~*{filter:grayscale(1) blur(3.5px);pointer-events:none;user-select:none;animation:dbpu 1s ease-in-out infinite alternate}'+
+ '@keyframes dbpu{from{opacity:.38}to{opacity:.62}}'+
+ '@media (prefers-reduced-motion:reduce){.dbst.ld{transition:none}.dbl header.top~*{animation:none;opacity:.5}}';
  document.head.appendChild(st)})();
-function dbSkel(on){const hd=document.querySelector('header.top');if(!hd)return;let sk=hd.parentNode.querySelector('.dbsk');
- if(!sk){sk=document.createElement('div');sk.className='dbsk';sk.setAttribute('role','status');sk.innerHTML='<span>구글 시트에서 최신 내용을 읽고 있어요…</span>';hd.insertAdjacentElement('afterend',sk)}
- hd.parentNode.classList.toggle('dbl',!!on)}
+function dbSkel(on){const hd=document.querySelector('header.top');if(!hd)return;hd.parentNode.classList.toggle('dbl',!!on)}
 
 const DRAFT={};
 function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=>{const id=String(b['막대 번호']||''),m=id.match(/^(\d{2}-\d+)-/),s=+b['시작 월(1~36)'],e=+b['끝 월(1~36)'];if(m&&s>=1&&e>=s)(DRAFT[m[1]]=DRAFT[m[1]]||[]).push([s,e,b['막대 이름']||id,id])});const tk={},tn={};(d.tasks||[]).forEach(t=>{tk[t['과제 번호']]=t['짧은 이름']||t['전략 과제'];tn[t['과제 번호']]=t['전략 과제']});
