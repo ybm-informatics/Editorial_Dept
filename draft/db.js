@@ -1,14 +1,14 @@
 /* 구글 시트 「편집2국 로드맵 DB」 읽기 — data.js의 값 위에 시트 내용을 덮어쓴다.
-   시트가 정하는 것: 전략과제·세부과제(이름·설명·역할·산출물·KPI), 줄 구성, 막대(기간·단계·이름·정의·PM·줄 안 위치),
+   시트가 정하는 것: 전략과제·세부과제(이름·설명·역할·산출물·KPI), 줄 구성, 일정(기간·단계·이름·정의·PM·줄 안 위치),
    TF·과목팀과 PM·팀장, 연도 목표·2029 모습·마일스톤, 화면 문구.
    data.js의 값은 시트를 못 읽을 때만 쓰는 예비 값이다. */
-/* 세부 추진 과제 모드: 2층 막대를 「3개년 실행 일정」의 세부 추진 과제(편집 주관) 하나씩으로 그린다. 막대 탭(단계별 초안)은 쓰지 않는다. */
+/* 세부 추진 과제 모드: 2층 일정을 「3개년 실행 일정」의 세부 추진 과제(편집 주관) 하나씩으로 그린다. 일정 탭(단계별 초안)은 쓰지 않는다. */
 const SUBMODE=true;
 if(SUBMODE)document.documentElement.classList.add('sm');
 const DB_URL='https://script.google.com/macros/s/AKfycbxog7kR2HB1wa2Ui3jmExu9ZX-m_Kh7uqpRXrZcRwgA2lJZ1ftdswNP5yC9kTcUQRJB/exec';
 function dbApply(d){
  const K={'기획':'p','개발·제작':'m','적용·확정':'a','검증·운영':'u'},idx={},sp=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean);
- /* 줄 탭이 있으면 줄·묶음·막대 배치를 시트대로 다시 짠다 */
+ /* 줄 탭이 있으면 줄·실행 과제·일정 배치를 시트대로 다시 짠다 */
  if((d.rows||[]).length){const CK={'공통':'cm','협업':'co','과제 밖':'ex'},BG={'미사본':['미사본','sa','ms'],'AI랩':['AI랩','','ai'],'주관 협의':['주관 협의','ju','jh']},byName={};
   G.length=0;for(const k in BI)delete BI[k];for(const k in RS)delete RS[k];
   [...d.rows].sort((a,b)=>+a['줄 순서']-+b['줄 순서']).forEach(r=>{const nm=r['줄 이름'];if(!nm)return;let gr=G[G.length-1];
@@ -42,7 +42,7 @@ function dbApply(d){
  G.forEach(gr=>gr.r.forEach(r=>(BI[r[0]]||[]).forEach((id,i)=>{const b=r[4][i];if(b)BARS[id]={s:b[0],e:b[1],row:r[0]}})));
 }
 
-/* 묶음(3층에서 정리): GRP.c = 확정, GRP.s = Claude 제안. 세부 추진 과제 번호별 목록 */
+/* 실행 과제(3층에서 정리): GRP.c = 확정, GRP.s = Claude 제안. 세부 추진 과제 번호별 목록 */
 const GST=[['기획','p'],['개발·제작','m'],['적용·오픈','a'],['검증·운영·정착','u']];
 const GRP={c:{},s:{}};let GMODE='auto';
 function grpBuild(d){GRP.c={};GRP.s={};const cnt={};(d.pool||[]).forEach(x=>{['묶음','제안 묶음'].forEach(k=>{const g=x[k];if(g)cnt[g]=(cnt[g]||0)+1})});
@@ -59,11 +59,13 @@ let DBD=null;
 /* 문구 탭: data-tx="열쇠"가 붙은 자리의 글을 시트 글로 바꾼다. 굵게(<b>)·줄 바꿈(<br>)·작게(<small>)만 허용 */
 const TXT={};
 function txSafe(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/&lt;(\/?)(b|small)&gt;/g,'<$1$2>').replace(/&lt;br\s*\/?&gt;/g,'<br>')}
-function tx(key,fallback){return TXT[key]!=null&&TXT[key]!==''?txSafe(TXT[key]):fallback}
-function txp(key,fallback){return TXT[key]!=null&&TXT[key]!==''?String(TXT[key]):fallback}
-function dbText(d){(d.texts||[]).forEach(t=>{if(t['열쇠'])TXT[t['열쇠']]=t['글']});if(typeof PL!=='undefined'){const m={ok:'정상',warn:'주의',late:'지연',none:'입력 전',pre:'시작 전'};for(const k in m){const v=TXT['공통.진척 '+m[k]];if(v)PL[k]=v}}document.querySelectorAll('[data-tx]').forEach(el=>{const v=TXT[el.dataset.tx];if(v!=null&&v!=='')el.innerHTML=txSafe(v)})}
+/* 작업본(SUBMODE)은 시트 문구 가운데 'B ' 로 시작하는 열쇠만 쓴다. 옛 문구가 새 화면을 덮지 않게 */
+const TXK=key=>(typeof SUBMODE!=='undefined'&&SUBMODE?'B '+key:key);
+function tx(key,fallback){const k=TXK(key);return TXT[k]!=null&&TXT[k]!==''?txSafe(TXT[k]):fallback}
+function txp(key,fallback){const k=TXK(key);return TXT[k]!=null&&TXT[k]!==''?String(TXT[k]):fallback}
+function dbText(d){(d.texts||[]).forEach(t=>{if(t['열쇠'])TXT[t['열쇠']]=t['글']});if(typeof PL!=='undefined'){const m={ok:'정상',warn:'주의',late:'지연',none:'입력 전',pre:'시작 전'};for(const k in m){const v=TXT[TXK('공통.진척 '+m[k])];if(v)PL[k]=v}}document.querySelectorAll('[data-tx]').forEach(el=>{const v=TXT[TXK(el.dataset.tx)];if(v!=null&&v!=='')el.innerHTML=txSafe(v)})}
 function dbLoad(fresh){dbSkel(true);const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);return fetch(DB_URL+(fresh?'?fresh=1':''),{signal:ac.signal}).finally(()=>clearTimeout(tm)).then(r=>r.json()).then(d=>{if(!d||!d.ok)throw new Error(d&&d.error||'시트를 읽지 못함');dbApply(d);grpBuild(d);if(typeof progBuild==='function')progBuild(d);gprogBuild(d);dbText(d);DBD=d;return d})}
-/* 화면에서 올리기: 실행 항목·분기 진척을 '대기'로 쌓는다(팀장·PM 승인 뒤 화면에 나옴) */
+/* 화면에서 올리기: 실행 방안·분기 진척을 '대기'로 쌓는다(팀장·PM 승인 뒤 화면에 나옴) */
 function dbPost(data){return fetch(DB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json())}
 /* 팀장·PM 관리 페이지(구글 계정 로그인) */
 const ADMIN_URL='https://script.google.com/macros/s/AKfycbzAhHmcmFazARddMcNylTsnwBJPOiDq9GKVdhH4DPd4BhOMq5OWt8dUg8UvzVts_WLO/exec?page=admin';

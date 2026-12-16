@@ -418,7 +418,7 @@ button.b.g{background:#e8f0ec;color:#12241c}button.b.r{background:#fee2e2;color:
 
 body{background:#f3f7f5!important}.bar{background:#f3f7f5!important}.card,.g{box-shadow:0 1px 3px rgba(15,23,42,.06)}.tr .h{border-color:#0f766e!important}.tr{border:1px solid #d5e3dc}.nv{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.nv a{padding:8px 18px;border-radius:999px;border:1px solid #d5e3dc;background:#fff;color:#33463d;font-weight:800;text-decoration:none;font-size:15px}.nv a b{font-size:15.5px}.nv a small{font-size:12.5px;font-weight:600;opacity:.8}.nv a[aria-current]{background:#047857;color:#fff;border-color:#047857}
 </style></head><body><div class="w">
-<header><h1>묶음·일정</h1><p id="who">불러오는 중…</p><p>팀이 적은 할 일을 비슷한 것끼리 묶고, 맡을 곳(TF·과목팀)과 기간을 정해요. 정한 묶음은 3층과 2층 간트에 바로 나와요.</p></header><nav class="nv"><a href="__NA__">① 할 일 승인</a><a href="__NG__" aria-current="page">② 묶음·일정</a><a href="__NP__">③ 진척 체크</a></nav>
+<header><h1>실행 과제·일정</h1><p id="who">불러오는 중…</p><p>팀이 적은 실행 방안을 비슷한 것끼리 묶고, 담당(TF·과목팀)과 기간을 정해요. 정한 실행 과제는 3층과 2층 간트에 바로 나와요.</p></header><nav class="nv"><a href="__NA__">① 실행 방안 승인</a><a href="__NG__" aria-current="page">② 실행 과제·일정</a><a href="__NP__">③ 진척 체크</a></nav>
 <div id="msg"></div>
 <div class="bar"><select id="sub"></select><select id="tf"><option value="">모든 팀</option></select><span class="cnt" id="sc"></span></div>
 <div class="cols"><div id="L"></div><div id="R"></div></div>
@@ -430,16 +430,16 @@ function say(t,bad){$('msg').innerHTML=t?'<div class="msg'+(bad?' e':'')+'">'+es
 function ym(m){return (2026+Math.ceil(m/12))+'.'+((m-1)%12+1)}
 function per(s,e){return s&&e?ym(+s)+' ~ '+ym(+e):'일정 미정'}
 function tm(t){var i=TEAMS.indexOf(t);return '<span class="tm t'+(i<0?0:i)+'">'+esc(t.replace(/팀$/,''))+'</span>'}
-function ow(o){return o?'<span class="ow'+(o==='과목팀'?' sj':'')+'">'+esc(o)+'</span>':'<span class="ow sj" style="opacity:.6">맡을 곳 미정</span>'}
+function ow(o){return o?'<span class="ow'+(o==='과목팀'?' sj':'')+'">'+esc(o)+'</span>':'<span class="ow sj" style="opacity:.6">담당 미정</span>'}
 function src(v){v=String(v||'').replace(/^0811 /,'');var m=v.match(/^(초등|중학|고등)영어팀/);if(m)return m[1];m=v.match(/보건·한문팀 · (.*)$/);return m?m[1]:''}
 function busy(on){[].forEach.call(document.querySelectorAll('button.b'),function(b){b.disabled=on})}
 function call(op,p,ok){busy(true);google.script.run.withSuccessHandler(function(d){busy(false);if(!d||!d.ok){say('권한을 확인하지 못했어요.',true);return}D=d;draw();say(ok)}).withFailureHandler(function(e){busy(false);var m=e.message||String(e),i=m.indexOf('CONFLICT:');if(i>=0){say(m.slice(i+9),true);google.script.run.withSuccessHandler(function(d){if(d&&d.ok){D=d;draw();say(m.slice(i+9),true)}}).adminGroupsData();return}say(m,true)}).adminGroupOp(op,p)}
 function opts(sel,none){var h='<option value="">'+none+'</option>';for(var i=1;i<=36;i++)h+='<option value="'+i+'"'+(+sel===i?' selected':'')+'>'+ym(i)+'</option>';return h}
-function oopts(sel){return '<option value="">맡을 곳 미정</option>'+D.owners.map(function(o){return '<option'+(o===sel?' selected':'')+'>'+o+'</option>'}).join('')}
+function oopts(sel){return '<option value="">담당 미정</option>'+D.owners.map(function(o){return '<option'+(o===sel?' selected':'')+'>'+o+'</option>'}).join('')}
 var SHORT=['기획','제작','적용','정착'],GEN=['예) 기준·양식 정하기','예) 자료·도구 만들기','예) 현장 배포·시범 적용','예) 점검·개선 정례화'];
 function itemRow(o,cls,ck){var s=src(o.src),tags=String(o.st||'').split(',');
  var chips=ck==='km'?D.stages.map(function(k,i){return '<button type="button" class="chip k'+i+(tags.indexOf(k)>=0?' on':'')+'" data-k="'+esc(k)+'" title="'+esc(k)+' 단계에 해당하면 누르세요">'+SHORT[i]+'</button>'}).join(''):'';
- var acts=ck?'<button type="button" class="mini" data-op="split" title="맡을 곳이 다른 단계가 섞여 있으면 둘로 나눠요">나누기</button>'+(o.ed?'<button type="button" class="mini" data-op="text">내용 고치기</button>':''):'';
+ var acts=ck?'<button type="button" class="mini" data-op="split" title="담당이 다른 단계가 섞여 있으면 둘로 나눠요">나누기</button>'+(o.ed?'<button type="button" class="mini" data-op="text">내용 고치기</button>':''):'';
  return '<div class="it'+(cls?' '+cls:'')+'" data-id="'+esc(o.id)+'">'+(ck?'<input type="checkbox" class="'+ck+'" value="'+esc(o.id)+'">':'')+'<div class="tx">'+tm(o.team)+(s?'<span class="tm" style="background:#f1f5f9;color:#334155">'+esc(s)+'</span>':'')+(o.from?'<span class="fr">'+esc(o.from)+'에서 나눔</span>':'')+esc(o.text)+'</div>'+(chips||acts?'<div class="ia">'+chips+acts+'</div>':'')+'</div>'}
 function shortTx(t){t=String(t||'').split(/,|하고 |하여 |한 후 |후 |하며 /)[0].trim();return t.length>24?t.slice(0,24)+'…':t}
 function phOf(card,k,i){var it=card?[].filter.call(card.querySelectorAll('.it'),function(r){var c=r.querySelector('.chip[data-k="'+k+'"]');return c&&c.classList.contains('on')})[0]:null;return it?'예) '+shortTx(it.querySelector('.tx').lastChild.textContent):GEN[i]}
@@ -447,7 +447,7 @@ function rePh(card){[].forEach.call(card.querySelectorAll('.sr'),function(sr){va
 function init(){
  var subs={};D.items.forEach(function(o){subs[o.sub]=(subs[o.sub]||0)+1});
  var list=D.subs.filter(function(x){return subs[x.id]});
- $('sub').innerHTML=list.map(function(x){var gc=D.groups.filter(function(g){return g['구분']==='확정'&&g['세부 추진 과제 번호']===x.id}).length,left=D.items.filter(function(o){return o.sub===x.id&&!o.g}).length;return '<option value="'+esc(x.id)+'">'+esc(x.id+' '+x.name)+' — 묶음 '+gc+' · 남은 할 일 '+left+'</option>'}).join('');
+ $('sub').innerHTML=list.map(function(x){var gc=D.groups.filter(function(g){return g['구분']==='확정'&&g['세부 추진 과제 번호']===x.id}).length,left=D.items.filter(function(o){return o.sub===x.id&&!o.g}).length;return '<option value="'+esc(x.id)+'">'+esc(x.id+' '+x.name)+' — 실행 과제 '+gc+' · 남은 실행 방안 '+left+'</option>'}).join('');
  if(!SUB||!subs[SUB])SUB=list.length?list[0].id:'';$('sub').value=SUB;
  if($('tf').options.length<2)$('tf').innerHTML+=TEAMS.map(function(t){return '<option>'+t+'</option>'}).join('');
 }
@@ -455,20 +455,20 @@ function draw(){init();
  var its=D.items.filter(function(o){return o.sub===SUB&&(!TF||o.team===TF)}),G=D.groups.filter(function(g){return g['세부 추진 과제 번호']===SUB});
  var gc=G.filter(function(g){return g['구분']==='확정'}),gsug=G.filter(function(g){return g['구분']==='제안'});
  var left=its.filter(function(o){return !o.g}),x=D.subs.filter(function(s){return s.id===SUB})[0]||{};
- $('sc').textContent=(x.dept?x.dept+' 주관 · ':'')+'원래 기간 '+per((x.qs-1)*3+1,x.qe*3)+' · 할 일 '+its.length+'개';
- var h='<h2>확정 묶음 <small>'+gc.length+'개</small></h2>';
- if(!gc.length)h+='<div class="emp">아직 묶음이 없어요. 아래에서 할 일을 골라 새 묶음을 만들거나, 오른쪽 Claude 제안을 가져오세요.</div>';
+ $('sc').textContent=(x.dept?x.dept+' 주관 · ':'')+'원래 기간 '+per((x.qs-1)*3+1,x.qe*3)+' · 실행 방안 '+its.length+'개';
+ var h='<h2>실행 과제 <small>'+gc.length+'개</small></h2>';
+ if(!gc.length)h+='<div class="emp">아직 실행 과제가 없어요. 아래에서 실행 방안을 골라 새 실행 과제를 만들거나, 오른쪽 Claude 제안을 가져오세요.</div>';
  gc.forEach(function(g){var mem=its.filter(function(o){return o.g===g['묶음 번호']});var id=esc(g['묶음 번호']);
-  h+='<div class="card" data-g="'+id+'" data-ver="'+esc(g['고친 일시']||'')+'">'+(g['고친 이']?'<div class="who">마지막 수정 · '+esc(g['고친 이'])+' · '+esc(String(g['고친 일시']).slice(5,16).replace('-','/'))+'</div>':'')+'<div class="gh"><span class="cnt">'+id+'</span><input class="nm" value="'+esc(g['묶음 이름'])+'" maxlength="80" aria-label="묶음 이름"><select class="ow2">'+oopts(g['맡을 곳'])+'</select><button class="b" data-op="update">저장</button><button class="b r" data-op="delete">묶음 풀기</button></div>'+tmHTML(g,mem)+msHTML(g)+stHTML(g,true,x)+
-  (mem.length?mem.map(function(o){return itemRow(o,'','km')}).join(''):'<div class="tip">'+(TF?'이 팀의 할 일은 없어요.':'할 일이 없어요.')+'</div>')+
-  (mem.length?'<div class="act"><button class="b g" data-op="remove">고른 할 일 빼기</button></div>':'')+'</div>'});
- h+='<h2>묶이지 않은 할 일 <small>'+left.length+'개</small></h2>';
+  h+='<div class="card" data-g="'+id+'" data-ver="'+esc(g['고친 일시']||'')+'">'+(g['고친 이']?'<div class="who">마지막 수정 · '+esc(g['고친 이'])+' · '+esc(String(g['고친 일시']).slice(5,16).replace('-','/'))+'</div>':'')+'<div class="gh"><span class="cnt">'+id+'</span><input class="nm" value="'+esc(g['묶음 이름'])+'" maxlength="80" aria-label="실행 과제 이름"><select class="ow2">'+oopts(g['맡을 곳'])+'</select><button class="b" data-op="update">저장</button><button class="b r" data-op="delete">실행 과제 풀기</button></div>'+tmHTML(g,mem)+msHTML(g)+stHTML(g,true,x)+
+  (mem.length?mem.map(function(o){return itemRow(o,'','km')}).join(''):'<div class="tip">'+(TF?'이 팀의 할 일은 없어요.':'실행 방안이 없어요.')+'</div>')+
+  (mem.length?'<div class="act"><button class="b g" data-op="remove">고른 실행 방안 빼기</button></div>':'')+'</div>'});
+ h+='<h2>묶이지 않은 실행 방안 <small>'+left.length+'개</small></h2>';
  if(!left.length)h+='<div class="emp">모두 묶었어요.</div>';
  else{h+='<div class="card">'+left.map(function(o){return itemRow(o,'','kl')}).join('')+
-  '<div class="act"><input id="nn" placeholder="새 묶음 이름" maxlength="80" style="flex:1 1 220px"><select id="no">'+oopts('')+'</select><button class="b" data-op="create">고른 할 일로 새 묶음</button></div>'+
-  (gc.length?'<div class="act"><select id="ng">'+gc.map(function(g){return '<option value="'+esc(g['묶음 번호'])+'">'+esc(g['묶음 번호']+' '+g['묶음 이름'])+'</option>'}).join('')+'</select><button class="b g" data-op="add">고른 할 일을 이 묶음에 넣기</button></div>':'')+'</div>'}
+  '<div class="act"><input id="nn" placeholder="새 실행 과제 이름" maxlength="80" style="flex:1 1 220px"><select id="no">'+oopts('')+'</select><button class="b" data-op="create">고른 실행 방안으로 새 실행 과제</button></div>'+
+  (gc.length?'<div class="act"><select id="ng">'+gc.map(function(g){return '<option value="'+esc(g['묶음 번호'])+'">'+esc(g['묶음 번호']+' '+g['묶음 이름'])+'</option>'}).join('')+'</select><button class="b g" data-op="add">고른 실행 방안을 이 실행 과제에 넣기</button></div>':'')+'</div>'}
  $('L').innerHTML=h;
- var r='<h2>Claude 제안 <small>'+gsug.length+'개 · 참고용</small>'+(gsug.length?'<button class="b g" data-op="adoptall" style="margin-left:auto">이 과제 제안 전부 가져오기</button>':'')+'</h2><p class="tip">0811 원데이터를 보고 Claude가 묶어 본 안이에요. 맡을 곳과 기간도 제안이에요. 이미 확정 묶음에 들어간 할 일은 흐리게 보여요.</p>';
+ var r='<h2>Claude 제안 <small>'+gsug.length+'개 · 참고용</small>'+(gsug.length?'<button class="b g" data-op="adoptall" style="margin-left:auto">이 과제 제안 전부 가져오기</button>':'')+'</h2><p class="tip">0811 원데이터를 보고 Claude가 묶어 본 안이에요. 담당과 기간도 제안이에요. 이미 실행 과제에 들어간 실행 방안은 흐리게 보여요.</p>';
  if(!gsug.length)r+='<div class="emp">이 과제에는 제안이 없어요.</div>';
  gsug.forEach(function(g){var mem=its.filter(function(o){return o.sg===g['묶음 번호']});var free=mem.filter(function(o){return !o.g}).length;
   r+='<div class="card sg" data-s="'+esc(g['묶음 번호'])+'"><div class="gh"><b>'+esc(g['묶음 이름'])+'</b>'+ow(g['맡을 곳'])+''+(free?'<button class="b g" data-op="adopt" style="margin-left:auto">가져오기 ('+free+'개)</button>':'<span class="cnt" style="margin-left:auto">모두 확정됨</span>')+'</div>'+
@@ -477,15 +477,15 @@ function draw(){init();
 }
 function msHTML(g){var q=g['측정 방식']==='정량';return '<div class="ms" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;margin:6px 0"><span style="color:#5b6f66;font-weight:700">진척 재는 방법</span><select class="mm"><option value="단계"'+(q?'':' selected')+'>단계(정성·산출물) — 0·25·50·75·100%</option><option value="정량"'+(q?' selected':'')+'>정량 — 목표 숫자 대비 실적</option></select><span class="mq"'+(q?'':' hidden')+'>목표 <input class="mg" type="number" min="0" step="any" style="width:90px" value="'+esc(g['목표값']||'')+'"> <input class="mu" maxlength="10" placeholder="단위(교, 명, 건)" style="width:130px" value="'+esc(g['단위']||'')+'"></span></div>'}
 function tmHTML(g,mem){var auto={};D.items.forEach(function(o){if(o.g===g['묶음 번호'])auto[o.team]=1});String(g['참여 팀']||'').split(/[,\\s]+/).forEach(function(t){if(t)auto[t]=1});
- return '<div class="tms" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;margin:4px 0"><span style="color:#5b6f66;font-weight:700">참여 팀(과목팀 묶음일 때 진척 입력)</span>'+TEAMS.map(function(t){return '<label style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" class="tmc" value="'+esc(t)+'"'+(auto[t]?' checked':'')+'>'+esc(t.replace(/팀$/,''))+'</label>'}).join('')+'</div>'}
+ return '<div class="tms" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;margin:4px 0"><span style="color:#5b6f66;font-weight:700">참여 팀(과목팀 실행 과제일 때 진척 입력)</span>'+TEAMS.map(function(t){return '<label style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" class="tmc" value="'+esc(t)+'"'+(auto[t]?' checked':'')+'>'+esc(t.replace(/팀$/,''))+'</label>'}).join('')+'</div>'}
 function stHTML(g,ed,x){var a=(x.qs-1)*3+1,b=x.qe*3,bars=(g.bars||[]).slice().sort(function(p,q){return p.s-q.s}),h='<div class="sts'+(ed?'':' ro')+'" data-a="'+a+'" data-b="'+b+'"><div class="sy"><span>단계</span><span class="snh">간트에 나올 이름</span><div class="ys"><i>2027</i><i>2028</i><i>2029</i></div><span></span><span></span></div>';
  bars.forEach(function(br){h+=barRow(br,ed,a,b)});
  if(!bars.length&&!ed)h+='<div class="tip" style="margin:6px 0 0">일정 없음</div>';
- if(ed)h+='<button type="button" class="b g addb" style="margin-top:8px">+ 막대 추가</button>';
+ if(ed)h+='<button type="button" class="b g addb" style="margin-top:8px">+ 일정 추가</button>';
  return h+'</div>'}
 function barRow(br,ed,a,b){var i=Math.max(0,D.stages.indexOf(br.k));
  var sel=ed?'<select class="sk" aria-label="단계">'+D.stages.map(function(k,j){return '<option value="'+esc(k)+'"'+(j===i?' selected':'')+'>'+SHORT[j]+'</option>'}).join('')+'</select>':'<span class="sl">'+SHORT[i]+'</span>';
- return '<div class="sr k'+i+'" data-k="'+esc(D.stages[i])+'" data-s="'+(br.s||0)+'" data-e="'+(br.e||0)+'">'+sel+(ed?'<input class="sn" maxlength="40" value="'+esc(br.nm||'')+'" placeholder="'+esc(GEN[i])+'" aria-label="막대 이름">':'<span class="snr">'+esc(br.nm||'')+'</span>')+'<div class="tr"><span class="of" style="left:'+((a-1)/36*100)+'%;width:'+((b-a+1)/36*100)+'%" title="과제 기간"></span><span class="yl" style="left:33.333%"></span><span class="yl" style="left:66.666%"></span><span class="rg"></span><b class="h ha"></b><b class="h hb"></b></div><span class="sv"></span>'+(ed?'<button type="button" class="x" title="이 막대 지우기" aria-label="막대 지우기">✕</button>':'<span></span>')+'</div>'}
+ return '<div class="sr k'+i+'" data-k="'+esc(D.stages[i])+'" data-s="'+(br.s||0)+'" data-e="'+(br.e||0)+'">'+sel+(ed?'<input class="sn" maxlength="40" value="'+esc(br.nm||'')+'" placeholder="'+esc(GEN[i])+'" aria-label="막대 이름">':'<span class="snr">'+esc(br.nm||'')+'</span>')+'<div class="tr"><span class="of" style="left:'+((a-1)/36*100)+'%;width:'+((b-a+1)/36*100)+'%" title="과제 기간"></span><span class="yl" style="left:33.333%"></span><span class="yl" style="left:66.666%"></span><span class="rg"></span><b class="h ha"></b><b class="h hb"></b></div><span class="sv"></span>'+(ed?'<button type="button" class="x" title="이 일정 지우기" aria-label="일정 지우기">✕</button>':'<span></span>')+'</div>'}
 function paint(sr){var s=+sr.dataset.s,e=+sr.dataset.e,rg=sr.querySelector('.rg'),ha=sr.querySelector('.ha'),hb=sr.querySelector('.hb'),on=s&&e;
  rg.style.display=ha.style.display=hb.style.display=on?'':'none';
  if(on){rg.style.left=((s-1)/36*100)+'%';rg.style.width=((e-s+1)/36*100)+'%';ha.style.left=((s-1)/36*100)+'%';hb.style.left=(e/36*100)+'%'}
@@ -512,12 +512,12 @@ function istOf(card){var o={};[].forEach.call(card.querySelectorAll('.it[data-id
 function picked(c){return [].map.call(document.querySelectorAll('input.'+c+':checked'),function(i){return i.value})}
 document.addEventListener('change',function(e){if(e.target.id==='sub'){SUB=e.target.value;draw()}if(e.target.id==='tf'){TF=e.target.value;draw()}});
 document.addEventListener('click',function(e){var b=e.target.closest('button[data-op]');if(!b)return;var op=b.dataset.op,card=b.closest('.card');
- if(op==='update'){var bs=barsOf(card);if(!bs){say('이름만 있고 기간이 없는 막대가 있어요. 띠를 눌러 기간을 정하거나 ✕로 지워 주세요.',true);return}call('update',{gid:card.dataset.g,ver:card.dataset.ver,name:card.querySelector('.nm').value,owner:card.querySelector('.ow2').value,bars:bs,meas:card.querySelector('.mm').value,goal:card.querySelector('.mg').value,unit:card.querySelector('.mu').value,ist:istOf(card),teams:[].map.call(card.querySelectorAll('.tmc:checked'),function(i){return i.value})},'저장했어요.')}
- else if(op==='delete'){if(confirm('이 묶음을 풀까요? 할 일은 지워지지 않고 묶이지 않은 상태로 돌아가요.'))call('delete',{gid:card.dataset.g,ver:card.dataset.ver},'묶음을 풀었어요.')}
- else if(op==='remove'){var a=[].map.call(card.querySelectorAll('input.km:checked'),function(i){return i.value});if(!a.length){say('뺄 할 일을 골라 주세요.',true);return}call('remove',{items:a},'뺐어요.')}
- else if(op==='create'){var a=picked('kl');if(!a.length){say('묶을 할 일을 골라 주세요.',true);return}if(!$('nn').value.trim()){say('새 묶음 이름을 적어 주세요.',true);$('nn').focus();return}call('create',{sub:SUB,items:a,name:$('nn').value,owner:$('no').value},'새 묶음을 만들었어요. 아래 단계 슬라이더로 기간을 정해 주세요.')}
- else if(op==='add'){var a=picked('kl');if(!a.length){say('넣을 할 일을 골라 주세요.',true);return}call('add',{gid:$('ng').value,items:a},'넣었어요.')}
- else if(op==='split'){var r=b.closest('.it');if(confirm(r.dataset.id+'을(를) 둘로 나눌까요? 같은 내용의 새 할 일이 ‘묶이지 않은 할 일’에 생겨요. 저장 안 한 변경은 사라지니 먼저 저장해 주세요.'))call('split',{id:r.dataset.id},'나눴어요. 두 할 일의 내용을 단계에 맞게 고쳐 주세요.')}
+ if(op==='update'){var bs=barsOf(card);if(!bs){say('이름만 있고 기간이 없는 일정이 있어요. 띠를 눌러 기간을 정하거나 ✕로 지워 주세요.',true);return}call('update',{gid:card.dataset.g,ver:card.dataset.ver,name:card.querySelector('.nm').value,owner:card.querySelector('.ow2').value,bars:bs,meas:card.querySelector('.mm').value,goal:card.querySelector('.mg').value,unit:card.querySelector('.mu').value,ist:istOf(card),teams:[].map.call(card.querySelectorAll('.tmc:checked'),function(i){return i.value})},'저장했어요.')}
+ else if(op==='delete'){if(confirm('이 실행 과제를 풀까요? 실행 방안은 지워지지 않고 묶이지 않은 상태로 돌아가요.'))call('delete',{gid:card.dataset.g,ver:card.dataset.ver},'실행 과제를 풀었어요.')}
+ else if(op==='remove'){var a=[].map.call(card.querySelectorAll('input.km:checked'),function(i){return i.value});if(!a.length){say('뺄 실행 방안을 골라 주세요.',true);return}call('remove',{items:a},'뺐어요.')}
+ else if(op==='create'){var a=picked('kl');if(!a.length){say('묶을 실행 방안을 골라 주세요.',true);return}if(!$('nn').value.trim()){say('새 실행 과제 이름을 적어 주세요.',true);$('nn').focus();return}call('create',{sub:SUB,items:a,name:$('nn').value,owner:$('no').value},'새 실행 과제를 만들었어요. 아래 단계 슬라이더로 기간을 정해 주세요.')}
+ else if(op==='add'){var a=picked('kl');if(!a.length){say('넣을 실행 방안을 골라 주세요.',true);return}call('add',{gid:$('ng').value,items:a},'넣었어요.')}
+ else if(op==='split'){var r=b.closest('.it');if(confirm(r.dataset.id+'을(를) 둘로 나눌까요? 같은 내용의 새 실행 방안이 ‘묶이지 않은 실행 방안’에 생겨요. 저장 안 한 변경은 사라지니 먼저 저장해 주세요.'))call('split',{id:r.dataset.id},'나눴어요. 두 실행 방안의 내용을 단계에 맞게 고쳐 주세요.')}
  else if(op==='text'){var r=b.closest('.it'),cur=(D.items.filter(function(o){return o.id===r.dataset.id})[0]||{}).text||'';var t=prompt(r.dataset.id+' 내용 고치기',cur);if(t!=null&&t.trim()&&t!==cur)call('text',{id:r.dataset.id,text:t},'고쳤어요.')}
  else if(op==='adopt'){call('adopt',{sids:[card.dataset.s]},'제안을 가져왔어요.')}
  else if(op==='adoptall'){call('adopt',{sids:D.groups.filter(function(g){return g['구분']==='제안'&&g['세부 추진 과제 번호']===SUB}).map(function(g){return g['묶음 번호']})},'이 과제 제안을 모두 가져왔어요.')}
@@ -608,9 +608,9 @@ details{margin-top:14px}summary{cursor:pointer;color:#5b6f66;font-weight:700}
 @media(max-width:900px){.g{grid-template-columns:1fr}}
 body{background:#f3f7f5!important}.bar{background:#f3f7f5!important}.card,.g{box-shadow:0 1px 3px rgba(15,23,42,.06)}.tr .h{border-color:#0f766e!important}.tr{border:1px solid #d5e3dc}.nv{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.nv a{padding:8px 18px;border-radius:999px;border:1px solid #d5e3dc;background:#fff;color:#33463d;font-weight:800;text-decoration:none;font-size:15px}.nv a b{font-size:15.5px}.nv a small{font-size:12.5px;font-weight:600;opacity:.8}.nv a[aria-current]{background:#047857;color:#fff;border-color:#047857}
 </style></head><body><div class="w">
-<header><h1>진척 체크</h1><p id="who">불러오는 중…</p><p>우리 팀·TF가 맡은 묶음의 진척을 분기마다 넣어요. 팀장·PM이 넣으면 바로 사이트에 반영돼요.</p></header><nav class="nv"><a href="__NA__">① 할 일 승인</a><a href="__NG__">② 묶음·일정</a><a href="__NP__" aria-current="page">③ 진척 체크</a></nav>
+<header><h1>진척 체크</h1><p id="who">불러오는 중…</p><p>우리 팀·TF가 맡은 실행 과제의 진척을 분기마다 넣어요. 팀장·PM이 넣으면 바로 사이트에 반영돼요.</p></header><nav class="nv"><a href="__NA__">① 실행 방안 승인</a><a href="__NG__">② 실행 과제·일정</a><a href="__NP__" aria-current="page">③ 진척 체크</a></nav>
 <div id="msg"></div>
-<div class="bar"><label>입력 단위 <select id="unit"></select></label><label>분기 <select id="q"></select></label></div>
+<div class="bar"><label>담당 <select id="unit"></select></label><label>분기 <select id="q"></select></label></div>
 <div id="L"></div>
 </div><script>
 var D=null,U='',Q='';
@@ -622,8 +622,8 @@ function call(op,p,ok){busy(true);google.script.run.withSuccessHandler(function(
 function last(gid,unit,q){var r=D.prog.filter(function(o){return o['묶음 번호']===gid&&o['입력 단위']===unit&&(!q||o['분기']===q)});r.sort(function(a,b){return String(a['분기']).localeCompare(String(b['분기']))});return r[r.length-1]}
 function mine(g){return g['맡을 곳']==='과목팀'?g.teams.indexOf(U)>=0:g['맡을 곳']===U}
 function row(g,join){var cur=last(g['묶음 번호'],U,Q),prev=last(g['묶음 번호'],U),pct=cur?+cur['진척 %']:null,sub=D.subs.filter(function(s){return s.id===g['세부 추진 과제 번호']})[0]||{};
- var h='<div class="g" data-g="'+esc(g['묶음 번호'])+'"><div><b>'+esc(g['묶음 이름'])+'</b><span class="ow'+(g['맡을 곳']==='과목팀'?' sj':'')+'">'+esc(g['맡을 곳']||'미정')+'</span><div class="m">'+esc(g['세부 추진 과제 번호']+' '+(sub.name||''))+' · 할 일 '+g.n+'개'+(g.teams.length?' · 참여 '+esc(g.teams.join(', ')):'')+'</div></div>';
- if(join)return h+'<div></div><div class="m">우리 팀은 아직 참여하지 않은 과목팀 묶음이에요.</div><button class="b g" data-op="join">우리 팀도 참여</button></div>';
+ var h='<div class="g" data-g="'+esc(g['묶음 번호'])+'"><div><b>'+esc(g['묶음 이름'])+'</b><span class="ow'+(g['맡을 곳']==='과목팀'?' sj':'')+'">'+esc(g['맡을 곳']||'미정')+'</span><div class="m">'+esc(g['세부 추진 과제 번호']+' '+(sub.name||''))+' · 실행 방안 '+g.n+'개'+(g.teams.length?' · 참여 '+esc(g.teams.join(', ')):'')+'</div></div>';
+ if(join)return h+'<div></div><div class="m">우리 팀은 아직 참여하지 않은 과목팀 실행 과제가에요.</div><button class="b g" data-op="join">우리 팀도 참여</button></div>';
  var quant=g['측정 방식']==='정량',un=esc(g['단위']||''),tot=0;if(quant)(g['맡을 곳']==='과목팀'?g.teams:[g['맡을 곳']]).forEach(function(t){var r=last(g['묶음 번호'],t);if(r)tot+=+r['실적값']||0});
  h+=(quant?'<div class="pq"><label>실적 <input class="vl" type="number" min="0" step="any" style="width:100px" value="'+esc(cur?cur['실적값']:'')+'"> '+un+'</label><div class="m">목표 '+esc(g['목표값'])+un+(g['맡을 곳']==='과목팀'?' · 팀 합계 '+tot+un:'')+'</div></div>':'<div class="pc">'+D.steps.map(function(s){return '<button type="button" data-p="'+esc(s)+'" aria-pressed="'+(pct!==null&&+s===pct)+'">'+esc(s)+'%</button>'}).join('')+'</div>')+'<input class="nt" placeholder="근거(산출물 이름·위치 등)" maxlength="300" value="'+esc(cur?cur['근거']:'')+'"><div style="display:flex;gap:8px;align-items:center"><span class="now">'+(pct!==null?pct+'%':'—')+'<small>'+(cur?esc(Q)+(cur['입력자 이름']?' · '+esc(cur['입력자 이름']):''):prev?'직전 '+esc(prev['분기'])+' '+esc(prev['진척 %'])+'%':'입력 전')+'</small></span><button class="b" data-op="save">저장</button></div></div>';
  return h}
@@ -631,9 +631,9 @@ function draw(){
  if(!$('unit').options.length){var us=D.master?['TF1','TF2','TF3','TF4','TF5','TF6'].concat(D.teams):D.orgs;$('unit').innerHTML=us.map(function(u){return '<option>'+esc(u)+'</option>'}).join('');U=us[0];
   $('q').innerHTML=D.quarters.map(function(q){return '<option>'+esc(q)+'</option>'}).join('');Q=D.quarters[0]||''}
  var a=D.groups.filter(mine),isTeam=D.teams.indexOf(U)>=0,others=isTeam?D.groups.filter(function(g){return g['맡을 곳']==='과목팀'&&!mine(g)}):[];
- var h='<h2>맡은 묶음 · '+esc(U)+'<small>'+a.length+'개</small></h2>';
- h+=a.length?a.map(function(g){return row(g)}).join(''):'<div class="emp">'+(D.groups.length?'맡은 확정 묶음이 없어요.':'아직 확정 묶음이 없어요. 묶음 정리에서 먼저 묶어 주세요.')+'</div>';
- if(others.length)h+='<details><summary>다른 과목팀 묶음 '+others.length+'개 — 우리 팀도 하는 일이면 참여하세요</summary>'+others.map(function(g){return row(g,1)}).join('')+'</details>';
+ var h='<h2>맡은 실행 과제 · '+esc(U)+'<small>'+a.length+'개</small></h2>';
+ h+=a.length?a.map(function(g){return row(g)}).join(''):'<div class="emp">'+(D.groups.length?'맡은 확정 묶음이 없어요.':'아직 실행 과제이 없어요. 실행 과제 정리에서 먼저 묶어 주세요.')+'</div>';
+ if(others.length)h+='<details><summary>다른 과목팀 실행 과제 '+others.length+'개 — 우리 팀도 하는 일이면 참여하세요</summary>'+others.map(function(g){return row(g,1)}).join('')+'</details>';
  $('L').innerHTML=h}
 document.addEventListener('change',function(e){if(e.target.id==='unit'){U=e.target.value;draw()}if(e.target.id==='q'){Q=e.target.value;draw()}});
 document.addEventListener('click',function(e){var p=e.target.closest('.pc button');if(p){[].forEach.call(p.parentNode.children,function(b){b.setAttribute('aria-pressed',String(b===p))});return}
@@ -881,7 +881,7 @@ td.nw{white-space:nowrap}td.c{text-align:center}td.pg span.pq{display:inline-blo
 @media(max-width:640px){form{grid-template-columns:1fr}}
 body{background:#f3f7f5!important}.bar{background:#f3f7f5!important}.card,.g{box-shadow:0 1px 3px rgba(15,23,42,.06)}.tr .h{border-color:#0f766e!important}.tr{border:1px solid #d5e3dc}.nv{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.nv a{padding:8px 18px;border-radius:999px;border:1px solid #d5e3dc;background:#fff;color:#33463d;font-weight:800;text-decoration:none;font-size:15px}.nv a b{font-size:15.5px}.nv a small{font-size:12.5px;font-weight:600;opacity:.8}.nv a[aria-current]{background:#047857;color:#fff;border-color:#047857}
 </style></head><body><div class="w">
-<header><h1>할 일 승인</h1><p id="who">확인하는 중…</p><div id="orgs"></div></header><nav class="nv"><a href="__NA__" aria-current="page">① 할 일 승인</a><a href="__NG__">② 묶음·일정</a><a href="__NP__">③ 진척 체크</a></nav>
+<header><h1>실행 방안 승인</h1><p id="who">확인하는 중…</p><div id="orgs"></div></header><nav class="nv"><a href="__NA__" aria-current="page">① 실행 방안 승인</a><a href="__NG__">② 실행 과제·일정</a><a href="__NP__">③ 진척 체크</a></nav>
 <div id="msg"></div><div id="app"></div>
 </div><script>
 var S=null,TAB='wait';
@@ -905,24 +905,24 @@ function draw(){
  if(TAB==='wait'){
   if(!wi.length&&!wp.length)h+='<div class="emp">승인을 기다리는 건이 없어요.</div>';
   else h+='<div class="bulk"><label><input type="checkbox" id="ckall"> 전체 선택</label><button class="b" id="bok" disabled>선택한 0건 승인</button><span class="meta">반려·보완 요청은 사유가 필요해서 한 건씩 처리해요.</span></div>';
-  wi.forEach(function(o){h+='<div class="card"><h3><input type="checkbox" class="ck" data-k="item" data-id="'+esc(o['항목 번호'])+'" aria-label="선택"><span class="tag">실행 항목</span>'+esc(o['할 일'])+'</h3><div class="meta">'+esc(o['과목·TFT'])+(o['막대 번호(여러 개면 쉼표)']?' · 막대 '+esc(o['막대 번호(여러 개면 쉼표)']):' · 세부 추진 과제 '+esc(o['세부 추진 과제 번호']))+(o['시작 월(1~36)']?' · '+ym(+o['시작 월(1~36)'])+'~'+ym(+o['끝 월(1~36)']):'')+(o['측정 유형']?' · '+goal(o):'')+(o['담당']?' · 담당 '+esc(o['담당']):'')+'</div>'+(o['2026년 업무와의 연결']?'<div class="meta">2026년 업무와의 연결: '+esc(o['2026년 업무와의 연결'])+'</div>':'')+'<div class="meta">입력: '+esc(o['입력자'])+' · '+esc(o['입력 일시'])+'</div>'+acts('item',o['항목 번호'])+'</div>'});
+  wi.forEach(function(o){h+='<div class="card"><h3><input type="checkbox" class="ck" data-k="item" data-id="'+esc(o['항목 번호'])+'" aria-label="선택"><span class="tag">실행 방안</span>'+esc(o['할 일'])+'</h3><div class="meta">'+esc(o['과목·TFT'])+(o['막대 번호(여러 개면 쉼표)']?' · 일정 '+esc(o['막대 번호(여러 개면 쉼표)']):' · 세부 추진 과제 '+esc(o['세부 추진 과제 번호']))+(o['시작 월(1~36)']?' · '+ym(+o['시작 월(1~36)'])+'~'+ym(+o['끝 월(1~36)']):'')+(o['측정 유형']?' · '+goal(o):'')+(o['담당']?' · 담당 '+esc(o['담당']):'')+'</div>'+(o['2026년 업무와의 연결']?'<div class="meta">2026년 업무와의 연결: '+esc(o['2026년 업무와의 연결'])+'</div>':'')+'<div class="meta">입력: '+esc(o['입력자'])+' · '+esc(o['입력 일시'])+'</div>'+acts('item',o['항목 번호'])+'</div>'});
   wp.forEach(function(p){var o=itemOf(p['항목 번호']);h+='<div class="card"><h3><input type="checkbox" class="ck" data-k="progress" data-id="'+esc(p['진척 번호'])+'" aria-label="선택"><span class="tag">분기 진척</span>'+esc(o['할 일'])+'</h3><div class="meta">'+esc(o['과목·TFT'])+' · '+esc(p['분기'])+' · '+(o['측정 유형']==='정량'?'실적 '+esc(p['실적값(정량)'])+esc(o['단위'])+' / 목표 '+esc(o['목표값'])+esc(o['단위']):'단계 '+esc(p['진척 단계 %(산출물·정성)'])+'%')+'</div>'+(p['근거']?'<div class="meta">근거: '+esc(p['근거'])+'</div>':'')+'<div class="meta">입력: '+esc(p['입력자'])+' · '+esc(p['입력 일시'])+'</div>'+acts('progress',p['진척 번호'])+'</div>'})}
  if(TAB==='all'){
-  if(!S.items.length)h+='<div class="emp">아직 실행 항목이 없어요.</div>';
-  else{h+='<div class="tw"><table><thead><tr><th>번호</th><th>과목·TF</th><th>막대</th><th>기간</th><th>할 일</th><th>측정</th><th>상태</th><th>진척</th></tr></thead><tbody>';
+  if(!S.items.length)h+='<div class="emp">아직 실행 방안이 없어요.</div>';
+  else{h+='<div class="tw"><table><thead><tr><th>번호</th><th>과목·TF</th><th>일정</th><th>기간</th><th>실행 방안</th><th>측정</th><th>상태</th><th>진척</th></tr></thead><tbody>';
    S.items.forEach(function(o){var ps=S.progress.filter(function(p){return p['항목 번호']===o['항목 번호']});
     h+='<tr><td class="nw">'+esc(o['항목 번호'])+'</td><td class="nw">'+esc(o['과목·TFT'])+'</td><td class="nw">'+esc(o['막대 번호(여러 개면 쉼표)'])+'</td><td class="nw">'+(o['시작 월(1~36)']?ym(+o['시작 월(1~36)'])+' ~ '+ym(+o['끝 월(1~36)']):'—')+'</td><td>'+esc(o['할 일'])+(o['사유']?'<div class="meta">사유: '+esc(o['사유'])+'</div>':'')+'</td><td class="nw">'+goal(o)+'</td><td class="nw c">'+stTag(o['상태'])+'</td><td class="nw pg">'+(ps.map(function(p){return '<span class="pq">'+esc(p['분기'])+' '+(o['측정 유형']==='정량'?esc(p['실적값(정량)'])+esc(o['단위']):esc(p['진척 단계 %(산출물·정성)'])+'%')+' '+stTag(p['상태'])+'</span>'}).join('')||'—')+'</td></tr>'});
    h+='</tbody></table></div>'}}
  if(TAB==='add'){var ok=S.items.filter(function(o){return o['상태']==='승인'});
-  h+='<div class="card"><h3>할 일 직접 추가</h3><div class="meta">팀장·PM이 직접 넣는 항목은 승인 없이 바로 화면에 나와요.</div><form id="fi" style="margin-top:10px">'+
+  h+='<div class="card"><h3>실행 방안 직접 추가</h3><div class="meta">팀장·PM이 직접 넣는 항목은 승인 없이 바로 화면에 나와요.</div><form id="fi" style="margin-top:10px">'+
    '<div><label>과목·TF</label><select name="org">'+S.orgs.map(function(o){return '<option>'+esc(o.name)+'</option>'}).join('')+'</select></div>'+
    '<div class="f"><label>세부 추진 과제</label><select name="sub">'+(S.subs||[]).map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.id+' '+x.name)+(x.dept?' ('+esc(x.dept)+' 주관)':'')+'</option>'}).join('')+'</select></div>'+
-   '<div class="f"><label>할 일</label><input name="todo" maxlength="200" required></div>'+
+   '<div class="f"><label>실행 방안</label><input name="todo" maxlength="200" required></div>'+
    '<div><label>담당(선택)</label><input name="owner" maxlength="40"></div>'+
 
    '<div class="f"><label>2026년 업무와의 연결(선택)</label><input name="link" maxlength="200"></div>'+
    '<div class="f"><button class="b" type="submit">바로 넣기</button></div></form></div>'+
-   '<div class="meta" style="margin:8px 2px">넣은 할 일은 ② 묶음 정리에서 묶고, 진척은 ③ 진척 입력에서 묶음 단위로 넣어요.</div>'}
+   '<div class="meta" style="margin:8px 2px">넣은 실행 방안은 ② 실행 과제 정리에서 묶고, 진척은 ③ 진척 입력에서 실행 과제 단위로 넣어요.</div>'}
  $('app').innerHTML=h;
  }
 function acts(kind,id){return '<div class="act" data-k="'+kind+'" data-id="'+esc(id)+'"><input placeholder="반려·보완 요청일 때 사유" maxlength="200"><button class="b" data-d="승인">승인</button><button class="b g" data-d="보완 요청">보완 요청</button><button class="b r" data-d="반려">반려</button></div>'}
