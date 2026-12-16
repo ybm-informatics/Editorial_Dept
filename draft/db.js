@@ -260,7 +260,7 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
   /* 2층: 오늘 선 · 막대 강조 */
   const g=document.getElementById('g');
   if(g){
-   const today=()=>{if(g.querySelector('.tdy'))return;const mh=[...g.querySelectorAll('.mh')];if(mh.length<36)return;
+   const today=()=>{if(g.querySelector('.tdy'))return;const mh=[...g.querySelectorAll('.mh')];if(mh.length<36)return;if(!mh[0].offsetWidth){clearTimeout(window.__tdT);window.__tdT=setTimeout(today,300);return}
     const n=new Date(),m=(n.getFullYear()-2027)*12+n.getMonth();if(m>35)return;let x,lab;
     if(m<0){x=mh[0].offsetLeft;const d=Math.ceil((new Date(2027,0,1)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);lab=`오늘 · 2027년 시작까지 ${d}일`}
     else{const dim=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();x=mh[m].offsetLeft+mh[m].offsetWidth*((n.getDate()-.5)/dim);lab=`오늘 ${n.getMonth()+1}/${n.getDate()}`}
