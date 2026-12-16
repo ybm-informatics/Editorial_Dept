@@ -440,7 +440,7 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const e=en.target;io.unobserve(e);
   if(e.matches('svg.ggv')){const c=e.querySelectorAll('circle')[1],t=e.querySelector('text'),to=+e.dataset.to,p=+e.dataset.p,full=c?parseFloat(c.getAttribute('stroke-dasharray')):0;
    /* 숫자와 고리를 같은 박자로: 한 루프에서 둘 다 그림 */
-   setTimeout(()=>{const t0=performance.now(),D=2800;const step=now=>{const k=Math.min(1,(now-t0)/D),ez=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;if(c)c.style.strokeDashoffset=(full-(full-to)*ez).toFixed(1);if(t&&p>0)t.textContent=Math.round(p*ez)+'%';if(k<1)requestAnimationFrame(step);else e.classList.add('fxd')};requestAnimationFrame(step)},450)}
+   setTimeout(()=>{const t0=performance.now(),D=2100;const step=now=>{const k=Math.min(1,(now-t0)/D),ez=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;if(c)c.style.strokeDashoffset=(full-(full-to)*ez).toFixed(1);if(t&&p>0)t.textContent=Math.round(p*ez)+'%';if(k<1)requestAnimationFrame(step);else e.classList.add('fxd')};requestAnimationFrame(step)},350)}
   else if(e.matches('.sjb i')){e.classList.add('fxb');requestAnimationFrame(()=>e.style.width=e.dataset.w);const bx=e.closest('.sja'),b=bx&&bx.querySelector('b'),p=parseInt(e.dataset.w)||0;setTimeout(()=>e.parentElement.classList.add('fxs'),1300);if(b&&p>0){const t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/1400);b.textContent=Math.round(p*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(step)};b.textContent='0%';requestAnimationFrame(step)}}
   else if(e.matches('.ck')){e.classList.remove('fxw');e.classList.add('fxk')}
   else if(e.matches('.kbx')){e.classList.add('fxk')}
