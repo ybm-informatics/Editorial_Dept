@@ -82,7 +82,7 @@ function dbLoad(fresh){dbSkel(true);let p=0;dbProg(0);const crawl=setInterval(()
 function dbPost(data){return fetch(DB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json())}
 /* 팀장·PM 관리 페이지(구글 계정 로그인) */
 const ADMIN_URL='https://script.google.com/macros/s/AKfycbzAhHmcmFazARddMcNylTsnwBJPOiDq9GKVdhH4DPd4BhOMq5OWt8dUg8UvzVts_WLO/exec?page=admin';
-function dbStamp(d,ok){dbSkel(false);if(window.tcFill)try{tcFill()}catch(e){}try{hxFill(ok?d:null)}catch(e){console.warn(e)}if(window.gnbToc)setTimeout(gnbToc,0);if(!window.__mv){window.__mv=1;requestAnimationFrame(dbMotion)}const el=document.getElementById('dbst');if(!el)return;el.style.removeProperty('--p');dbstTxt(el,ok?(()=>{const t=new Date(d.updated),z=n=>String(n).padStart(2,'0');return `데이터 연결됨 · ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} 기준`})():'데이터를 읽지 못해 저장된 값으로 표시 중',ok?'':'!');el.title=ok?'':'구글 시트를 읽지 못해 저장된 값으로 보여 주고 있어요';el.className='dbst '+(ok?'on':'off')}
+function dbStamp(d,ok){dbSkel(false);if(window.wcFill)try{wcFill()}catch(e){}if(window.tcFill)try{tcFill()}catch(e){}try{hxFill(ok?d:null)}catch(e){console.warn(e)}if(window.gnbToc)setTimeout(gnbToc,0);if(!window.__mv){window.__mv=1;requestAnimationFrame(dbMotion)}const el=document.getElementById('dbst');if(!el)return;el.style.removeProperty('--p');dbstTxt(el,ok?(()=>{const t=new Date(d.updated),z=n=>String(n).padStart(2,'0');return `데이터 연결됨 · ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} 기준`})():'데이터를 읽지 못해 저장된 값으로 표시 중',ok?'':'!');el.title=ok?'':'구글 시트를 읽지 못해 저장된 값으로 보여 주고 있어요';el.className='dbst '+(ok?'on':'off')}
 
 /* 시트를 읽는 동안: 실제 화면 배치는 그대로 두고 흐리게(뼈대처럼) 보여 준다 */
 (function(){const st=document.createElement('style');st.textContent=
@@ -344,4 +344,16 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
  g.addEventListener('mouseleave',()=>{band.hidden=true;cur=null;g.querySelectorAll('.hlr').forEach(x=>x.classList.remove('hlr'))});
  /* 머리 줄 그림자: 머리가 화면 위에 붙어 있을 때만 */
  let q=0;addEventListener('scroll',()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;const r=g.getBoundingClientRect();g.classList.toggle('stk',r.top<-4&&r.bottom>120)})},{passive:true});
+})();
+
+/* 2층 담당 열: 12. 11. TF 배정 + 3층에서 확정된 실행 과제의 담당(과목팀·TF)을 함께 보여 줌. 공통 '과목팀장'은 확정 담당이 있을 때만 실제 팀 이름으로 */
+(function(){const g=document.getElementById('g');if(!g||typeof SUBMODE==='undefined'||!SUBMODE)return;
+ function fill(){if(typeof GRP==='undefined')return;g.querySelectorAll('.nm[data-r]').forEach(nm=>{const wc=g.querySelector(`.wc[data-r="${nm.dataset.r}"]`);if(!wc)return;
+  wc.querySelectorAll('.own,.wnone').forEach(x=>x.remove());
+  const ids=String(nm.dataset.t||'').split(',').filter(Boolean),tfHave=new Set([...wc.querySelectorAll('.wt.wf small')].map(x=>x.textContent.trim())),own={};
+  ids.forEach(id=>(GRP.c[id]||[]).forEach(gr=>String(gr.owner||'').split(/[,·\/]/).map(x=>x.trim()).filter(Boolean).forEach(o=>{if(/^TF\d/.test(o)&&tfHave.has(o.match(/^TF\d/)[0]))return;own[o]=(own[o]||0)+1})));
+  const es=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  Object.keys(own).forEach(o=>wc.insertAdjacentHTML('beforeend',`<span class="wt sj own" title="확정된 실행 과제 ${own[o]}개 담당">${es(o)}</span>`));
+  if(!wc.querySelector('.wt.wf,.wt.own,.wt.co'))wc.insertAdjacentHTML('beforeend','<span class="wnone">담당 미정</span>')})}
+ new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.classList&&n.classList.contains('wc'))))fill()}).observe(g,{childList:true});fill();window.wcFill=fill;
 })();
