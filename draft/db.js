@@ -322,3 +322,26 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
  new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.classList&&n.classList.contains('tc'))))fill()}).observe(box,{childList:true});fill();
  window.tcFill=fill;
 })();
+
+/* 2층 일정표: 막대 그려지기(Wipe) · 줄 띠 · 막대 떠오르기 · 머리 줄 그림자 */
+(function(){const g=document.getElementById('g');if(!g)return;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const st=document.createElement('style');st.textContent=
+ '#g.wpw :is(.bar,.gbar,.dbar):not(.wpv){clip-path:inset(0 100% 0 0)}'+
+ '#g .wpv{animation:gwp .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--wd,0ms)}@keyframes gwp{from{clip-path:inset(0 100% 0 0);opacity:.2;transform:translateX(-10px)}to{clip-path:inset(0 0 0 0);opacity:1;transform:none}}'+
+ '#g :is(.bar,.gbar):hover{transform:translateY(-4px) scale(1.03);box-shadow:0 10px 22px rgba(15,23,42,.28);z-index:4}#g :is(.bar,.gbar){transition:transform .15s,box-shadow .15s,opacity .18s,filter .18s}'+
+ '#g .rband{position:absolute;left:0;right:0;background:light-dark(rgba(42,159,186,.16),rgba(94,193,216,.16));pointer-events:none;z-index:0;border-top:2px solid light-dark(rgba(42,159,186,.55),rgba(94,193,216,.5));border-bottom:2px solid light-dark(rgba(42,159,186,.55),rgba(94,193,216,.5));box-shadow:inset 4px 0 0 #2a9fba;transition:top .12s,height .12s}'+
+ '#g.stk :is(.mh,.hc,.y1,.yh){box-shadow:0 10px 16px -8px rgba(15,23,42,.45)}'+
+ '@media (prefers-reduced-motion:reduce){#g.wpw :is(.bar,.gbar,.dbar){clip-path:none!important;animation:none!important}#g :is(.bar,.gbar):hover{transform:none}}';
+ document.head.appendChild(st);
+ /* Wipe: 화면에 들어온 막대만, 시작 달 순서대로 */
+ if(!RM&&'IntersectionObserver' in window){g.classList.add('wpw');const io=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;const b=en.target;io.unobserve(b);const c=parseInt(getComputedStyle(b).gridColumnStart)||0;b.style.setProperty('--wd',Math.max(0,c-4)*28+'ms');b.classList.add('wpv')})},{rootMargin:'0px 0px -6% 0px'});
+  const watch=()=>g.querySelectorAll(':is(.bar,.gbar,.dbar):not(.wpv)').forEach(b=>io.observe(b));new MutationObserver(watch).observe(g,{childList:true});watch()}
+ /* 줄 띠: 마우스가 있는 세부 추진 과제 줄 전체에 연한 띠 */
+ const band=document.createElement('div');band.className='rband';band.hidden=true;let cur=null;
+ g.addEventListener('mousemove',e=>{const el=e.target.closest('#g > *');if(!el||el===band)return;const r=parseInt(getComputedStyle(el).gridRowStart)||0;if(r<5){band.hidden=true;cur=null;return}
+  const nm=[...g.querySelectorAll('.nm[data-r]')].find(n=>{const a=+n.dataset.r,cs=getComputedStyle(n),b=parseInt(cs.gridRowEnd)||a+1;return r>=a&&r<b});if(!nm||nm===cur)return;cur=nm;
+  if(!band.isConnected)g.appendChild(band);band.hidden=false;band.style.top=nm.offsetTop+'px';band.style.height=nm.offsetHeight+'px'});
+ g.addEventListener('mouseleave',()=>{band.hidden=true;cur=null});
+ /* 머리 줄 그림자: 머리가 화면 위에 붙어 있을 때만 */
+ let q=0;addEventListener('scroll',()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;const r=g.getBoundingClientRect();g.classList.toggle('stk',r.top<-4&&r.bottom>120)})},{passive:true});
+})();
