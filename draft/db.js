@@ -67,6 +67,47 @@ function dbText(d){(d.texts||[]).forEach(t=>{if(t['열쇠'])TXT[t['열쇠']]=t['
 /* 불러오는 정도: 1 연결(0~10%) → 2 받기(10~90%, 실제 받은 양 ÷ 지난번 크기) → 3 화면 그리기(90~100%) */
 function dbstTxt(el,full,short){const f=el.querySelector('.sf');if(f){f.textContent=full;el.querySelector('.ss').textContent=short}else el.textContent=full}
 function dbProg(p){const el=document.getElementById('dbst');if(!el)return;p=Math.max(0,Math.min(100,p));el.className='dbst ld';el.style.setProperty('--p',p+'%');dbstTxt(el,'데이터 불러오는 중… '+Math.round(p)+'%',Math.round(p)+'%');dbSkelProg(p)}
+
+/* ?demo: 시트를 건드리지 않고 화면에서만 여러 경우를 섞은 미리보기 데이터(오늘 = 2027년 7월 15일로 가정) */
+const DEMO=/[?&]demo\b/.test(location.search);
+const NOW=()=>DEMO?new Date(2027,6,15,15,0):new Date();
+function demoAug(d){d=Object.assign({},d);const G=(d.groups||[]).filter(g=>g['구분']!=='확정').slice(),B=(d.gbars||[]).slice(),P=(d.gprog||[]).slice();
+ const mk=(id,sid,name,own,bars,meas,goal,unit)=>{G.push({'묶음 번호':id,'구분':'확정','세부 추진 과제 번호':sid,'묶음 이름':name,'맡을 곳':own,'측정 방식':meas||'단계','목표값':goal||'','단위':unit||''});bars.forEach((b,i)=>B.push({'막대 번호':id+'-'+(i+1),'묶음 번호':id,'순서':i+1,'단계':b[0],'이름':b[3]||'','시작 월(1~36)':b[1],'끝 월(1~36)':b[2]}))};
+ const pr=(id,unit,q,pct,when,val)=>P.push({'진척 번호':'D'+P.length,'묶음 번호':id,'입력 단위':unit,'분기':q,'진척 %':pct,'실적값':val||'','입력 일시':when});
+ mk('D01','01-1','성취기준 매핑 체계','과목팀',[['기획',1,3,'매핑 기준'],['개발·제작',4,9,'과목별 매핑표'],['적용·오픈',10,12,'매핑표 확정']]);
+ pr('D01','정보실업팀','2027-2',20,'2027-06-28 10:00');pr('D01','정보실업팀','2027-3',45,'2027-07-13 16:20');
+ mk('D02','01-2','품질 기준서 정비','정보실업팀, 수학팀',[['기획',1,2,'품질 기준 정의'],['개발·제작',3,6,'단계별 검수표']]);
+ pr('D02','정보실업팀','2027-2',70,'2027-06-20 09:00');pr('D02','정보실업팀','2027-3',100,'2027-07-14 11:00');
+ mk('D03','01-3','현장 검증 운영','TF5',[['기획',1,4,'검증 설계'],['검증·운영·정착',5,12,'검증 시범']]);
+ pr('D03','TF5','2027-3',10,'2027-07-02 14:00');
+ mk('D04','02-1','교사 만족도 조사','영어팀',[['기획',1,3,'문항 정비'],['개발·제작',4,8,'1차 조사']]);
+ pr('D04','영어팀','2027-3',60,'2027-07-12 17:30');
+ mk('D05','02-3','수업·평가 통합 자료','한문보건팀, 음악팀',[['개발·제작',2,10,'통합 자료 설계']]);
+ pr('D05','한문보건팀','2027-2',15,'2027-06-30 10:00');pr('D05','한문보건팀','2027-3',30,'2027-07-15 09:10');
+ mk('D06','03-1','저자 Pool 확대','TF3',[['기획',1,2,'분야 정의'],['적용·오픈',3,7,'섭외·계약']]);
+ pr('D06','TF3','2027-3',100,'2027-07-10 13:00');
+ mk('D07','10-2','편집 업무 AX 적용','TF2, 정보실업팀',[['기획',1,3,'업무 선정'],['개발·제작',4,12,'샘플 원고 제작']],'정량','20','종');
+ pr('D07','TF2','2027-3',0,'2027-07-11 10:00','9');
+ /* 3층: 실행 방안을 미리보기 실행 과제에 묶고, TF 실행 방안·나눈 실행 방안·승인 대기도 섞음 */
+ const IT=(d.items||[]).slice(),PO=(d.pool||[]).slice();
+ const asg=(sid,teams,gid,st,max)=>[IT,PO].forEach(A=>{let n=0;A.forEach((x,i)=>{if(String(x['세부 추진 과제 번호']||'').trim()===sid&&(!teams||teams.includes(x['과목·TFT']))&&(!max||n<max)){A[i]=Object.assign({},x,{'묶음':gid,'단계':st});n++}})});
+ asg('01-1',null,'D01','기획,개발·제작,적용·오픈');asg('01-2',['정보실업팀','수학팀'],'D02','기획,개발·제작');asg('02-1',['영어팀'],'D04','기획,개발·제작',6);
+ asg('02-3',['한문보건팀','음악팀'],'D05','개발·제작');asg('10-2',['정보실업팀'],'D07','기획');
+ const add=(o)=>{const x=Object.assign({'상태':'승인','원데이터 출처':'','묶음':'','제안 묶음':'','단계':'','나눈 원본':'','막대 번호(여러 개면 쉼표)':''},o);if(x['상태']==='승인')IT.push(x);PO.push(x)};
+ add({'항목 번호':'DM1','과목·TFT':'TF5','세부 추진 과제 번호':'01-3','할 일':'단계별 교사 검증 기준 설계','묶음':'D03','단계':'기획'});
+ add({'항목 번호':'DM2','과목·TFT':'TF5','세부 추진 과제 번호':'01-3','할 일':'검증 시범 운영과 결과 반영','묶음':'D03','단계':'검증·운영·정착'});
+ add({'항목 번호':'DM3','과목·TFT':'TF3','세부 추진 과제 번호':'03-1','할 일':'교대·사범대 저자 후보 발굴','묶음':'D06','단계':'기획,적용·오픈'});
+ add({'항목 번호':'DM4','과목·TFT':'TF2','세부 추진 과제 번호':'10-2','할 일':'Deep Y Creator 샘플 원고 제작','묶음':'D07','단계':'개발·제작'});
+ add({'항목 번호':'DM5','과목·TFT':'TF2','세부 추진 과제 번호':'10-2','할 일':'AI 검수 기준 정리'});
+ add({'항목 번호':'DM6','과목·TFT':'정보실업팀','세부 추진 과제 번호':'02-2','할 일':'중점학교 교사 참여 일정(나눈 것)','나눈 원본':'R0101'});
+ add({'항목 번호':'DM7','과목·TFT':'정보실업팀','세부 추진 과제 번호':'01-1','할 일':'정보 과목 성취기준 매핑 추가 점검','상태':'대기'});
+ add({'항목 번호':'DM8','과목·TFT':'TF2','세부 추진 과제 번호':'10-2','할 일':'AX 적용 과목 확대 계획','상태':'대기'});
+ d.items=IT;d.pool=PO;
+ d.groups=G;d.gbars=B;d.gprog=P;d.pending=Object.assign({},d.pending||{},{'정보실업팀':1,'TF2':1});return d}
+(function(){if(!DEMO)return;const go=()=>{if(document.getElementById('demob'))return;const b=document.createElement('div');b.id='demob';b.setAttribute('role','note');
+ b.innerHTML='<b>미리보기 데이터</b> 시트에 없는 가짜 결과예요 · 오늘을 2027년 7월 15일로 가정했어요 <a href="'+location.pathname+'">진짜 화면 보기 →</a>';document.body.appendChild(b);
+ const st=document.createElement('style');st.textContent='#demob{position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:60;display:flex;gap:10px;align-items:center;background:#fde047;color:#422006;font-size:13px;padding:5px 14px;border-radius:0 0 10px 10px;box-shadow:0 4px 12px rgba(0,0,0,.18);white-space:nowrap}#demob a{color:#422006;font-weight:700}';document.head.appendChild(st)};
+ if(document.body)go();else document.addEventListener('DOMContentLoaded',go)})();
 function dbLoad(fresh){dbSkel(true);let p=0;dbProg(0);const crawl=setInterval(()=>{p+=(10-p)*.12;dbProg(p)},150);
  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);let est=180000;try{est=+localStorage.getItem('dbSize')||est}catch(e){}
  return fetch(DB_URL+(fresh?'?fresh=1':''),{signal:ac.signal}).then(async r=>{clearInterval(crawl);
@@ -77,7 +118,7 @@ function dbLoad(fresh){dbSkel(true);let p=0;dbProg(0);const crawl=setInterval(()
   const buf=new Uint8Array(got);let o=0;parts.forEach(v=>{buf.set(v,o);o+=v.length});return new TextDecoder().decode(buf)})
  .finally(()=>{clearTimeout(tm);clearInterval(crawl)})
  .then(t=>{dbProg(92);return new Promise(res=>requestAnimationFrame(()=>setTimeout(()=>res(t),document.querySelector('.dbsk .skgb')?400:30)))})
- .then(t=>{const d=JSON.parse(t);if(!d||!d.ok)throw new Error(d&&d.error||'시트를 읽지 못함');dbApply(d);grpBuild(d);if(typeof progBuild==='function')progBuild(d);gprogBuild(d);dbText(d);DBD=d;dbProg(100);dbSkel(false);return d})}
+ .then(t=>{let d=JSON.parse(t);if(DEMO&&d&&d.ok)d=demoAug(d);if(!d||!d.ok)throw new Error(d&&d.error||'시트를 읽지 못함');dbApply(d);grpBuild(d);if(typeof progBuild==='function')progBuild(d);gprogBuild(d);dbText(d);DBD=d;dbProg(100);dbSkel(false);return d})}
 /* 화면에서 올리기: 실행 방안·분기 진척을 '대기'로 쌓는다(팀장·PM 승인 뒤 화면에 나옴) */
 function dbPost(data){return fetch(DB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json())}
 /* 팀장·PM 관리 페이지(구글 계정 로그인) */
@@ -118,7 +159,7 @@ function dbSkel(on){const hd=document.querySelector('header.top');if(!hd)return;
 
 /* 헤드 계기판 숫자 + '금주 진척 상황' 현황판(한 줄씩 위로 넘어감) */
 function hxFill(d){const gk=document.getElementById('gk2'),sl=document.getElementById('bslot');if(!gk&&!sl)return;
- const pg=location.pathname.split('/').pop()||'index.html',now=new Date(),mi=(now.getFullYear()-2027)*12+now.getMonth()+1;
+ const pg=location.pathname.split('/').pop()||'index.html',now=NOW(),mi=(now.getFullYear()-2027)*12+now.getMonth()+1;
  const C=[];if(typeof GRP!=='undefined')Object.values(GRP.c||{}).forEach(a=>a.forEach(g=>C.push(g)));
  const ps=C.map(g=>typeof GPR!=='undefined'&&GPR[g.id]?GPR[g.id].p:null).filter(x=>x!=null),avg=ps.length?Math.round(ps.reduce((a,b)=>a+b,0)/ps.length)+'%':'—';
  const late=C.filter(g=>{if(!g.s||!g.e||mi<g.s)return false;const ex=mi>g.e?100:Math.round((mi-g.s+.5)/(g.e-g.s+1)*100),p=typeof GPR!=='undefined'&&GPR[g.id]?GPR[g.id].p:0;return ex-p>=20}).length;
@@ -196,7 +237,7 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
  '.gnb .gnb-n{margin:0;width:28px;height:24px}.gnb .gnb-t{display:none}.gnb a.gnb-i::after{content:attr(data-s);white-space:nowrap}.gnb a.gnb-i{min-width:38px}.gnb a.gnb-i.on{color:#fff}.gnb .lq{display:none}}';
  document.head.appendChild(st);
  const pg=(location.pathname.split('/').pop()||'index.html');const A=(typeof ADMIN_URL!=='undefined'?ADMIN_URL:'');
- const it=(h,n,t,on,x='',sh='')=>`<a class="gnb-i${on?' on':''}" href="${h}" data-s="${sh}" aria-label="${t}"${x}${on?' aria-current="page"':''}><span class="gnb-n">${n}</span><span class="gnb-t">${t}</span></a>`;
+ const it=(h,n,t,on,x='',sh='')=>`<a class="gnb-i${on?' on':''}" href="${h}${DEMO&&/^[a-z]+\.html$/.test(h)?'?demo':''}" data-s="${sh}" aria-label="${t}"${x}${on?' aria-current="page"':''}><span class="gnb-n">${n}</span><span class="gnb-t">${t}</span></a>`;
 
  /* 물방울 표시: 앞쪽 끝은 빠르게, 뒤쪽 끝은 한 박자 늦게 따라가 잠깐 늘어났다 줄어듦 */
  function Liquid(box,pick){const el=document.createElement('div');el.className='lq';box.prepend(el);
@@ -263,7 +304,7 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
   const g=document.getElementById('g');
   if(g){
    const today=()=>{if(g.querySelector('.tdy'))return;const mh=[...g.querySelectorAll('.mh')];if(mh.length<36)return;if(!mh[0].offsetWidth){clearTimeout(window.__tdT);window.__tdT=setTimeout(today,300);return}
-    const n=new Date(),m=(n.getFullYear()-2027)*12+n.getMonth();if(m>35)return;let x,lab;
+    const n=NOW(),m=(n.getFullYear()-2027)*12+n.getMonth();if(m>35)return;let x,lab;
     if(m<0){x=mh[0].offsetLeft;const d=Math.ceil((new Date(2027,0,1)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);lab='오늘'}
     else{const dim=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();x=mh[m].offsetLeft+mh[m].offsetWidth*((n.getDate()-.5)/dim);lab=`오늘 ${n.getMonth()+1}/${n.getDate()}`}
     const t=document.createElement('div');t.className='tdy';t.style.left=x+'px';t.style.setProperty('--ty',(mh[0].offsetTop+mh[0].offsetHeight+10)+'px');t.innerHTML='<b></b>';t.firstChild.textContent=lab;g.appendChild(t)};
