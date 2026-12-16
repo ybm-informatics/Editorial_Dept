@@ -332,8 +332,8 @@ dialog::backdrop{background:rgba(6,78,59,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12161738"></script>
-<script src="db.js?v=12161738"></script>
+<script src="data.js?v=12161937"></script>
+<script src="db.js?v=12161937"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -397,9 +397,9 @@ function layerBars(sid){if(typeof SUBMODE==='undefined'||!SUBMODE)return[];const
   if(!g.st.length){out.push({s:b.s||1,e:b.e||36,t:g.name+' (일정 미정)',id:g.id,kind:L,owner:g.owner,un:1,lane:lane++});return}
   const sl=[],segs=g.st.slice().sort((p,q)=>p[0]-q[0]).map(x=>{let k=0;while((sl[k]||[]).some(y=>!(x[1]<y[0]||x[0]>y[1])))k++;(sl[k]=sl[k]||[]).push(x);return {x,k}});
   let big=segs[0];segs.forEach(v=>{if(v.x[1]-v.x[0]>big.x[1]-big.x[0])big=v});
-  segs.forEach(v=>out.push({s:v.x[0],e:v.x[1],t:'',id:g.id,kind:L,owner:'',stg:v.x[2],stn:v.x[3],gname:g.name,lane:lane+v.k}));
+  segs.forEach(v=>out.push({s:v.x[0],e:v.x[1],t:v.x[4]||'',id:g.id,kind:L,owner:'',stg:v.x[2],stn:v.x[3],gname:g.name,lane:lane+(g.st.some(x=>x[4])?1:0)+v.k}));
   out.push({lab:1,s:g.s,e:36,t:g.name+(L==='c'&&typeof GPR!=='undefined'&&GPR[g.id]?' · '+GPR[g.id].p+'%':''),owner:g.owner,kind:L,lane});
-  lane+=sl.length});
+  lane+=sl.length+(g.st.some(x=>x[4])?1:0)});
  return out}
 document.getElementById('lay').addEventListener('change',e=>{LAYER=e.currentTarget.value;render()});
 function render(){
@@ -415,7 +415,7 @@ function render(){
    h+=`<div class="bk${zc}" data-r="${row}" style="${span}">${b.length?'':'<span class="bke">세부 계획이 정해지면 막대를 넣어요</span>'}</div>`;
    h+=b.map(([s0,e,k,l,tx],bi)=>{const o=ORIG[gi].r[ri][4][bi],ch=o[0]!==s0||o[1]!==e||o[4]!==tx;
     return `<div class="bar ${k}${ch?' chg':''}" data-k="${gi}-${ri}-${bi}" data-r="${row}" data-s="${s0}" data-e="${e}" data-x="${esc(tx)}" data-b="${BI[t]?BI[t][bi]:''}" data-row="${esc(t)}" style="grid-column:${C(s0)}/${C(e+1)};grid-row:${row+l};min-height:calc(var(--lane) + 16px)">${pfHtml(BI[t]&&BI[t][bi],s0,e)}<span class="t">${BI[t]?`<span class="bid">${BI[t][bi]}</span>`:''}${esc(tx)}</span><span class="l"></span></div>`}).join('');
-   h+=dr.map((x,i)=>x.lab?`<div class="glab" style="grid-column:${C(x.s)}/${C(37)};grid-row:${row+L0+DL[i]}">${x.owner?`<span class="gow${x.owner==='과목팀'?' sj':''}">${esc(x.owner)}</span>`:''}<span>${esc(x.t)}</span></div>`:`<div class="${x.kind==='old'?'dbar':'gbar'+(x.kind==='s'?' s':'')+(x.un?' un':'')+(x.stg?' st '+x.stg:'')}" style="grid-column:${C(x.s)}/${C(x.e+1)};grid-row:${row+L0+DL[i]}" title="${x.kind==='old'?'단계 초안':x.kind==='c'?'확정 묶음':'Claude 제안 묶음'} · ${esc(x.gname||x.t)}${x.stn?' · '+esc(x.stn):''} · ${ym(x.s)}~${ym(x.e)}">${x.owner?`<span class="gow${x.owner==='과목팀'?' sj':''}">${esc(x.owner)}</span>`:''}<span class="dt">${esc(x.t)}</span></div>`).join('');
+   h+=dr.map((x,i)=>x.lab?`<div class="glab" style="grid-column:${C(x.s)}/${C(37)};grid-row:${row+L0+DL[i]}">${x.owner?`<span class="gow${x.owner==='과목팀'?' sj':''}">${esc(x.owner)}</span>`:''}<span>${esc(x.t)}</span></div>`:`<div class="${x.kind==='old'?'dbar':'gbar'+(x.kind==='s'?' s':'')+(x.un?' un':'')+(x.stg?' st '+x.stg:'')}" style="grid-column:${C(x.s)}/${C(x.e+1)};grid-row:${row+L0+DL[i]}" title="${x.kind==='old'?'단계 초안':x.kind==='c'?'확정 묶음':'Claude 제안 묶음'} · ${esc(x.gname||x.t)}${x.stn?' · '+esc(x.stn)+(x.t&&x.stg?' — '+esc(x.t):''):''} · ${ym(x.s)}~${ym(x.e)}">${x.owner?`<span class="gow${x.owner==='과목팀'?' sj':''}">${esc(x.owner)}</span>`:''}<span class="dt">${esc(x.t)}</span></div>`).join('');
    h+=`<div class="hp${zc}" data-r="${row}" style="${span}">${hp.map(([a,c,dp])=>`<span class="bd ${c}" data-dept="${dp}" data-ids="${tg.filter(x=>D[x]).join(',')}" tabindex="0">${a}</span>`).join('')}</div>`;
    row=end;
   });
