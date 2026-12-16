@@ -170,6 +170,13 @@ html.sm #out .gr{grid-template-columns:minmax(0,1fr);min-width:0}html.sm #out .t
 html.sm .pi .gl{padding-top:10px;padding-bottom:10px}html.sm .pi .tn{line-height:1.7}html.sm .pi .tn b{font-size:15px;font-weight:500;color:var(--ink)}
 html.sm .pi .og.gr2{background:none!important;color:var(--sub);padding:0;margin:0 6px 0 2px;font-weight:600}html.sm .pi .og.gr2::after{content:' ·'}
 .stx{margin-left:8px;font-size:12px;color:var(--sub);white-space:nowrap}html.sm .pi+.pi{border-top:1px solid light-dark(#eef2f6,#1e293b)}
+.gd.gdb{display:block!important;min-width:0!important;width:auto!important;background:none!important;border-top:0!important;padding:0 18px 12px 22px!important}
+.gdb .cbw{font-size:15px;line-height:1.65;color:var(--ink);margin:0 0 6px}
+.gdb .cbm{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:4px 24px;font-size:13px;color:var(--sub);line-height:1.6}
+.gdb .cbm>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gdb .cbm>span.cbt{grid-column:1/-1;overflow:visible;white-space:normal}
+.gdb .cbm b{display:inline!important;margin:0 8px 0 0!important;background:none!important;color:light-dark(#0e7490,#8fd6e6)!important;padding:0!important;font-size:12.5px!important;font-weight:800!important;border-radius:0!important}
+.gdb .cbt .og{font-size:11.5px;margin:0 3px 2px 0}
 </style>
 <style id="hxcss">
 header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!important;overflow:hidden}
@@ -226,8 +233,8 @@ header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!importan
  <span data-tx="3층.바닥 4">진척은 승인된 실행 방안이 달린 일정만 평균해요. 실행 방안이 없는 일정은 계산에서 빠지니, 일정마다 실행 방안이 있어야 숫자가 정확해요.</span>
 </footer>
 </div>
-<script src="data.js?v=12170825"></script>
-<script src="db.js?v=12170825"></script>
+<script src="data.js?v=12170832"></script>
+<script src="db.js?v=12170832"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -280,7 +287,7 @@ function render(k){CUR=k;
   const rest=Object.keys(by).filter(k=>!gs.some(g=>g.id===k)).reduce((m,k)=>m.concat(by[k]),[]);
   if(rest.length)o+=`<div class="gr gq rs"><div class="gl"><span class="qn">묶이지 않은 실행 방안</span><span class="qc">${rest.length}개</span></div><div class="tl"></div><div class="gp"></div></div>`+rest.map(pline).join('');
   return o};
- let pti=0;const gdt=(pr,pid)=>{const by={};pr.forEach(x=>by[x['과목·TFT']]=(by[x['과목·TFT']]||0)+1);return `<div class="gdt"><b>팀 실행 방안 ${pr.length}</b><div class="tcs">${Object.keys(by).sort((a,b)=>TEAMS.indexOf(a)-TEAMS.indexOf(b)).map(t=>`<span class="og${TC(t)}">${esc(t.replace(/팀$/,''))} ${by[t]}</span>`).join('')}</div></div>`};const plist=pr=>{if(!isA)return pr.map(pline).join('');const by={};pr.forEach(x=>by[x['과목·TFT']]=(by[x['과목·TFT']]||0)+1);pti++;return `<div class="gr gi pt"><div class="gl"><span class="ar"><i class="ln"></i></span><button type="button" class="ptb" data-pt="${pti}" aria-expanded="false">실행 방안 ${pr.length}개 <small>${Object.keys(by).sort((a,b)=>TEAMS.indexOf(a)-TEAMS.indexOf(b)).map(t=>esc(t)+' '+by[t]).join(' · ')}</small> <span>펼치기</span></button></div><div class="tl"></div><div class="gp"></div></div><div id="pt-${pti}" hidden>${pr.map(pline).join('')}</div>`};
+ let pti=0;const gdB=(w,o,m,pr)=>{const by={};(pr||[]).forEach(x=>by[x['과목·TFT']]=(by[x['과목·TFT']]||0)+1);const oo=String(o||'—'),mm=String(m||'—');return `<div class="gd gdb"><div class="cbw">${esc(w||'—')}</div><div class="cbm"><span title="${esc(oo)}"><b>산출물</b>${esc(oo)}</span><span title="${esc(mm)}"><b>측정</b>${esc(mm)}</span>${pr&&pr.length?`<span class="cbt"><b>실행 방안 ${pr.length}개</b>${Object.keys(by).sort((a,b)=>{const ia=TEAMS.indexOf(a),ib=TEAMS.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b)}).map(t=>`<span class="og${TC(t)}">${esc(t.replace(/팀$/,''))} ${by[t]}</span>`).join('')}</span>`:''}</div></div>`};const gdt=(pr,pid)=>{const by={};pr.forEach(x=>by[x['과목·TFT']]=(by[x['과목·TFT']]||0)+1);return `<div class="gdt"><b>팀 실행 방안 ${pr.length}</b><div class="tcs">${Object.keys(by).sort((a,b)=>TEAMS.indexOf(a)-TEAMS.indexOf(b)).map(t=>`<span class="og${TC(t)}">${esc(t.replace(/팀$/,''))} ${by[t]}</span>`).join('')}</div></div>`};const plist=pr=>{if(!isA)return pr.map(pline).join('');const by={};pr.forEach(x=>by[x['과목·TFT']]=(by[x['과목·TFT']]||0)+1);pti++;return `<div class="gr gi pt"><div class="gl"><span class="ar"><i class="ln"></i></span><button type="button" class="ptb" data-pt="${pti}" aria-expanded="false">실행 방안 ${pr.length}개 <small>${Object.keys(by).sort((a,b)=>TEAMS.indexOf(a)-TEAMS.indexOf(b)).map(t=>esc(t)+' '+by[t]).join(' · ')}</small> <span>펼치기</span></button></div><div class="tl"></div><div class="gp"></div></div><div id="pt-${pti}" hidden>${pr.map(pline).join('')}</div>`};
  if(!ids.length&&!pool.length){h+=`<div class="emp">${esc((typeof TX!=='undefined'&&TX[k[1]])||'아직 실행 방안이 없어요.')}</div>`}
  else{
   const pos=(a,b)=>`left:${(a-1)/36*100}%;width:${(b-a+1)/36*100}%`,per=(a,b)=>`${ym(a)} ~ ${ym(b)}`;
@@ -299,7 +306,7 @@ function render(k){CUR=k;
    bs.forEach(id=>{const b=BAR[id],o=BD[id],q=progOf(id);
     h+=`<div class="gr gb"><div class="gl"><button type="button" class="nm" data-tg="${id}" aria-expanded="false"><span class="id">${id}</span><b>${esc(b.x)}</b></button>${SM_?sjA(id):''}<span class="gm">${pid?`<button type="button" class="ptb2" data-pt="${pid}" aria-expanded="false">실행 방안 ${pr.length}개 펼쳐 보기 ▾</button>`:''}${pmTags(id)}${DBD&&!isA?`<button type="button" class="ib s ad" data-add="${id}">＋ 실행 방안</button>`:''}</span></div>`+
      `<div class="tl"><span class="bb ${b.k}" style="${pos(b.s,b.e)}" title="${per(b.s,b.e)}">${b.e-b.s>=5?`<em>${per(b.s,b.e)}</em>`:''}</span>${b.e-b.s>=5?'':`<span class="bo" style="${b.e>30?`right:${(36-b.s+1)/36*100}%`:`left:${b.e/36*100}%`}">${per(b.s,b.e)}</span>`}</div><div class="gp">${q.p==null?`<span class="pn">${PL[q.st]}</span>`:`<span class="pd2" style="background:${PC[q.st]}"></span>${q.p}%`}</div></div>`+
-     `<div class="gd" id="gd-${id}"><div><b>무엇을</b>${esc(o[0])}</div><div><b>${o[2]?'산출물':'산출물·완료 기준'}</b>${tbdx(o[1])}</div>${o[2]?`<div><b>완료 기준</b>${tbdx(o[2])}</div>`:''}<div><b>측정</b>${o[3]&&o[3]!=='—'?esc(o[3])+' · ':''}${esc(o[4])}</div>${pid?gdt(pr,pid):''}</div>`;
+     ((typeof SUBMODE!=='undefined'&&SUBMODE)?gdB(o[0],[o[1],o[2]].filter(v=>v&&v!=='—').join(' / '),(o[3]&&o[3]!=='—'?o[3]+' · ':'')+o[4],pr):`<div class="gd" id="gd-${id}"><div><b>무엇을</b>${esc(o[0])}</div><div><b>${o[2]?'산출물':'산출물·완료 기준'}</b>${tbdx(o[1])}</div>${o[2]?`<div><b>완료 기준</b>${tbdx(o[2])}</div>`:''}<div><b>측정</b>${o[3]&&o[3]!=='—'?esc(o[3])+' · ':''}${esc(o[4])}</div>${pid?gdt(pr,pid):''}</div>`);
     its.filter(x=>x['막대 번호(여러 개면 쉼표)'].split(',').map(v=>v.trim()).includes(id)).forEach(x=>{const qn=x['측정 유형']==='정량',ps=(DBD.progress||[]).filter(p=>p['항목 번호']===x['항목 번호']).sort((a,c)=>a['분기'].localeCompare(c['분기'])),wp=LP.filter(l=>l.item===x['항목 번호']);
      const hasP=+x['시작 월(1~36)']>0,first=x['막대 번호(여러 개면 쉼표)'].split(',')[0].trim()===id;let s0=+x['시작 월(1~36)']||b.s,e0=+x['끝 월(1~36)']||b.e;if(hasP){const cs=Math.max(s0,b.s),ce=Math.min(e0,b.e);if(cs<=ce){s0=cs;e0=ce}else if(!first)return}
      const last=ps[ps.length-1],pc=last?(qn?Math.min(100,Math.round(+last['실적값(정량)']/(+x['목표값']||1)*100)):+last['진척 단계 %(산출물·정성)']):null,multi=x['막대 번호(여러 개면 쉼표)'].includes(',');
@@ -314,7 +321,7 @@ function render(k){CUR=k;
    Object.keys(LT).sort().forEach(t=>{h+=`<div class="gr gg"><div class="gl"><b>${esc(t)}</b> ${esc(TK[t]||'')}<small class="xr">2층 일정표에 없음 · 다른 부서 주관</small></div><div class="tl"></div><div class="gp"></div></div>`;
     Object.keys(LT[t]).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).forEach(n=>{const x=SX[n]||{},pr=LT[t][n],qs=+x['시작 분기(1~12)']||1,qe=+x['종료 분기(1~12)']||12,s0=(qs-1)*3+1,e0=Math.min(36,qe*3),pid=isA?++pti:0,dp=String(x['주관 부서']||'').trim();
      h+=`<div class="ck"><div class="gr gb"><div class="gl"><span class="nm"><span class="id">${esc(n)}</span><b>${esc(SN[n]||'')}</b></span><span class="gm">${pid?`<button type="button" class="ptb2" data-pt="${pid}" aria-expanded="false">실행 방안 ${pr.length}개 펼쳐 보기 ▾</button>`:''}${dp?`<span class="dpc">${esc(dp)} 주관</span>`:''}</span></div><div class="tl"><span class="bb ot" style="${pos(s0,e0)}" title="${per(s0,e0)}">${e0-s0>=5?`<em>${per(s0,e0)}</em>`:''}</span></div><div class="gp"><span class="pw0">—</span></div></div>`;
-     h+=`<div class="gd"><div><b>무엇을</b>${esc(x['설명']||'—')}</div><div><b>산출물·완료 기준</b>${esc(x['주요 산출물·완료 기준']||'—')}</div><div><b>측정</b>${esc(x['연결 KPI']||'—')}</div>${pid?gdt(pr,pid):''}</div>`;
+     h+=(typeof SUBMODE!=='undefined'&&SUBMODE)?gdB(x['설명'],x['주요 산출물·완료 기준'],x['연결 KPI'],pr):`<div class="gd"><div><b>무엇을</b>${esc(x['설명']||'—')}</div><div><b>산출물·완료 기준</b>${esc(x['주요 산출물·완료 기준']||'—')}</div><div><b>측정</b>${esc(x['연결 KPI']||'—')}</div>${pid?gdt(pr,pid):''}</div>`;
      h+=(pid?`<div class="ptl" id="pt-${pid}" hidden>${grpList(pr,n)}</div>`:grpList(pr,n))+'</div>'})})}
   h+='</div>'}
  {const h0=h;h='';
