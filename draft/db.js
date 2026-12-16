@@ -364,3 +364,11 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
   if(!wc.querySelector('.wt.wf,.own,.wt.co'))wc.insertAdjacentHTML('beforeend','<span class="wnone">담당 미정</span>')})}
  new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.classList&&n.classList.contains('wc'))))fill()}).observe(g,{childList:true});fill();window.wcFill=fill;
 })();
+
+/* 2층: 일정표가 화면보다 넓을 때 헤드·전략 카드는 화면 폭에 맞춰 왼쪽에 붙어 있고, 일정표만 옆으로 넘어감 */
+(function(){if(!document.getElementById('g'))return;const st=document.createElement('style');st.textContent=
+ 'body.hg{--gnbw:68px}@media (max-width:760px){body.hg{--gnbw:0px}}'+
+ '.wrap{width:max-content;min-width:100%;box-sizing:border-box}'+'header.top,section.tf{position:sticky;left:calc(var(--gnbw,0px) + max(2.5vw,14px));width:var(--vwc,auto);max-width:none;box-sizing:border-box;z-index:20}';
+ document.head.appendChild(st);
+ const set=()=>{const pad=Math.max(innerWidth*.025,14),gw=document.body.classList.contains('hg')&&innerWidth>760?68:0;document.documentElement.style.setProperty('--vwc',Math.min(1840-2*pad,document.documentElement.clientWidth-gw-2*pad)+'px')};
+ set();addEventListener('resize',set)})();
