@@ -427,10 +427,10 @@ const GL={
  '2029-3':[['편집 업무 AX','AI 편집·검수 공정 표준화'],['편집 업무 AX','절감 효과 보고·확산 결정']],
  '2029-4':[['차기 교육과정 대응','시안 대응·개발 착수 준비']]};
 const C=m=>m+3; /* 월 → 그리드 열 */
-function mkHead(){const SM=typeof SUBMODE!=='undefined'&&SUBMODE;if(SM){let h='<div class="y1 ylab" style="grid-column:1/4">세부 추진 과제 · 실행 줄</div><div class="y1" style="grid-column:40"></div>';
+function mkHead(){const SM=typeof SUBMODE!=='undefined'&&SUBMODE;if(SM){let h='<div class="y1 ylab" style="grid-column:1/4">세부 추진 과제별 실행 일정</div><div class="y1" style="grid-column:40"></div>';
 h+=Y.map((y,i)=>`<div class="yh" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><span class="y">${y.y}</span></div>`).join('');
 for(let m=1;m<=36;m++)h+=`<div class="mh${(m-1)%12===0?' y0':''}${(m-1)%3===0?' q1':''}" style="grid-column:${C(m)}">${(m-1)%12+1}월</div>`;
-h+='<div class="hc" style="grid-column:1/4"></div><div class="hc" style="grid-column:40">협업</div>';return h}
+h+='<div class="hc" style="grid-column:1">전략</div><div class="hc" style="grid-column:2">세부 추진 과제</div><div class="hc" style="grid-column:3">협업 부서</div><div class="hc" style="grid-column:40">협업</div>';return h}
 let h='<div class="y1" style="grid-column:1/4"></div><div class="y1" style="grid-column:40"></div><div class="hc note" style="grid-column:1/4">'+(typeof SUBMODE!=='undefined'&&SUBMODE?'※ 일정 하나 = 세부 추진 과제 하나(「3개년 실행 일정」의 기간 그대로)':'※ 줄 이름 아래 번호(예: 01-1)는 그 줄이 맡는 세부 추진 과제')+'</div>';
 h+=Y.map((y,i)=>`<div class="yh" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><span class="y">${y.y}</span><span class="t">${esc0(y.t)}</span><span class="k">${esc0(y.k)}</span></div><div class="yg" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><ul class="ys">${y.g.map(([a,o],j)=>`<li class="${o||''}" data-gk="${y.y}-${j}" title="누르면 관련 일정만 강조">${esc0(a)}</li>`).join('')}</ul></div>`).join('');
 h+=`<div class="msr">${M.map(([m,a,b])=>`<div class="ms" style="left:${(m/36*100).toFixed(3)}%"><span class="num">${esc0(a)}</span><br>${esc0(b)}</div>`).join('')}</div>`;
