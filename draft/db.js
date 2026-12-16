@@ -356,7 +356,7 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
   const ALL=['영어팀','수학팀','음악팀','체육팀','한문보건팀','정보실업팀'],teams=Object.keys(own).filter(o=>ALL.includes(o)),other=Object.keys(own).filter(o=>!ALL.includes(o)&&o!=='과목팀');
   const allT=own['과목팀']||ALL.every(t=>own[t]);
   if(allT)wc.insertAdjacentHTML('beforeend',`<span class="wt sj own" title="${ALL.map(t=>t+(own[t]?' '+own[t]:'')).join(' · ')}">과목팀 전체</span>`);
-  else teams.forEach(o=>wc.insertAdjacentHTML('beforeend',`<span class="wt sj own" title="확정된 실행 과제 ${own[o]}개 담당">${es(o)}</span>`));
+  else teams.forEach(o=>wc.insertAdjacentHTML('beforeend',`<span class="wt sj own tc${ALL.indexOf(o)}" title="확정된 실행 과제 ${own[o]}개 담당">${es(o)}</span>`));
   other.forEach(o=>wc.insertAdjacentHTML('beforeend',`<span class="wt sj own" title="확정된 실행 과제 ${own[o]}개 담당">${es(o)}</span>`));
   if(!wc.querySelector('.wt.wf,.wt.own,.wt.co'))wc.insertAdjacentHTML('beforeend','<span class="wnone">담당 미정</span>')})}
  new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.classList&&n.classList.contains('wc'))))fill()}).observe(g,{childList:true});fill();window.wcFill=fill;
