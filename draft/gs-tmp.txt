@@ -414,9 +414,9 @@ button.b.g{background:#e8f0ec;color:#12241c}button.b.r{background:#fee2e2;color:
 .sl::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .sts.ro .tr{cursor:default}.sts.ro .h,.sts.ro .x{display:none}
 
-body{background:#f3f7f5!important}.bar{background:#f3f7f5!important}.card,.g{box-shadow:0 1px 3px rgba(15,23,42,.06)}.tr .h{border-color:#0f766e!important}.tr{border:1px solid #d5e3dc}.nv{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.nv a{padding:8px 18px;border-radius:999px;border:1px solid #d5e3dc;background:#fff;color:#33463d;font-weight:800;text-decoration:none;font-size:15px}.nv a[aria-current]{background:#047857;color:#fff;border-color:#047857}
+body{background:#f3f7f5!important}.bar{background:#f3f7f5!important}.card,.g{box-shadow:0 1px 3px rgba(15,23,42,.06)}.tr .h{border-color:#0f766e!important}.tr{border:1px solid #d5e3dc}.nv{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.nv a{display:flex;flex-direction:column;line-height:1.35;padding:9px 18px;border-radius:14px;border:1px solid #d5e3dc;background:#fff;color:#33463d;font-weight:800;text-decoration:none;font-size:15px}.nv a b{font-size:15.5px}.nv a small{font-size:12.5px;font-weight:600;opacity:.8}.nv a[aria-current]{background:#047857;color:#fff;border-color:#047857}
 </style></head><body><div class="w">
-<header><h1>묶음 정리</h1><p id="who">불러오는 중…</p><p>팀이 적은 할 일을 비슷한 것끼리 묶고, 맡을 곳(TF·과목팀)과 기간을 정해요. 정한 묶음은 3층과 2층 간트에 바로 나와요.</p></header><nav class="nv"><a href="__NA__">① 할 일 (승인·입력)</a><a href="__NG__" aria-current="page">② 묶음 정리</a><a href="__NP__">③ 진척 입력</a></nav>
+<header><h1>팀장·PM 화면 · 묶어서 일정 짜기</h1><p id="who">불러오는 중…</p><p>팀이 적은 할 일을 비슷한 것끼리 묶고, 맡을 곳(TF·과목팀)과 기간을 정해요. 정한 묶음은 3층과 2층 간트에 바로 나와요.</p></header><nav class="nv"><a href="__NA__"><b>① 할 일 모으기</b><small>팀원이 올린 할 일 승인 · 직접 추가</small></a><a href="__NG__" aria-current="page"><b>② 묶어서 일정 짜기</b><small>비슷한 할 일 묶기 · 간트 막대 만들기</small></a><a href="__NP__"><b>③ 진척 체크</b><small>분기마다 묶음별 % 넣기</small></a></nav>
 <div id="msg"></div>
 <div class="bar"><select id="sub"></select><select id="tf"><option value="">모든 팀</option></select><span class="cnt" id="sc"></span></div>
 <div class="cols"><div id="L"></div><div id="R"></div></div>
@@ -599,9 +599,9 @@ button.b{border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:70
 .emp{color:#5b6f66;padding:14px;text-align:center;border:1px dashed #d5e3dc;border-radius:12px;font-size:14px}
 details{margin-top:14px}summary{cursor:pointer;color:#5b6f66;font-weight:700}
 @media(max-width:900px){.g{grid-template-columns:1fr}}
-body{background:#f3f7f5!important}.bar{background:#f3f7f5!important}.card,.g{box-shadow:0 1px 3px rgba(15,23,42,.06)}.tr .h{border-color:#0f766e!important}.tr{border:1px solid #d5e3dc}.nv{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.nv a{padding:8px 18px;border-radius:999px;border:1px solid #d5e3dc;background:#fff;color:#33463d;font-weight:800;text-decoration:none;font-size:15px}.nv a[aria-current]{background:#047857;color:#fff;border-color:#047857}
+body{background:#f3f7f5!important}.bar{background:#f3f7f5!important}.card,.g{box-shadow:0 1px 3px rgba(15,23,42,.06)}.tr .h{border-color:#0f766e!important}.tr{border:1px solid #d5e3dc}.nv{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.nv a{display:flex;flex-direction:column;line-height:1.35;padding:9px 18px;border-radius:14px;border:1px solid #d5e3dc;background:#fff;color:#33463d;font-weight:800;text-decoration:none;font-size:15px}.nv a b{font-size:15.5px}.nv a small{font-size:12.5px;font-weight:600;opacity:.8}.nv a[aria-current]{background:#047857;color:#fff;border-color:#047857}
 </style></head><body><div class="w">
-<header><h1>묶음 진척 입력</h1><p id="who">불러오는 중…</p><p>우리 팀·TF가 맡은 묶음의 진척을 분기마다 넣어요. 팀장·PM이 넣으면 바로 사이트에 반영돼요.</p></header><nav class="nv"><a href="__NA__">① 할 일 (승인·입력)</a><a href="__NG__">② 묶음 정리</a><a href="__NP__" aria-current="page">③ 진척 입력</a></nav>
+<header><h1>팀장·PM 화면 · 진척 체크</h1><p id="who">불러오는 중…</p><p>우리 팀·TF가 맡은 묶음의 진척을 분기마다 넣어요. 팀장·PM이 넣으면 바로 사이트에 반영돼요.</p></header><nav class="nv"><a href="__NA__"><b>① 할 일 모으기</b><small>팀원이 올린 할 일 승인 · 직접 추가</small></a><a href="__NG__"><b>② 묶어서 일정 짜기</b><small>비슷한 할 일 묶기 · 간트 막대 만들기</small></a><a href="__NP__" aria-current="page"><b>③ 진척 체크</b><small>분기마다 묶음별 % 넣기</small></a></nav>
 <div id="msg"></div>
 <div class="bar"><label>입력 단위 <select id="unit"></select></label><label>분기 <select id="q"></select></label></div>
 <div id="L"></div>
@@ -871,9 +871,9 @@ table{width:100%;border-collapse:collapse;background:#ffffff;font-size:14.5px}
 th{background:#e8f0ec;text-align:center;padding:9px 10px;white-space:nowrap;color:#33463d}td{padding:9px 12px;border-top:1px solid #e3ebe7;vertical-align:middle}
 td.nw{white-space:nowrap}td.c{text-align:center}td.pg span.pq{display:inline-block;margin-right:10px;white-space:nowrap}
 @media(max-width:640px){form{grid-template-columns:1fr}}
-body{background:#f3f7f5!important}.bar{background:#f3f7f5!important}.card,.g{box-shadow:0 1px 3px rgba(15,23,42,.06)}.tr .h{border-color:#0f766e!important}.tr{border:1px solid #d5e3dc}.nv{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.nv a{padding:8px 18px;border-radius:999px;border:1px solid #d5e3dc;background:#fff;color:#33463d;font-weight:800;text-decoration:none;font-size:15px}.nv a[aria-current]{background:#047857;color:#fff;border-color:#047857}
+body{background:#f3f7f5!important}.bar{background:#f3f7f5!important}.card,.g{box-shadow:0 1px 3px rgba(15,23,42,.06)}.tr .h{border-color:#0f766e!important}.tr{border:1px solid #d5e3dc}.nv{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.nv a{display:flex;flex-direction:column;line-height:1.35;padding:9px 18px;border-radius:14px;border:1px solid #d5e3dc;background:#fff;color:#33463d;font-weight:800;text-decoration:none;font-size:15px}.nv a b{font-size:15.5px}.nv a small{font-size:12.5px;font-weight:600;opacity:.8}.nv a[aria-current]{background:#047857;color:#fff;border-color:#047857}
 </style></head><body><div class="w">
-<header><h1>팀장·PM 관리</h1><p id="who">확인하는 중…</p><div id="orgs"></div></header><nav class="nv"><a href="__NA__" aria-current="page">① 할 일 (승인·입력)</a><a href="__NG__">② 묶음 정리</a><a href="__NP__">③ 진척 입력</a></nav>
+<header><h1>팀장·PM 화면 · 할 일 모으기</h1><p id="who">확인하는 중…</p><div id="orgs"></div></header><nav class="nv"><a href="__NA__" aria-current="page"><b>① 할 일 모으기</b><small>팀원이 올린 할 일 승인 · 직접 추가</small></a><a href="__NG__"><b>② 묶어서 일정 짜기</b><small>비슷한 할 일 묶기 · 간트 막대 만들기</small></a><a href="__NP__"><b>③ 진척 체크</b><small>분기마다 묶음별 % 넣기</small></a></nav>
 <div id="msg"></div><div id="app"></div>
 </div><script>
 var S=null,TAB='wait';
@@ -893,11 +893,11 @@ function itemOf(id){return S.items.filter(function(o){return o['항목 번호']=
 function goal(o){if(!o['측정 유형'])return esc(o['원데이터 출처']||'측정 방법 미정');return o['측정 유형']==='정량'?('목표 '+esc(o['목표값'])+esc(o['단위'])):esc(o['측정 유형'])+' 5단계'}
 function draw(){
  var wi=S.items.filter(function(o){return o['상태']==='대기'}),wp=S.progress.filter(function(o){return o['상태']==='대기'});
- var h='<div class="tabs">'+[['wait','승인 대기 '+(wi.length+wp.length)],['all','전체 항목 '+S.items.length],['add','직접 입력']].map(function(t){return '<button data-t="'+t[0]+'" aria-pressed="'+(TAB===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>';
+ var h='<div class="tabs">'+[['wait','팀원이 올린 것 승인하기 '+(wi.length+wp.length)],['all','우리 팀 할 일 전체 '+S.items.length],['add','할 일 직접 추가']].map(function(t){return '<button data-t="'+t[0]+'" aria-pressed="'+(TAB===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>';
  if(TAB==='wait'){
   if(!wi.length&&!wp.length)h+='<div class="emp">승인을 기다리는 건이 없어요.</div>';
   else h+='<div class="bulk"><label><input type="checkbox" id="ckall"> 전체 선택</label><button class="b" id="bok" disabled>선택한 0건 승인</button><span class="meta">반려·보완 요청은 사유가 필요해서 한 건씩 처리해요.</span></div>';
-  wi.forEach(function(o){h+='<div class="card"><h3><input type="checkbox" class="ck" data-k="item" data-id="'+esc(o['항목 번호'])+'" aria-label="선택"><span class="tag">실행 항목</span>'+esc(o['할 일'])+'</h3><div class="meta">'+esc(o['과목·TFT'])+(o['막대 번호(여러 개면 쉼표)']?' · 막대 '+esc(o['막대 번호(여러 개면 쉼표)']):' · 세부 '+esc(o['세부 추진 과제 번호'])+' · 막대 연결 전')+(o['시작 월(1~36)']?' · '+ym(+o['시작 월(1~36)'])+'~'+ym(+o['끝 월(1~36)']):'')+' · '+goal(o)+(o['담당']?' · 담당 '+esc(o['담당']):'')+'</div>'+(o['2026년 업무와의 연결']?'<div class="meta">2026년 업무와의 연결: '+esc(o['2026년 업무와의 연결'])+'</div>':'')+'<div class="meta">입력: '+esc(o['입력자'])+' · '+esc(o['입력 일시'])+'</div>'+acts('item',o['항목 번호'])+'</div>'});
+  wi.forEach(function(o){h+='<div class="card"><h3><input type="checkbox" class="ck" data-k="item" data-id="'+esc(o['항목 번호'])+'" aria-label="선택"><span class="tag">실행 항목</span>'+esc(o['할 일'])+'</h3><div class="meta">'+esc(o['과목·TFT'])+(o['막대 번호(여러 개면 쉼표)']?' · 막대 '+esc(o['막대 번호(여러 개면 쉼표)']):' · 세부 추진 과제 '+esc(o['세부 추진 과제 번호']))+(o['시작 월(1~36)']?' · '+ym(+o['시작 월(1~36)'])+'~'+ym(+o['끝 월(1~36)']):'')+(o['측정 유형']?' · '+goal(o):'')+(o['담당']?' · 담당 '+esc(o['담당']):'')+'</div>'+(o['2026년 업무와의 연결']?'<div class="meta">2026년 업무와의 연결: '+esc(o['2026년 업무와의 연결'])+'</div>':'')+'<div class="meta">입력: '+esc(o['입력자'])+' · '+esc(o['입력 일시'])+'</div>'+acts('item',o['항목 번호'])+'</div>'});
   wp.forEach(function(p){var o=itemOf(p['항목 번호']);h+='<div class="card"><h3><input type="checkbox" class="ck" data-k="progress" data-id="'+esc(p['진척 번호'])+'" aria-label="선택"><span class="tag">분기 진척</span>'+esc(o['할 일'])+'</h3><div class="meta">'+esc(o['과목·TFT'])+' · '+esc(p['분기'])+' · '+(o['측정 유형']==='정량'?'실적 '+esc(p['실적값(정량)'])+esc(o['단위'])+' / 목표 '+esc(o['목표값'])+esc(o['단위']):'단계 '+esc(p['진척 단계 %(산출물·정성)'])+'%')+'</div>'+(p['근거']?'<div class="meta">근거: '+esc(p['근거'])+'</div>':'')+'<div class="meta">입력: '+esc(p['입력자'])+' · '+esc(p['입력 일시'])+'</div>'+acts('progress',p['진척 번호'])+'</div>'})}
  if(TAB==='all'){
   if(!S.items.length)h+='<div class="emp">아직 실행 항목이 없어요.</div>';
@@ -906,7 +906,7 @@ function draw(){
     h+='<tr><td class="nw">'+esc(o['항목 번호'])+'</td><td class="nw">'+esc(o['과목·TFT'])+'</td><td class="nw">'+esc(o['막대 번호(여러 개면 쉼표)'])+'</td><td class="nw">'+(o['시작 월(1~36)']?ym(+o['시작 월(1~36)'])+' ~ '+ym(+o['끝 월(1~36)']):'—')+'</td><td>'+esc(o['할 일'])+(o['사유']?'<div class="meta">사유: '+esc(o['사유'])+'</div>':'')+'</td><td class="nw">'+goal(o)+'</td><td class="nw c">'+stTag(o['상태'])+'</td><td class="nw pg">'+(ps.map(function(p){return '<span class="pq">'+esc(p['분기'])+' '+(o['측정 유형']==='정량'?esc(p['실적값(정량)'])+esc(o['단위']):esc(p['진척 단계 %(산출물·정성)'])+'%')+' '+stTag(p['상태'])+'</span>'}).join('')||'—')+'</td></tr>'});
    h+='</tbody></table></div>'}}
  if(TAB==='add'){var ok=S.items.filter(function(o){return o['상태']==='승인'});
-  h+='<div class="card"><h3>실행 항목 직접 입력</h3><div class="meta">팀장·PM이 직접 넣는 항목은 승인 없이 바로 화면에 나와요.</div><form id="fi" style="margin-top:10px">'+
+  h+='<div class="card"><h3>할 일 직접 추가</h3><div class="meta">팀장·PM이 직접 넣는 항목은 승인 없이 바로 화면에 나와요.</div><form id="fi" style="margin-top:10px">'+
    '<div><label>과목·TF</label><select name="org">'+S.orgs.map(function(o){return '<option>'+esc(o.name)+'</option>'}).join('')+'</select></div>'+
    '<div class="f"><label>세부 추진 과제</label><select name="sub">'+(S.subs||[]).map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.id+' '+x.name)+(x.dept?' ('+esc(x.dept)+' 주관)':'')+'</option>'}).join('')+'</select></div>'+
    '<div class="f"><label>할 일</label><input name="todo" maxlength="200" required></div>'+
