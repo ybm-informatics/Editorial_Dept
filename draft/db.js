@@ -299,3 +299,10 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
  new MutationObserver(build).observe(sum,{childList:true});build();
  document.addEventListener('click',e=>{if(e.target.closest('header.top button[data-f]'))setTimeout(sync,0)});
 })();
+
+/* 1층: 카드가 화면에 들어오면 분기 칸이 왼쪽부터 차례로 칠해지고, 3년 상시 선이 그어짐 */
+(function(){const g=document.getElementById('grid');if(!g||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ g.classList.add('qw');const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('qv');io.unobserve(en.target)}}),{threshold:.15});
+ const watch=()=>g.querySelectorAll('.tk:not(.qv)').forEach(t=>io.observe(t));new MutationObserver(watch).observe(g,{childList:true});watch();
+ document.addEventListener('click',e=>{if(!e.target.closest('header.top button[data-f], .dpb .sg'))return;setTimeout(()=>g.querySelectorAll('.tk:not([hidden])').forEach(t=>{t.classList.remove('qv');void t.offsetWidth;t.classList.add('qv')}),0)});
+})();
