@@ -389,8 +389,8 @@ dialog::backdrop{background:rgba(14,116,144,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12170746"></script>
-<script src="db.js?v=12170746"></script>
+<script src="data.js?v=12170748"></script>
+<script src="db.js?v=12170748"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -453,12 +453,13 @@ let editing=false, drag=null, hr=null, hm=null;
 let LAYER=(typeof SUBMODE!=='undefined'&&SUBMODE)?'c':'auto';
 function layerBars(sid){if(typeof SUBMODE==='undefined'||!SUBMODE)return[];const L=LAYER==='auto'?((GRP.c[sid]||[]).length?'c':'s'):LAYER;
  if(L==='old')return (typeof DRAFT!=='undefined'&&DRAFT[sid]?DRAFT[sid]:[]).slice().sort((p,q)=>p[0]-q[0]).map(x=>({s:x[0],e:x[1],t:x[2],id:x[3],kind:'old'}));
- if(L!=='c'&&L!=='s')return[];const b=BARS[sid]||{},out=[];let lane=0;
+ if(L!=='c'&&L!=='s')return[];const b=BARS[sid]||{},out=[];let lane=0,nn=0;
  ((GRP[L]||{})[sid]||[]).slice().sort((p,q)=>(p.st.length?0:1)-(q.st.length?0:1)||(p.s||99)-(q.s||99)).forEach(g=>{
-  if(!g.st.length){out.push({s:b.s||1,e:b.e||36,t:g.name+' (일정 미정)',id:g.id,kind:L,owner:g.owner,un:1});return}
-  g.st.forEach(x=>out.push({s:x[0],e:x[1],t:x[4]||(g.st.length>1?g.name+' · '+(x[3]||''):g.name),id:g.id,kind:L,owner:g.owner,stg:x[2],stn:x[3],gname:g.name,dbar:1}))});
- /* 예전 초안처럼: 세부 번호 뒤에 차례 번호(01-1-1, 01-1-2 …)를 시작 순서대로 붙이고, 겹치지 않으면 한 줄에 이어 놓음 */
- out.filter(x=>x.dbar).sort((p,q)=>p.s-q.s||p.e-q.e).forEach((x,i)=>x.num=sid+'-'+(i+1));
+  if(!g.st.length){out.push({s:b.s||1,e:b.e||36,t:g.name+' (일정 미정)',id:g.id,kind:L,owner:g.owner,un:1,lane:lane++});return}
+  /* 실행 과제 하나 = 한 줄(막대가 겹칠 때만 줄을 더 씀). 번호는 실행 과제 차례 → 막대 시작 순서로 01-1-1, 01-1-2 … */
+  const sl=[];g.st.slice().sort((p,q)=>p[0]-q[0]||p[1]-q[1]).forEach(x=>{let k=0;while((sl[k]||[]).some(y=>!(x[1]<y[0]||x[0]>y[1])))k++;(sl[k]=sl[k]||[]).push(x);
+   out.push({s:x[0],e:x[1],t:x[4]||(g.st.length>1?g.name+' · '+(x[3]||''):g.name),id:g.id,kind:L,owner:g.owner,stg:x[2],stn:x[3],gname:g.name,dbar:1,lane:lane+k,num:sid+'-'+(++nn)})});
+  lane+=Math.max(1,sl.length)});
  return out}
 document.getElementById('lay').addEventListener('change',e=>{LAYER=e.currentTarget.value;render()});
 document.getElementById('propT').addEventListener('click',e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));LAYER=on?'auto':'c';document.getElementById('lay').value=LAYER;render()});

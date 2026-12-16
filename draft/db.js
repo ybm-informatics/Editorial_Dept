@@ -399,7 +399,7 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
    const L=bs.map(b=>{const cs=getComputedStyle(b);return{b,s:parseInt(cs.gridColumnStart)||0,n:Math.max(1,(parseInt(cs.gridColumnEnd)||0)-(parseInt(cs.gridColumnStart)||0))}}).sort((a,c)=>a.s-c.s);
    /* 단계형: 막대 수로 셈 — 끝난 막대는 꽉, 나머지는 비움 / 정량형: 전체 기간에 비율로 */
    const gid=bs[0].dataset.gid;let gg=null;if(typeof GRP!=='undefined')for(const k in GRP.c)(GRP.c[k]||[]).forEach(o=>{if(o.id===gid)gg=o});const step=!gg||gg.meas!=='정량';
-   const tot=step?L.length:L.reduce((a,x)=>a+x.n,0);let left=p/100*tot;
+   const tot=step?L.length:L.reduce((a,x)=>a+x.n,0);let left=step?Math.round(p/100*tot*10)/10:p/100*tot;
    L.forEach(x=>{let e=x.b.querySelector(':scope>.pf');if(!e){e=document.createElement('i');e.className='pf';x.b.prepend(e)}e.dataset.p=p;const u=step?1:x.n,w=Math.max(0,Math.min(1,left/u));left-=u;e.style.width=(w*100).toFixed(1)+'%';e.hidden=w<=0})})}
  new MutationObserver(()=>{if(!q)q=requestAnimationFrame(fix)}).observe(g,{childList:true});fix()})();
 
