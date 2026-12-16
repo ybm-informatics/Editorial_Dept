@@ -332,8 +332,8 @@ dialog::backdrop{background:rgba(6,78,59,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12161732"></script>
-<script src="db.js?v=12161732"></script>
+<script src="data.js?v=12161738"></script>
+<script src="db.js?v=12161738"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -398,7 +398,7 @@ function layerBars(sid){if(typeof SUBMODE==='undefined'||!SUBMODE)return[];const
   const sl=[],segs=g.st.slice().sort((p,q)=>p[0]-q[0]).map(x=>{let k=0;while((sl[k]||[]).some(y=>!(x[1]<y[0]||x[0]>y[1])))k++;(sl[k]=sl[k]||[]).push(x);return {x,k}});
   let big=segs[0];segs.forEach(v=>{if(v.x[1]-v.x[0]>big.x[1]-big.x[0])big=v});
   segs.forEach(v=>out.push({s:v.x[0],e:v.x[1],t:'',id:g.id,kind:L,owner:'',stg:v.x[2],stn:v.x[3],gname:g.name,lane:lane+v.k}));
-  out.push({lab:1,s:g.s,e:36,t:g.name,owner:g.owner,kind:L,lane});
+  out.push({lab:1,s:g.s,e:36,t:g.name+(L==='c'&&typeof GPR!=='undefined'&&GPR[g.id]?' · '+GPR[g.id].p+'%':''),owner:g.owner,kind:L,lane});
   lane+=sl.length});
  return out}
 document.getElementById('lay').addEventListener('change',e=>{LAYER=e.currentTarget.value;render()});
