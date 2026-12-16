@@ -389,6 +389,15 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
  let q=0;addEventListener('scroll',()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;const r=g.getBoundingClientRect();g.classList.toggle('stk',r.top<-4&&r.bottom>120)})},{passive:true});
 })();
 
+/* 2층 진척 채움: 실행 과제 진척률을 단계 막대마다 같은 비율로 칠하지 않고, 단계를 이어 붙인 전체 기간에서 앞에서부터 채움 */
+(function(){const g=document.getElementById('g');if(!g)return;let q=0;
+ function fix(){q=0;const by={};g.querySelectorAll('.gbar[data-gid]').forEach(b=>(by[b.dataset.gid]=by[b.dataset.gid]||[]).push(b));
+  Object.values(by).forEach(bs=>{const f=bs.find(b=>b.querySelector(':scope>.pf'));if(!f)return;const pf=f.querySelector(':scope>.pf');const p=pf.dataset.p!=null?+pf.dataset.p:parseFloat(pf.style.width)||0;
+   const L=bs.map(b=>{const cs=getComputedStyle(b);return{b,s:parseInt(cs.gridColumnStart)||0,n:Math.max(1,(parseInt(cs.gridColumnEnd)||0)-(parseInt(cs.gridColumnStart)||0))}}).sort((a,c)=>a.s-c.s);
+   const tot=L.reduce((a,x)=>a+x.n,0);let left=p/100*tot;
+   L.forEach(x=>{let e=x.b.querySelector(':scope>.pf');if(!e){e=document.createElement('i');e.className='pf';x.b.prepend(e)}e.dataset.p=p;const w=Math.max(0,Math.min(1,left/x.n));left-=x.n;e.style.width=(w*100).toFixed(1)+'%';e.hidden=w<=0})})}
+ new MutationObserver(()=>{if(!q)q=requestAnimationFrame(fix)}).observe(g,{childList:true});fix()})();
+
 /* 2층 담당 열: 12. 11. TF 배정 + 3층에서 확정된 실행 과제의 담당(과목팀·TF)을 함께 보여 줌. 공통 '과목팀장'은 확정 담당이 있을 때만 실제 팀 이름으로 */
 (function(){const g=document.getElementById('g');if(!g||typeof SUBMODE==='undefined'||!SUBMODE)return;
  function fill(){if(typeof GRP==='undefined')return;g.querySelectorAll('.nm[data-r]').forEach(nm=>{const wc=g.querySelector(`.wc[data-r="${nm.dataset.r}"]`);if(!wc)return;
