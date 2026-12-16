@@ -112,7 +112,7 @@ function dbSkel(on){const hd=document.querySelector('header.top');if(!hd)return;
   const par=hd.parentNode,pr=par.getBoundingClientRect(),r=el.getBoundingClientRect();if(getComputedStyle(par).position==='static')par.style.position='relative';
   const gh=el.cloneNode(true);gh.style.cssText=`display:block;top:${r.top-pr.top}px;left:${r.left-pr.left}px;width:${r.width}px;margin:0;opacity:1`;gh.classList.add('out');par.appendChild(gh);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{gh.style.opacity=0}));setTimeout(()=>gh.remove(),600);
-  par.classList.add('mvin');setTimeout(()=>par.classList.remove('mvin'),600)}
+  par.classList.add('mvin');window.__mvT=performance.now();setTimeout(()=>par.classList.remove('mvin'),600)}
  if(on&&!el){el=document.createElement('div');el.className='dbsk';el.setAttribute('aria-hidden','true');el.innerHTML=dbSkelHTML();hd.insertAdjacentElement('afterend',el)}
  hd.parentNode.classList.toggle('dbl',!!on)}
 
@@ -302,7 +302,7 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
 
 /* 1층: 카드가 화면에 들어오면 분기 칸이 왼쪽부터 차례로 칠해지고, 3년 상시 선이 그어짐 */
 (function(){const g=document.getElementById('grid');if(!g||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- g.classList.add('qw');const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('qv');io.unobserve(en.target)}}),{threshold:.15});
+ g.classList.add('qw');const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const t=en.target;io.unobserve(t);const w=window.__mvT&&performance.now()-window.__mvT<900?Math.max(0,650-(performance.now()-window.__mvT)):0;setTimeout(()=>t.classList.add('qv'),w)}}),{threshold:.15});
  const watch=()=>g.querySelectorAll('.tk:not(.qv)').forEach(t=>io.observe(t));new MutationObserver(watch).observe(g,{childList:true});watch();
  document.addEventListener('click',e=>{if(!e.target.closest('header.top button[data-f], .dpb .sg'))return;setTimeout(()=>g.querySelectorAll('.tk:not([hidden])').forEach(t=>{t.classList.remove('qv');void t.offsetWidth;t.classList.add('qv')}),0)});
 })();
