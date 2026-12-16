@@ -270,12 +270,11 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
     if(!b){g.classList.remove('fc');return}const id=b.dataset.gid;g.classList.add('fc');g.querySelectorAll('.gbar').forEach(x=>x.classList.toggle('hl',x.dataset.gid===id))});
    g.addEventListener('mouseleave',()=>g.classList.remove('fc'));
   }
-  /* 1층: 필터를 누르면 카드가 새 자리로 미끄러짐 */
-  if(document.getElementById('grid'))document.addEventListener('click',e=>{const b=e.target.closest('header.top button[data-f]');if(!b||RM())return;
-   const cs=[...document.querySelectorAll('#grid .tk')],r0=new Map(cs.map(c=>[c,c.hidden?null:c.getBoundingClientRect()]));
-   setTimeout(()=>{cs.forEach(c=>{if(c.hidden)return;const a=r0.get(c),r=c.getBoundingClientRect();
-    if(!a){c.animate([{opacity:0,transform:'scale(.97) translateY(10px)'},{opacity:1,transform:'none'}],{duration:340,easing:'ease-out'});return}
-    const dy=a.top-r.top;if(Math.abs(dy)>1)c.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:440,easing:'cubic-bezier(.2,.8,.2,1)'})});if(window.gnbToc)gnbToc()},0)},true);
+  /* 1층: 필터를 누르면 남은 카드가 차례로 떠오름(Stagger) */
+  if(document.getElementById('grid'))document.addEventListener('click',e=>{const b=e.target.closest('header.top button[data-f], .dpb .sg');if(!b||RM())return;
+   setTimeout(()=>{const cs=[...document.querySelectorAll('#grid .tk')].filter(c=>!c.hidden);const g=document.getElementById('grid'),top=g.getBoundingClientRect().top;
+    if(top<0||top>innerHeight*.6)window.scrollTo({top:scrollY+top-90,behavior:'smooth'});
+    cs.forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(36px) scale(.985)'},{opacity:1,transform:'none'}],{duration:520,delay:Math.min(i,6)*90,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));if(window.gnbToc)gnbToc()},0)},true);
   /* 3층: TF·과목을 바꾸면 내용이 옆으로 밀려나며 바뀜 */
   const out=document.getElementById('out');
   if(out)document.addEventListener('click',e=>{const b=e.target.closest('#pa button,#pt button,#ps button');if(!b||RM()||b.getAttribute('aria-pressed')==='true')return;
