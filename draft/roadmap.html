@@ -73,6 +73,12 @@ header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!importan
 .hx2 .bd0 .ok b{background:#4ade80;color:#0b5a72;border-radius:4px;padding:3px 9px;font-size:13px}
 .hx2 .bd0 .em{font-size:14px;font-weight:500;color:#d6f5fb}
 @keyframes bdb{50%{opacity:.2}}
+html.sm #g .yh{background:light-dark(#d9f1f7,#123b48);border-left:3px solid #0e7490;border-bottom:1px solid #8fd6e6}
+html.sm #g .yh .y{color:light-dark(#0b5f78,#b9e6f0);font-size:22px}
+html.sm #g .y1{background:light-dark(#d9f1f7,#123b48);border-bottom:1px solid #8fd6e6}
+html.sm #g .y1.ylab{grid-row:1/5;z-index:8;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700;color:light-dark(#0b4f64,#d6f5fb);border-bottom:1px solid var(--line);box-shadow:inset 0 -1px 0 var(--line)}
+html.sm #g .mh{background:light-dark(#eef7fa,#1a2f38);color:light-dark(#1e3a46,#d6f5fb)}
+
 section.tf .tfl{display:none!important}section.tf{display:block!important;margin-top:14px!important}
 #tasks.tcs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
 #tasks .tc{position:relative;overflow:visible;border-radius:8px;border:1px solid var(--line);background:var(--bg);box-shadow:none;padding:9px 12px}
@@ -377,8 +383,8 @@ dialog::backdrop{background:rgba(14,116,144,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12170050"></script>
-<script src="db.js?v=12170050"></script>
+<script src="data.js?v=12170051"></script>
+<script src="db.js?v=12170051"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -421,7 +427,11 @@ const GL={
  '2029-3':[['편집 업무 AX','AI 편집·검수 공정 표준화'],['편집 업무 AX','절감 효과 보고·확산 결정']],
  '2029-4':[['차기 교육과정 대응','시안 대응·개발 착수 준비']]};
 const C=m=>m+3; /* 월 → 그리드 열 */
-function mkHead(){let h='<div class="y1" style="grid-column:1/4"></div><div class="y1" style="grid-column:40"></div><div class="hc note" style="grid-column:1/4">'+(typeof SUBMODE!=='undefined'&&SUBMODE?'※ 일정 하나 = 세부 추진 과제 하나(「3개년 실행 일정」의 기간 그대로)':'※ 줄 이름 아래 번호(예: 01-1)는 그 줄이 맡는 세부 추진 과제')+'</div>';
+function mkHead(){const SM=typeof SUBMODE!=='undefined'&&SUBMODE;if(SM){let h='<div class="y1 ylab" style="grid-column:1/4">세부 추진 과제 · 실행 줄</div><div class="y1" style="grid-column:40"></div>';
+h+=Y.map((y,i)=>`<div class="yh" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><span class="y">${y.y}</span></div>`).join('');
+for(let m=1;m<=36;m++)h+=`<div class="mh${(m-1)%12===0?' y0':''}${(m-1)%3===0?' q1':''}" style="grid-column:${C(m)}">${(m-1)%12+1}월</div>`;
+h+='<div class="hc" style="grid-column:40">협업</div>';return h}
+let h='<div class="y1" style="grid-column:1/4"></div><div class="y1" style="grid-column:40"></div><div class="hc note" style="grid-column:1/4">'+(typeof SUBMODE!=='undefined'&&SUBMODE?'※ 일정 하나 = 세부 추진 과제 하나(「3개년 실행 일정」의 기간 그대로)':'※ 줄 이름 아래 번호(예: 01-1)는 그 줄이 맡는 세부 추진 과제')+'</div>';
 h+=Y.map((y,i)=>`<div class="yh" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><span class="y">${y.y}</span><span class="t">${esc0(y.t)}</span><span class="k">${esc0(y.k)}</span></div><div class="yg" style="grid-column:${C(1+i*12)}/${C(13+i*12)}"><ul class="ys">${y.g.map(([a,o],j)=>`<li class="${o||''}" data-gk="${y.y}-${j}" title="누르면 관련 일정만 강조">${esc0(a)}</li>`).join('')}</ul></div>`).join('');
 h+=`<div class="msr">${M.map(([m,a,b])=>`<div class="ms" style="left:${(m/36*100).toFixed(3)}%"><span class="num">${esc0(a)}</span><br>${esc0(b)}</div>`).join('')}</div>`;
 h+='<div class="hc" style="grid-column:1/3">세부 추진 과제 · 실행 줄</div><div class="hc" style="grid-column:3;padding:0 8px">'+(typeof SUBMODE!=='undefined'&&SUBMODE?'':'PM(안)')+'</div>';
