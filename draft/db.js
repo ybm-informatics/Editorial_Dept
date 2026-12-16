@@ -49,8 +49,9 @@ function grpBuild(d){GRP.c={};GRP.s={};const cnt={};(d.pool||[]).forEach(x=>{['�
  (d.groups||[]).forEach(g=>{const k=g['구분']==='확정'?'c':g['구분']==='제안'?'s':'';if(!k)return;const sid=String(g['세부 추진 과제 번호']||'').trim();const own=(d.gbars||[]).filter(b=>b['묶음 번호']===g['묶음 번호']).sort((p,q)=>(+p['순서']||0)-(+q['순서']||0)),cOf=k=>(GST.find(y=>y[0]===k)||['',''])[1],st=(own.length?own.map(b=>[+b['시작 월(1~36)']||0,+b['끝 월(1~36)']||0,cOf(b['단계']),b['단계'],String(b['이름']||'').trim()]):GST.map(([nm,c])=>[+g[nm+' 시작']||0,+g[nm+' 끝']||0,c,nm,String(g[nm+' 이름']||'').trim()])).filter(x=>x[0]&&x[1]>=x[0]),ss=st.map(x=>x[0]),ee=st.map(x=>x[1]);(GRP[k][sid]=GRP[k][sid]||[]).push({id:g['묶음 번호'],sub:sid,name:g['묶음 이름'],owner:g['맡을 곳']||'',st,s:ss.length?Math.min(...ss):(+g['시작 월(1~36)']||0),e:ee.length?Math.max(...ee):(+g['끝 월(1~36)']||0),n:cnt[g['묶음 번호']]||0})})}
 const GPR={};
 function gprogBuild(d){for(const k in GPR)delete GPR[k];const last={};(d.gprog||[]).forEach(o=>{const k=o['묶음 번호']+'|'+o['입력 단위'];if(!last[k]||String(o['분기'])>String(last[k]['분기']))last[k]=o});
- Object.values(last).forEach(o=>{const g=GPR[o['묶음 번호']]=GPR[o['묶음 번호']]||{u:{}};g.u[o['입력 단위']]=+o['진척 %']||0});
- for(const id in GPR){const v=Object.values(GPR[id].u);GPR[id].p=Math.round(v.reduce((a,b)=>a+b,0)/v.length)}
+ Object.values(last).forEach(o=>{const g=GPR[o['묶음 번호']]=GPR[o['묶음 번호']]||{u:{},v:{}};g.u[o['입력 단위']]=+o['진척 %']||0;g.v[o['입력 단위']]=+o['실적값']||0});
+ const GM_={};(d.groups||[]).forEach(g=>GM_[g['묶음 번호']]=g);
+ for(const id in GPR){const m=GM_[id]||{},v=Object.values(GPR[id].u);if(m['측정 방식']==='정량'&&+m['목표값']>0){const sum=Object.values(GPR[id].v).reduce((a,b)=>a+b,0);GPR[id].p=Math.min(100,Math.round(sum/+m['목표값']*100));GPR[id].q=sum+(m['단위']||'')+' / '+m['목표값']+(m['단위']||'')}else GPR[id].p=Math.round(v.reduce((a,b)=>a+b,0)/v.length)}
  if(typeof SUBMODE!=='undefined'&&SUBMODE&&typeof PROG_REAL!=='undefined'){const by={};Object.keys(GRP.c).forEach(sid=>GRP.c[sid].forEach(g=>{if(GPR[g.id])(by[sid]=by[sid]||[]).push(GPR[g.id].p)}));
   for(const sid in by){const a=by[sid];PROG_REAL[sid]={p:Math.round(a.reduce((x,y)=>x+y,0)/a.length),n:a.length,ok:a.filter(x=>x>=100).length,sum:0}}}}
 function gmode(){return GMODE==='auto'?(Object.keys(GRP.c).length?'c':'s'):GMODE}
