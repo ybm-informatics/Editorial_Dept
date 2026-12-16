@@ -82,7 +82,7 @@ function dbLoad(fresh){dbSkel(true);let p=0;dbProg(0);const crawl=setInterval(()
 function dbPost(data){return fetch(DB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json())}
 /* 팀장·PM 관리 페이지(구글 계정 로그인) */
 const ADMIN_URL='https://script.google.com/macros/s/AKfycbzAhHmcmFazARddMcNylTsnwBJPOiDq9GKVdhH4DPd4BhOMq5OWt8dUg8UvzVts_WLO/exec?page=admin';
-function dbStamp(d,ok){dbSkel(false);if(window.gnbToc)setTimeout(gnbToc,0);const el=document.getElementById('dbst');if(!el)return;el.style.removeProperty('--p');dbstTxt(el,ok?(()=>{const t=new Date(d.updated),z=n=>String(n).padStart(2,'0');return `데이터 연결됨 · ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} 기준`})():'데이터를 읽지 못해 저장된 값으로 표시 중',ok?'':'!');el.title=ok?'':'구글 시트를 읽지 못해 저장된 값으로 보여 주고 있어요';el.className='dbst '+(ok?'on':'off')}
+function dbStamp(d,ok){dbSkel(false);if(window.gnbToc)setTimeout(gnbToc,0);if(!window.__mv){window.__mv=1;requestAnimationFrame(dbMotion)}const el=document.getElementById('dbst');if(!el)return;el.style.removeProperty('--p');dbstTxt(el,ok?(()=>{const t=new Date(d.updated),z=n=>String(n).padStart(2,'0');return `데이터 연결됨 · ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} 기준`})():'데이터를 읽지 못해 저장된 값으로 표시 중',ok?'':'!');el.title=ok?'':'구글 시트를 읽지 못해 저장된 값으로 보여 주고 있어요';el.className='dbst '+(ok?'on':'off')}
 
 /* 시트를 읽는 동안: 실제 화면 배치는 그대로 두고 흐리게(뼈대처럼) 보여 준다 */
 (function(){const st=document.createElement('style');st.textContent=
@@ -98,7 +98,7 @@ function dbStamp(d,ok){dbSkel(false);if(window.gnbToc)setTimeout(gnbToc,0);const
  '.skgt .skbd{position:relative;display:grid;grid-template-columns:240px minmax(0,1fr);min-height:420px;border-top:1px solid var(--line)}'+
  '.skgt .skgd{position:relative;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:calc(100%/36) 100%}'+
  '.skgt .skgb{position:absolute;height:22px;border-radius:6px;width:0;opacity:0;transition:width .45s ease-out,opacity .2s;border:1.5px solid rgba(0,0,0,.08)}'+
- '@media (prefers-reduced-motion:reduce){.dbst.ld,.skgt .skgb{transition:none}.sk::after{animation:none}}';
+ '.dbsk.out{position:absolute;z-index:5;pointer-events:none;transition:opacity .45s ease-out;opacity:0}'+'.mvin header.top~*:not(.dbsk){animation:mvf .45s ease-out both}@keyframes mvf{from{opacity:0}}'+'.mvst{animation:mvs .38s ease-out both}@keyframes mvs{from{opacity:0;transform:translateY(10px)}}'+'@media (prefers-reduced-motion:reduce){.mvin header.top~*,.mvst{animation:none!important}.dbsk.out{display:none}.dbst.ld,.skgt .skgb{transition:none}.sk::after{animation:none}}';
  document.head.appendChild(st)})();
 /* 불러오는 동안: 1·3층은 받은 뒤 모양대로 회색 뼈대, 2층은 일정표가 그려지는 모습 */
 function dbSkelHTML(){const sk=(w,h,x='')=>`<div class="sk" style="width:${w};height:${h}px;${x}"></div>`;
@@ -108,8 +108,20 @@ function dbSkelHTML(){const sk=(w,h,x='')=>`<div class="sk" style="width:${w};he
  if(document.getElementById('out'))return `<div class="skr">${sk('80px',36,'border-radius:999px')}${Array(6).fill(sk('70px',36,'border-radius:999px')).join('')}</div><div class="skr">${sk('100%',120)}</div>${Array(4).fill(`<div class="skr">${sk('180px',96)}${sk('100%',96)}</div>`).join('')}`;
  return sk('100%',300)}
 function dbSkel(on){const hd=document.querySelector('header.top');if(!hd)return;let el=hd.parentNode.querySelector('.dbsk');
+ if(!on&&el&&hd.parentNode.classList.contains('dbl')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){/* Crossfade: 뼈대는 제자리에서 사라지고 내용은 스르륵 나타남 */
+  const par=hd.parentNode,pr=par.getBoundingClientRect(),r=el.getBoundingClientRect();if(getComputedStyle(par).position==='static')par.style.position='relative';
+  const gh=el.cloneNode(true);gh.style.cssText=`display:block;top:${r.top-pr.top}px;left:${r.left-pr.left}px;width:${r.width}px;margin:0;opacity:1`;gh.classList.add('out');par.appendChild(gh);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{gh.style.opacity=0}));setTimeout(()=>gh.remove(),600);
+  par.classList.add('mvin');setTimeout(()=>par.classList.remove('mvin'),600)}
  if(on&&!el){el=document.createElement('div');el.className='dbsk';el.setAttribute('aria-hidden','true');el.innerHTML=dbSkelHTML();hd.insertAdjacentElement('afterend',el)}
  hd.parentNode.classList.toggle('dbl',!!on)}
+/* 처음 열 때 한 번: 1층 카드 Stagger, 3층 숫자 Count Up */
+function dbMotion(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ document.querySelectorAll('#grid .tk').forEach((e,i)=>{e.style.animationDelay=(i*45)+'ms';e.classList.add('mvst');setTimeout(()=>e.classList.remove('mvst'),450+i*45)});
+ const ease=x=>1-Math.pow(1-x,3),D=900,t0=performance.now(),J=[];
+ document.querySelectorAll('.kp b, .kp .gg text').forEach(e=>{const m=e.textContent.trim().match(/^(\d+)(%?)$/);if(m)J.push(k=>{e.textContent=Math.round(+m[1]*k)+m[2]})});
+ document.querySelectorAll('.kp .gg circle[stroke-linecap]').forEach(c=>{const d=(c.getAttribute('stroke-dasharray')||'').split(' ');if(d.length===2)J.push(k=>c.setAttribute('stroke-dasharray',(+d[0]*k).toFixed(1)+' '+d[1]))});
+ if(!J.length)return;(function f(now){const k=ease(Math.min(1,(now-t0)/D));J.forEach(j=>j(k));if(k<1)requestAnimationFrame(f)})(t0)}
 function dbSkelProg(p){document.querySelectorAll('.dbsk .skgb').forEach((b,i,a)=>{if(p>=8+i*(84/a.length)){b.style.width=b.dataset.w+'%';b.style.opacity=1}})}
 
 const DRAFT={};
