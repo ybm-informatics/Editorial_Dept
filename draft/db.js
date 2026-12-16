@@ -360,6 +360,7 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
   if(allT)wc.insertAdjacentHTML('beforeend',`<span class="og own" title="${ALL.map(t=>t+(own[t]?' '+own[t]:'')).join(' · ')}">과목팀 전체</span>`);
   else teams.forEach(o=>wc.insertAdjacentHTML('beforeend',`<span class="og own tc${ALL.indexOf(o)}" title="확정된 실행 과제 ${own[o]}개 담당">${es(o)}</span>`));
   other.forEach(o=>wc.insertAdjacentHTML('beforeend',`<span class="og own" title="확정된 실행 과제 ${own[o]}개 담당">${es(o)}</span>`));
+  const src=nm.querySelector('.src'),nb=nm.querySelector('b');if(src&&nb&&!nb.title)nb.title=src.textContent.trim();
   if(!wc.querySelector('.wt.wf,.own,.wt.co'))wc.insertAdjacentHTML('beforeend','<span class="wnone">담당 미정</span>')})}
  new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.classList&&n.classList.contains('wc'))))fill()}).observe(g,{childList:true});fill();window.wcFill=fill;
 })();
