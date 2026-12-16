@@ -82,7 +82,7 @@ function dbLoad(fresh){dbSkel(true);let p=0;dbProg(0);const crawl=setInterval(()
 function dbPost(data){return fetch(DB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json())}
 /* 팀장·PM 관리 페이지(구글 계정 로그인) */
 const ADMIN_URL='https://script.google.com/macros/s/AKfycbzAhHmcmFazARddMcNylTsnwBJPOiDq9GKVdhH4DPd4BhOMq5OWt8dUg8UvzVts_WLO/exec?page=admin';
-function dbStamp(d,ok){dbSkel(false);if(window.gnbToc)setTimeout(gnbToc,0);if(!window.__mv){window.__mv=1;requestAnimationFrame(dbMotion)}const el=document.getElementById('dbst');if(!el)return;el.style.removeProperty('--p');dbstTxt(el,ok?(()=>{const t=new Date(d.updated),z=n=>String(n).padStart(2,'0');return `데이터 연결됨 · ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} 기준`})():'데이터를 읽지 못해 저장된 값으로 표시 중',ok?'':'!');el.title=ok?'':'구글 시트를 읽지 못해 저장된 값으로 보여 주고 있어요';el.className='dbst '+(ok?'on':'off')}
+function dbStamp(d,ok){dbSkel(false);try{hxFill(ok?d:null)}catch(e){console.warn(e)}if(window.gnbToc)setTimeout(gnbToc,0);if(!window.__mv){window.__mv=1;requestAnimationFrame(dbMotion)}const el=document.getElementById('dbst');if(!el)return;el.style.removeProperty('--p');dbstTxt(el,ok?(()=>{const t=new Date(d.updated),z=n=>String(n).padStart(2,'0');return `데이터 연결됨 · ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} 기준`})():'데이터를 읽지 못해 저장된 값으로 표시 중',ok?'':'!');el.title=ok?'':'구글 시트를 읽지 못해 저장된 값으로 보여 주고 있어요';el.className='dbst '+(ok?'on':'off')}
 
 /* 시트를 읽는 동안: 실제 화면 배치는 그대로 두고 흐리게(뼈대처럼) 보여 준다 */
 (function(){const st=document.createElement('style');st.textContent=
@@ -115,11 +115,38 @@ function dbSkel(on){const hd=document.querySelector('header.top');if(!hd)return;
   par.classList.add('mvin');setTimeout(()=>par.classList.remove('mvin'),600)}
  if(on&&!el){el=document.createElement('div');el.className='dbsk';el.setAttribute('aria-hidden','true');el.innerHTML=dbSkelHTML();hd.insertAdjacentElement('afterend',el)}
  hd.parentNode.classList.toggle('dbl',!!on)}
+
+/* 헤드 계기판 숫자 + '금주 진척 상황' 현황판(한 줄씩 위로 넘어감) */
+function hxFill(d){const gk=document.getElementById('gk2'),sl=document.getElementById('bslot');if(!gk&&!sl)return;
+ const pg=location.pathname.split('/').pop()||'index.html',now=new Date(),mi=(now.getFullYear()-2027)*12+now.getMonth()+1;
+ const C=[];if(typeof GRP!=='undefined')Object.values(GRP.c||{}).forEach(a=>a.forEach(g=>C.push(g)));
+ const ps=C.map(g=>typeof GPR!=='undefined'&&GPR[g.id]?GPR[g.id].p:null).filter(x=>x!=null),avg=ps.length?Math.round(ps.reduce((a,b)=>a+b,0)/ps.length)+'%':'—';
+ const late=C.filter(g=>{if(!g.s||!g.e||mi<g.s)return false;const ex=mi>g.e?100:Math.round((mi-g.s+.5)/(g.e-g.s+1)*100),p=typeof GPR!=='undefined'&&GPR[g.id]?GPR[g.id].p:0;return ex-p>=20}).length;
+ const nProp=Object.values((typeof GRP!=='undefined'&&GRP.s)||{}).reduce((a,v)=>a+v.length,0);
+ const pend=d&&d.pending?Object.values(d.pending).reduce((a,b)=>a+(+b||0),0):null;
+ const sumOf=re=>{const e=[...document.querySelectorAll('#sum>*')].find(x=>re.test(x.textContent));const b=e&&e.querySelector('b');return b?b.textContent.trim():'—'};
+ const T=(v,l,c='')=>`<div><b class="${c}">${v==null?'—':v}</b><span>${l}</span></div>`;
+ if(gk){let h='';
+  if(pg==='index.html')h=T(avg,'진척률')+T(sumOf(/세부 추진 과제 전체/),'세부 추진 과제')+T(sumOf(/^\s*\d+\s*편집 주관/),'편집 주관');
+  else if(pg==='roadmap.html')h=T(d?C.length:null,'실행 과제')+T(d?nProp:null,'제안 실행 과제')+T(avg,'진척률')+T(d?late:null,'늦어지는 일정',late>0?'wa':'');
+  else if(pg==='teams.html')h=T(d?(d.items||[]).length:null,'실행 방안')+T(d?C.length:null,'실행 과제')+T(pend,'승인 대기',pend>0?'wa':'');
+  gk.innerHTML=h}
+ if(!sl||!d)return;
+ const dt=v=>{const m=String(v||'').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})(?:\D+(\d{1,2}):(\d{2}))?/);return m?new Date(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)):null};
+ const GN={};(d.groups||[]).forEach(g=>GN[g['묶음 번호']]=g['묶음 이름']||g['묶음 번호']);
+ const R=(d.gprog||[]).map(o=>({o,t:dt(o['입력 일시']),k:o['묶음 번호']+'|'+o['입력 단위'],p:+o['진척 %']||0})).filter(x=>x.t).sort((a,b)=>a.t-b.t);
+ const wk=now-7*864e5,L=[];R.forEach((x,i)=>{if(x.t<wk)return;let prev=0;for(let j=i-1;j>=0;j--)if(R[j].k===x.k){prev=R[j].p;break}if(x.p<=prev&&x.p<100)return;L.push({ok:x.p>=100,a:prev,b:x.p,n:GN[x.o['묶음 번호']]||x.o['묶음 번호'],w:x.o['입력 단위']||'',t:x.t})});
+ L.sort((a,b)=>b.t-a.t);
+ const es=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const one=x=>x.ok?`<div class="it"><span class="ok"><b>완료</b></span><span class="t">${es(x.n)}</span><span class="who">${es(x.w)}</span></div>`:`<div class="it"><span class="up">${x.a}% <i>→</i> ${x.b}%</span><span class="t">${es(x.n)}</span><span class="who">${es(x.w)}</span></div>`;
+ sl.innerHTML=`<div class="bd0" role="status" aria-live="off"><div class="bh">금주 진척 상황<span>${L.length?'1 / '+L.length:'0건'}</span></div><div class="vp"><div class="rl">${L.length?L.map(one).join('')+one(L[0]):'<div class="it"><span class="em">이번 주 새 진척이 아직 없어요</span></div>'}</div></div></div>`;
+ if(L.length<2)return;const bd=sl.firstChild,rl=bd.querySelector('.rl'),pgx=bd.querySelector('.bh span');let k=0,hov=false;bd.onmouseenter=()=>hov=true;bd.onmouseleave=()=>hov=false;
+ clearInterval(window.__bdT);window.__bdT=setInterval(()=>{if(hov||document.hidden)return;k++;pgx.textContent=(k%L.length+1)+' / '+L.length;rl.style.transform=`translateY(${-46*k}px)`;if(k===L.length)setTimeout(()=>{rl.style.transition='none';k=0;rl.style.transform='none';rl.offsetHeight;rl.style.transition=''},650)},3000)}
 /* 처음 열 때 한 번: 1층 카드 Stagger, 3층 숫자 Count Up */
 function dbMotion(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  [...document.querySelectorAll('#grid .tk')].filter(e=>e.getBoundingClientRect().top<innerHeight).forEach((e,i)=>{e.style.animationDelay=(i*45)+'ms';e.classList.add('mvst');setTimeout(()=>e.classList.remove('mvst'),450+i*45)});
  const ease=x=>1-Math.pow(1-x,3),D=900,t0=performance.now(),J=[];
- document.querySelectorAll('.kp b, .kp .gg text, #sum b').forEach(e=>{const m=e.textContent.trim().match(/^(\d+)(%?)$/);if(m)J.push(k=>{e.textContent=Math.round(+m[1]*k)+m[2]})});
+ document.querySelectorAll('.kp b, .kp .gg text, #sum b, .gk2 b').forEach(e=>{const m=e.textContent.trim().match(/^(\d+)(%?)$/);if(m)J.push(k=>{e.textContent=Math.round(+m[1]*k)+m[2]})});
  document.querySelectorAll('.kp .gg circle[stroke-linecap]').forEach(c=>{const d=(c.getAttribute('stroke-dasharray')||'').split(' ');if(d.length===2)J.push(k=>c.setAttribute('stroke-dasharray',(+d[0]*k).toFixed(1)+' '+d[1]))});
  document.querySelectorAll('#g .gbar .pf').forEach(e=>e.animate([{width:'0%'},{width:e.style.width}],{duration:900,delay:250,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
  if(window.mvReveal)mvReveal();
