@@ -77,7 +77,7 @@ html.sm #g .yh{justify-content:center;background:light-dark(#d9f1f7,#123b48);bor
 html.sm #g .yh .y{color:light-dark(#0b5f78,#b9e6f0);font-size:22px}
 html.sm #g .y1{background:light-dark(#d9f1f7,#123b48);border-bottom:1px solid #8fd6e6}
 html.sm #g .y1.ylab{z-index:8;display:flex;align-items:center;justify-content:center;padding:0 16px;font-size:20px;font-weight:800;letter-spacing:-.01em;color:light-dark(#0b5f78,#b9e6f0);border-bottom:1px solid #8fd6e6}
-html.sm .g{grid-template-columns:78px 250px 128px repeat(36,minmax(0,1fr)) 112px}html.sm #g .wc .wt.sj:not(.own){display:none}html.sm #g .wc .og{margin:2px 0}html.sm #g .nm .src{display:none}html.sm #g .wc .wnone{font-size:12px;color:var(--sub)}html.sm #g .hc.hcd{border-right:1px solid light-dark(#b9dde7,#2a4652)}html.sm #g .y1.ylab{border-right:1px solid light-dark(#b9dde7,#2a4652)}
+html.sm .g{grid-template-columns:78px 250px 128px repeat(36,minmax(0,1fr)) 112px}html.sm #g .wc .wt.sj:not(.own){display:none}html.sm #g .wc .og{margin:2px 0}.hx2 .tb1 [hidden]{display:none!important}html.sm #g .nm .src{display:none}html.sm #g .wc .wnone{font-size:12px;color:var(--sub)}html.sm #g .hc.hcd{border-right:1px solid light-dark(#b9dde7,#2a4652)}html.sm #g .y1.ylab{border-right:1px solid light-dark(#b9dde7,#2a4652)}
 html.sm #g .mh{background:light-dark(#ecf8fb,#1a2f38);color:light-dark(#1e3a46,#d6f5fb)}
 
 section.tf .tfl{display:none!important}section.tf{display:block!important;margin-top:14px!important}
@@ -117,7 +117,7 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
 <nav class="fl" aria-label="로드맵 층"><span class="fx">로드맵 층</span><a href="index.html"><b>1</b>10대 전략</a><i>›</i><a href="roadmap.html" aria-current="page"><b>2</b>3개년 실행 일정</a><i>›</i><a href="teams.html"><b>3</b>팀·TF별 실행 방안</a></nav>
 <header class="top hx2"><span id="dbst" class="dbst" role="status">데이터 불러오는 중…</span><a class="hq" href="guide.html" title="설명서 보기" aria-label="설명서 보기">?</a>
  <div class="hr2"><h1 data-tx="2층.제목">3개년 실행 일정</h1><div class="gk2" id="gk2" aria-label="요약 숫자"></div><div class="bslot" id="bslot"></div></div>
- <div class="tb1 tr"><button class="cb" id="ebtn" type="button" aria-pressed="false">수정 모드</button><button class="cb cy" id="openTft" type="button" title="TF별 맡는 일·PM·로드맵 줄 보기">TF</button><span class="s1"></span><select class="cb" id="lay" aria-label="일정 아래에 겹쳐 볼 것"><option value="auto">실행 과제 일정(확정, 없으면 제안)</option><option value="c">실행 과제</option><option value="s">제안 실행 과제</option><option value="">세부 추진 과제만</option><option value="old">옛 단계 초안</option></select><span class="s1"></span><button class="cb" id="openStd" type="button">로드맵 작성 기준</button><div class="lg">
+ <div class="tb1 tr"><button class="cb" id="ebtn" hidden type="button" aria-pressed="false">수정 모드</button><button class="cb cy" id="openTft" type="button" title="TF별 맡는 일·PM·로드맵 줄 보기">TF</button><button type="button" id="propT" aria-pressed="false" title="아직 확정된 실행 과제가 없는 세부 추진 과제에 제안(예시) 실행 과제를 함께 보여 줘요">제안 함께 보기</button><select class="cb" id="lay" hidden aria-label="일정 아래에 겹쳐 볼 것"><option value="auto">실행 과제 일정(확정, 없으면 제안)</option><option value="c">실행 과제</option><option value="s">제안 실행 과제</option><option value="">세부 추진 과제만</option><option value="old">옛 단계 초안</option></select><span class="s1"></span><button class="cb" id="openStd" type="button">로드맵 작성 기준</button><div class="lg">
   <span><i class="sw" style="background:var(--gray)"></i><span data-tx="2층.범례 기획">기획</span></span><span><i class="sw" style="background:var(--pm)"></i><span data-tx="2층.범례 개발·제작">개발·제작</span></span>
   <span><i class="sw" style="background:var(--pa)"></i><span data-tx="2층.범례 적용·오픈">적용·오픈</span></span><span><i class="sw" style="background:var(--pu)"></i><span data-tx="2층.범례 검증·운영·정착">검증·운영·정착</span></span></div></div>
 </header>
@@ -384,8 +384,8 @@ dialog::backdrop{background:rgba(14,116,144,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12170122"></script>
-<script src="db.js?v=12170122"></script>
+<script src="data.js?v=12170125"></script>
+<script src="db.js?v=12170125"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -445,7 +445,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let HEAD=mkHead();const ORIG=JSON.parse(JSON.stringify(G)), S=JSON.parse(JSON.stringify(G)), KEY='editorial-roadmap-edits-v1', hist=[];
 const g=document.getElementById('g');
 let editing=false, drag=null, hr=null, hm=null;
-let LAYER='auto';
+let LAYER=(typeof SUBMODE!=='undefined'&&SUBMODE)?'c':'auto';
 function layerBars(sid){if(typeof SUBMODE==='undefined'||!SUBMODE)return[];const L=LAYER==='auto'?((GRP.c[sid]||[]).length?'c':'s'):LAYER;
  if(L==='old')return (typeof DRAFT!=='undefined'&&DRAFT[sid]?DRAFT[sid]:[]).slice().sort((p,q)=>p[0]-q[0]).map(x=>({s:x[0],e:x[1],t:x[2],id:x[3],kind:'old'}));
  if(L!=='c'&&L!=='s')return[];const b=BARS[sid]||{},out=[];let lane=0;
@@ -458,6 +458,7 @@ function layerBars(sid){if(typeof SUBMODE==='undefined'||!SUBMODE)return[];const
   lane+=sl.length+(g.st.some(x=>x[4])?1:0)});
  return out}
 document.getElementById('lay').addEventListener('change',e=>{LAYER=e.currentTarget.value;render()});
+document.getElementById('propT').addEventListener('click',e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));LAYER=on?'auto':'c';document.getElementById('lay').value=LAYER;render()});
 function render(){
  let h=HEAD,row=5;
  let rc=0;
