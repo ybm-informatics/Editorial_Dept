@@ -384,8 +384,8 @@ dialog::backdrop{background:rgba(14,116,144,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12170116"></script>
-<script src="db.js?v=12170116"></script>
+<script src="data.js?v=12170118"></script>
+<script src="db.js?v=12170118"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -467,7 +467,7 @@ function render(){
    const dr=layerBars(tg[0]),dl=[],DL=dr.map(x=>{if(x.lane!=null){dl[x.lane]=1;return x.lane}let k=0;while((dl[k]||[]).some&&(dl[k]||[]).some(y=>!(x.e<y.s||x.s>y.e)))k++;(dl[k]=dl[k]||[]).push(x);return k});
    const L0=b.length?Math.max(...b.map(x=>x[3]))+1:1, L=L0+dl.length, end=row+L, span=`grid-row:${row}/${end}`, zc=(rc++%2?' z':'')+(ri===0&&gi>0?' gs':'');
    h+=`<div class="nm${zc}" data-r="${row}" data-t="${tg.join(',')}" style="${span}"><b>${t}</b><small>${s}</small><div class="tgs">${tg.map(x=>`<span class="tg"${D[x]?` data-id="${x}" tabindex="0"`:''}>${x}</span>`).join('')}</div>${RS[t]&&RS[t][0]?`<span class="src" data-rs="${esc(t)}" tabindex="0">근거: 0811 수합본 ${RS[t][0]}번</span>`:''}</div>`;
-   {const ws={};(BI[t]||[]).forEach(id=>whoOf(id).forEach(w=>ws[w]=1));(RP[t]||[]).forEach(w=>ws[w]=1);h+=`<div class="wc${zc}" data-r="${row}" style="${span}">${WO.filter(w=>ws[w]).map(w=>`<span class="wt ${w[0]==='t'?'wf':w}" data-w="${w}" data-row="${esc(t)}" tabindex="0">${WN[w]}${w[0]==='t'?`<small>TF${w[1]}</small>`:''}</span>`).join('')}</div>`}
+   {const ws={};(BI[t]||[]).forEach(id=>whoOf(id).forEach(w=>ws[w]=1));(RP[t]||[]).forEach(w=>ws[w]=1);h+=`<div class="wc${zc}" data-r="${row}" style="${span}">${WO.filter(w=>ws[w]).map(w=>`<span class="wt ${w[0]==='t'?'wf':w}" data-w="${w}" data-row="${esc(t)}" tabindex="0">${w[0]==='t'?`TF${w[1]}<small>${WN[w]}</small>`:WN[w]}</span>`).join('')}</div>`}
    h+=`<div class="bk${zc}" data-r="${row}" style="${span}">${b.length?'':'<span class="bke">세부 계획이 정해지면 일정을 넣어요</span>'}</div>`;
    h+=b.map(([s0,e,k,l,tx],bi)=>{const o=ORIG[gi].r[ri][4][bi],ch=o[0]!==s0||o[1]!==e||o[4]!==tx;
     return `<div class="bar ${k}${ch?' chg':''}" data-k="${gi}-${ri}-${bi}" data-r="${row}" data-s="${s0}" data-e="${e}" data-x="${esc(tx)}" data-b="${BI[t]?BI[t][bi]:''}" data-row="${esc(t)}" style="grid-column:${C(s0)}/${C(e+1)};grid-row:${row+l};min-height:calc(var(--lane) + 16px)">${pfHtml(BI[t]&&BI[t][bi],s0,e)}<span class="t">${BI[t]?`<span class="bid">${BI[t][bi]}</span>`:''}${esc(tx)}</span><span class="l"></span></div>`}).join('');

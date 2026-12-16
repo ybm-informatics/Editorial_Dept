@@ -352,7 +352,7 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
 (function(){const g=document.getElementById('g');if(!g||typeof SUBMODE==='undefined'||!SUBMODE)return;
  function fill(){if(typeof GRP==='undefined')return;g.querySelectorAll('.nm[data-r]').forEach(nm=>{const wc=g.querySelector(`.wc[data-r="${nm.dataset.r}"]`);if(!wc)return;
   wc.querySelectorAll('.own,.wnone').forEach(x=>x.remove());
-  const ids=String(nm.dataset.t||'').split(',').filter(Boolean),tfHave=new Set([...wc.querySelectorAll('.wt.wf small')].map(x=>x.textContent.trim())),own={};
+  const ids=String(nm.dataset.t||'').split(',').filter(Boolean),tfHave=new Set([...wc.querySelectorAll('.wt.wf')].map(x=>'TF'+String(x.dataset.w||'').slice(1))),own={};
   ids.forEach(id=>(GRP.c[id]||[]).forEach(gr=>String(gr.owner||'').split(/[,·\/]/).map(x=>x.trim()).filter(Boolean).forEach(o=>{if(/^TF\d/.test(o)&&tfHave.has(o.match(/^TF\d/)[0]))return;own[o]=(own[o]||0)+1})));
   const es=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ALL=['영어팀','수학팀','음악팀','체육팀','한문보건팀','정보실업팀'],teams=Object.keys(own).filter(o=>ALL.includes(o)),other=Object.keys(own).filter(o=>!ALL.includes(o)&&o!=='과목팀');
