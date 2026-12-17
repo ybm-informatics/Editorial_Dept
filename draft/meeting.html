@@ -139,7 +139,7 @@ tr[hidden],.tk[hidden]{display:none}
 
 
 /* 회의용 비교 페이지 */
-.cv{--cl:#0e7490;--clL:light-dark(#d9f1f7,#0b3f4f);--gp:#c2410c;--gpL:light-dark(#ffedd5,#431407)}
+.cv{/* Claude 주황(클레이) · GPT 초록 */--cl:light-dark(#D97757,#E8957A);--clL:light-dark(#fbeee8,#3a2219);--gp:light-dark(#10A37F,#19C37D);--gpL:light-dark(#e3f6f0,#0f2e25)}
 .cv .lead{font-size:16px;color:var(--sub);margin:14px 2px 0}
 .cv .sec{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:18px;background:var(--bg)}
 .cv .sh{display:flex;gap:12px;align-items:baseline;padding:14px 18px 12px;background:linear-gradient(120deg,#0c6782,#0e7a98 55%,#2a9fba);color:#fff}
@@ -201,8 +201,8 @@ tr[hidden],.tk[hidden]{display:none}
 .cv .demo div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
 .cv .demo div.c{border-top:5px solid var(--cl)}.cv .demo div.g{border-top:5px solid var(--gp)}
 .cv .demo h3{margin:0 0 4px;font-size:18px}.cv .demo p{margin:0 0 10px;font-size:14px;color:var(--sub)}
-.cv .demo a{display:inline-flex;align-items:center;gap:6px;margin:0 6px 6px 0;padding:7px 14px;border-radius:999px;font-weight:700;text-decoration:none;color:#fff;background:#0e7490}
-.cv .demo div.g a{background:#c2410c}
+.cv .demo a{display:inline-flex;align-items:center;gap:6px;margin:0 6px 6px 0;padding:7px 14px;border-radius:999px;font-weight:700;text-decoration:none;color:#fff;background:#D97757}
+.cv .demo div.g a{background:#10A37F}
 .cv ol.q{margin:0;padding-left:22px;font-size:16px;line-height:1.7}.cv ol.q li{margin-bottom:6px}.cv ol.q small{color:var(--sub);font-size:14px}
 .cv .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:st}
 .cv .steps div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card);counter-increment:st}
@@ -562,7 +562,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
  const so=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(v)mark(v.target.id)},{rootMargin:'-70px 0px -60% 0px'});secs.forEach(x=>so.observe(x))}
 })();
 </script>
-<script src="data.js?v=12180851"></script>
-<script src="db.js?v=12180851"></script>
+<script src="data.js?v=12180852"></script>
+<script src="db.js?v=12180852"></script>
 </body>
 </html>
