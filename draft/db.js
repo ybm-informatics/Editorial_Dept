@@ -468,10 +468,10 @@ ${it('index.html',1,'10대 전략',pg==='index.html','','전략')}<div class="gn
 /* 보기 바꾸개: 화면 오른쪽 위. 제안 미리보기일 땐 노란 띠로 알림 */
 (function(){if(!/(index|roadmap|teams)\.html$|\/draft\/$/.test(location.pathname))return;
  const st=document.createElement('style');st.textContent='.lyb{display:none!important}.gms [data-gm=s],.gms [data-gm=g]{display:none!important}'+
- '.pvw{position:fixed;top:10px;right:14px;z-index:60;display:flex;gap:4px;align-items:center;background:light-dark(#fff,#0f172a);border:1px solid light-dark(#cbd5e1,#334155);border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:13.5px}'+
+ '.pvw{position:fixed;bottom:18px;right:18px;z-index:60;display:flex;gap:4px;align-items:center;background:light-dark(#fff,#0f172a);border:1px solid light-dark(#cbd5e1,#334155);border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:13.5px}'+
  '.pvw>span{padding:0 6px 0 8px;font-weight:700;color:light-dark(#475569,#94a3b8)}.pvw button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:5px 12px;background:none;color:light-dark(#334155,#cbd5e1);cursor:pointer}.pvw button[aria-pressed=true]{background:#0e7490;color:#fff}.pvw button.s[aria-pressed=true]{background:#7c3aed}.pvw button.g[aria-pressed=true]{background:#0f766e}.pvw button[hidden]{display:none}'+
  '.pvb{position:sticky;top:0;z-index:55;background:#fde047;color:#1f2937;text-align:center;font-weight:700;font-size:14px;padding:7px 12px}.pvb small{font-weight:600;margin-left:8px}'+
- '@media(max-width:760px){.pvw{top:auto;bottom:70px;right:10px}}@media print{.pvw{display:none}}';document.head.appendChild(st);
+ '@media(max-width:760px){.pvw{bottom:76px;right:10px}}@media print{.pvw{display:none}}';document.head.appendChild(st);
  const go=v=>{try{sessionStorage.setItem('rmView',v)}catch(e){}const u=new URL(location.href);u.searchParams.delete('view');if(v)u.searchParams.set('view',v);location.href=u.toString()};
  const mk=()=>{const w=document.createElement('div');w.className='pvw';w.setAttribute('role','group');w.setAttribute('aria-label','보기');
   w.innerHTML='<span>보기</span>'+[['','c','실행 과제'],['s','s','Claude 제안'],['g','g','GPT 제안']].map(([v,c,t])=>`<button type="button" class="${c}" data-v="${v}" aria-pressed="${PV===v}"${v==='g'?' hidden':''}>${t}</button>`).join('');
