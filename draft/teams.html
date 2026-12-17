@@ -178,6 +178,7 @@ html.sm .pi .og.gr2{background:none!important;color:var(--sub);padding:0;margin:
 .gdb .cbm>span.cbt{grid-column:1/-1;overflow:visible;white-space:normal}
 .gdb .cbm b{display:inline!important;margin:0 8px 0 0!important;background:none!important;color:light-dark(#0e7490,#8fd6e6)!important;padding:0!important;font-size:12.5px!important;font-weight:800!important;border-radius:0!important}
 .kq .qc.qd{margin-left:8px;font-variant-numeric:tabular-nums}.kq .qc.qd::before{content:'· ';}
+.mx .mxh{background:light-dark(#e0f2f7,#0f2f38);color:light-dark(#0e7490,#8fd6e6)}.mx td.mxk{font-weight:800;color:light-dark(#0e7490,#8fd6e6);background:light-dark(#f0f9fb,#0b2a32)}.mx td.mxw{text-align:left;background:light-dark(#f0f9fb,#0b2a32);padding:4px 6px;line-height:1.9}.mx .mxo{font-size:11.5px;margin:0 3px 0 0;border:0;cursor:default}.mx button.mxo{cursor:pointer}.mxv{margin:0 0 8px;font-size:13.5px;color:var(--sub)}.mxv b{color:light-dark(#0e7490,#8fd6e6)}
 .gdb .cbt .og{font-size:11.5px;margin:0 3px 2px 0}
 .gdb>div{padding:0!important;border-left:0!important}.gb .nm .id{flex:none!important;width:auto!important;min-width:2.6em;white-space:nowrap}
 </style>
@@ -236,8 +237,8 @@ header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!importan
  <span data-tx="3층.바닥 4">진척은 승인된 실행 방안이 달린 일정만 평균해요. 실행 방안이 없는 일정은 계산에서 빠지니, 일정마다 실행 방안이 있어야 숫자가 정확해요.</span>
 </footer>
 </div>
-<script src="data.js?v=12171157"></script>
-<script src="db.js?v=12171157"></script>
+<script src="data.js?v=12171205"></script>
+<script src="db.js?v=12171205"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -338,11 +339,13 @@ function render(k){CUR=k;
   h+=`<div class="ih pl"><h3>${tx('3층.모음 제목','실행 방안 한눈에 보기')}<small>${tx('3층.모음 딱지','세부 추진 과제 × 팀')}</small></h3><span class="ia"><span class="pw">${cnt(bot)}</span></span></div><p class="mn2">${tx('3층.모음 안내','0811 수합본 「팀별 원데이터」에서 팀마다 적은 실행 방안이에요. 원데이터에 일정이 없어서 \'일정 미정\'으로 두었어요. 일정에 붙이고 기간을 정하는 일은 다음 단계에서 해요.')}</p>`;
   {const pool=bot;const M={},tot={};pool.forEach(x=>{const n=String(x['세부 추진 과제 번호']||''),t=x['과목·TFT'];M[n]=M[n]||{};M[n][t]=(M[n][t]||0)+1;tot[t]=(tot[t]||0)+1});
    const ts=TEAMS.filter(t=>tot[t]).concat(Object.keys(tot).filter(t=>!TEAMS.includes(t))),lv=v=>!v?'c0':v>=7?'l3':v>=4?'l2':'l1';let lg='';
-   h+=`<table class="mx"><colgroup><col style="width:40%">${ts.map(()=>'<col>').join('')}<col style="width:7%"></colgroup><thead><tr><th style="text-align:left;padding-left:12px">세부 추진 과제</th>${ts.map(t=>`<th><span class="og${TC(t)}">${esc(t.replace(/팀$/,''))}</span></th>`).join('')}<th>계</th></tr></thead><tbody>`;
-   Object.keys(M).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).forEach(n=>{const g=n.slice(0,2);if(g!==lg){lg=g;h+=`<tr class="g"><td colspan="${ts.length+2}">${esc(g)} ${esc(TK[g]||'')}</td></tr>`}
+   /* 지금 보기(실행 과제 / Claude 제안 / GPT 제안)의 실행 과제 수와 맡을 곳 */
+   const VG=(typeof GRP!=='undefined'&&GRP.c)||{},VN=typeof PV!=='undefined'&&PV?(PV==='g'?'GPT 제안':'Claude 제안'):'확정 실행 과제',ownC=n=>{const c={};(VG[n]||[]).forEach(g=>String(g.owner||'미정').split(/[,·\/]/).map(o=>o.trim()).filter(Boolean).forEach(o=>c[o]=(c[o]||0)+1));return Object.keys(c).sort((a,b)=>(a==='과목팀')-(b==='과목팀')||a.localeCompare(b)).map(o=>/^TF\d/.test(o)?`<button type="button" class="og tf mxo" data-go="t${o.slice(2)}" title="TF 화면으로">${esc(o)}${c[o]>1?'×'+c[o]:''}</button>`:`<span class="og mxo">${esc(o==='과목팀'?'과목팀':o)}${c[o]>1?'×'+c[o]:''}</span>`).join('')};let vgT=0;
+   h+=`<p class="mxv">오른쪽 두 칸은 지금 보기 <b>${VN}</b> 기준이에요. 아래 ‘보기’ 단추로 바꿀 수 있어요.</p><table class="mx"><colgroup><col style="width:30%">${ts.map(()=>'<col>').join('')}<col style="width:6%"><col style="width:7%"><col style="width:19%"></colgroup><thead><tr><th style="text-align:left;padding-left:12px">세부 추진 과제</th>${ts.map(t=>`<th><span class="og${TC(t)}">${esc(t.replace(/팀$/,''))}</span></th>`).join('')}<th>계</th><th class="mxh">실행<br>과제</th><th class="mxh" style="text-align:left">맡을 곳</th></tr></thead><tbody>`;
+   Object.keys(M).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).forEach(n=>{const g=n.slice(0,2);if(g!==lg){lg=g;h+=`<tr class="g"><td colspan="${ts.length+4}">${esc(g)} ${esc(TK[g]||'')}</td></tr>`}
     const sum=ts.reduce((a,t)=>a+(M[n][t]||0),0);
-    h+=`<tr><td class="n"><span class="sid">${esc(n)}</span>${esc(SN[n]||'')}</td>${ts.map(t=>{const v=M[n][t]||0;return `<td>${v?`<button type="button" class="c ${lv(v)}" data-go="${esc(t)}" title="${esc(t)} 화면으로">${v}</button>`:'<span class="c c0">–</span>'}</td>`}).join('')}<td class="t">${sum}</td></tr>`});
-   h+=`<tr><td class="n" style="font-weight:700">계</td>${ts.map(t=>`<td class="t">${tot[t]}</td>`).join('')}<td class="t">${pool.length}</td></tr></tbody></table><p class="mn2">진할수록 실행 방안이 많아요. 숫자를 누르면 그 팀 화면으로 가요. 영어팀은 초·중·고 세 팀 자료를, 한문보건팀은 보건·한문 자료를 합친 숫자예요. 빈칸(–)은 0811 때 적지 않은 곳이에요.</p>`}
+    h+=`<tr><td class="n"><span class="sid">${esc(n)}</span>${esc(SN[n]||'')}</td>${ts.map(t=>{const v=M[n][t]||0;return `<td>${v?`<button type="button" class="c ${lv(v)}" data-go="${esc(t)}" title="${esc(t)} 화면으로">${v}</button>`:'<span class="c c0">–</span>'}</td>`}).join('')}<td class="t">${sum}</td><td class="t mxk">${(VG[n]||[]).length||'–'}</td><td class="mxw">${ownC(n)||'<span class="c c0">–</span>'}</td></tr>`;vgT+=(VG[n]||[]).length});
+   h+=`<tr><td class="n" style="font-weight:700">계</td>${ts.map(t=>`<td class="t">${tot[t]}</td>`).join('')}<td class="t">${pool.length}</td><td class="t mxk">${vgT}</td><td></td></tr></tbody></table><p class="mn2">진할수록 실행 방안이 많아요. 숫자를 누르면 그 팀 화면으로 가요. 영어팀은 초·중·고 세 팀 자료를, 한문보건팀은 보건·한문 자료를 합친 숫자예요. 빈칸(–)은 0811 때 적지 않은 곳이에요.</p>`}
  }
  MXH=h;h=h0;}
  if(!DBD)h+=`<div class="cta">구글 시트를 읽는 중이거나 읽지 못했어요. 연결되면 실행 방안 올리기 단추가 나와요.</div>`;
