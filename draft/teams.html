@@ -179,6 +179,7 @@ html.sm .pi .og.gr2{background:none!important;color:var(--sub);padding:0;margin:
 .gdb .cbm b{display:inline!important;margin:0 8px 0 0!important;background:none!important;color:light-dark(#0e7490,#8fd6e6)!important;padding:0!important;font-size:12.5px!important;font-weight:800!important;border-radius:0!important}
 .kq .qc.qd{margin-left:8px;font-variant-numeric:tabular-nums}.kq .qc.qd::before{content:'· ';}
 .mx .mxh{background:light-dark(#e0f2f7,#0f2f38);color:light-dark(#0e7490,#8fd6e6)}.mx td.mxk{font-weight:800;color:light-dark(#0e7490,#8fd6e6);background:light-dark(#f0f9fb,#0b2a32)}.mx td.mxw{text-align:left;background:light-dark(#f0f9fb,#0b2a32);padding:4px 6px;line-height:1.9}.mx .mxo{font-size:11.5px;margin:0 3px 0 0;border:0;cursor:default}.mx button.mxo{cursor:pointer}.mxv{margin:0 0 8px;font-size:13.5px;color:var(--sub)}.mxv b{color:light-dark(#0e7490,#8fd6e6)}
+.kp .kp3{display:flex;gap:16px;align-items:center}.kp .kp3 span{display:flex;flex-direction:column;align-items:flex-start}.kp .kp3 b{font-size:inherit}.kp .kp3 small{font-size:12px;color:var(--sub);white-space:nowrap}
 .gdb .cbt .og{font-size:11.5px;margin:0 3px 2px 0}
 .gdb>div{padding:0!important;border-left:0!important}.gb .nm .id{flex:none!important;width:auto!important;min-width:2.6em;white-space:nowrap}
 </style>
@@ -237,8 +238,8 @@ header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!importan
  <span data-tx="3층.바닥 4">진척은 승인된 실행 방안이 달린 일정만 평균해요. 실행 방안이 없는 일정은 계산에서 빠지니, 일정마다 실행 방안이 있어야 숫자가 정확해요.</span>
 </footer>
 </div>
-<script src="data.js?v=12171205"></script>
-<script src="db.js?v=12171205"></script>
+<script src="data.js?v=12171207"></script>
+<script src="db.js?v=12171207"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -272,7 +273,7 @@ function render(k){CUR=k;
  if(isT&&SMk&&typeof GRP!=='undefined')Object.values(GRP[GMk==='s'||GMk==='g'?GMk:'c']||{}).forEach(a=>a.forEach(g=>gOwn[g.id]=String(g.owner||'').split(/[,·\/]/).map(o=>o.trim())));
  /* TF 화면: TF가 올린 실행 방안 + 그 TF가 맡은 실행 과제(지금 보기 기준)에 묶인 실행 방안 */
  const pool=DBD&&DBD.pool?DBD.pool.filter(x=>isA||x['과목·TFT']===org||(isT&&SMk&&(gOwn[String(x[gkey]||'').trim()]||[]).indexOf(org)>=0)):[];
- if(SMk&&!isA)h=h.replace(/<b>\d+<\/b><span>세부 추진 과제<\/span>/,`<b>${new Set(pool.map(x=>String(x['세부 추진 과제 번호']||''))).size}</b><span>세부 추진 과제</span>`);
+ if(SMk&&!isA){const nS=new Set(pool.map(x=>String(x['세부 추진 과제 번호']||''))).size,nG=new Set(pool.map(x=>String(x[gkey]||'').trim()).filter(Boolean)).size;h=h.replace(/<div><b>\d+<\/b><span>세부 추진 과제<\/span><\/div>/,`<div class="kp3"><span><b>${nS}</b><small>세부 추진 과제</small></span><span><b>${nG}</b><small>실행 과제</small></span><span><b>${pool.length}</b><small>실행 방안</small></span></div>`)}
  const SN={},TK={},STL={'대기':['검토 전',''],'승인':['확정','ok'],'보완 요청':['보완 요청','re']};if(DBD){(DBD.subs||[]).forEach(s=>SN[s['세부과제 번호']]=s['세부과제']);(DBD.tasks||[]).forEach(t=>TK[t['과제 번호']]=t['전략 과제'])}
  const src=v=>String(v||'').replace(/^0811 /,'').replace('정보실업팀 · 실행형 세부과제','').replace(/^(수학팀|음악팀|체육팀|정보실업팀)$/,'').replace('보건·한문팀 · ','').replace(/^(초등|중학|고등)영어팀/,'$1');
  const RO={};G.forEach(gr=>gr.r.forEach(r=>(r[2]||[]).forEach(n=>{n=String(n).trim();if(n&&!(n in RO))RO[n]=r[0]})));
