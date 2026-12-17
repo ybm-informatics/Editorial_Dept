@@ -116,17 +116,34 @@ function demoAug(d){d=Object.assign({},d);
  const o2=DEMO_B==='g'?'s':'g',nm={s:'Claude 제안',g:'GPT 제안'};b.innerHTML='<b>미리보기 데이터</b> '+nm[DEMO_B]+'을 그대로 확정했다고 치고 만든 가짜 결과예요 · 오늘을 2027년 7월 15일로 가정 <a href="'+location.pathname+(o2==='g'?'?demo=g':'?demo')+'">'+nm[o2]+'으로 →</a><a href="'+location.pathname+'">진짜 화면 →</a>';document.body.appendChild(b);
  const st=document.createElement('style');st.textContent='#demob{position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:60;display:flex;gap:10px;align-items:center;background:#fde047;color:#422006;font-size:13px;padding:5px 14px;border-radius:0 0 10px 10px;box-shadow:0 4px 12px rgba(0,0,0,.18);white-space:nowrap}#demob a{color:#422006;font-weight:700}';document.head.appendChild(st)};
  if(document.body)go();else document.addEventListener('DOMContentLoaded',go)})();
-function dbLoad(fresh){dbSkel(true);let p=0;dbProg(0);const crawl=setInterval(()=>{p+=(10-p)*.12;dbProg(p)},150);
- const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);let est=180000;try{est=+localStorage.getItem('dbSize')||est}catch(e){}
- return fetch(DB_URL+(fresh?'?fresh=1':''),{signal:ac.signal}).then(async r=>{clearInterval(crawl);
-  if(!r.body||!r.body.getReader)return r.text();
+/* 데이터 받기: 줄인 형식(?fmt=c)으로 받고, 지난번 받은 것을 이 브라우저에 기억해 두었다가 먼저 보여 줌.
+   새로 받은 내용이 다르면 같은 화면 그리기를 한 번 더 함 */
+const DB_KEY='rmDB2';
+function dbUnpack(d){if(!d||typeof d!=='object')return d;for(const k in d){const v=d[k];if(v&&typeof v==='object'&&Array.isArray(v._c)&&Array.isArray(v._r))d[k]=v._r.map(r=>{const o={};v._c.forEach((c,i)=>{o[c]=r[i]==null?'':r[i]});return o})}
+ if(Array.isArray(d.pool_ids)){const by={};(d.items||[]).forEach(o=>by[o['항목 번호']]=o);d.pool=d.pool_ids.map(id=>by[id]).filter(Boolean).concat(d.pool_extra||[]);delete d.pool_ids;delete d.pool_extra}return d}
+function dbProc(t){let d=dbUnpack(JSON.parse(t));if(DEMO&&d&&d.ok)d=demoAug(d);if(!d||!d.ok)throw new Error(d&&d.error||'시트를 읽지 못함');dbApply(d);grpBuild(d);if(typeof progBuild==='function')progBuild(d);gprogBuild(d);dbText(d);DBD=d;return d}
+function dbFetch(fresh,quiet){let p=0;if(!quiet)dbProg(0);const crawl=quiet?0:setInterval(()=>{p+=(10-p)*.12;dbProg(p)},150);
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);let est=120000;try{est=+localStorage.getItem('dbSize2')||est}catch(e){}
+ return fetch(DB_URL+'?fmt=c'+(fresh?'&fresh=1':''),{signal:ac.signal}).then(async r=>{clearInterval(crawl);
+  if(quiet||!r.body||!r.body.getReader)return r.text();
   const cl=+r.headers.get('content-length');if(cl>0)est=cl;const rd=r.body.getReader(),parts=[];let got=0;
   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;dbProg(10+Math.min(79,got/est*80))}
-  try{localStorage.setItem('dbSize',String(got))}catch(e){}
+  try{localStorage.setItem('dbSize2',String(got))}catch(e){}
   const buf=new Uint8Array(got);let o=0;parts.forEach(v=>{buf.set(v,o);o+=v.length});return new TextDecoder().decode(buf)})
- .finally(()=>{clearTimeout(tm);clearInterval(crawl)})
+ .finally(()=>{clearTimeout(tm);clearInterval(crawl)})}
+function dbKeep(t){try{const d=JSON.parse(t);if(d&&d.ok)localStorage.setItem(DB_KEY,t)}catch(e){try{localStorage.removeItem(DB_KEY)}catch(_){}}}
+function dbLoad(fresh){let cached=null;if(!fresh){try{cached=localStorage.getItem(DB_KEY)}catch(e){}}
+ const tag=e=>{const x=e instanceof Error?e:new Error(String(e));x.__load=1;throw x};
+ if(cached){let first;try{first=dbProc(cached)}catch(e){cached=null;try{localStorage.removeItem(DB_KEY)}catch(_){}}
+  if(cached){dbSkel(false);
+   /* 먼저 기억해 둔 것으로 그리고, 뒤에서 새로 받아 다르면 한 번 더 그림 */
+   return {then(H,R){const p=Promise.resolve(first).then(H,R);
+    dbFetch(false,true).then(t=>{if(t===cached)return;dbKeep(t);const d=dbProc(t);try{H(d)}catch(e){dbFail(e)}}).catch(e=>console.warn('[로드맵] 새 데이터 받기 실패, 기억해 둔 것으로 보여 줌',e));
+    return p}}}}
+ dbSkel(true);
+ return dbFetch(fresh,false)
  .then(t=>{dbProg(92);return new Promise(res=>requestAnimationFrame(()=>setTimeout(()=>res(t),document.querySelector('.dbsk .skgb')?400:30)))})
- .then(t=>{let d=JSON.parse(t);if(DEMO&&d&&d.ok)d=demoAug(d);if(!d||!d.ok)throw new Error(d&&d.error||'시트를 읽지 못함');dbApply(d);grpBuild(d);if(typeof progBuild==='function')progBuild(d);gprogBuild(d);dbText(d);DBD=d;dbProg(100);dbSkel(false);return d}).catch(e=>{const x=e instanceof Error?e:new Error(String(e));x.__load=1;throw x})}
+ .then(t=>{const d=dbProc(t);dbKeep(t);dbProg(100);dbSkel(false);return d}).catch(tag)}
 /* 오류를 삼키지 않음: 시트를 못 읽으면 안내판, 화면을 그리다 멈추면 빨간 알림(한 번) */
 function dbErr(e,where){console.error('[로드맵] '+(where||'화면'),e);if(window.__dbe)return;window.__dbe=1;const n=document.createElement('div');n.className='dberr';n.setAttribute('role','alert');n.innerHTML='<b>화면 일부를 그리지 못했어요.</b> 새로 고침해 보고, 그래도 같으면 정보실업팀 이재직 과장에게 알려 주세요.<button type="button" aria-label="닫기">×</button>';n.querySelector('button').onclick=()=>n.remove();document.body.appendChild(n)}
 function dbFail(e){if(e&&e.__load){dbStamp(null,false);return}dbErr(e,'화면 그리기')}
@@ -140,21 +157,7 @@ function dbStamp(d,ok){dbSkel(false);
   ['g','out','grid','tasks','gl'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML='<div class="dbfail">구글 시트를 읽지 못했어요. 잠시 뒤 새로 고침해 주세요.<small>예전 초안 데이터는 보여 주지 않아요.</small></div>'})}if(window.wcFill)try{wcFill()}catch(e){dbErr(e,'2층 맡은 곳')}if(window.tcFill)try{tcFill()}catch(e){dbErr(e,'2층 전략 띠')}try{hxFill(ok?d:null)}catch(e){dbErr(e,'머리 계기판')}if(window.gnbToc)setTimeout(gnbToc,0);if(!window.__mv){window.__mv=1;requestAnimationFrame(dbMotion)}const el=document.getElementById('dbst');if(!el)return;el.style.removeProperty('--p');dbstTxt(el,ok?(()=>{const t=new Date(d.updated),z=n=>String(n).padStart(2,'0');return `데이터 연결됨 · ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} 기준`})():'데이터를 읽지 못했어요 · 새로 고침해 주세요',ok?'':'!');el.title=ok?'':'구글 시트를 읽지 못해 저장된 값으로 보여 주고 있어요';el.className='dbst '+(ok?'on':'off')}
 
 /* 시트를 읽는 동안: 실제 화면 배치는 그대로 두고 흐리게(뼈대처럼) 보여 준다 */
-(function(){const st=document.createElement('style');st.textContent=
- '@property --p{syntax:"<length-percentage>";inherits:false;initial-value:0%}'+
- '.dbst.ld{background:linear-gradient(90deg,rgba(42,159,186,.9) var(--p),rgba(255,255,255,.16) var(--p));transition:--p .25s ease-out;font-variant-numeric:tabular-nums;min-width:12.5em}'+
- '.dbsk{display:none}.dbl .dbsk{display:block;margin-top:16px}.dbl header.top~*:not(.dbsk){display:none!important}'+
- '.sk{background:light-dark(#dbe4ec,#1e293b);border-radius:8px;position:relative;overflow:hidden}'+
- '.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,light-dark(rgba(255,255,255,.75),rgba(255,255,255,.08)),transparent);animation:skm 1.3s infinite}'+
- '@keyframes skm{to{transform:translateX(100%)}}'+
- '.dberr{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:90;max-width:min(560px,92vw);background:#fef2f2;color:#991b1b;border:1.5px solid #fca5a5;border-radius:10px;padding:10px 40px 10px 14px;font-size:14px;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.15)}.dberr button{position:absolute;top:6px;right:8px;border:0;background:none;font-size:18px;color:#991b1b;cursor:pointer}'+'.skbx{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:16px 18px;margin-bottom:12px}.skbx .sk{background:light-dark(#e4ebf1,#1e293b)}'+'.skr{display:flex;gap:10px;margin-bottom:12px}.skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}'+
- '.skgt{border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}'+
- '.skgt .skyr{display:grid;grid-template-columns:360px repeat(3,minmax(0,1fr));font:700 18px Arial,sans-serif;color:light-dark(#0e7490,#8fd6e6)}.skgt .skyr span{padding:10px 12px;border-left:2px solid light-dark(#2a9fba,#5ec1d8)}.skgt .skyr span:first-child{border:0}'+
- '.skgt .skbd{position:relative;display:grid;grid-template-columns:360px minmax(0,1fr);min-height:420px;border-top:1px solid var(--line)}'+
- '.skgt .skgd{position:relative;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:calc(100%/36) 100%}'+
- '.skgt .skgb{position:absolute;height:22px;border-radius:6px;width:0;opacity:0;transition:width .45s ease-out,opacity .2s;border:1.5px solid rgba(0,0,0,.08)}'+
- '.dbsk.out{position:absolute;z-index:5;pointer-events:none;transition:opacity .45s ease-out;opacity:0}'+'.mvin header.top~*:not(.dbsk){animation:mvf .45s ease-out both}@keyframes mvf{from{opacity:0}}'+'.mvst{animation:mvs .38s ease-out both}@keyframes mvs{from{opacity:0;transform:translateY(10px)}}'+'@media (prefers-reduced-motion:reduce){.mvin header.top~*,.mvst{animation:none!important}.dbsk.out{display:none}.dbst.ld,.skgt .skgb{transition:none}.sk::after{animation:none}}';
- document.head.appendChild(st)})();
+(function(){/* 스타일은 site.css로 옮김 */})();
 /* 불러오는 동안: 1·3층은 받은 뒤 모양대로 회색 뼈대, 2층은 일정표가 그려지는 모습 */
 function dbSkelHTML(){const sk=(w,h,x='')=>`<div class="sk" style="width:${w};height:${h}px;${x}"></div>`;
  if(document.getElementById('g')){const B=[[0,1,16,'#cbd5e1'],[1,4,30,'#7dd3fc'],[2,11,24,'#fdba74'],[3,1,40,'#a5b4fc'],[4,13,48,'#7dd3fc'],[5,30,36,'#a5b4fc'],[6,4,20,'#cbd5e1'],[7,25,44,'#fdba74'],[8,9,52,'#7dd3fc'],[9,37,30,'#a5b4fc']];
@@ -225,7 +228,7 @@ function subMode(d){const tk={},tn={};(d.tasks||[]).forEach(t=>{tk[t['과제 번
  G.sort((a,b)=>a.g.localeCompare(b.g))}
 
 /* 공용 팀 딱지(.og, 팀 색 tc0~tc5): 3층 정의를 여기 한 곳에 두고 2층·3층이 함께 씀 */
-(function(){const st=document.createElement('style');st.id='og-shared';st.textContent='.og{display:inline-block;font-size:12.5px;font-weight:700;border-radius:5px;padding:0 6px;margin-right:6px;background:var(--line);color:var(--sub);white-space:nowrap;vertical-align:1px}.og.tc0{background:light-dark(#dbeafe,#172554);color:light-dark(#1e40af,#bfdbfe)}.og.tc1{background:light-dark(#ede9fe,#2e1065);color:light-dark(#5b21b6,#ddd6fe)}.og.tc2{background:light-dark(#fce7f3,#500724);color:light-dark(#9d174d,#fbcfe8)}.og.tc3{background:light-dark(#ffedd5,#431407);color:light-dark(#9a3412,#fed7aa)}.og.tc4{background:light-dark(#fef08a,#422006);color:light-dark(#713f12,#fde68a)}.og.tc5{background:light-dark(#dcfce7,#052e16);color:light-dark(#166534,#b9e6f0)}.og.tf{background:light-dark(#334155,#e2e8f0);color:light-dark(#fde047,#1e293b)}';document.head.appendChild(st)})();
+(function(){/* 스타일은 site.css로 옮김 */})();
 /* 왼쪽 사이드바(GNB): 평소엔 좁은 줄, 마우스를 올리면 펼쳐져 지금 층의 목차까지 보임. 휴대폰에선 아래 탭 줄 */
 (function(){
  /* 휴대폰에서 PC 화면으로 보기: 화면 폭을 1280px로 잡고 확대해서 봄. 고른 값은 기억해 둠 */
@@ -233,30 +236,7 @@ function subMode(d){const tk={},tn={};(d.tasks||[]).forEach(t=>{tk[t['과제 번
   window.gnbView=on=>{try{localStorage.setItem('viewPC',on?'1':'0')}catch(e){}location.reload()};
  const IC={pc:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',ph:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',grp:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/>',bar:'<path d="M5 19V13M12 19V8M19 19V4"/>',q:'<path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17.5v.01"/>'};
  const svg=k=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
- const st=document.createElement('style');st.textContent=
- 'body.hg{padding-left:68px}body.hg .fl{display:none!important}body.hg .top .hq,body.hg .top .eb{display:none!important}body.hg .fbar{left:84px;max-width:calc(100vw - 100px)}'+
- '.gnb{position:fixed;inset:0 auto 0 0;width:68px;background:#0e7490;color:#d9f1f7;display:flex;flex-direction:column;z-index:45;overflow:hidden auto;scrollbar-width:none;transition:width .18s ease,box-shadow .18s}'+
- '.gnb:hover,.gnb:focus-within{width:248px;box-shadow:8px 0 28px rgba(0,0,0,.22)}'+
- '.gnb .gnb-br{height:74px;flex:none;display:flex;align-items:center;gap:12px;padding-left:14px;border-bottom:1px solid #0a8bad;color:#fff;text-decoration:none}'+
- '.gnb .gnb-br b{flex:none;width:40px;font-size:15px;line-height:1.15;text-align:center}.gnb .gnb-br small{font-size:12.5px;color:#b9e6f0;line-height:1.4;white-space:nowrap}'+
- '.gnb .gnb-sc{height:30px;flex:none;display:flex;align-items:flex-end;padding:0 0 5px 18px;font-size:11.5px;color:#8fd6e6;white-space:nowrap}'+
- '.gnb a.gnb-i{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin:2px 8px;padding:8px 10px;border-radius:8px;color:#d6f5fb;text-decoration:none;font-size:14.5px;font-weight:500;white-space:nowrap;transition:color .15s}'+
- '.gnb a.gnb-i:hover,.gnb a.gnb-i:focus-visible{color:#fff;font-weight:700;outline:none}.gnb a.gnb-i:focus-visible .gnb-n{box-shadow:0 0 0 2px #fde047}'+'.gnb .lq{position:absolute;z-index:0;background:#ecf8fb;border-radius:9px;pointer-events:none}.gnb .gnb-tc{position:relative}.gnb .gnb-tc .lq{background:rgba(236,253,245,.16);border-radius:6px}.gnb .gnb-tc button{position:relative;z-index:1}'+
- '.gnb .gnb-n{flex:none;width:32px;height:28px;margin-left:0;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font:700 14px Arial,sans-serif;background:#0a8bad;color:#d9f1f7}'+
- '.gnb a.gnb-i.on{color:#0e7490;font-weight:700;background:#ecf8fb}.gnb .hv{position:absolute;z-index:0;top:0;height:0;border-radius:8px;background:rgba(255,255,255,.14);opacity:0;pointer-events:none;transition:top .22s cubic-bezier(.3,.8,.3,1),height .22s cubic-bezier(.3,.8,.3,1),left .22s,right .22s,opacity .18s}.gnb .hv.in{opacity:1}.gnb a.gnb-i.on .gnb-n{background:#fde047;color:#111827}'+
- '.gnb .gnb-sm a.gnb-i{font-size:13.5px}.gnb .gnb-sm .gnb-n{background:transparent;color:#b9e6f0}'+
- '.gnb .gnb-tc{margin:2px 8px 6px 34px;border-left:2px solid #2a9fba;padding:2px 0 2px 4px;max-height:46vh;overflow:auto;scrollbar-width:thin}'+
- '.gnb .gnb-tc button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:3px 6px;font:12.5px/1.6 inherit;color:#b9e6f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}'+
- '.gnb .gnb-tc button.cp{display:flex;align-items:center;gap:7px}.gnb .gnb-tc button.cp .og{flex:none;margin:0;font-size:11.5px;padding:0 6px;line-height:1.6;border-radius:4px}.gnb .gnb-tc button.cp:not(:has(.tf)) .og:not([class*=tc]){background:#d9f1f7;color:#0e7490}.gnb .gnb-tc button.cp .og.tf{background:#0a5c72;color:#d9f1f7;box-shadow:inset 0 0 0 1px rgba(217,241,247,.28)}.gnb .gnb-tc button.cp:hover .og.tf,.gnb .gnb-tc button.cp[aria-current=true] .og.tf{background:#fde047;color:#0e3a46;box-shadow:none}'+
-  '.gnb .gnb-tc button:hover,.gnb .gnb-tc button:focus-visible{color:#fff;font-weight:700;outline:none}.gnb .gnb-tc button[aria-current=true]{color:#fff;font-weight:700;background:rgba(236,253,245,.16)}'+
- '.gnb .gnb-t,.gnb .gnb-tc,.gnb .gnb-br small,.gnb .gnb-sc span{opacity:0;transition:opacity .12s}'+
- '.gnb:hover .gnb-t,.gnb:hover .gnb-tc,.gnb:hover .gnb-br small,.gnb:hover .gnb-sc span,.gnb:focus-within .gnb-t,.gnb:focus-within .gnb-tc,.gnb:focus-within .gnb-br small,.gnb:focus-within .gnb-sc span{opacity:1}'+
- '.gnb:not(:hover):not(:focus-within) .gnb-tc{display:none}.gnb:not(:hover):not(:focus-within) .gnb-sc{height:1px;padding:0;margin:10px 14px 4px;background:#0a8bad}'+
- '.gnb .gnb-ft{margin-top:auto;flex:none;padding:12px 10px 16px;border-top:1px solid #0a8bad}'+'.gnb .dbst{position:static!important;display:flex;align-items:center;gap:7px;width:100%;box-sizing:border-box;min-width:0!important;justify-content:center;font-size:12.5px;padding:5px 8px;white-space:nowrap;overflow:hidden}'+'.gnb .dbst .sf{display:none}.gnb:hover .dbst .sf,.gnb:focus-within .dbst .sf{display:inline}.gnb:hover .dbst .ss,.gnb:focus-within .dbst .ss{display:none}.gnb:hover .dbst,.gnb:focus-within .dbst{justify-content:flex-start}'+'.gnb .dbst.on{background:transparent;border-color:transparent}.gnb .dbst .ss:empty{display:none}'+'@media (max-width:760px){body.hg{padding-left:0;padding-bottom:64px}body.hg .fbar{left:16px;bottom:72px}'+
- '.gnb,.gnb:hover,.gnb:focus-within{inset:auto 0 0 0;width:auto;height:58px;flex-direction:row;justify-content:space-around;overflow:hidden;box-shadow:0 -4px 14px rgba(0,0,0,.15)}'+
- '.gnb .gnb-br,.gnb .gnb-sc,.gnb .gnb-tc{display:none!important}.gnb .gnb-ft{position:fixed;top:10px;right:10px;padding:0;border:0}.gnb .dbst{width:auto;background:#0e7490!important;box-shadow:0 2px 8px rgba(0,0,0,.2)}.gnb .dbst.on{display:none}'+'.gnb .dbst .sf{display:inline}.gnb .dbst .ss{display:none}.gnb .gnb-sm{display:contents}.gnb a.gnb-i{flex-direction:column;gap:2px;margin:5px 0;padding:4px 6px;font-size:10.5px!important;font-weight:500}'+
- '.gnb .gnb-n{margin:0;width:28px;height:24px}.gnb .gnb-t{display:none}.gnb a.gnb-i::after{content:attr(data-s);white-space:nowrap}.gnb a.gnb-i{min-width:38px}.gnb a.gnb-i.on{color:#fff}.gnb .lq,.gnb .hv{display:none}}';
- document.head.appendChild(st);
+ /* 스타일은 site.css로 옮김 */;
  const pg=(location.pathname.split('/').pop()||'index.html');const A=(typeof ADMIN_URL!=='undefined'?ADMIN_URL+'&site=draft':'');
  const it=(h,n,t,on,x='',sh='')=>`<a class="gnb-i${on?' on':''}" href="${h}${DEMO&&/^[a-z]+\.html$/.test(h)?DEMO_Q:''}" data-s="${sh}" aria-label="${t}"${x}${on?' aria-current="page"':''}><span class="gnb-n">${n}</span><span class="gnb-t">${t}</span></a>`;
 
@@ -299,17 +279,7 @@ ${it('index.html',1,'10대 전략',pg==='index.html','','전략')}<div class="gn
 /* 움직임 모음: Scroll Spy · Reveal · 1층 필터 재배치·카드 떠오르기 · 2층 오늘 선·막대 강조·진척 채우기 · 3층 TF 전환 */
 (function(){
  const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
- const st=document.createElement('style');st.textContent=
- '.rv{opacity:0;transform:translateY(18px)}.rv.in{opacity:1;transform:none;transition:opacity .5s ease-out,transform .5s cubic-bezier(.2,.8,.2,1)}'+
- '#grid .tk{transition:transform .2s ease-out,box-shadow .2s ease-out}#grid .tk:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(14,116,144,.14)}'+
- '#g{position:relative}#g .gbar{transition:opacity .18s,filter .18s,box-shadow .18s}#g.fc .gbar{opacity:.25;filter:grayscale(.5)}#g.fc .gbar.hl{opacity:1;filter:none;box-shadow:0 3px 12px rgba(0,0,0,.2)}'+
- '#g .gbar>.pf{position:absolute;inset:0 auto 0 0;background:currentColor;opacity:.18;pointer-events:none}#g .gbar>span{position:relative}'+
- '.tdy{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#dc2626;z-index:6;pointer-events:none}'+
- '.tdy::before{content:"";position:absolute;left:-4px;width:10px;height:10px;border-radius:50%;background:#dc2626;top:var(--ty,0);animation:tdp 1.6s ease-out infinite}'+
- '.tdy b{position:absolute;left:8px;top:calc(var(--ty,0px) - 5px);white-space:nowrap;font-size:12px;font-weight:700;color:#fff;background:#dc2626;border-radius:5px;padding:1px 7px}'+
- '@keyframes tdp{0%{box-shadow:0 0 0 0 rgba(220,38,38,.5)}100%{box-shadow:0 0 0 10px rgba(220,38,38,0)}}'+
- '@media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}.tdy::before{animation:none}#grid .tk:hover{transform:none}}';
- document.head.appendChild(st);
+ /* 스타일은 site.css로 옮김 */;
 
  /* Reveal: 처음 화면 아래에 있던 구역은 보일 때 떠오르며 나타남 */
  window.mvReveal=function(){if(RM()||!('IntersectionObserver' in window))return;
@@ -484,11 +454,7 @@ ${it('index.html',1,'10대 전략',pg==='index.html','','전략')}<div class="gn
 
 /* 보기 바꾸개: 화면 오른쪽 아래. 제안 미리보기일 땐 노란 띠로 알림 */
 (function(){if(!/(index|roadmap|teams)\.html$|\/draft\/$/.test(location.pathname))return;
- const st=document.createElement('style');st.textContent=
- '.pvw{position:fixed;bottom:18px;right:18px;z-index:60;display:flex;gap:4px;align-items:center;background:light-dark(#fff,#0f172a);border:1px solid light-dark(#cbd5e1,#334155);border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:13.5px}'+
- '.pvw>span{padding:0 6px 0 8px;font-weight:700;color:light-dark(#475569,#94a3b8)}.pvw button{flex:none;width:auto;font:inherit;font-weight:700;border:0;border-radius:999px;padding:5px 12px;background:none;color:light-dark(#334155,#cbd5e1);cursor:pointer}.pvw button[aria-pressed=true]{background:#0e7490;color:#fff}.pvw button.pv-s[aria-pressed=true]{background:#7c3aed}.pvw button.pv-g[aria-pressed=true]{background:#0f766e}.pvw button[hidden]{display:none}'+
- '.pvb{position:fixed;right:18px;bottom:66px;z-index:60;max-width:330px;background:#fde047;color:#1f2937;font-weight:800;font-size:14px;padding:9px 14px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.18);line-height:1.45}.pvb small{display:block;font-weight:600;font-size:12.5px;margin-top:2px}@media(max-width:760px){.pvb{bottom:124px;right:10px;left:10px;max-width:none}}'+
- '@media(max-width:760px){.pvw{bottom:76px;right:10px}}@media print{.pvw{display:none}}';document.head.appendChild(st);
+ /* 스타일은 site.css로 옮김 */;
  const go=v=>{try{sessionStorage.setItem('rmView',v)}catch(e){}const u=new URL(location.href);u.searchParams.set('view',v||'c');const nu=u.toString();if(nu===location.href)location.reload();else location.href=nu};
  const mk=()=>{const w=document.createElement('div');w.className='pvw';w.setAttribute('role','group');w.setAttribute('aria-label','보기');
   w.innerHTML='<span>보기</span>'+[['','pv-c','실행 과제'],['s','pv-s','Claude 제안'],['g','pv-g','GPT 제안']].map(([v,c,t])=>`<button type="button" class="${c}" data-v="${v}" aria-pressed="${PV===v}"${v==='g'?' hidden':''}>${t}</button>`).join('');
