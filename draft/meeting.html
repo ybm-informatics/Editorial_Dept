@@ -209,6 +209,61 @@ header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!importan
 .cv .steps div::before{content:counter(st);display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;background:#0e7490;color:#fff;font:700 13px Arial,sans-serif;margin-bottom:6px}
 .cv .steps b{display:block;font-size:16px}.cv .steps span{font-size:14px;color:var(--sub)}
 .cv .toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 2px 0;font-size:14.5px}.cv .toc a{color:var(--edT);font-weight:700;text-decoration:none}.cv .toc a:hover{text-decoration:underline}
+
+/* 00 개념 설명(중학생도 알 수 있게) */
+.cv .s0 .sb{padding-top:18px}
+.cv .s0 h3{margin:22px 0 10px;font-size:19px}.cv .s0 h3:first-child{margin-top:0}
+.cv .s0 p.say{font-size:16.5px;line-height:1.75;margin:0 0 12px}
+.cv .bld{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:center}
+.cv .house{display:flex;flex-direction:column;align-items:stretch;width:280px}
+.cv .roof{height:0;border-left:140px solid transparent;border-right:140px solid transparent;border-bottom:54px solid #0c6782;position:relative}
+.cv .roof span{position:absolute;left:-60px;width:120px;top:24px;text-align:center;color:#fde047;font-weight:700;font-size:13px}
+.cv .fl3{display:flex;align-items:center;gap:10px;border:2px solid #0e7490;border-top:0;padding:12px 14px;background:light-dark(#ecf8fb,#0b3f4f)}
+.cv .fl3:nth-child(2){border-top:2px solid #0e7490}
+.cv .fl3 b{flex:none;width:40px;height:40px;border-radius:9px;background:#0e7490;color:#fff;display:flex;align-items:center;justify-content:center;font:700 18px Arial,sans-serif}
+.cv .fl3 span{font-size:15px;line-height:1.35}.cv .fl3 span small{display:block;color:var(--sub);font-size:13px}
+.cv .ground{height:10px;background:repeating-linear-gradient(90deg,#94a3b8 0 12px,#cbd5e1 12px 24px);border-radius:0 0 6px 6px}
+.cv .fx3{display:grid;gap:10px}
+.cv .fx3 div{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}
+.cv .fx3 div i.fn{font-style:normal;width:46px;height:46px;border-radius:10px;background:#0e7490;color:#fff;display:flex;align-items:center;justify-content:center;font:700 22px Arial,sans-serif;justify-self:center}
+.cv .fx3 div b{display:block;font-size:16px}.cv .fx3 div span{font-size:14.5px;color:var(--sub)}
+.cv .lad{display:grid;grid-template-columns:200px 1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cv .lad>div{padding:12px 14px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+.cv .lad>div:nth-last-child(-n+3){border-bottom:0}
+.cv .lad .hd{background:light-dark(#0e7490,#0b3f4f);color:#fff;font-weight:700;font-size:14px}
+.cv .lad .w{font-weight:700;display:flex;align-items:center;gap:8px;background:var(--card)}
+.cv .lad .w em{font-style:normal;display:inline-flex;width:26px;height:26px;border-radius:50%;background:#0e7490;color:#fff;align-items:center;justify-content:center;font:700 13px Arial,sans-serif;flex:none}
+.cv .lad .ex{color:var(--sub)}.cv .lad .ex b{color:var(--ink)}
+.cv .lad .k{background:light-dark(#fefce8,#2a2410)}
+.cv .pic{display:grid;grid-template-columns:1.1fr 70px 1.3fr 70px .8fr;align-items:center;gap:0;margin-top:6px}
+.cv .notes{position:relative;height:282px;border:2px dashed var(--line2);border-radius:14px;background:light-dark(#f8fafc,#111827)}
+.cv .notes .pn{position:absolute;width:150px;padding:8px 10px;font-size:12.5px;line-height:1.4;border-radius:3px;box-shadow:0 3px 8px rgba(0,0,0,.15);color:#1f2937}
+.cv .notes .pn b{display:block;font-size:11.5px;margin-bottom:2px}
+.cv .notes .cap{position:absolute;left:0;right:0;bottom:-28px;text-align:center;font-size:14px;color:var(--sub)}
+.cv .arr{text-align:center;font-weight:700;color:#0e7490;font-size:14px}.cv .arr i{display:block;font-style:normal;font-size:34px;line-height:1}
+.cv .box{border:3px solid #0e7490;border-radius:14px;padding:12px 14px;background:var(--bg);position:relative}
+.cv .box .tag{position:absolute;top:-13px;left:12px;background:#0e7490;color:#fff;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:999px}
+.cv .box h4{margin:6px 0 6px;font-size:16px}
+.cv .box .mini{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.cv .box .mini span{font-size:11.5px;padding:1px 6px;border-radius:3px;color:#1f2937}
+.cv .box .row{display:flex;gap:8px;align-items:center;font-size:13.5px;margin:4px 0}
+.cv .box .tl4{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin:6px 0 2px}
+.cv .box .tl4 i{height:12px;border-radius:3px}
+.cv .box .mo{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub)}
+.cv .gauge{text-align:center}
+.cv .gauge .ring{width:120px;height:120px;border-radius:50%;margin:0 auto;background:conic-gradient(#10b981 0 50%,light-dark(#e2e8f0,#334155) 50% 100%);display:flex;align-items:center;justify-content:center}
+.cv .gauge .ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font:700 26px Arial,sans-serif}
+.cv .gauge span{display:block;font-size:14px;color:var(--sub);margin-top:8px;line-height:1.45}
+.cv .ai2{display:grid;grid-template-columns:1fr 70px 1fr;gap:0;align-items:center}
+.cv .ai2 .pile{border:2px dashed var(--line2);border-radius:14px;padding:14px;text-align:center;background:light-dark(#f8fafc,#111827)}
+.cv .ai2 .pile .dots{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:8px 0}
+.cv .ai2 .pile .dots i{aspect-ratio:1;border-radius:2px}
+.cv .ai2 .two2{display:grid;gap:10px}
+.cv .ai2 .two2>div{border:2px solid;border-radius:12px;padding:10px 14px}
+.cv .ai2 .two2>div.c{border-color:var(--cl)}.cv .ai2 .two2>div.g{border-color:var(--gp)}
+.cv .ai2 .two2 b{font-size:16px}.cv .ai2 .two2 span{display:block;font-size:14px;color:var(--sub)}
+.cv .ai2 .two2 .bx{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.cv .ai2 .two2 .bx i{width:22px;height:14px;border-radius:3px;border:2px solid}
+.cv .ai2 .two2 div.c .bx i{border-color:var(--cl)}.cv .ai2 .two2 div.g .bx i{border-color:var(--gp)}
+@media (max-width:900px){.cv .bld,.cv .lad,.cv .pic,.cv .ai2{grid-template-columns:1fr}.cv .arr i{transform:rotate(90deg)}.cv .notes{height:300px}}
 @media (max-width:900px){.cv .dec,.cv .two,.cv .sbs,.cv .demo,.cv .steps{grid-template-columns:1fr}.cv .dl{grid-template-columns:1fr 1fr}.cv .bars{grid-template-columns:100px 1fr}.cv .flow{flex-direction:column}.cv .flow i{transform:rotate(90deg)}}
 @media print{.gnb,.pvw{display:none!important}body.hg{padding-left:0}.cv .sec{break-inside:avoid}}
 </style>
@@ -220,7 +275,59 @@ header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!importan
   <div><b>415</b><span>실행 방안</span></div><div><b>33</b><span>세부 추진 과제</span></div><div><b>80%</b><span>두 안이 같게 묶음</span></div></div></div>
 </header>
 <p class="lead">구성원이 올린 실행 방안 415개를 <b>Claude</b>와 <b>GPT</b>가 각각 실행 과제로 묶어 본 두 안을 나란히 놓았어요. 오늘 회의에서 어느 안을 바탕으로 확정할지 정해요.</p>
-<nav class="toc" aria-label="이 페이지 차례"><a href="#s1">오늘 정할 것</a><a href="#s2">한눈에</a><a href="#s3">맡을 곳</a><a href="#s4">전략별</a><a href="#s5">다르게 묶은 곳</a><a href="#s6">데모</a><a href="#s7">고르는 기준</a><a href="#s8">확정 뒤</a></nav>
+<nav class="toc" aria-label="이 페이지 차례"><a href="#s0">먼저 알아 두기</a><a href="#s1">오늘 정할 것</a><a href="#s2">한눈에</a><a href="#s3">맡을 곳</a><a href="#s4">전략별</a><a href="#s5">다르게 묶은 곳</a><a href="#s6">데모</a><a href="#s7">고르는 기준</a><a href="#s8">확정 뒤</a></nav>
+
+<section class="sec s0" id="s0"><div class="sh"><span class="no">00</span><h2>먼저, 이 사이트는 뭔가요?</h2><p>처음 보는 분을 위한 3분 설명</p></div><div class="sb">
+ <h3>① 3층짜리 건물이라고 생각하면 쉬워요</h3>
+ <div class="bld">
+  <div class="house" aria-hidden="true"><div class="roof"><span>편집2국 3년 로드맵</span></div>
+   <div class="fl3"><b>3</b><span>우리 팀 할 일 목록<small>누가 무엇을 하나요</small></span></div>
+   <div class="fl3"><b>2</b><span>3년 달력<small>언제 하나요</small></span></div>
+   <div class="fl3"><b>1</b><span>전체 지도<small>왜 하나요</small></span></div><div class="ground"></div></div>
+  <div class="fx3">
+   <div><i class="fn">1</i><p style="margin:0"><b>1층 · 전체 지도</b><span>회사가 3년 동안 이루려는 큰 목표 10개(10대 전략)와, 그 밑의 큰일 40개(세부 추진 과제)를 한 장에 보여 줘요.</span></p></div>
+   <div><i class="fn">2</i><p style="margin:0"><b>2층 · 3년 달력</b><span>2027~2029년 36개월 달력에, 할 일이 언제 시작해서 언제 끝나는지 막대로 그려요.</span></p></div>
+   <div><i class="fn">3</i><p style="margin:0"><b>3층 · 우리 팀 할 일 목록</b><span>TF와 과목팀이 각자 맡은 일과, 구성원이 낸 아이디어를 모아 봐요.</span></p></div>
+  </div>
+ </div>
+
+ <h3>② 학교 축제 준비에 빗대 보면</h3>
+ <p class="say">학교에서 축제를 준비한다고 해 볼게요. 반마다 아이디어를 포스트잇에 적어 내면, 학생회가 비슷한 것끼리 묶어서 "먹거리 부스 운영 — 1·2반 담당, 10월"처럼 진짜 할 일로 정하죠. 이 사이트도 똑같아요.</p>
+ <div class="lad">
+  <div class="hd">말</div><div class="hd">학교 축제라면</div><div class="hd">우리 사이트에서는(실제 예)</div>
+  <div class="w"><em>1</em>10대 전략</div><div>올해 학교 목표<br>"즐거운 학교 만들기"</div><div class="ex"><b>01 현장 최적화 교과서 개발</b><br>3년 동안 이룰 큰 목표 10개 중 하나</div>
+  <div class="w"><em>2</em>세부 추진 과제</div><div>목표를 위한 큰일<br>"축제 열기"</div><div class="ex"><b>01-1 교육과정 구현 완성도 강화</b><br>큰 목표 밑의 큰일, 모두 40개</div>
+  <div class="w"><em>3</em>실행 방안</div><div>반마다 낸 아이디어 포스트잇<br>"떡볶이 팔자", "재료는 마트에서"</div><div class="ex"><b>영어팀</b> "교육과정을 AI로 분석", <b>한문보건팀</b> "소재 탐색 AI 툴 제작" …<br>팀마다 낸 아이디어, 모두 415개</div>
+  <div class="w k"><em>4</em>실행 과제</div><div class="k">아이디어를 묶어 정한 진짜 할 일<br>"먹거리 부스 운영 — 1·2반, 10월"</div><div class="ex k"><b>교육과정 분석·소재 탐색 AI 도구</b><br>맡을 곳 TF2 · 2027년 1~12월 · 4단계<br><b>오늘 정할 것이 바로 이 묶음이에요</b></div>
+  <div class="w"><em>5</em>진척</div><div>"부스 준비 얼마나 됐어?"<br>중간 점검</div><div class="ex">분기마다 실행 과제가 몇 단계까지 끝났는지 체크해요. 4단계 중 2단계 끝 = 50%</div>
+ </div>
+
+ <h3>③ 그림으로 보면</h3>
+ <div class="pic">
+  <div class="notes"><div class="pn" style="left:10px;top:12px;background:#bfdbfe;transform:rotate(-3deg)"><b>영어팀</b>초등영어 교육과정을 AI로 면밀히 분석</div><div class="pn" style="left:196px;top:20px;background:#fef08a;transform:rotate(2deg)"><b>한문보건팀</b>교육과정 분석, 소재 탐색 AI 툴 제작</div><div class="pn" style="left:14px;top:112px;background:#ddd6fe;transform:rotate(2deg)"><b>수학팀</b>현장 의견 수렴 대상을 정하고 교사가 원하는 콘텐츠 파악</div><div class="pn" style="left:200px;top:116px;background:#fef08a;transform:rotate(-2deg)"><b>한문보건팀</b>신습한자 검색 프로그램 AI 툴 제작</div><div class="pn" style="left:104px;top:200px;background:#fed7aa;transform:rotate(1deg)"><b>체육팀</b>지역별 요구사항을 모아 편집에 반영</div><div class="cap">실행 방안 = 팀마다 낸 아이디어 · 수학·체육 것은 다른 실행 과제로 묶여요</div></div>
+  <div class="arr"><i>➜</i>비슷한 것끼리<br>묶기</div>
+  <div class="box"><span class="tag">실행 과제</span><h4>교육과정 분석·소재 탐색 AI 도구</h4>
+   <div class="mini"><span style="background:#bfdbfe">영어</span><span style="background:#fef08a">한문보건</span><span style="background:#fef08a">한문보건</span><span style="background:#fef08a">한문보건</span></div>
+   <div class="row"><span class="og tf">TF2</span>맡을 곳 · 2027년에 4단계로 진행</div>
+   <div class="tl4"><i style="grid-column:1/3;background:#94a3b8"></i><i style="grid-column:3/7;background:#38bdf8"></i><i style="grid-column:7/10;background:#fb923c"></i><i style="grid-column:10/13;background:#6366f1"></i></div>
+   <div class="mo"><span>기획</span><span>개발·제작</span><span>적용·오픈</span><span>검증·정착</span></div>
+   <div class="row" style="color:var(--sub);margin-top:8px">↑ 이 막대가 2층 달력에 그려져요</div></div>
+  <div class="arr"><i>➜</i>분기마다<br>체크</div>
+  <div class="gauge"><div class="ring"><b>50%</b></div><span>4단계 중 2단계 끝<br>= 진척 50%</span></div>
+ </div>
+
+ <h3 style="margin-top:44px">④ 'Claude 제안', 'GPT 제안'은 뭔가요?</h3>
+ <p class="say">포스트잇 415장을 사람이 하나하나 묶으려면 시간이 오래 걸려요. 그래서 AI 두 개(Claude와 GPT)에게 <b>각자 따로 묶어 보라고</b> 해서 초안을 두 개 받았어요. 오늘은 둘 중 어느 쪽을 바탕으로 할지 고르고, 우리가 고쳐서 확정하면 돼요.</p>
+ <div class="ai2">
+  <div class="pile"><b>실행 방안 415개</b><div class="dots"><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i></div><span style="font-size:14px;color:var(--sub)">팀마다 낸 아이디어</span></div>
+  <div class="arr"><i>➜</i>AI가<br>각자 묶음</div>
+  <div class="two2">
+   <div class="c"><b>Claude 제안</b><span>실행 과제 107개로 묶음</span><div class="bx"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+   <div class="g"><b>GPT 제안</b><span>실행 과제 108개로 묶음</span><div class="bx"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+ </div>
+ <p class="note">두 안은 80% 정도 같게 묶었어요. 나머지 20%에서 묶는 방식과 맡을 곳이 달라서, 아래에서 그 차이를 비교해요.</p>
+</div></section>
 
 <section class="sec" id="s1"><div class="sh"><span class="no">01</span><h2>오늘 정할 것</h2></div><div class="sb">
  <div class="dec">
@@ -233,7 +340,7 @@ header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!importan
 
 <section class="sec" id="s2"><div class="sh"><span class="no">02</span><h2>두 안 한눈에</h2><p>노란 칸 = 두 안의 차이가 큰 항목</p></div><div class="sb">
  <table class="mx"><thead><tr><th>항목</th><th class="v">Claude 제안</th><th class="v">GPT 제안</th></tr></thead><tbody id="mx"></tbody></table>
- <p class="note">두 안이 같게 묶은 정도(80%)는, 한 안에서 같은 실행 과제로 묶인 실행 방안 두 개가 다른 안에서도 함께 묶인 비율이에요. 세부 추진 과제마다 따로 세었어요.</p>
+ <p class="note">"두 안이 같게 묶음 80%"는 이런 뜻이에요. 어느 한 안에서라도 같은 실행 과제로 묶인 포스트잇 두 장을 모두 세어 보니, 그중 80%는 두 안 모두에서 함께 묶여 있었어요.</p>
 </div></section>
 
 <section class="sec" id="s3"><div class="sh"><span class="no">03</span><h2>누가 얼마나 맡나요</h2><p>막대 = 실행 과제 수 · 괄호 = 그 안의 실행 방안 수</p></div><div class="sb">
@@ -314,7 +421,7 @@ $('sel').addEventListener('change',e=>show(e.target.value));
 show(top[0][0]);
 })();
 </script>
-<script src="data.js?v=12171744"></script>
-<script src="db.js?v=12171744"></script>
+<script src="data.js?v=12171748"></script>
+<script src="db.js?v=12171748"></script>
 </body>
 </html>
