@@ -240,7 +240,7 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
  '.gnb .gnb-br,.gnb .gnb-sc,.gnb .gnb-tc{display:none!important}.gnb .gnb-ft{position:fixed;top:10px;right:10px;padding:0;border:0}.gnb .dbst{width:auto;background:#0e7490!important;box-shadow:0 2px 8px rgba(0,0,0,.2)}.gnb .dbst.on{display:none}'+'.gnb .dbst .sf{display:inline}.gnb .dbst .ss{display:none}.gnb .gnb-sm{display:contents}.gnb a.gnb-i{flex-direction:column;gap:2px;margin:5px 0;padding:4px 6px;font-size:10.5px!important;font-weight:500}'+
  '.gnb .gnb-n{margin:0;width:28px;height:24px}.gnb .gnb-t{display:none}.gnb a.gnb-i::after{content:attr(data-s);white-space:nowrap}.gnb a.gnb-i{min-width:38px}.gnb a.gnb-i.on{color:#fff}.gnb .lq,.gnb .hv{display:none}}';
  document.head.appendChild(st);
- const pg=(location.pathname.split('/').pop()||'index.html');const A=(typeof ADMIN_URL!=='undefined'?ADMIN_URL:'');
+ const pg=(location.pathname.split('/').pop()||'index.html');const A=(typeof ADMIN_URL!=='undefined'?ADMIN_URL+'&site=draft'+(DEMO?'&demo':''):'');
  const it=(h,n,t,on,x='',sh='')=>`<a class="gnb-i${on?' on':''}" href="${h}${DEMO&&/^[a-z]+\.html$/.test(h)?'?demo':''}" data-s="${sh}" aria-label="${t}"${x}${on?' aria-current="page"':''}><span class="gnb-n">${n}</span><span class="gnb-t">${t}</span></a>`;
 
  /* 물방울 표시: 앞쪽 끝은 빠르게, 뒤쪽 끝은 한 박자 늦게 따라가 잠깐 늘어났다 줄어듦 */
