@@ -397,8 +397,8 @@ dialog::backdrop{background:rgba(14,116,144,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12171210"></script>
-<script src="db.js?v=12171210"></script>
+<script src="data.js?v=12171325"></script>
+<script src="db.js?v=12171325"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -408,7 +408,7 @@ const T=[
  {n:'03',t:'저자·전문가·고객 네트워크',i:[['03-1','우수 저자·전문가 Pool 확대'],['03-2','교사 모임·온오프라인 연수'],['03-3','교대 MOU·신규 교사 멘토링']]},
  {n:'09',t:'고객 성공 체계 구축',e:'3개 부서 공통 · 편집 몫',co:1,i:[['09-3','수업 지원 자료 상시 업데이트']]},
  {n:'10',t:'AI 기반 교과서 회사',e:'3개 부서 공통 · 편집 몫',co:1,i:[['10-2','편집 업무 AX·Deep Y Creator'],['10-3','AI 활용 비용 절감 측정']]}];
-function drawT(){document.getElementById('tasks').innerHTML=T.map(c=>`<div class="tc${c.co?' co':''}" data-n="${c.n}" data-t="${esc0(c.t)}" data-ids="${c.i.map(x=>x[0]).join(',')}" role="button" tabindex="0" aria-label="${c.n} ${esc0(c.t)} 과제만 강조"><h3><span class="num">${c.n}</span>${esc0(c.t)}${c.e?`<em>${esc0(c.e)}</em>`:''}</h3><ul>${c.i.map(([a,b])=>`<li data-id="${a}"><b>${a}</b>${esc0(b)}</li>`).join('')}</ul></div>`).join('');}
+function drawT(){/* 2층 범위가 시트에서 오면 카드도 같은 범위(G)로 만든다 */if(typeof SUBMODE!=='undefined'&&SUBMODE&&G.length&&G[0].r&&G[0].r.length){T.length=0;G.forEach(gr=>{const dps=[...new Set(gr.r.map(r=>r[5]).filter(Boolean))],ed=dps.some(x=>x.includes('편집'));T.push({n:gr.g,t:gr.t,e:ed?'':dps.join('·')+' 주관',co:!ed,i:gr.r.map(r=>[r[2][0],String(r[0]).replace(/^\S+\s/,'')])})})}document.getElementById('tasks').innerHTML=T.map(c=>`<div class="tc${c.co?' co':''}" data-n="${c.n}" data-t="${esc0(c.t)}" data-ids="${c.i.map(x=>x[0]).join(',')}" role="button" tabindex="0" aria-label="${c.n} ${esc0(c.t)} 과제만 강조"><h3><span class="num">${c.n}</span>${esc0(c.t)}${c.e?`<em>${esc0(c.e)}</em>`:''}</h3><ul>${c.i.map(([a,b])=>`<li data-id="${a}"><b>${a}</b>${esc0(b)}</li>`).join('')}</ul></div>`).join('');}
 drawT();
 
 const E=[['품질','품질 기준서가 갖춰져 있고, 성취기준 반영 점검이 해마다 돌아간다'],['현장','기획·집필·검토 단계마다 교사 검증이 들어간다'],['자료','수업·평가·AI 자료가 한 흐름으로 묶여 상시 갱신된다'],['사람','저자·전문가 Pool이 갖춰져 있고, 교사 모임·연수가 정례로 돌아간다'],['AI','AI 편집·검수가 기본 공정이고, 절감 효과가 숫자로 남아 있다'],['다음','차기 교육과정 개발을 바로 시작할 수 있다']];

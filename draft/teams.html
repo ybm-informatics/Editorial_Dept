@@ -238,8 +238,8 @@ header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!importan
  <span data-tx="3층.바닥 4">진척은 승인된 실행 방안이 달린 일정만 평균해요. 실행 방안이 없는 일정은 계산에서 빠지니, 일정마다 실행 방안이 있어야 숫자가 정확해요.</span>
 </footer>
 </div>
-<script src="data.js?v=12171210"></script>
-<script src="db.js?v=12171210"></script>
+<script src="data.js?v=12171325"></script>
+<script src="db.js?v=12171325"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -273,7 +273,7 @@ function render(k){CUR=k;
  if(isT&&SMk&&typeof GRP!=='undefined')Object.values(GRP[GMk==='s'||GMk==='g'?GMk:'c']||{}).forEach(a=>a.forEach(g=>gOwn[g.id]=String(g.owner||'').split(/[,·\/]/).map(o=>o.trim())));
  /* TF 화면: TF가 올린 실행 방안 + 그 TF가 맡은 실행 과제(지금 보기 기준)에 묶인 실행 방안 */
  const pool=DBD&&DBD.pool?DBD.pool.filter(x=>isA||x['과목·TFT']===org||(isT&&SMk&&(gOwn[String(x[gkey]||'').trim()]||[]).indexOf(org)>=0)):[];
- if(SMk){const nS=new Set(pool.map(x=>String(x['세부 추진 과제 번호']||''))).size,nG=new Set(pool.map(x=>String(x[gkey]||'').trim()).filter(Boolean)).size;h=h.replace(/<div><b>\d+<\/b><span>세부 추진 과제<\/span><\/div>/,`<div class="kp3"><span><b>${nG}</b><small>실행 과제</small></span><span><b>${pool.length}</b><small>실행 방안</small></span></div>`)}
+ if(SMk){const SUBS=[...new Set(pool.map(x=>String(x['세부 추진 과제 번호']||'').trim()))].filter(Boolean),SQ=progSubs(SUBS),SG={p:SQ.p,st:SQ.p==null?'pre':'ok'};h=h.replace(/<div class="gk">[\s\S]*?<\/span><\/div>/,`<div class="gk">${gauge(SG,64)}<span>${typeof PV!=='undefined'&&PV?'제안 미리보기<br><em>진척 없음</em>':SQ.p==null?'진척 입력 전':`세부 추진 과제 ${SQ.n}개 평균`}</span></div>`);const nS=SUBS.length,nG=new Set(pool.map(x=>String(x[gkey]||'').trim()).filter(Boolean)).size;h=h.replace(/<div><b>\d+<\/b><span>세부 추진 과제<\/span><\/div>/,`<div class="kp3"><span><b>${nG}</b><small>실행 과제</small></span><span><b>${pool.length}</b><small>실행 방안</small></span></div>`)}
  const SN={},TK={},STL={'대기':['검토 전',''],'승인':['확정','ok'],'보완 요청':['보완 요청','re']};if(DBD){(DBD.subs||[]).forEach(s=>SN[s['세부과제 번호']]=s['세부과제']);(DBD.tasks||[]).forEach(t=>TK[t['과제 번호']]=t['전략 과제'])}
  const src=v=>String(v||'').replace(/^0811 /,'').replace('정보실업팀 · 실행형 세부과제','').replace(/^(수학팀|음악팀|체육팀|정보실업팀)$/,'').replace('보건·한문팀 · ','').replace(/^(초등|중학|고등)영어팀/,'$1');
  const RO={};G.forEach(gr=>gr.r.forEach(r=>(r[2]||[]).forEach(n=>{n=String(n).trim();if(n&&!(n in RO))RO[n]=r[0]})));
@@ -287,7 +287,7 @@ function render(k){CUR=k;
    const nn=n==null?null:(Math.round(n*10)/10);return {goal:N?N+'단계':'—',done:nn==null?'—':nn+'단계',p:on?r.p:0,on}},
   kqH=(g,cnt,sg)=>{const v=sg?{goal:(g.st||[]).length?(g.st||[]).length+'단계':'—',done:'—'}:kqVals(g);return `<div class="nmc"><span class="qn">${sg?'<span class="sgt">'+(sg===true?'Claude':sg)+' 제안</span>':''}${esc(g.name)}</span><span class="ow">${ownH(g)}<span class="qc">실행 방안 ${cnt}개</span>${g.s&&g.e?`<span class="qc qd">${(m=>`${2026+Math.ceil(m/12)}.${(m-1)%12+1}`)(g.s)} ~ ${(m=>`${2026+Math.ceil(m/12)}.${(m-1)%12+1}`)(g.e)}</span>`:''}</span></div><div class="cel out"><small>산출물</small><b>${esc(g.out||'')||'<span class="nd0">아직 안 적음</span>'}</b></div><div class="cel"><small>목표</small><b>${v.goal}</b></div><div class="cel"><small>달성</small><b>${v.done}</b></div><div class="gg">${sg?'<span class="sgb">확정 전<small>진척 없음</small></span>':gaugeH(v.p,v.on)}</div>`},
   ownH=g=>g.owner?String(g.owner).split(/[,·\/]/).map(o=>o.trim()).filter(Boolean).map(o=>`<span class="og own${o==='과목팀'?'':TC(o)}">${esc(o==='과목팀'?'과목팀 전체':o)}</span>`).join(''):'<span class="gow un">담당 미정</span>',
-  sjA=sid=>{const cg=(typeof GRP!=='undefined'&&GRP.c[sid])||[];if(!cg.length)return '<span class="sja e"><span>실행 과제 0</span><span class="sjb"><i></i></span><b>—</b></span>';const ps=cg.map(g=>typeof GPR!=='undefined'&&GPR[g.id]?GPR[g.id].p:0),av=Math.round(ps.reduce((a,b)=>a+b,0)/ps.length);return `<span class="sja" title="확정 실행 과제 ${cg.length}개 평균"><span>실행 과제 ${cg.length} 평균</span><span class="sjb"><i style="width:${av}%"></i></span><b>${av}%</b></span>`};
+  sjA=sid=>{const cg=(typeof GRP!=='undefined'&&GRP.c[sid])||[];if(!cg.length)return '<span class="sja e"><span>실행 과제 0</span><span class="sjb"><i></i></span><b>—</b></span>';const q=progSub(sid),av=q.p;return `<span class="sja${av==null?' e':''}" title="${typeof PV!=='undefined'&&PV?'제안 미리보기에는 진척이 없어요':`실행 과제 ${q.m}개 중 ${q.n}개 진척 입력`}"><span>실행 과제 ${cg.length}${av==null?'':' 평균'}</span><span class="sjb"><i style="width:${av||0}%"></i></span><b>${av==null?'—':av+'%'}</b></span>`};
  const SHT={'기획':'기획','개발·제작':'제작','적용·오픈':'적용','검증·운영·정착':'정착'},sOrd=x=>{const k=String(x['단계']||'').split(',')[0];const i=GST.findIndex(y=>y[0]===k);return i<0?9:i};
  const segH=st=>{const sl=[],o=st.slice().sort((p,q)=>p[0]-q[0]).map(x=>{let k=0;while((sl[k]||[]).some(y=>!(x[1]<y[0]||x[0]>y[1])))k++;(sl[k]=sl[k]||[]).push(x);return [x,k]});const n=sl.length,top=k=>`calc(50% - ${n*6.5}px + ${k*13}px)`;return o.map(([x,k])=>`<span class="sg2 ${x[2]}" style="${gpos(x[0],x[1])};top:${top(k)}" title="${esc(x[3])}${x[4]?' — '+esc(x[4]):''} · ${ym(x[0])} ~ ${ym(x[1])}"></span>`).join('')};
  const grpList=(pr,sid)=>{if(!GM||GM==='n')return pr.map(pline).join('');const key=GM==='c'?'묶음':GM==='g'?'GPT 제안 묶음':'제안 묶음',gs=((GRP[GM]||{})[sid]||[]),by={};pr.forEach(x=>{const g=String(x[key]||'').trim();(by[g]=by[g]||[]).push(x)});

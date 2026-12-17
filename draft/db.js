@@ -55,8 +55,11 @@ function gprogBuild(d){for(const k in GPR)delete GPR[k];const last={};(d.gprog||
  Object.values(last).forEach(o=>{const g=GPR[o['묶음 번호']]=GPR[o['묶음 번호']]||{u:{},v:{},vr:{}};g.u[o['입력 단위']]=+o['진척 %']||0;g.v[o['입력 단위']]=+o['실적값']||0;g.vr[o['입력 단위']]=o['실적값']});
  const GM_={};(d.groups||[]).forEach(g=>GM_[g['묶음 번호']]=g);
  for(const id in GPR){const m=GM_[id]||{},v=Object.values(GPR[id].u);if(m['측정 방식']==='정량'&&+m['목표값']>0){const sum=Object.values(GPR[id].v).reduce((a,b)=>a+b,0);GPR[id].p=Math.min(100,Math.round(sum/+m['목표값']*100));GPR[id].q=sum+(m['단위']||'')+' / '+m['목표값']+(m['단위']||'')}else GPR[id].p=Math.round(v.reduce((a,b)=>a+b,0)/v.length)}
- if(typeof SUBMODE!=='undefined'&&SUBMODE&&typeof PROG_REAL!=='undefined'){const by={};Object.keys(GRP.c).forEach(sid=>GRP.c[sid].forEach(g=>{if(GPR[g.id])(by[sid]=by[sid]||[]).push(GPR[g.id].p)}));
-  for(const sid in by){const a=by[sid];PROG_REAL[sid]={p:Math.round(a.reduce((x,y)=>x+y,0)/a.length),n:a.length,ok:a.filter(x=>x>=100).length,sum:0}}}}
+ if(typeof SUBMODE!=='undefined'&&SUBMODE&&typeof PROG_REAL!=='undefined'){for(const k in PROG_REAL)delete PROG_REAL[k];if(PV)return;const by={};Object.keys(GRP.c).forEach(sid=>GRP.c[sid].forEach(g=>{if(GPR[g.id])(by[sid]=by[sid]||[]).push(GPR[g.id].p)}));
+  for(const sid in by){const a=by[sid];PROG_REAL[sid]={p:Math.round(a.reduce((x,y)=>x+y,0)/a.length),n:a.length,m:(GRP.c[sid]||[]).length,ok:a.filter(x=>x>=100).length,sum:0}}}}
+/* 진척 공통 계산(2026-12-17, Claude·GPT 합의): 실행 과제 = 입력된 값, 세부 = 입력된 확정 실행 과제 평균(입력 n/전체 m), 전략·전체 = 세부 평균. 미입력은 빼고, 제안 보기에선 모두 없음(—) */
+function progSub(sid){const r=typeof PROG_REAL!=='undefined'&&PROG_REAL[sid];return{p:r?r.p:null,n:r?r.n:0,m:(GRP.c[sid]||[]).length}}
+function progSubs(ids){const v=ids.map(progSub).filter(x=>x.p!=null);return{p:v.length?Math.round(v.reduce((a,b)=>a+b.p,0)/v.length):null,n:v.length,m:ids.length}}
 function gmode(){return GMODE==='auto'?'c':GMODE}
 let DBD=null;
 /* 문구 탭: data-tx="열쇠"가 붙은 자리의 글을 시트 글로 바꾼다. 굵게(<b>)·줄 바꿈(<br>)·작게(<small>)만 허용 */
@@ -129,7 +132,10 @@ function dbLoad(fresh){dbSkel(true);let p=0;dbProg(0);const crawl=setInterval(()
 function dbPost(data){return fetch(DB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json())}
 /* 팀장·PM 관리 페이지(구글 계정 로그인) */
 const ADMIN_URL='https://script.google.com/macros/s/AKfycbzAhHmcmFazARddMcNylTsnwBJPOiDq9GKVdhH4DPd4BhOMq5OWt8dUg8UvzVts_WLO/exec?page=admin';
-function dbStamp(d,ok){dbSkel(false);if(window.wcFill)try{wcFill()}catch(e){}if(window.tcFill)try{tcFill()}catch(e){}try{hxFill(ok?d:null)}catch(e){console.warn(e)}if(window.gnbToc)setTimeout(gnbToc,0);if(!window.__mv){window.__mv=1;requestAnimationFrame(dbMotion)}const el=document.getElementById('dbst');if(!el)return;el.style.removeProperty('--p');dbstTxt(el,ok?(()=>{const t=new Date(d.updated),z=n=>String(n).padStart(2,'0');return `데이터 연결됨 · ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} 기준`})():'데이터를 읽지 못해 저장된 값으로 표시 중',ok?'':'!');el.title=ok?'':'구글 시트를 읽지 못해 저장된 값으로 보여 주고 있어요';el.className='dbst '+(ok?'on':'off')}
+function dbStamp(d,ok){dbSkel(false);
+ /* 시트를 못 읽으면 예전 초안(data.js)을 진짜처럼 보이지 않게 비우고 안내만 */
+ if(!ok&&typeof SUBMODE!=='undefined'&&SUBMODE){if(!document.getElementById('dbfs')){const st=document.createElement('style');st.id='dbfs';st.textContent='.dbfail{margin:24px auto;max-width:560px;padding:22px 24px;border-radius:14px;border:1.5px dashed #f59e0b;background:light-dark(#fffbeb,#2a210b);color:light-dark(#78350f,#fde68a);font-weight:700;font-size:16px;text-align:center;line-height:1.6}.dbfail small{display:block;font-weight:500;font-size:13.5px;margin-top:4px}';document.head.appendChild(st)}
+  ['g','out','grid','tasks','gl'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML='<div class="dbfail">구글 시트를 읽지 못했어요. 잠시 뒤 새로 고침해 주세요.<small>예전 초안 데이터는 보여 주지 않아요.</small></div>'})}if(window.wcFill)try{wcFill()}catch(e){}if(window.tcFill)try{tcFill()}catch(e){}try{hxFill(ok?d:null)}catch(e){console.warn(e)}if(window.gnbToc)setTimeout(gnbToc,0);if(!window.__mv){window.__mv=1;requestAnimationFrame(dbMotion)}const el=document.getElementById('dbst');if(!el)return;el.style.removeProperty('--p');dbstTxt(el,ok?(()=>{const t=new Date(d.updated),z=n=>String(n).padStart(2,'0');return `데이터 연결됨 · ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} 기준`})():'데이터를 읽지 못했어요 · 새로 고침해 주세요',ok?'':'!');el.title=ok?'':'구글 시트를 읽지 못해 저장된 값으로 보여 주고 있어요';el.className='dbst '+(ok?'on':'off')}
 
 /* 시트를 읽는 동안: 실제 화면 배치는 그대로 두고 흐리게(뼈대처럼) 보여 준다 */
 (function(){const st=document.createElement('style');st.textContent=
@@ -167,16 +173,16 @@ function dbSkel(on){const hd=document.querySelector('header.top');if(!hd)return;
 function hxFill(d){const gk=document.getElementById('gk2'),sl=document.getElementById('bslot');if(!gk&&!sl)return;
  const pg=location.pathname.split('/').pop()||'index.html',now=NOW(),mi=(now.getFullYear()-2027)*12+now.getMonth()+1;
  const C=[];if(typeof GRP!=='undefined')Object.values(GRP.c||{}).forEach(a=>a.forEach(g=>C.push(g)));
- const ps=C.map(g=>typeof GPR!=='undefined'&&GPR[g.id]?GPR[g.id].p:null).filter(x=>x!=null),avg=ps.length?Math.round(ps.reduce((a,b)=>a+b,0)/ps.length)+'%':'—';
- const late=C.filter(g=>{if(!g.s||!g.e||mi<g.s)return false;const ex=mi>g.e?100:Math.round((mi-g.s+.5)/(g.e-g.s+1)*100),p=typeof GPR!=='undefined'&&GPR[g.id]?GPR[g.id].p:0;return ex-p>=20}).length;
- const nProp=Object.values((typeof GRP!=='undefined'&&GRP.s)||{}).reduce((a,v)=>a+v.length,0);
+ const AP=progSubs(Object.keys(GRP.c||{})),avg=AP.p==null?'—':AP.p+'%';
+ const late=PV?null:C.filter(g=>{if(!g.s||!g.e||mi<g.s)return false;const ex=mi>g.e?100:Math.round((mi-g.s+.5)/(g.e-g.s+1)*100),p=typeof GPR!=='undefined'&&GPR[g.id]?GPR[g.id].p:0;return ex-p>=20}).length;
+ const VL=PV?(PV==='g'?'GPT 제안 실행 과제':'Claude 제안 실행 과제'):'실행 과제';
  const pend=d&&d.pending?Object.values(d.pending).reduce((a,b)=>a+(+b||0),0):null;
  const sumOf=re=>{const e=[...document.querySelectorAll('#sum>*')].find(x=>re.test(x.textContent));const b=e&&e.querySelector('b');return b?b.textContent.trim():'—'};
  const T=(v,l,c='')=>`<div><b class="${c}">${v==null?'—':v}</b><span>${l}</span></div>`;
  if(gk){let h='';
   if(pg==='index.html')h=T(avg,'진척률')+T(sumOf(/세부 추진 과제 전체/),'세부 추진 과제')+T(sumOf(/^\s*\d+\s*편집 주관/),'편집 주관');
-  else if(pg==='roadmap.html')h=T(d?C.length:null,'실행 과제')+T(d?nProp:null,'제안 실행 과제')+T(avg,'진척률')+T(d?late:null,'늦어지는 일정',late>0?'wa':'');
-  else if(pg==='teams.html')h=T(d?(d.items||[]).length:null,'실행 방안')+T(d?C.length:null,'실행 과제')+T(pend,'승인 대기',pend>0?'wa':'');
+  else if(pg==='roadmap.html')h=T(d?C.length:null,VL)+T(avg,'진척률')+T(d&&late!=null?late:null,'늦어지는 일정',late>0?'wa':'');
+  else if(pg==='teams.html')h=T(d?(d.items||[]).length:null,'실행 방안')+T(d?C.length:null,VL)+T(pend,'승인 대기',pend>0?'wa':'');
   gk.innerHTML=h}
  if(!sl||!d)return;
  const dt=v=>{const m=String(v||'').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})(?:\D+(\d{1,2}):(\d{2}))?/);return m?new Date(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)):null};
@@ -186,6 +192,7 @@ function hxFill(d){const gk=document.getElementById('gk2'),sl=document.getElemen
  L.sort((a,b)=>b.t-a.t);
  const es=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const one=x=>x.ok?`<div class="it"><span class="ok"><b>완료</b></span><span class="t">${es(x.n)}</span><span class="who">${es(x.w)}</span></div>`:`<div class="it"><span class="up">${x.a}% <i>→</i> ${x.b}%</span><span class="t">${es(x.n)}</span><span class="who">${es(x.w)}</span></div>`;
+ if(PV){sl.innerHTML='<div class="bd0" role="status"><div class="bh">금주 진척 상황<span>—</span></div><div class="vp"><div class="rl"><div class="it"><span class="em">제안 미리보기에는 진척이 없어요</span></div></div></div></div>';return}
  sl.innerHTML=`<div class="bd0" role="status" aria-live="off"><div class="bh">금주 진척 상황<span>${L.length?'1 / '+L.length:'0건'}</span></div><div class="vp"><div class="rl">${L.length?L.map(one).join('')+one(L[0]):'<div class="it"><span class="em">이번 주 새 진척이 아직 없어요</span></div>'}</div></div></div>`;
  if(L.length<2)return;const bd=sl.firstChild,rl=bd.querySelector('.rl'),pgx=bd.querySelector('.bh span');let k=0,hov=false;bd.onmouseenter=()=>hov=true;bd.onmouseleave=()=>hov=false;
  clearInterval(window.__bdT);window.__bdT=setInterval(()=>{if(hov||document.hidden)return;k++;pgx.textContent=(k%L.length+1)+' / '+L.length;rl.style.transform=`translateY(${-46*k}px)`;if(k===L.length)setTimeout(()=>{rl.style.transition='none';k=0;rl.style.transform='none';rl.offsetHeight;rl.style.transition=''},650)},3000)}
@@ -203,11 +210,12 @@ function dbSkelProg(p){document.querySelectorAll('.dbsk .skgb').forEach((b,i,a)=
 const DRAFT={};
 function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=>{const id=String(b['막대 번호']||''),m=id.match(/^(\d{2}-\d+)-/),s=+b['시작 월(1~36)'],e=+b['끝 월(1~36)'];if(m&&s>=1&&e>=s)(DRAFT[m[1]]=DRAFT[m[1]]||[]).push([s,e,b['막대 이름']||id,id])});const tk={},tn={};(d.tasks||[]).forEach(t=>{tk[t['과제 번호']]=t['짧은 이름']||t['전략 과제'];tn[t['과제 번호']]=t['전략 과제']});
  G.length=0;for(const k in BI)delete BI[k];for(const k in RS)delete RS[k];for(const k in BD)delete BD[k];
- (d.subs||[]).filter(x=>x['세부과제 번호']&&String(x['주관 부서']||'').includes('편집')).sort((a,b)=>String(a['세부과제 번호']).localeCompare(String(b['세부과제 번호']),undefined,{numeric:true})).forEach(x=>{
+ /* 2층 범위(2026-12-17 결정): 편집 주관 + 실행 방안이 있는 세부는 주관 부서와 상관없이 모두 */const HASI=new Set((d.pool||d.items||[]).map(o=>String(o['세부 추진 과제 번호']||'').trim()).filter(Boolean));
+  (d.subs||[]).filter(x=>x['세부과제 번호']&&(String(x['주관 부서']||'').includes('편집')||HASI.has(String(x['세부과제 번호']).trim()))).sort((a,b)=>String(a['세부과제 번호']).localeCompare(String(b['세부과제 번호']),undefined,{numeric:true})).forEach(x=>{
   const id=String(x['세부과제 번호']).trim(),g=String(x['과제 번호']||id.slice(0,2)),qs=+x['시작 분기(1~12)']||1,qe=+x['종료 분기(1~12)']||12,s=(qs-1)*3+1,e=Math.min(36,qe*3),nm=x['짧은 이름']||x['세부과제'];
   let gr=G.find(o=>o.g===g);if(!gr){gr={g,t:tk[g]||'',r:[]};G.push(gr)}
   const has=k=>{const v=String(x[k]||'').trim();return v&&!/^[-–—]$/.test(v)},hp=[];if(has('미사본 역할 기호'))hp.push(['미사본','sa','ms']);if(has('AI랩 역할 기호'))hp.push(['AI랩','','ai']);
-  gr.r.push([id+' '+nm,x['설명']||'',[id],hp,[[s,e,'m',0,x['세부과제']||nm]]]);BI[id+' '+nm]=[id];
+  const dp=String(x['주관 부서']||'').trim(),ed=dp.includes('편집');gr.r.push([id+' '+nm,(ed?'':dp+' 주관 · ')+(x['설명']||''),[id],hp,[[s,e,'m',0,x['세부과제']||nm]],dp]);BI[id+' '+nm]=[id];
   BD[id]=[x['설명']||'—',x['주요 산출물·완료 기준']||'—','','',x['연결 KPI']||'—','과목팀','3개년 실행 일정']});
  G.sort((a,b)=>a.g.localeCompare(b.g))}
 
@@ -367,8 +375,8 @@ ${it('index.html',1,'10대 전략',pg==='index.html','','전략')}<div class="gn
  function fill(){const C=typeof GRP!=='undefined'?GRP:{c:{},s:{}},P=typeof GPR!=='undefined'?GPR:{};
   box.querySelectorAll('.tc').forEach(t=>{const ids=String(t.dataset.ids||'').split(',').filter(Boolean),n=t.querySelectorAll('ul li').length;
    const cg=[],sg=[];ids.forEach(id=>{(C.c[id]||[]).forEach(g=>cg.push(g));(C.s[id]||[]).forEach(g=>sg.push(g))});
-   const ps=cg.map(g=>P[g.id]?P[g.id].p:0),avg=cg.length?Math.round(ps.reduce((a,b)=>a+b,0)/cg.length):null;
-   const lab=cg.length?`실행 과제 ${cg.length}`:sg.length?`제안 ${sg.length}`:'실행 과제 0';
+   const SP=progSubs(ids),avg=SP.p;
+   const lab=`실행 과제 ${cg.length}`;
    let mt=t.querySelector('.mt');if(!mt){t.querySelector('h3').insertAdjacentHTML('afterend','<div class="mt"><span></span><b></b></div><div class="mb"><i></i></div>');mt=t.querySelector('.mt')}
    mt.firstChild.textContent=`세부 ${n} · ${lab}`;mt.lastChild.textContent=avg==null?'—':avg+'%';
    const bar=t.querySelector('.mb i'),w=(avg||0)+'%';
@@ -427,9 +435,10 @@ ${it('index.html',1,'10대 전략',pg==='index.html','','전략')}<div class="gn
   const src=nm.querySelector('.src'),nb=nm.querySelector('b');if(src&&nb&&!nb.title)nb.title=src.textContent.trim();
   /* 세부 추진 과제 진척: 번호 딱지 옆 한 줄 막대(확정 실행 과제 평균, 10대 전략 카드와 같은 계산) */
   {const tgs=nm.querySelector('.tgs');if(tgs){let r=nm.querySelector('.srow');if(!r){r=document.createElement('div');r.className='srow';tgs.before(r);r.append(tgs);r.insertAdjacentHTML('beforeend','<div class="smb"><i></i></div><b class="smp"></b>')}
-   const cg=[];ids.forEach(id=>(GRP.c[id]||[]).forEach(x=>cg.push(x)));const P=typeof GPR!=='undefined'?GPR:{},avg=cg.length?Math.round(cg.map(x=>P[x.id]?P[x.id].p:0).reduce((a,c)=>a+c,0)/cg.length):null;
-   r.querySelector('.smb i').style.width=(avg||0)+'%';const pb=r.querySelector('.smp');pb.textContent=avg==null?'—':avg+'%';pb.classList.toggle('nz',avg==null);r.title=cg.length?`확정 실행 과제 ${cg.length}개 평균 진척 ${avg}%`:'확정된 실행 과제가 아직 없어요'}}
-  if(!wc.querySelector('.wt.wf,.own,.wt.co'))wc.insertAdjacentHTML('beforeend','<span class="wnone">담당 미정</span>')})}
+   const cg=[];ids.forEach(id=>(GRP.c[id]||[]).forEach(x=>cg.push(x)));const SP=progSubs(ids),avg=SP.p;
+   r.querySelector('.smb i').style.width=(avg||0)+'%';const pb=r.querySelector('.smp');pb.textContent=avg==null?'—':avg+'%';pb.classList.toggle('nz',avg==null);r.title=PV?'제안 미리보기에는 진척이 없어요':!cg.length?'확정된 실행 과제가 아직 없어요':avg==null?`확정 실행 과제 ${cg.length}개 · 아직 진척 입력 없음`:`진척 입력된 실행 과제 평균 ${avg}%`}}
+  if(!wc.querySelector('.wt.wf,.own,.wt.co')){const ng=ids.reduce((a,id)=>a+((GRP.c[id]||[]).length),0),ni=((typeof DBD!=='undefined'&&DBD&&DBD.pool)||[]).filter(o=>ids.includes(String(o['세부 추진 과제 번호']||'').trim())).length;
+   wc.insertAdjacentHTML('beforeend',`<span class="wnone">${!ni?'실행 방안 없음':!ng?'실행 과제 없음':'맡을 곳 미정'}</span>`)}})}
  new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.classList&&n.classList.contains('wc'))))fill()}).observe(g,{childList:true});fill();window.wcFill=fill;
 })();
 
