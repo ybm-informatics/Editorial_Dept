@@ -397,8 +397,8 @@ dialog::backdrop{background:rgba(14,116,144,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12171325"></script>
-<script src="db.js?v=12171325"></script>
+<script src="data.js?v=12171335"></script>
+<script src="db.js?v=12171335"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -623,6 +623,10 @@ function renderMV(){
  S.forEach((gr,gi)=>{
   let rows='';
   gr.r.forEach(([t,sx,tg,hp,b],ri)=>{
+   /* 세부 추진 과제 모드: 휴대폰도 간트와 같은 실행 과제 단계 막대(layerBars)를 씀 */
+   if(typeof SUBMODE!=='undefined'&&SUBMODE){const L=tg.flatMap(id=>layerBars(id)).filter(x=>x.dbar&&x.s<=hi&&x.e>=lo).sort((p,q)=>p.s-q.s);if(!L.length)return;
+    rows+=`<div class="mvr" data-t="${tg.join(',')}"><b>${t}</b><div class="tgs">${tg.map(x=>`<span class="tg">${x}</span>`).join('')}</div>`+L.map(x=>{const a=Math.max(x.s,lo)-MY*12,e2=Math.min(x.e,hi)-MY*12;const tm=(x.s<lo?'← ':'')+(a===e2?`${a}월`:`${a}~${e2}월`)+(x.e>hi?' →':'');
+     return `<div class="mvs ${x.stg||'m'}" data-gid="${esc(x.id)}" role="button" tabindex="0"><time>${tm}</time><span><span class="bid">${esc(x.num)}</span>${esc(x.gname||'')} · ${esc(x.t||'')}</span></div>`}).join('')+'</div>';return}
    const st=b.map((x,bi)=>[x,bi]).filter(([x])=>x[0]<=hi&&x[1]>=lo).sort((p,q)=>p[0][0]-q[0][0]||p[0][3]-q[0][3]);
    if(!st.length)return;
    rows+=`<div class="mvr" data-t="${tg.join(',')}"><b>${t}</b><div class="tgs">${tg.map(x=>`<span class="tg"${D[x]?` data-id="${x}" tabindex="0"`:''}>${x}</span>`).join('')}</div>`+
@@ -691,7 +695,7 @@ function openBD(el){const id=el.dataset.b,o=BD[id],r=RS[el.dataset.row]||[];if(!
  try{bdd.showModal()}catch(_){bdd.setAttribute('open','')}}
 /* 실행 과제·제안 막대를 누르면 3층 카드처럼 팝업: 산출물·목표·달성·진척, 단계 일정, 묶인 실행 방안 */
 function openGQ(el){const id=el.dataset.gid;let g=null,L='c';['c','s','g'].forEach(k=>{const o=(typeof GRP!=='undefined'&&GRP[k])||{};for(const sid in o){const f=o[sid].find(x=>x.id===id);if(f&&!g){g=f;L=k}}});if(!g)return;
- const key=L==='c'?'묶음':L==='g'?'GPT 제안 묶음':'제안 묶음',its=((typeof DBD!=='undefined'&&DBD&&DBD.pool)||[]).filter(x=>String(x[key]||'').trim()===id);
+ const key=L==='c'?'_g':L==='g'?'GPT 제안 묶음':'제안 묶음',its=((typeof DBD!=='undefined'&&DBD&&DBD.pool)||[]).filter(x=>String(x[key]||'').trim()===id);
  const TM=['영어팀','수학팀','음악팀','체육팀','한문보건팀','정보실업팀'],tc=t=>{const i=TM.indexOf(t);return i<0?'':' tc'+i},wn=typeof WN!=='undefined'?WN:{};
  const own=String(g.owner||'').split(/[,·\/]/).map(o=>o.trim()).filter(Boolean).map(o=>/^TF\d/.test(o)?`<span class="og tf">${esc(o)}${wn['t'+o.slice(2)]?` <small>${esc(wn['t'+o.slice(2)])}</small>`:''}</span>`:`<span class="og">${esc(o==='과목팀'?'과목팀 전체':o)}</span>`).join('')||'<span class="og">맡을 곳 미정</span>';
  const sg=L==='c'?(typeof PV!=='undefined'&&PV?(PV==='g'?'GPT 제안':'Claude 제안'):''):L==='g'?'GPT 제안':'Claude 제안',pr=L==='c'&&typeof GPR!=='undefined'&&GPR[id]?GPR[id]:null,p=pr?pr.p:null,q=g.meas==='정량';
@@ -704,9 +708,9 @@ function openGQ(el){const id=el.dataset.gid;let g=null,L='c';['c','s','g'].forEa
 <div class="gqk"><div class="gqo2"><small>산출물</small><b>${esc(g.out||'—')}</b></div><div><small>목표</small><b>${goal}</b></div><div><small>달성</small><b>${done}</b></div><div class="gqr">${ring}</div></div>
 <h3 class="gqh">단계 일정 <small>2027 ── 2029</small></h3><div class="gqy"><i></i><i></i></div>${stg}
 <h3 class="gqh">묶인 실행 방안</h3>${its.length?'<ul class="gql">'+its.map(x=>`<li><span class="og${tc(x['과목·TFT'])}">${esc(x['과목·TFT'])}</span>${esc(x['할 일'])}</li>`).join('')+'</ul>':'<p class="gqe">아직 없어요.</p>'}
-<p class="bn"><a href="teams.html${typeof DEMO!=='undefined'&&DEMO?'?demo':''}">③ 3층에서 보기 →</a>${sg?' · 제안은 관리 페이지 \'실행 과제 정리\'에서 가져와야 확정돼요.':''}</p>`;
+<p class="bn"><a href="teams.html?g=${encodeURIComponent(id)}${typeof DEMO!=='undefined'&&DEMO?'&demo':''}">③ 3층에서 이 실행 과제 보기 →</a>${sg?' · 제안은 관리 페이지 \'실행 과제 정리\'에서 가져와야 확정돼요.':''}</p>`;
  try{bdd.showModal()}catch(_){bdd.setAttribute('open','')}}
-document.addEventListener('click',e=>{if(editing)return;const b=e.target.closest('.bar.gq[data-gid]');if(!b)return;e.stopImmediatePropagation();if(typeof hide==='function')hide();openGQ(b)},true);
+document.addEventListener('click',e=>{if(editing)return;const b=e.target.closest('.bar.gq[data-gid],.mvs[data-gid]');if(!b)return;e.stopImmediatePropagation();if(typeof hide==='function')hide();openGQ(b)},true);
 document.getElementById('bddX').addEventListener('click',()=>bdd.close());bdd.addEventListener('click',ev=>{if(ev.target===bdd)bdd.close()});
 document.addEventListener('focusin',e=>{const el=pick(e.target);if(el){const r=el.getBoundingClientRect();show(el,r.left,r.bottom)}});
 document.addEventListener('focusout',hide);
