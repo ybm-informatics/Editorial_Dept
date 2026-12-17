@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>실행 과제 묶음안 비교 · 편집2국 3년 로드맵</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 
 :root{color-scheme:light dark;
@@ -289,6 +289,99 @@ tr[hidden],.tk[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.cv .pr i,.cv .pr em{transition:none}.cv .bars.pre .pr i{transform:none}.cv .bars.pre .pr em{opacity:1}.cv .dl button:active,.cv .demo a:active,.cv .toc a:active{transform:none}}
 @media (prefers-contrast:more){.cv .sec,.cv .gc,.cv .dl button,.cv .toc a,.cv .dec div,.cv .flow div{border-color:var(--ink)}.cv .toc::after{display:none}}
 @media print{.cv .toc{position:static}.cv .toc::after{display:none}.cv .bars.pre .pr i{transform:none}.cv .bars.pre .pr em{opacity:1}}
+
+/* ════════ Apple 스타일 전면 적용(회의 자료만) ════════
+   큰 제목과 넉넉한 여백, 구역마다 회색·흰 판을 번갈아, 테두리 대신 그림자, 숫자는 크게,
+   위쪽 반투명 차례 띠, 스크롤하면 구역이 떠오름, 서체 Pretendard(제목 900) */
+.cv{--ap-bg:light-dark(#fff,#000);--ap-g:light-dark(#f5f5f7,#161617);--ap-card:light-dark(#fff,#1d1d1f);--ap-ink:light-dark(#1d1d1f,#f5f5f7);--ap-sub:light-dark(#6e6e73,#a1a1a6);--ap-line:light-dark(#d2d2d7,#424245);--ap-acc:light-dark(#0e7490,#5ec1d8)}
+body:has(.cv){background:var(--ap-bg)}
+.cv,.cv button,.cv select{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+.cv{color:var(--ap-ink);max-width:1240px;padding-top:0;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.cv b{font-weight:700}
+/* 차례 띠: 반투명 + 흐림, 아래 경계는 아주 옅게 */
+.cv .toc{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:2px 4px;flex-wrap:wrap;margin:0 calc(-1 * max(2.5vw,14px));padding:10px max(2.5vw,14px);background:light-dark(rgba(255,255,255,.72),rgba(22,22,23,.72));-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1))}
+.cv .toc::after{display:none}
+.cv .toc .tn{font-size:17px;font-weight:800;letter-spacing:-.02em;margin-right:auto;color:var(--ap-ink)}
+.cv .toc a{border:0;background:none;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:500;color:var(--ap-sub)}
+.cv .toc a:hover{color:var(--ap-ink);background:none}
+.cv .toc a.on{background:var(--ap-ink);color:var(--ap-bg)}
+/* 첫 화면 */
+.cv .hero{padding:88px 4px 72px;text-align:center}
+.cv .hero .ey{margin:0 0 14px;font-size:17px;font-weight:700;color:var(--ap-acc);letter-spacing:-.01em}
+.cv .hero h1{margin:0;font-size:clamp(40px,5.6vw,76px);line-height:1.06;font-weight:900;letter-spacing:-.035em}
+.cv .hero .sub{max-width:760px;margin:26px auto 0;font-size:21px;line-height:1.55;color:var(--ap-sub);letter-spacing:-.01em}
+.cv .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;margin:56px auto 0}
+.cv .stats div{padding:6px 12px}.cv .stats div+div{border-left:1px solid var(--ap-line)}
+.cv .stats b{display:block;font-size:clamp(44px,5vw,68px);font-weight:900;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(120deg,#0c6782,#2a9fba);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cv .stats span{display:block;margin-top:10px;font-size:15px;line-height:1.4;color:var(--ap-sub)}
+/* 구역: 회색 판과 흰 판이 번갈아 */
+.cv .sec{border:0;border-radius:32px;overflow:visible;margin:24px 0 0;background:var(--ap-g);padding:72px clamp(20px,5vw,72px) 64px}
+.cv .sec:nth-of-type(even){background:var(--ap-bg);box-shadow:inset 0 0 0 1px var(--ap-line)}
+.cv .sh{display:block;background:none;color:var(--ap-ink);padding:0;margin:0 0 36px}
+.cv .sh .no{display:block;font:800 15px/1 inherit;color:var(--ap-acc);letter-spacing:.02em;margin:0 0 12px}
+.cv .sh h2{font-size:clamp(32px,3.6vw,52px);line-height:1.1;font-weight:900;letter-spacing:-.035em;margin:0}
+.cv .sh p{margin:14px 0 0;font-size:17px;color:var(--ap-sub)}
+.cv .sb{padding:0}
+.cv p.say,.cv .s0 p.say{font-size:19px!important;line-height:1.65!important;color:var(--ap-sub);letter-spacing:-.01em;max-width:880px}
+.cv p.say b{color:var(--ap-ink)}
+.cv .note{font-size:15px;color:var(--ap-sub);line-height:1.65}
+.cv .key{font-size:15px}
+.cv .s0 h3,.cv h3{font-size:24px!important;font-weight:800;letter-spacing:-.025em;margin:48px 0 18px}
+.cv .s0 h3:first-child{margin-top:0}
+/* 카드: 테두리 없이 그림자, 큰 둥근 모서리 */
+.cv .dec div,.cv .flow div,.cv .fx3 div,.cv .demo div,.cv .steps div,.cv .gc,.cv .dl button,.cv .box,.cv .lad,.cv table.mx{border:0!important;background:var(--ap-card);border-radius:22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px light-dark(rgba(0,0,0,.06),rgba(0,0,0,.4))}
+.cv .sec:nth-of-type(even) :is(.dec div,.flow div,.fx3 div,.demo div,.steps div,.gc,.dl button,.lad,table.mx){background:var(--ap-g);box-shadow:none}
+.cv .dec{gap:20px}.cv .dec div{padding:28px 28px 30px}
+.cv .dec b{font-size:22px;font-weight:800;letter-spacing:-.025em;margin-bottom:10px}.cv .dec span{font-size:16.5px;line-height:1.6;color:var(--ap-sub)}
+.cv .flow{gap:0;margin-top:20px!important}.cv .flow div{padding:26px 18px}.cv .flow div b{font-size:34px;font-weight:900;letter-spacing:-.035em;color:var(--ap-acc)}.cv .flow div span{font-size:14.5px;line-height:1.5}
+.cv .flow i{color:var(--ap-line);font-size:28px}
+/* 02 표: 숫자를 크게 */
+.cv table.mx{overflow:hidden;border-collapse:separate;border-spacing:0}
+.cv table.mx th,.cv table.mx td{border-bottom:1px solid light-dark(#ececf0,#2c2c2e);padding:16px 22px}
+.cv table.mx tr:last-child td{border-bottom:0}
+.cv table.mx thead th{font-size:15px;font-weight:800;color:var(--ap-ink);border-bottom:1px solid var(--ap-line)}
+.cv table.mx thead th.v:nth-child(2){color:var(--cl)}.cv table.mx thead th.v:nth-child(3){color:var(--gp)}
+.cv table.mx td{font-size:17px;letter-spacing:-.01em}
+.cv table.mx td.v{font-size:30px;font-weight:900;letter-spacing:-.035em;width:170px}
+.cv table.mx td.v.hi{background:light-dark(#fff8d6,#2a2410)}
+/* 막대: 굵고 둥글게, 바탕 홈 */
+.cv .bars{gap:12px 18px}.cv .bars .lb{font-size:16px;font-weight:800}.cv .bars .lb small{font-size:13px;font-weight:500}
+.cv .pr{gap:5px}.cv .pr div{height:24px}.cv .pr i{border-radius:999px;height:14px}
+.cv .pr em{font-size:15px;font-weight:800}
+.cv .two{gap:48px}.cv .two h3{font-size:20px!important;margin:0 0 18px!important}
+/* 05 */
+.cv .dl{gap:14px}.cv .dl button{padding:16px 18px;border-radius:18px}
+.cv .dl button b{font-size:17px}.cv .dl button span{font-size:15.5px;font-weight:600}
+.cv .dl button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ap-acc),0 10px 30px rgba(14,116,144,.18);background:var(--ap-card)!important}
+.cv .pick select{border-radius:12px;padding:10px 14px;font-size:15px;border-color:var(--ap-line)}
+.cv .gc{padding:16px 18px;margin-bottom:12px;border-left:0!important;position:relative}
+.cv .col.c .gc::before,.cv .col.g .gc::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--cl)}
+.cv .col.g .gc::before{background:var(--gp)}
+.cv .col h3{font-size:19px!important;margin:0 0 14px!important}
+/* 06 데모 */
+.cv .demo{gap:20px}.cv .demo div{padding:30px;border-top:0!important}
+.cv .demo h3{font-size:24px!important;margin:0 0 8px!important}.cv .demo p{font-size:16px;line-height:1.6}
+.cv .demo a{padding:11px 22px;font-size:16px;margin:4px 8px 4px 0}
+.cv .demo a::after{content:" ›";font-weight:400}
+/* 07, 08 */
+.cv ol.q{font-size:20px;line-height:1.55;padding-left:28px}.cv ol.q li{margin-bottom:18px}.cv ol.q li b{font-weight:800;letter-spacing:-.02em}.cv ol.q small{display:block;font-size:16px;margin-top:4px}
+.cv .steps{gap:16px}.cv .steps div{padding:26px 22px}.cv .steps b{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:4px 0 6px}.cv .steps span{font-size:15px;line-height:1.55}
+.cv .steps div::before{width:30px;height:30px;font-size:14px;background:var(--ap-ink);color:var(--ap-bg)}
+/* 00 그림 다듬기 */
+.cv .fx3 div{padding:16px 20px;border-radius:18px}
+.cv .lad{overflow:hidden}.cv .lad>div{border-bottom:1px solid light-dark(#ececf0,#2c2c2e);padding:16px 18px;font-size:16px}
+.cv .lad .hd{background:var(--ap-ink);color:var(--ap-bg)}
+.cv .box{border:0!important;box-shadow:0 0 0 3px var(--ap-acc),0 14px 40px rgba(14,116,144,.15)}
+.cv .notes{border-color:var(--ap-line);background:var(--ap-card)}
+.cv .ai2 .pile{background:var(--ap-card);border-color:var(--ap-line)}
+.cv .ft{border:0;color:var(--ap-sub);font-size:13px;text-align:center;padding:40px 0 20px}
+/* 스크롤하면 떠오름(처음 한 번) */
+.cv .rv2{opacity:0;transform:translateY(28px)}
+.cv .rv2.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.cv .rv2{opacity:1;transform:none}.cv .rv2.in{transition:none}}
+@media (prefers-reduced-transparency:reduce){.cv .toc{background:var(--ap-bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (max-width:900px){.cv .hero{padding:56px 0 48px}.cv .stats{grid-template-columns:1fr}.cv .stats div+div{border-left:0;border-top:1px solid var(--ap-line);padding-top:18px;margin-top:12px}.cv .sec{padding:48px 20px;border-radius:24px}.cv .toc a{padding:5px 8px}.cv .toc .tn{display:none}}
+@media print{.cv .rv2{opacity:1;transform:none}.cv .toc{position:static;backdrop-filter:none}.cv .sec{break-inside:avoid}}
 @media (max-width:900px){.cv .dec,.cv .two,.cv .sbs,.cv .demo,.cv .steps{grid-template-columns:1fr}.cv .dl{grid-template-columns:1fr 1fr}.cv .bars{grid-template-columns:100px 1fr}.cv .flow{flex-direction:column}.cv .flow i{transform:rotate(90deg)}}
 @media print{.gnb,.pvw{display:none!important}body.hg{padding-left:0}.cv .sec{break-inside:avoid}}
 </style>
@@ -296,12 +389,17 @@ tr[hidden],.tk[hidden]{display:none}
 </head>
 <body>
 <div class="wrap cv">
-<header class="top hx2"><span id="dbst" class="dbst on" role="status">회의 자료 · 2026.12.17 시트 기준</span><a class="hq" href="guide.html" title="설명서 보기" aria-label="설명서 보기">?</a>
- <div class="hr2"><h1>실행 과제 묶음안 비교</h1><div class="gk2" aria-label="요약 숫자">
-  <div><b>415</b><span>실행 방안</span></div><div><b>33</b><span>아이디어가 들어온 세부 추진 과제<br>(전체 40개 중)</span></div><div><b>80%</b><span>두 안이 같게 묶음</span></div></div></div>
+<nav class="toc" aria-label="이 페이지 차례"><b class="tn">묶음안 비교</b><a href="#s0">먼저 알아 두기</a><a href="#s1">오늘 정할 것</a><a href="#s2">한눈에</a><a href="#s3">맡을 곳</a><a href="#s4">전략별</a><a href="#s5">다르게 묶은 곳</a><a href="#s6">데모</a><a href="#s7">고르는 기준</a><a href="#s8">확정 뒤</a></nav>
+<header class="hero">
+ <p class="ey">편집2국 팀장 회의 · 2026년 12월</p>
+ <h1>어느 초안으로<br>시작할까요?</h1>
+ <p class="sub">팀마다 낸 아이디어(실행 방안) 415개를 AI 두 개(Claude, GPT)가 각자 실행 과제로 묶었어요. 오늘은 어느 초안으로 시작할지 정해요. 처음이시면 00부터 보세요.</p>
+ <div class="stats" aria-label="요약 숫자">
+  <div><b data-n="415">415</b><span>실행 방안</span></div>
+  <div><b data-n="33">33</b><span>아이디어가 들어온 세부 추진 과제<br>(전체 40개 중)</span></div>
+  <div><b data-n="80" data-u="%">80%</b><span>두 초안이 같게 묶은 비율</span></div>
+ </div>
 </header>
-<p class="lead">팀마다 낸 아이디어(실행 방안) 415개를 AI 두 개(<b>Claude</b>, <b>GPT</b>)가 각자 실행 과제로 묶어 본 초안 두 개를 나란히 놓았어요. 오늘은 어느 초안으로 시작할지 정해요. 처음이시면 <b>00</b>부터 보세요.</p>
-<nav class="toc" aria-label="이 페이지 차례"><a href="#s0">먼저 알아 두기</a><a href="#s1">오늘 정할 것</a><a href="#s2">한눈에</a><a href="#s3">맡을 곳</a><a href="#s4">전략별</a><a href="#s5">다르게 묶은 곳</a><a href="#s6">데모</a><a href="#s7">고르는 기준</a><a href="#s8">확정 뒤</a></nav>
 
 <section class="sec s0" id="s0"><div class="sh"><span class="no">00</span><h2>먼저, 이 사이트는 뭔가요?</h2><p>처음 보는 분을 위한 3분 설명</p></div><div class="sb">
  <h3>① 3층짜리 건물이라고 생각하면 쉬워요</h3>
@@ -452,6 +550,10 @@ const show=sid=>{$('sel').value=sid;document.querySelectorAll('#dl button').forE
 $('dl').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)show(b.dataset.s)});
 $('sel').addEventListener('change',e=>show(e.target.value));
 show(top[0][0]);
+/* 구역이 화면에 들어올 때 떠오름 · 첫 화면 숫자 세기 */
+{const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(!RM&&'IntersectionObserver' in window){const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.cv .sec').forEach(x=>{if(x.getBoundingClientRect().top>innerHeight*.9){x.classList.add('rv2');ro.observe(x)}})}
+ if(!RM)document.querySelectorAll('.cv .stats b[data-n]').forEach(b=>{const n=+b.dataset.n,u=b.dataset.u||'',t0=performance.now(),D=1400;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,4);b.textContent=Math.round(n*e)+u;if(k<1)requestAnimationFrame(f)};b.textContent='0'+u;requestAnimationFrame(f)})}
 /* 막대: 화면에 들어올 때 왼쪽에서 자람(처음 한 번) */
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{threshold:.2});document.querySelectorAll('.cv .bars').forEach(b=>{b.classList.add('pre');io.observe(b)});
 /* 차례 띠: 지금 보고 있는 구역을 칠함 */
@@ -460,7 +562,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
  const so=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(v)mark(v.target.id)},{rootMargin:'-70px 0px -60% 0px'});secs.forEach(x=>so.observe(x))}
 })();
 </script>
-<script src="data.js?v=12180848"></script>
-<script src="db.js?v=12180848"></script>
+<script src="data.js?v=12180851"></script>
+<script src="db.js?v=12180851"></script>
 </body>
 </html>
