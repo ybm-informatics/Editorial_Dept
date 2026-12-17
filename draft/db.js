@@ -42,11 +42,11 @@ function dbApply(d){
  G.forEach(gr=>gr.r.forEach(r=>(BI[r[0]]||[]).forEach((id,i)=>{const b=r[4][i];if(b)BARS[id]={s:b[0],e:b[1],row:r[0]}})));
 }
 
-/* 실행 과제(3층에서 정리): GRP.c = 확정, GRP.s = Claude 제안. 세부 추진 과제 번호별 목록 */
+/* 실행 과제(3층에서 정리): GRP.c = 확정, GRP.s = Claude 제안, GRP.g = GPT 제안. 세부 추진 과제 번호별 목록 */
 const GST=[['기획','p'],['개발·제작','m'],['적용·오픈','a'],['검증·운영·정착','u']];
-const GRP={c:{},s:{}};let GMODE='auto';
-function grpBuild(d){GRP.c={};GRP.s={};const cnt={};(d.pool||[]).forEach(x=>{['묶음','제안 묶음'].forEach(k=>{const g=x[k];if(g)cnt[g]=(cnt[g]||0)+1})});
- (d.groups||[]).forEach(g=>{const k=g['구분']==='확정'?'c':g['구분']==='제안'?'s':'';if(!k)return;const sid=String(g['세부 추진 과제 번호']||'').trim();const own=(d.gbars||[]).filter(b=>b['묶음 번호']===g['묶음 번호']).sort((p,q)=>(+p['순서']||0)-(+q['순서']||0)),cOf=k=>(GST.find(y=>y[0]===k)||['',''])[1],st=(own.length?own.map(b=>[+b['시작 월(1~36)']||0,+b['끝 월(1~36)']||0,cOf(b['단계']),b['단계'],String(b['이름']||'').trim()]):GST.map(([nm,c])=>[+g[nm+' 시작']||0,+g[nm+' 끝']||0,c,nm,String(g[nm+' 이름']||'').trim()])).filter(x=>x[0]&&x[1]>=x[0]),ss=st.map(x=>x[0]),ee=st.map(x=>x[1]);(GRP[k][sid]=GRP[k][sid]||[]).push({id:g['묶음 번호'],sub:sid,name:g['묶음 이름'],owner:g['맡을 곳']||'',out:String(g['산출물']||'').trim(),meas:g['측정 방식']||'단계',goal:g['목표값']||'',unit:g['단위']||'',st,s:ss.length?Math.min(...ss):(+g['시작 월(1~36)']||0),e:ee.length?Math.max(...ee):(+g['끝 월(1~36)']||0),n:cnt[g['묶음 번호']]||0})})}
+const GRP={c:{},s:{},g:{}};let GMODE='auto';
+function grpBuild(d){GRP.c={};GRP.s={};GRP.g={};const cnt={};(d.pool||[]).forEach(x=>{['묶음','제안 묶음','GPT 제안 묶음'].forEach(k=>{const g=x[k];if(g)cnt[g]=(cnt[g]||0)+1})});
+ (d.groups||[]).forEach(g=>{const k=g['구분']==='확정'?'c':g['구분']==='제안'?'s':g['구분']==='GPT 제안'?'g':'';if(!k)return;const sid=String(g['세부 추진 과제 번호']||'').trim();const own=(d.gbars||[]).filter(b=>b['묶음 번호']===g['묶음 번호']).sort((p,q)=>(+p['순서']||0)-(+q['순서']||0)),cOf=k=>(GST.find(y=>y[0]===k)||['',''])[1],st=(own.length?own.map(b=>[+b['시작 월(1~36)']||0,+b['끝 월(1~36)']||0,cOf(b['단계']),b['단계'],String(b['이름']||'').trim()]):GST.map(([nm,c])=>[+g[nm+' 시작']||0,+g[nm+' 끝']||0,c,nm,String(g[nm+' 이름']||'').trim()])).filter(x=>x[0]&&x[1]>=x[0]),ss=st.map(x=>x[0]),ee=st.map(x=>x[1]);(GRP[k][sid]=GRP[k][sid]||[]).push({id:g['묶음 번호'],sub:sid,name:g['묶음 이름'],owner:g['맡을 곳']||'',out:String(g['산출물']||'').trim(),meas:g['측정 방식']||'단계',goal:g['목표값']||'',unit:g['단위']||'',st,s:ss.length?Math.min(...ss):(+g['시작 월(1~36)']||0),e:ee.length?Math.max(...ee):(+g['끝 월(1~36)']||0),n:cnt[g['묶음 번호']]||0})})}
 const GPR={};
 function gprogBuild(d){for(const k in GPR)delete GPR[k];const last={};(d.gprog||[]).forEach(o=>{const k=o['묶음 번호']+'|'+o['입력 단위'];if(!last[k]||String(o['분기'])>String(last[k]['분기']))last[k]=o});
  Object.values(last).forEach(o=>{const g=GPR[o['묶음 번호']]=GPR[o['묶음 번호']]||{u:{},v:{},vr:{}};g.u[o['입력 단위']]=+o['진척 %']||0;g.v[o['입력 단위']]=+o['실적값']||0;g.vr[o['입력 단위']]=o['실적값']});
