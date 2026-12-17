@@ -74,7 +74,8 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.15}
 .pg{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .pg>span{font-size:14px;font-weight:700;color:var(--sub);width:58px}
 .pg button{min-height:42px;padding:5px 15px;border-radius:999px;border:1.5px solid var(--line2);background:var(--bg);color:var(--ink);font-weight:700;font-size:15px}
-.pg button small{font-weight:500;color:var(--sub);margin-left:5px;font-size:13px}
+.pg button small{font-weight:500;color:var(--sub);margin-left:5px;font-size:13px;line-height:1.2}
+.pg button{display:inline-flex!important;align-items:center!important;line-height:1.2}
 .pg button:hover{border-color:#2a9fba}
 .pg button.t[aria-pressed=true]{background:light-dark(#334155,#e2e8f0);border-color:light-dark(#334155,#e2e8f0);color:light-dark(#fde047,#1e293b)}.pg button.t[aria-pressed=true] small{color:light-dark(#cbd5e1,#475569)}
 .pg button.s[aria-pressed=true]{background:light-dark(#dcfce7,#052e16);border-color:light-dark(#16a34a,#b9e6f0);color:light-dark(#166534,#b9e6f0)}
@@ -235,8 +236,8 @@ header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!importan
  <span data-tx="3층.바닥 4">진척은 승인된 실행 방안이 달린 일정만 평균해요. 실행 방안이 없는 일정은 계산에서 빠지니, 일정마다 실행 방안이 있어야 숫자가 정확해요.</span>
 </footer>
 </div>
-<script src="data.js?v=12171154"></script>
-<script src="db.js?v=12171154"></script>
+<script src="data.js?v=12171157"></script>
+<script src="db.js?v=12171157"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -266,7 +267,11 @@ function render(k){CUR=k;
  h+=`<div class="bdw${isA?' all':''}">`;const mxAt=h.length;
  const org=isA?'':isT?'TF'+k[1]:k,its=DBD?(DBD.items||[]):[],pend=DBD&&DBD.pending?(isA?Object.values(DBD.pending).reduce((a,b)=>a+(+b||0),0):DBD.pending[org]||0):0;
  h+=`<div class="ih"><h3>${((typeof SUBMODE!=='undefined'&&SUBMODE)?'무엇을 하고, 얼마나 했나':tx('3층.일정표 제목','우리 일정표'))}</h3><span class="ia">${DBD&&typeof gmode==='function'&&typeof SUBMODE!=='undefined'&&SUBMODE?`<span class="gms" role="group" aria-label="실행 과제 보기">${[['c','실행 과제'],['s','Claude 제안']].concat(Object.keys(GRP.g||{}).length?[['g','GPT 제안']]:[],[['n','묶지 않고']]).map(([k,t])=>`<button type="button" data-gm="${k}" aria-pressed="${gmode()===k}">${t}</button>`).join('')}</span><a class="il" href="${typeof ADMIN_URL!=='undefined'?ADMIN_URL.replace('page=admin','page=group'):'#'}" target="_blank" rel="noopener">실행 과제 정리 →</a><a class="il" href="${typeof ADMIN_URL!=='undefined'?ADMIN_URL.replace('page=admin','page=prog'):'#'}" target="_blank" rel="noopener">진척 체크 →</a>`:''}${pend?`<span class="pw">승인 대기 ${pend}건</span>`:''}${DBD?`<button type="button" class="ib s" data-re="1">새로 고침</button>`:''}${typeof ADMIN_URL!=='undefined'&&ADMIN_URL?`<a class="il" href="${ADMIN_URL}" target="_blank" rel="noopener">실행 방안 승인 →</a>`:''}</span></div><p>${(typeof SUBMODE!=='undefined'&&SUBMODE)?`세부 추진 과제마다 실행 과제가 보여요. 실행 과제 줄에는 <b>산출물·목표·달성·진척</b>이, 그 아래에는 묶인 실행 방안이 나와요. 일정은 2층에서 봐요. 새 실행 방안은 <b>＋ 실행 방안</b>으로 올리면 팀장·PM 승인 뒤 나와요.`:tx('3층.일정표 안내',`세부 추진 과제마다 실행 방안이 <span class="ar"><i class="ln"></i></span> 줄로 보여요. 실행 과제로 묶이면 그 아래로 모이고, 일정과 진척이 함께 나와요. 새 실행 방안은 <b>＋ 실행 방안</b>으로 올리면 팀장·PM 승인 뒤 나와요.`)}</p><p>${isA?tx('3층.전체 안내','실행 방안과 진척은 자기 팀·TF 화면에서 올려요. 여기는 보기만 해요.'):isT?tx('3층.TFT 막대 안내','이 TF가 담당인 실행 과제와, TF 구성원이 올린 실행 방안이 보여요.'):tx('3층.과목 막대 안내','6개 과목팀이 같은 세부 추진 과제 목록을 보고, 팀마다 자기 실행 방안을 채워요.')}</p>`;
- const pool=DBD&&DBD.pool?DBD.pool.filter(x=>isA||x['과목·TFT']===org):[];
+ const GMk=typeof gmode==='function'?gmode():'',gkey=GMk==='g'?'GPT 제안 묶음':GMk==='s'?'제안 묶음':'묶음',gOwn={},SMk=typeof SUBMODE!=='undefined'&&SUBMODE;
+ if(isT&&SMk&&typeof GRP!=='undefined')Object.values(GRP[GMk==='s'||GMk==='g'?GMk:'c']||{}).forEach(a=>a.forEach(g=>gOwn[g.id]=String(g.owner||'').split(/[,·\/]/).map(o=>o.trim())));
+ /* TF 화면: TF가 올린 실행 방안 + 그 TF가 맡은 실행 과제(지금 보기 기준)에 묶인 실행 방안 */
+ const pool=DBD&&DBD.pool?DBD.pool.filter(x=>isA||x['과목·TFT']===org||(isT&&SMk&&(gOwn[String(x[gkey]||'').trim()]||[]).indexOf(org)>=0)):[];
+ if(SMk&&!isA)h=h.replace(/<b>\d+<\/b><span>세부 추진 과제<\/span>/,`<b>${new Set(pool.map(x=>String(x['세부 추진 과제 번호']||''))).size}</b><span>세부 추진 과제</span>`);
  const SN={},TK={},STL={'대기':['검토 전',''],'승인':['확정','ok'],'보완 요청':['보완 요청','re']};if(DBD){(DBD.subs||[]).forEach(s=>SN[s['세부과제 번호']]=s['세부과제']);(DBD.tasks||[]).forEach(t=>TK[t['과제 번호']]=t['전략 과제'])}
  const src=v=>String(v||'').replace(/^0811 /,'').replace('정보실업팀 · 실행형 세부과제','').replace(/^(수학팀|음악팀|체육팀|정보실업팀)$/,'').replace('보건·한문팀 · ','').replace(/^(초등|중학|고등)영어팀/,'$1');
  const RO={};G.forEach(gr=>gr.r.forEach(r=>(r[2]||[]).forEach(n=>{n=String(n).trim();if(n&&!(n in RO))RO[n]=r[0]})));
