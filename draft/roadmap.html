@@ -122,7 +122,7 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
 <nav class="fl" aria-label="로드맵 층"><span class="fx">로드맵 층</span><a href="index.html"><b>1</b>10대 전략</a><i>›</i><a href="roadmap.html" aria-current="page"><b>2</b>3개년 실행 일정</a><i>›</i><a href="teams.html"><b>3</b>팀·TF별 실행 방안</a></nav>
 <header class="top hx2"><span id="dbst" class="dbst" role="status">데이터 불러오는 중…</span><a class="hq" href="guide.html" title="설명서 보기" aria-label="설명서 보기">?</a>
  <div class="hr2"><h1 data-tx="2층.제목">3개년 실행 일정</h1><div class="gk2" id="gk2" aria-label="요약 숫자"></div><div class="bslot" id="bslot"></div></div>
- <div class="tb1 tr"><button class="cb" id="ebtn" hidden type="button" aria-pressed="false">수정 모드</button><button class="cb cy" id="openTft" type="button" title="TF별 맡는 일·PM·로드맵 줄 보기">TF</button><button type="button" id="propT" aria-pressed="false" title="아직 확정된 실행 과제가 없는 세부 추진 과제에 제안(예시) 실행 과제를 함께 보여 줘요">제안 함께 보기</button><select class="cb" id="lay" hidden aria-label="일정 아래에 겹쳐 볼 것"><option value="auto">실행 과제 일정(확정, 없으면 제안)</option><option value="c">실행 과제</option><option value="s">제안 실행 과제</option><option value="">세부 추진 과제만</option><option value="old">옛 단계 초안</option></select><span class="s1"></span><button class="cb" id="openStd" type="button">로드맵 작성 기준</button><div class="lg">
+ <div class="tb1 tr"><button class="cb" id="ebtn" hidden type="button" aria-pressed="false">수정 모드</button><button class="cb cy" id="openTft" type="button" title="TF별 맡는 일·PM·로드맵 줄 보기">TF</button><button type="button" class="lyb" data-ly="c" aria-pressed="true" title="확정된 실행 과제 일정">실행 과제</button><button type="button" class="lyb" data-ly="s" aria-pressed="false" title="Claude가 묶은 제안으로 2층을 미리 보기">Claude 제안</button><button type="button" class="lyb" data-ly="g" aria-pressed="false" hidden title="GPT가 묶은 제안으로 2층을 미리 보기">GPT 제안</button><select class="cb" id="lay" hidden aria-label="일정 아래에 겹쳐 볼 것"><option value="auto">실행 과제 일정(확정, 없으면 제안)</option><option value="c">실행 과제</option><option value="s">제안 실행 과제</option><option value="">세부 추진 과제만</option><option value="old">옛 단계 초안</option></select><span class="s1"></span><button class="cb" id="openStd" type="button">로드맵 작성 기준</button><div class="lg">
   <span><i class="sw" style="background:var(--gray)"></i><span data-tx="2층.범례 기획">기획</span></span><span><i class="sw" style="background:var(--pm)"></i><span data-tx="2층.범례 개발·제작">개발·제작</span></span>
   <span><i class="sw" style="background:var(--pa)"></i><span data-tx="2층.범례 적용·오픈">적용·오픈</span></span><span><i class="sw" style="background:var(--pu)"></i><span data-tx="2층.범례 검증·운영·정착">검증·운영·정착</span></span></div></div>
 </header>
@@ -389,8 +389,8 @@ dialog::backdrop{background:rgba(14,116,144,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12171045"></script>
-<script src="db.js?v=12171045"></script>
+<script src="data.js?v=12171130"></script>
+<script src="db.js?v=12171130"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -453,7 +453,7 @@ let editing=false, drag=null, hr=null, hm=null;
 let LAYER=(typeof SUBMODE!=='undefined'&&SUBMODE)?'c':'auto';
 function layerBars(sid){if(typeof SUBMODE==='undefined'||!SUBMODE)return[];const L=LAYER==='auto'?((GRP.c[sid]||[]).length?'c':'s'):LAYER;
  if(L==='old')return (typeof DRAFT!=='undefined'&&DRAFT[sid]?DRAFT[sid]:[]).slice().sort((p,q)=>p[0]-q[0]).map(x=>({s:x[0],e:x[1],t:x[2],id:x[3],kind:'old'}));
- if(L!=='c'&&L!=='s')return[];const b=BARS[sid]||{},out=[];let lane=0,nn=0;
+ if(L!=='c'&&L!=='s'&&L!=='g')return[];const b=BARS[sid]||{},out=[];let lane=0,nn=0;
  ((GRP[L]||{})[sid]||[]).slice().sort((p,q)=>(p.st.length?0:1)-(q.st.length?0:1)||(p.s||99)-(q.s||99)).forEach(g=>{
   if(!g.st.length){out.push({s:b.s||1,e:b.e||36,t:g.name+' (일정 미정)',id:g.id,kind:L,owner:g.owner,un:1,lane:lane++});return}
   /* 실행 과제 하나 = 한 줄(막대가 겹칠 때만 줄을 더 씀). 번호는 실행 과제 차례 → 막대 시작 순서로 01-1-1, 01-1-2 … */
@@ -462,8 +462,9 @@ function layerBars(sid){if(typeof SUBMODE==='undefined'||!SUBMODE)return[];const
   lane+=Math.max(1,sl.length)});
  return out}
 document.getElementById('lay').addEventListener('change',e=>{LAYER=e.currentTarget.value;render()});
-document.getElementById('propT').addEventListener('click',e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));LAYER=on?'auto':'c';document.getElementById('lay').value=LAYER;render()});
+document.querySelectorAll('.lyb').forEach(b=>b.addEventListener('click',()=>{LAYER=b.dataset.ly;document.querySelectorAll('.lyb').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
 function render(){
+ {const gb=document.querySelector('.lyb[data-ly="g"]');if(gb)gb.hidden=!(typeof GRP!=='undefined'&&GRP.g&&Object.keys(GRP.g).length)}
  let h=HEAD,row=5;
  let rc=0;
  S.forEach((gr,gi)=>{
@@ -476,7 +477,7 @@ function render(){
    h+=`<div class="bk${zc}" data-r="${row}" style="${span}">${b.length?'':'<span class="bke">세부 계획이 정해지면 일정을 넣어요</span>'}</div>`;
    h+=(hideB?[]:b).map(([s0,e,k,l,tx],bi)=>{const o=ORIG[gi].r[ri][4][bi],ch=o[0]!==s0||o[1]!==e||o[4]!==tx;
     return `<div class="bar ${k}${ch?' chg':''}" data-k="${gi}-${ri}-${bi}" data-r="${row}" data-s="${s0}" data-e="${e}" data-x="${esc(tx)}" data-b="${BI[t]?BI[t][bi]:''}" data-row="${esc(t)}" style="grid-column:${C(s0)}/${C(e+1)};grid-row:${row+l};min-height:calc(var(--lane) + 16px)">${pfHtml(BI[t]&&BI[t][bi],s0,e)}<span class="t">${BI[t]?`<span class="bid">${BI[t][bi]}</span>`:''}${esc(tx)}</span><span class="l"></span></div>`}).join('');
-   h+=dr.map((x,i)=>x.dbar?`<div class="bar ${x.stg||'m'} gq${x.kind==='s'?' sg':''}" data-gid="${esc(x.id)}" style="grid-column:${C(x.s)}/${C(x.e+1)};grid-row:${row+L0+DL[i]};min-height:calc(var(--lane) + 16px)" title="${x.kind==='c'?'실행 과제':'제안 실행 과제'} · ${esc(x.gname)}${x.stn?' · '+esc(x.stn):''}${x.kind==='c'&&typeof GPR!=='undefined'&&GPR[x.id]?' · 진척 '+GPR[x.id].p+'%':''} · ${ym(x.s)}~${ym(x.e)}">${x.kind==='c'&&typeof GPR!=='undefined'&&GPR[x.id]&&GPR[x.id].p>0?`<i class="pf" style="width:${Math.min(100,GPR[x.id].p)}%"></i>`:''}<span class="t"><span class="bid">${esc(x.num)}</span>${esc(x.t)}</span></div>`:x.lab?`<div class="glab" style="grid-column:${C(x.s)}/${C(37)};grid-row:${row+L0+DL[i]}"><span>${esc(x.t)}</span></div>`:`<div class="${x.kind==='old'?'dbar':'gbar'+(x.kind==='s'?' s':'')+(x.un?' un':'')+(x.stg?' st '+x.stg:'')}"${x.id?` data-gid="${esc(x.id)}"`:''} style="grid-column:${C(x.s)}/${C(x.e+1)};grid-row:${row+L0+DL[i]}" title="${x.kind==='old'?'단계 초안':x.kind==='c'?'실행 과제':'제안 실행 과제'} · ${esc(x.gname||x.t)}${x.stn?' · '+esc(x.stn)+(x.t&&x.stg?' — '+esc(x.t):''):''} · ${ym(x.s)}~${ym(x.e)}">${x.kind==='c'&&typeof GPR!=='undefined'&&GPR[x.id]&&GPR[x.id].p>0?`<i class="pf" style="width:${Math.min(100,GPR[x.id].p)}%"></i>`:''}<span class="dt">${esc(x.t)}</span></div>`).join('');
+   h+=dr.map((x,i)=>x.dbar?`<div class="bar ${x.stg||'m'} gq${x.kind!=='c'?' sg':''}" data-gid="${esc(x.id)}" style="grid-column:${C(x.s)}/${C(x.e+1)};grid-row:${row+L0+DL[i]};min-height:calc(var(--lane) + 16px)" title="${x.kind==='c'?'실행 과제':x.kind==='g'?'GPT 제안':'Claude 제안'} · ${esc(x.gname)}${x.stn?' · '+esc(x.stn):''}${x.kind==='c'&&typeof GPR!=='undefined'&&GPR[x.id]?' · 진척 '+GPR[x.id].p+'%':''} · ${ym(x.s)}~${ym(x.e)}">${x.kind==='c'&&typeof GPR!=='undefined'&&GPR[x.id]&&GPR[x.id].p>0?`<i class="pf" style="width:${Math.min(100,GPR[x.id].p)}%"></i>`:''}<span class="t"><span class="bid">${esc(x.num)}</span>${esc(x.t)}</span></div>`:x.lab?`<div class="glab" style="grid-column:${C(x.s)}/${C(37)};grid-row:${row+L0+DL[i]}"><span>${esc(x.t)}</span></div>`:`<div class="${x.kind==='old'?'dbar':'gbar'+(x.kind==='s'||x.kind==='g'?' s':'')+(x.un?' un':'')+(x.stg?' st '+x.stg:'')}"${x.id?` data-gid="${esc(x.id)}"`:''} style="grid-column:${C(x.s)}/${C(x.e+1)};grid-row:${row+L0+DL[i]}" title="${x.kind==='old'?'단계 초안':x.kind==='c'?'실행 과제':'제안 실행 과제'} · ${esc(x.gname||x.t)}${x.stn?' · '+esc(x.stn)+(x.t&&x.stg?' — '+esc(x.t):''):''} · ${ym(x.s)}~${ym(x.e)}">${x.kind==='c'&&typeof GPR!=='undefined'&&GPR[x.id]&&GPR[x.id].p>0?`<i class="pf" style="width:${Math.min(100,GPR[x.id].p)}%"></i>`:''}<span class="dt">${esc(x.t)}</span></div>`).join('');
    h+=`<div class="hp${zc}" data-r="${row}" style="${span}">${hp.map(([a,c,dp])=>`<span class="bd ${c}" data-dept="${dp}" data-ids="${tg.filter(x=>D[x]).join(',')}" tabindex="0">${a}</span>`).join('')}</div>`;
    row=end;
   });
