@@ -46,7 +46,8 @@ function dbApply(d){
 const GST=[['기획','p'],['개발·제작','m'],['적용·오픈','a'],['검증·운영·정착','u']];
 const GRP={c:{},s:{},g:{}};let GMODE='auto';
 /* 제안 미리보기: 'Claude 제안' 또는 'GPT 제안'대로 실행 방안을 묶었다고 치고 1·2·3층을 모두 그린다. 층을 옮겨도 유지(세션), ?view=s|g|c 로도 바꿈 */
-const PV=(()=>{try{const q=new URLSearchParams(location.search).get('view');if(q!==null){sessionStorage.setItem('rmView',q==='c'?'':q);return q==='c'?'':q}return sessionStorage.getItem('rmView')||''}catch(e){return ''}})();
+/* 보기 값은 '', 's'(Claude 제안), 'g'(GPT 제안)만. 그 밖의 값은 '실행 과제'로 */
+const PV=(()=>{const ok=v=>v==='s'||v==='g'?v:'';try{const q=new URLSearchParams(location.search).get('view');if(q!==null){const v=ok(q);sessionStorage.setItem('rmView',v);return v}return ok(sessionStorage.getItem('rmView')||'')}catch(e){return ''}})();
 function grpBuild(d){GRP.c={};GRP.s={};GRP.g={};const cnt={};(d.pool||[]).forEach(x=>{['묶음','제안 묶음','GPT 제안 묶음'].forEach(k=>{const g=x[k];if(g)cnt[g]=(cnt[g]||0)+1})});
  (d.groups||[]).forEach(g=>{const k=g['구분']==='확정'?'c':g['구분']==='제안'?'s':g['구분']==='GPT 제안'?'g':'';if(!k)return;const sid=String(g['세부 추진 과제 번호']||'').trim();const own=(d.gbars||[]).filter(b=>b['묶음 번호']===g['묶음 번호']).sort((p,q)=>(+p['순서']||0)-(+q['순서']||0)),cOf=k=>(GST.find(y=>y[0]===k)||['',''])[1],st=(own.length?own.map(b=>[+b['시작 월(1~36)']||0,+b['끝 월(1~36)']||0,cOf(b['단계']),b['단계'],String(b['이름']||'').trim()]):GST.map(([nm,c])=>[+g[nm+' 시작']||0,+g[nm+' 끝']||0,c,nm,String(g[nm+' 이름']||'').trim()])).filter(x=>x[0]&&x[1]>=x[0]),ss=st.map(x=>x[0]),ee=st.map(x=>x[1]);(GRP[k][sid]=GRP[k][sid]||[]).push({id:g['묶음 번호'],sub:sid,name:g['묶음 이름'],owner:g['맡을 곳']||'',out:String(g['산출물']||'').trim(),meas:g['측정 방식']||'단계',goal:g['목표값']||'',unit:g['단위']||'',st,s:ss.length?Math.min(...ss):(+g['시작 월(1~36)']||0),e:ee.length?Math.max(...ee):(+g['끝 월(1~36)']||0),n:cnt[g['묶음 번호']]||0})})
  /* 보기용 값: 원본 칸('묶음'·'단계')은 건드리지 않고 _g(지금 보기의 실행 과제 번호)·_st(단계)만 따로 둔다 */
@@ -67,7 +68,8 @@ function gprogBuild(d){for(const k in GPR)delete GPR[k];const last={};(d.gprog||
 /* 진척 공통 계산(2026-12-17, Claude·GPT 합의): 실행 과제 = 입력된 값, 세부 = 입력된 확정 실행 과제 평균(입력 n/전체 m), 전략·전체 = 세부 평균. 미입력은 빼고, 제안 보기에선 모두 없음(—) */
 function progSub(sid){const r=typeof PROG_REAL!=='undefined'&&PROG_REAL[sid];return{p:r?r.p:null,n:r?r.n:0,m:(GRP.c[sid]||[]).length}}
 function progSubs(ids){const v=ids.map(progSub).filter(x=>x.p!=null);return{p:v.length?Math.round(v.reduce((a,b)=>a+b.p,0)/v.length):null,n:v.length,m:ids.length}}
-function gmode(){return GMODE==='auto'?'c':GMODE}
+/* 3층 '실행 과제 / 묶지 않고' 전환. 제안 보기는 오른쪽 아래 보기 바꾸개(PV)가 맡음 */
+function gmode(){return GMODE==='n'?'n':'c'}
 let DBD=null;
 /* 문구 탭: data-tx="열쇠"가 붙은 자리의 글을 시트 글로 바꾼다. 굵게(<b>)·줄 바꿈(<br>)·작게(<small>)만 허용 */
 const TXT={};
@@ -134,7 +136,10 @@ function dbLoad(fresh){dbSkel(true);let p=0;dbProg(0);const crawl=setInterval(()
   const buf=new Uint8Array(got);let o=0;parts.forEach(v=>{buf.set(v,o);o+=v.length});return new TextDecoder().decode(buf)})
  .finally(()=>{clearTimeout(tm);clearInterval(crawl)})
  .then(t=>{dbProg(92);return new Promise(res=>requestAnimationFrame(()=>setTimeout(()=>res(t),document.querySelector('.dbsk .skgb')?400:30)))})
- .then(t=>{let d=JSON.parse(t);if(DEMO&&d&&d.ok)d=demoAug(d);if(!d||!d.ok)throw new Error(d&&d.error||'시트를 읽지 못함');dbApply(d);grpBuild(d);if(typeof progBuild==='function')progBuild(d);gprogBuild(d);dbText(d);DBD=d;dbProg(100);dbSkel(false);return d})}
+ .then(t=>{let d=JSON.parse(t);if(DEMO&&d&&d.ok)d=demoAug(d);if(!d||!d.ok)throw new Error(d&&d.error||'시트를 읽지 못함');dbApply(d);grpBuild(d);if(typeof progBuild==='function')progBuild(d);gprogBuild(d);dbText(d);DBD=d;dbProg(100);dbSkel(false);return d}).catch(e=>{const x=e instanceof Error?e:new Error(String(e));x.__load=1;throw x})}
+/* 오류를 삼키지 않음: 시트를 못 읽으면 안내판, 화면을 그리다 멈추면 빨간 알림(한 번) */
+function dbErr(e,where){console.error('[로드맵] '+(where||'화면'),e);if(window.__dbe)return;window.__dbe=1;const n=document.createElement('div');n.className='dberr';n.setAttribute('role','alert');n.innerHTML='<b>화면 일부를 그리지 못했어요.</b> 새로 고침해 보고, 그래도 같으면 정보실업팀 이재직 과장에게 알려 주세요.<button type="button" aria-label="닫기">×</button>';n.querySelector('button').onclick=()=>n.remove();document.body.appendChild(n)}
+function dbFail(e){if(e&&e.__load){dbStamp(null,false);return}dbErr(e,'화면 그리기')}
 /* 화면에서 올리기: 실행 방안·분기 진척을 '대기'로 쌓는다(팀장·PM 승인 뒤 화면에 나옴) */
 function dbPost(data){return fetch(DB_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json())}
 /* 팀장·PM 관리 페이지(구글 계정 로그인) */
@@ -142,7 +147,7 @@ const ADMIN_URL='https://script.google.com/macros/s/AKfycbzAhHmcmFazARddMcNylTsn
 function dbStamp(d,ok){dbSkel(false);
  /* 시트를 못 읽으면 예전 초안(data.js)을 진짜처럼 보이지 않게 비우고 안내만 */
  if(!ok&&typeof SUBMODE!=='undefined'&&SUBMODE){if(!document.getElementById('dbfs')){const st=document.createElement('style');st.id='dbfs';st.textContent='.dbfail{margin:24px auto;max-width:560px;padding:22px 24px;border-radius:14px;border:1.5px dashed #f59e0b;background:light-dark(#fffbeb,#2a210b);color:light-dark(#78350f,#fde68a);font-weight:700;font-size:16px;text-align:center;line-height:1.6}.dbfail small{display:block;font-weight:500;font-size:13.5px;margin-top:4px}';document.head.appendChild(st)}
-  ['g','out','grid','tasks','gl'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML='<div class="dbfail">구글 시트를 읽지 못했어요. 잠시 뒤 새로 고침해 주세요.<small>예전 초안 데이터는 보여 주지 않아요.</small></div>'})}if(window.wcFill)try{wcFill()}catch(e){}if(window.tcFill)try{tcFill()}catch(e){}try{hxFill(ok?d:null)}catch(e){console.warn(e)}if(window.gnbToc)setTimeout(gnbToc,0);if(!window.__mv){window.__mv=1;requestAnimationFrame(dbMotion)}const el=document.getElementById('dbst');if(!el)return;el.style.removeProperty('--p');dbstTxt(el,ok?(()=>{const t=new Date(d.updated),z=n=>String(n).padStart(2,'0');return `데이터 연결됨 · ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} 기준`})():'데이터를 읽지 못했어요 · 새로 고침해 주세요',ok?'':'!');el.title=ok?'':'구글 시트를 읽지 못해 저장된 값으로 보여 주고 있어요';el.className='dbst '+(ok?'on':'off')}
+  ['g','out','grid','tasks','gl'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML='<div class="dbfail">구글 시트를 읽지 못했어요. 잠시 뒤 새로 고침해 주세요.<small>예전 초안 데이터는 보여 주지 않아요.</small></div>'})}if(window.wcFill)try{wcFill()}catch(e){dbErr(e,'2층 맡은 곳')}if(window.tcFill)try{tcFill()}catch(e){dbErr(e,'2층 전략 띠')}try{hxFill(ok?d:null)}catch(e){dbErr(e,'머리 계기판')}if(window.gnbToc)setTimeout(gnbToc,0);if(!window.__mv){window.__mv=1;requestAnimationFrame(dbMotion)}const el=document.getElementById('dbst');if(!el)return;el.style.removeProperty('--p');dbstTxt(el,ok?(()=>{const t=new Date(d.updated),z=n=>String(n).padStart(2,'0');return `데이터 연결됨 · ${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())} 기준`})():'데이터를 읽지 못했어요 · 새로 고침해 주세요',ok?'':'!');el.title=ok?'':'구글 시트를 읽지 못해 저장된 값으로 보여 주고 있어요';el.className='dbst '+(ok?'on':'off')}
 
 /* 시트를 읽는 동안: 실제 화면 배치는 그대로 두고 흐리게(뼈대처럼) 보여 준다 */
 (function(){const st=document.createElement('style');st.textContent=
@@ -152,7 +157,7 @@ function dbStamp(d,ok){dbSkel(false);
  '.sk{background:light-dark(#dbe4ec,#1e293b);border-radius:8px;position:relative;overflow:hidden}'+
  '.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,light-dark(rgba(255,255,255,.75),rgba(255,255,255,.08)),transparent);animation:skm 1.3s infinite}'+
  '@keyframes skm{to{transform:translateX(100%)}}'+
- '.skbx{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:16px 18px;margin-bottom:12px}.skbx .sk{background:light-dark(#e4ebf1,#1e293b)}'+'.skr{display:flex;gap:10px;margin-bottom:12px}.skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}'+
+ '.dberr{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:90;max-width:min(560px,92vw);background:#fef2f2;color:#991b1b;border:1.5px solid #fca5a5;border-radius:10px;padding:10px 40px 10px 14px;font-size:14px;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.15)}.dberr button{position:absolute;top:6px;right:8px;border:0;background:none;font-size:18px;color:#991b1b;cursor:pointer}'+'.skbx{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:16px 18px;margin-bottom:12px}.skbx .sk{background:light-dark(#e4ebf1,#1e293b)}'+'.skr{display:flex;gap:10px;margin-bottom:12px}.skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}'+
  '.skgt{border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}'+
  '.skgt .skyr{display:grid;grid-template-columns:360px repeat(3,minmax(0,1fr));font:700 18px Arial,sans-serif;color:light-dark(#0e7490,#8fd6e6)}.skgt .skyr span{padding:10px 12px;border-left:2px solid light-dark(#2a9fba,#5ec1d8)}.skgt .skyr span:first-child{border:0}'+
  '.skgt .skbd{position:relative;display:grid;grid-template-columns:360px minmax(0,1fr);min-height:420px;border-top:1px solid var(--line)}'+
@@ -218,8 +223,7 @@ function dbMotion(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)ret
  if(!J.length)return;(function f(now){const k=ease(Math.min(1,(now-t0)/D));J.forEach(j=>j(k));if(k<1)requestAnimationFrame(f)})(t0)}
 function dbSkelProg(p){document.querySelectorAll('.dbsk .skgb').forEach((b,i,a)=>{if(p>=8+i*(84/a.length)){b.style.width=b.dataset.w+'%';b.style.opacity=1}})}
 
-const DRAFT={};
-function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=>{const id=String(b['막대 번호']||''),m=id.match(/^(\d{2}-\d+)-/),s=+b['시작 월(1~36)'],e=+b['끝 월(1~36)'];if(m&&s>=1&&e>=s)(DRAFT[m[1]]=DRAFT[m[1]]||[]).push([s,e,b['막대 이름']||id,id])});const tk={},tn={};(d.tasks||[]).forEach(t=>{tk[t['과제 번호']]=t['짧은 이름']||t['전략 과제'];tn[t['과제 번호']]=t['전략 과제']});
+function subMode(d){const tk={},tn={};(d.tasks||[]).forEach(t=>{tk[t['과제 번호']]=t['짧은 이름']||t['전략 과제'];tn[t['과제 번호']]=t['전략 과제']});
  G.length=0;for(const k in BI)delete BI[k];for(const k in RS)delete RS[k];for(const k in BD)delete BD[k];
  /* 2층 범위(2026-12-17 결정): 편집 주관 + 실행 방안이 있는 세부는 주관 부서와 상관없이 모두 */const HASI=new Set((d.pool||d.items||[]).map(o=>String(o['세부 추진 과제 번호']||'').trim()).filter(Boolean));
   (d.subs||[]).filter(x=>x['세부과제 번호']&&(String(x['주관 부서']||'').includes('편집')||HASI.has(String(x['세부과제 번호']).trim()))).sort((a,b)=>String(a['세부과제 번호']).localeCompare(String(b['세부과제 번호']),undefined,{numeric:true})).forEach(x=>{
@@ -488,9 +492,9 @@ ${it('index.html',1,'10대 전략',pg==='index.html','','전략')}<div class="gn
     arm(m.target)}});if(re)requestAnimationFrame(()=>arm(out))}).observe(out,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
  arm(out)})();
 
-/* 보기 바꾸개: 화면 오른쪽 위. 제안 미리보기일 땐 노란 띠로 알림 */
+/* 보기 바꾸개: 화면 오른쪽 아래. 제안 미리보기일 땐 노란 띠로 알림 */
 (function(){if(!/(index|roadmap|teams)\.html$|\/draft\/$/.test(location.pathname))return;
- const st=document.createElement('style');st.textContent='.lyb{display:none!important}.gms [data-gm=s],.gms [data-gm=g]{display:none!important}'+
+ const st=document.createElement('style');st.textContent=
  '.pvw{position:fixed;bottom:18px;right:18px;z-index:60;display:flex;gap:4px;align-items:center;background:light-dark(#fff,#0f172a);border:1px solid light-dark(#cbd5e1,#334155);border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:13.5px}'+
  '.pvw>span{padding:0 6px 0 8px;font-weight:700;color:light-dark(#475569,#94a3b8)}.pvw button{flex:none;width:auto;font:inherit;font-weight:700;border:0;border-radius:999px;padding:5px 12px;background:none;color:light-dark(#334155,#cbd5e1);cursor:pointer}.pvw button[aria-pressed=true]{background:#0e7490;color:#fff}.pvw button.pv-s[aria-pressed=true]{background:#7c3aed}.pvw button.pv-g[aria-pressed=true]{background:#0f766e}.pvw button[hidden]{display:none}'+
  '.pvb{position:fixed;right:18px;bottom:66px;z-index:60;max-width:330px;background:#fde047;color:#1f2937;font-weight:800;font-size:14px;padding:9px 14px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.18);line-height:1.45}.pvb small{display:block;font-weight:600;font-size:12.5px;margin-top:2px}@media(max-width:760px){.pvb{bottom:124px;right:10px;left:10px;max-width:none}}'+

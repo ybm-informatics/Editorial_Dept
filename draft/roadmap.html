@@ -36,7 +36,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .dbst{position:absolute;top:14px;right:58px;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;white-space:nowrap}.dbst::before{content:"";width:9px;height:9px;border-radius:50%;background:#fde047;animation:dbp 1s ease-in-out infinite alternate}.dbst.on::before{background:#4ade80;animation:none;box-shadow:0 0 0 3px rgba(74,222,128,.3)}.dbst.off{background:#fde047;border-color:#fde047;color:#111827}.dbst.off::before{background:#c2410c;animation:none}@keyframes dbp{to{opacity:.25}}@media (max-width:640px){.dbst{position:static;margin-bottom:8px}}@media (prefers-reduced-motion:reduce){.dbst::before{animation:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html.sm section:has(#ends),html.sm .ys,html.sm .yg,html.sm .msr,html.sm .yh .t,html.sm .yh .k{display:none!important}
-html.sm #lay{display:inline-flex}#lay{display:none;font-weight:700;padding:0 12px;cursor:pointer}
+
 .gbar{position:relative;z-index:2;align-self:center;margin:3px 2px;min-height:28px;display:flex;align-items:center;gap:6px;padding:2px 8px;border-radius:7px;background:light-dark(#d9f1f7,#0e7490);border:1.5px solid light-dark(#2a9fba,#5ec1d8);font-size:12.5px;font-weight:700;color:light-dark(#0e7490,#d9f1f7);white-space:nowrap;overflow:hidden}.gbar.s{background:light-dark(#ede9fe,#2e1065);border-color:light-dark(#8b5cf6,#a78bfa);color:light-dark(#4c1d95,#ede9fe)}.gbar.un{background:transparent;border-style:dashed;border-color:light-dark(#64748b,#64748b);color:var(--ink)}.gbar .dt{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}.gbar small{font-weight:600;color:var(--sub)}.gow{flex:none;border-radius:999px;padding:0 7px;font-size:11px;font-weight:800;background:#334155;color:#fde047}.gow.sj{background:#0e7490;color:#fff}
 .dbar{position:relative;z-index:2;align-self:center;margin:3px 2px;min-height:26px;display:flex;align-items:center;gap:6px;padding:2px 8px;border:1.5px dashed light-dark(#64748b,#94a3b8);border-radius:7px;background:light-dark(rgba(255,255,255,.85),rgba(15,23,42,.7));font-size:12.5px;font-weight:600;color:light-dark(#334155,#cbd5e1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dbar .bid{flex:none;font-size:11px;color:var(--sub);font-weight:700}.dbar .dt{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}
 .gbar.st{color:#fff;border-color:transparent}.gbar.st.p{background:var(--gray,#94a3b8)}.gbar.st.m{background:var(--pm,#38bdf8);color:#062033}.gbar.st.a{background:var(--pa,#fdba74);color:#431407}.gbar.st.u{background:var(--pu,#4f46e5)}.gbar.s.st{opacity:.85;border:1.5px dashed rgba(255,255,255,.7)}
@@ -46,6 +46,8 @@ html.sm #lay{display:inline-flex}#lay{display:none;font-weight:700;padding:0 12p
 
 
 .nm .srow{display:flex;align-items:center;gap:10px;margin-top:6px}.nm .srow .tgs{margin:0!important;flex:none}.nm .smb{flex:1;height:6px;border-radius:99px;background:light-dark(#e2e8f0,#334155);overflow:hidden}.nm .smb i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#0e7490,#0cb0d2);transition:width .9s cubic-bezier(.2,.8,.2,1)}.nm .smp{flex:none;font-size:13px;font-weight:800;color:light-dark(#0e7490,#5ec1d8)}.nm .smp.nz{color:var(--sub);font-weight:600}
+
+.bar.gq[data-gid]:focus-visible{outline:3px solid var(--orange);outline-offset:2px;z-index:5}
 </style>
 <style id="hxcss">
 header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!important;overflow:hidden}
@@ -132,7 +134,7 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
 <nav class="fl" aria-label="로드맵 층"><span class="fx">로드맵 층</span><a href="index.html"><b>1</b>10대 전략</a><i>›</i><a href="roadmap.html" aria-current="page"><b>2</b>3개년 실행 일정</a><i>›</i><a href="teams.html"><b>3</b>팀·TF별 실행 방안</a></nav>
 <header class="top hx2"><span id="dbst" class="dbst" role="status">데이터 불러오는 중…</span><a class="hq" href="guide.html" title="설명서 보기" aria-label="설명서 보기">?</a>
  <div class="hr2"><h1 data-tx="2층.제목">3개년 실행 일정</h1><div class="gk2" id="gk2" aria-label="요약 숫자"></div><div class="bslot" id="bslot"></div></div>
- <div class="tb1 tr"><button class="cb" id="ebtn" hidden type="button" aria-pressed="false">수정 모드</button><button class="cb cy" id="openTft" type="button" title="TF별 맡는 일·PM·로드맵 줄 보기">TF</button><button type="button" class="lyb" data-ly="c" aria-pressed="true" title="확정된 실행 과제 일정">실행 과제</button><button type="button" class="lyb" data-ly="s" aria-pressed="false" title="Claude가 묶은 제안으로 2층을 미리 보기">Claude 제안</button><button type="button" class="lyb" data-ly="g" aria-pressed="false" hidden title="GPT가 묶은 제안으로 2층을 미리 보기">GPT 제안</button><select class="cb" id="lay" hidden aria-label="일정 아래에 겹쳐 볼 것"><option value="auto">실행 과제 일정(확정, 없으면 제안)</option><option value="c">실행 과제</option><option value="s">제안 실행 과제</option><option value="">세부 추진 과제만</option><option value="old">옛 단계 초안</option></select><span class="s1"></span><button class="cb" id="openStd" type="button">로드맵 작성 기준</button><div class="lg">
+ <div class="tb1 tr"><button class="cb cy" id="openTft" type="button" title="TF별 맡는 일·PM·로드맵 줄 보기">TF</button><span class="s1"></span><button class="cb" id="openStd" type="button">로드맵 작성 기준</button><div class="lg">
   <span><i class="sw" style="background:var(--gray)"></i><span data-tx="2층.범례 기획">기획</span></span><span><i class="sw" style="background:var(--pm)"></i><span data-tx="2층.범례 개발·제작">개발·제작</span></span>
   <span><i class="sw" style="background:var(--pa)"></i><span data-tx="2층.범례 적용·오픈">적용·오픈</span></span><span><i class="sw" style="background:var(--pu)"></i><span data-tx="2층.범례 검증·운영·정착">검증·운영·정착</span></span></div></div>
 </header>
@@ -174,7 +176,7 @@ h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
 .tc.on{outline:2px solid var(--acc);outline-offset:1px;box-shadow:0 4px 14px rgba(42,159,186,.2)}.tcs.has-on .tc:not(.on){opacity:.5}
 .tc:focus-visible{outline:3px solid var(--orange)}
 .fbar{position:fixed;left:16px;bottom:16px;z-index:35;display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:calc(100vw - 32px);padding:8px 10px 8px 16px;border-radius:12px;background:light-dark(#ecf8fb,#083f52);border:1.5px solid var(--acc);color:var(--accT);font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(15,23,42,.18)}
-body.editing .fbar{bottom:120px}
+
 .fbar[hidden]{display:none}
 .fbar button{min-height:36px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--acc);background:var(--bg);color:var(--accT);font-weight:700}
 .fbar small{font-weight:500;color:var(--sub)}
@@ -208,7 +210,7 @@ body.editing .fbar{bottom:120px}
  .mv{display:block;margin-top:18px}.mvc{display:block}
  body:not(.gantt-on) .gx{display:none}
  body.gantt-on #mvbody,body.gantt-on .mvt{display:none}
- #ebtn{display:none}
+ 
  .top{padding:18px 18px 16px}.top .tr{width:100%}.lg{font-size:12.5px;gap:4px 12px}
  .hq{top:10px;right:10px}
 }
@@ -297,7 +299,7 @@ body:not(.editing) .bar{cursor:pointer}.mvs{cursor:pointer}.mvs .bid{font:700 11
 @media(max-width:640px){#bdd .gqk{grid-template-columns:1fr 1fr}#bdd .gqk .gqo2{grid-column:1/-1}#bdd .gqs{grid-template-columns:38px 1fr;}#bdd .gqs .tk,#bdd .gqs small{grid-column:2}}
 #bdd .dh small{display:block;font-size:14px;font-weight:700;opacity:.85}#bdd .dh h2{font-size:21px}
 #bdd .who{display:inline-block;font-weight:700;color:var(--acc);margin-right:6px}#bdd .pr{font-size:12px;color:var(--orange);font-weight:700}
-#bdd .tbd{color:var(--orange);font-weight:700}#bdd .bi{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}#bdd .bi ul{margin:6px 0 8px;padding:0;list-style:none}#bdd .bi li{padding:3px 0}#bdd .bi p{margin:6px 0 8px;color:var(--sub)}#bdd .bi small{color:var(--sub)}#bdd .bi a{font-weight:700;color:light-dark(#0e7490,#8fd6e6);text-decoration:none}#bdd .og{display:inline-block;font-size:11.5px;font-weight:700;border-radius:5px;padding:0 6px;margin-right:6px}#bdd .og:not([class*=tc]):not(.tf){background:var(--line);color:var(--sub)}#bdd .gql .og{font-size:13.5px;padding:1px 7px}#bdd .db{overflow-x:hidden}#bdd .bn{margin:12px 0 0;font-size:14.5px;color:var(--sub);line-height:1.5}
+#bdd .tbd{color:var(--orange);font-weight:700}#bdd .bi{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}#bdd .bi ul{margin:6px 0 8px;padding:0;list-style:none}#bdd .bi li{padding:3px 0}#bdd .bi p{margin:6px 0 8px;color:var(--sub)}#bdd .bi small{color:var(--sub)}#bdd .bi a{font-weight:700;color:light-dark(#0e7490,#8fd6e6);text-decoration:none}#bdd .og{font-size:11.5px}#bdd .gql .og{font-size:13.5px;padding:1px 7px}#bdd .db{overflow-x:hidden}#bdd .bn{margin:12px 0 0;font-size:14.5px;color:var(--sub);line-height:1.5}
 #tip{display:none;position:fixed;z-index:50;max-width:340px;background:#1f2329;color:#fff;border-radius:6px;padding:9px 12px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;line-height:1.45;font-size:13px}
 #tip small{display:block;font-size:12px;color:#c4c9d1}#tip b{display:block;font-size:14px}
 #tip em{font-style:normal;font-family:Arial,sans-serif;margin-right:6px;color:#ffc979}
@@ -316,20 +318,20 @@ body:not(.editing) .bar{cursor:pointer}.mvs{cursor:pointer}.mvs .bid{font:700 11
 .ft{margin-top:12px;font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 22px}
 .ft span::before{content:"◆";color:var(--gray);margin-right:5px;font-size:11px}
 #ep{display:none;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:40;background:#0e7490;color:#fff;border-radius:12px;padding:8px 12px;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;box-shadow:0 6px 24px rgba(0,0,0,.3);width:max-content;max-width:calc(100vw - 20px)}
-body.editing #ep{display:flex}body.editing .wrap{padding-bottom:130px}
+
 #ep b{font-size:14px;margin-right:4px}
 #ep button{min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:700;font-size:14px}
 #ep button.pri{background:#f97316;border-color:#f97316}#ep button:disabled{opacity:.4;cursor:default}
 #ep .eh{flex-basis:100%;text-align:center;font-size:12.5px;color:#c9d8f2}
 .cb.on{background:#fb923c;border-color:#fb923c;color:#fff}.cb.cy{background:#fde047;border-color:#fde047;color:#111827}.cb.cy:hover{background:#facc15;border-color:#facc15}
-body.editing .bar{cursor:grab;touch-action:none;user-select:none}
-body.editing .bar{padding-right:16px}
-body.editing .bar::after{content:"";position:absolute;right:4px;top:50%;width:4px;height:60%;transform:translateY(-50%);border-radius:2px;background:currentColor;opacity:.45;cursor:ew-resize}
-body.editing .bar:hover{outline:2px solid light-dark(#8fd6e6,#0e7490)}
-.bar.drag{cursor:grabbing;opacity:.85;z-index:3}
+
+
+
+
+
 .bar.chg .t::after{content:" ●";color:var(--orange)}
-body.editing .bar .t[contenteditable=true]{outline:2px solid var(--orange);background:var(--bg);cursor:text;user-select:text}
-#etip{display:none;position:fixed;z-index:60;background:#0e7490;color:#fff;font-size:14px;font-weight:700;border-radius:6px;padding:6px 10px;pointer-events:none;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+
+
 .sf{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
 .sf label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
 .sf input,.sf select,.sf textarea{font:16px "Noto Sans KR",sans-serif;padding:8px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
@@ -339,10 +341,10 @@ body.editing .bar .t[contenteditable=true]{outline:2px solid var(--orange);backg
 .pbtn{min-height:44px;padding:6px 22px;border:0;border-radius:999px;background:#fb923c;color:#fff;font-weight:700;font-size:15px}.pbtn:disabled{opacity:.5}
 .pbtn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line2)}
 #sds{margin:0;font-weight:700;color:var(--accT)}#sds.err{color:var(--orangeT)}
-.rq{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--bg)}
-.rq h2{margin:0 0 4px;font-size:16px}.rq p{margin:0 0 8px;font-size:13px;color:var(--sub)}
-.rq table{width:100%;border-collapse:collapse;font-size:14px}.rq th,.rq td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
-.rq th{font-size:13px;color:var(--grayT)}.rq td.n{text-align:right;font-family:Arial,sans-serif}
+
+
+
+
 .sp{display:inline-block;padding:1px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--card);color:var(--grayT);border:1px solid var(--line)}
 .sp.ok{background:light-dark(#ecf8fb,#0f3a47);color:var(--mintT);border-color:transparent}.sp.hold{background:light-dark(#fff1e3,#3b2414);color:var(--orangeT);border-color:transparent}
 @media(max-width:600px){.sf{grid-template-columns:1fr}}
@@ -362,12 +364,9 @@ dialog::backdrop{background:rgba(14,116,144,.4)}
 <footer class="ft">
  <span data-tx="2층.바닥 1">일정 시점은 통합 일정 시트의 분기를 월로 풀어 잡은 초안이며, 담당 팀 확인 후 확정</span>
  <span data-tx="2층.바닥 2">편집 01~03 · 미사본 04~06 · AI랩 07~08 · 09~10 3개 부서 공통 분담 기준(협의 중)</span><span data-tx="2층.바닥 3">AI랩 과제 협업 줄과 편집 업무 AX는 AI랩 Y클라우드 3년 로드맵 일정에 맞춤</span>
- <span data-tx="2층.바닥 4">KPI 목표값은 2027년 기준선 확정 후 입력</span><span data-tx="2층.바닥 5">협업 배지에 마우스를 올리면 그 부서의 역할(주관·공동·지원)과 실행 방안이 보임 · 협업이 없으면 표시하지 않음</span><span data-tx="2층.바닥 6">과제 카드를 누르면 그 과제만, 연도 목표에 마우스를 올리면(누르면 고정) 관련 일정이 강조됨</span><span data-tx="2층.바닥 7">일정 안쪽의 진한 부분과 일정 창의 원형 계기판은 진척(승인된 실행 방안으로 계산) · 원 위 눈금은 지금쯤 있어야 할 기대치</span><span data-tx="2층.바닥 8">일정을 누르면 정의(무엇을·산출물·완료 기준·측정·PM·근거)가 보임 · 일정 앞 번호는 세부 번호(예: 01-1-2) · 'PM(안)' 열의 이름에 마우스를 올리면 그 PM이 맡는 일정이 강조됨(PM은 12. 11. 팀장 회의에서 정함, 일정 배정은 제안)</span><span data-tx="2층.바닥 9">과제 번호에 마우스를 올리면 편집 시트의 실행 내용·산출물·KPI가, 일정에 올리면 기간이 보임</span><span data-tx="2층.바닥 10">수정 모드에서 고친 내용은 원본을 바꾸지 않음 — '수정 요청 보내기'로 보내면 작성자 시트에 접수됨</span>
- <span data-tx="2층.바닥 11">진척은 승인된 실행 방안이 달린 일정만 평균해요. 실행 방안이 없는 일정은 계산에서 빠지니, 일정마다 실행 방안이 있어야 숫자가 정확해요.</span>
+ <span data-tx="2층.바닥 4">KPI 목표값은 2027년 기준선 확정 후 입력</span><span data-tx="2층.바닥 5">협업 배지에 마우스를 올리면 그 부서의 역할(주관·공동·지원)과 실행 방안이 보임 · 협업이 없으면 표시하지 않음</span><span data-tx="2층.바닥 6">과제 카드를 누르면 그 과제만, 연도 목표에 마우스를 올리면(누르면 고정) 관련 일정이 강조됨</span><span data-tx="2층.바닥 7b">일정 안쪽의 진한 부분과 일정 창의 원형 계기판은 진척(실행 과제에 넣은 값으로 계산) · 원 위 눈금은 지금쯤 있어야 할 기대치</span><span data-tx="2층.바닥 8">일정을 누르면 정의(무엇을·산출물·완료 기준·측정·PM·근거)가 보임 · 일정 앞 번호는 세부 번호(예: 01-1-2) · 'PM(안)' 열의 이름에 마우스를 올리면 그 PM이 맡는 일정이 강조됨(PM은 12. 11. 팀장 회의에서 정함, 일정 배정은 제안)</span><span data-tx="2층.바닥 9">과제 번호에 마우스를 올리면 편집 시트의 실행 내용·산출물·KPI가, 일정에 올리면 기간이 보임</span><span data-tx="2층.바닥 10">수정 모드에서 고친 내용은 원본을 바꾸지 않음 — '수정 요청 보내기'로 보내면 작성자 시트에 접수됨</span>
+ <span data-tx="2층.바닥 11b">진척은 확정된 실행 과제에 넣은 값만 평균해요. 세부 추진 과제는 실행 과제 평균, 전략·전체는 세부 추진 과제 평균이에요. 아직 입력하지 않은 실행 과제는 계산에서 빠져요.</span>
 </footer>
-<section class="rq" id="rq" hidden aria-labelledby="rqT"><h2 id="rqT">수정 요청 현황</h2><p>최근 요청 20건 · 이름은 보이지 않아요 · 반영 여부는 작성자가 시트에서 바꿔요</p><div class="scroll"><table><thead><tr><th>번호</th><th>접수</th><th>팀</th><th>변경</th><th>상태</th></tr></thead><tbody id="rqb"></tbody></table></div></section>
-
-
 <dialog id="tftd" aria-labelledby="tftdT">
  <div class="dh"><h2 id="tftdT">교과서편집부 TF·PM</h2><button class="dx" id="tftdX" type="button" aria-label="닫기">×</button></div>
  <div class="db" id="tftdB"></div>
@@ -386,29 +385,13 @@ dialog::backdrop{background:rgba(14,116,144,.4)}
   <dt>세부 추진 과제 번호</dt><dd>「10대 과제 통합 일정」(2026.7.30 통합 정리안 반영) 번호를 씀. <span class="warn">AI랩 로드맵과 번호가 7곳 다름</span>(예: AI랩 7-1 = 통합 07-3, AI랩 9-3 = 통합 09-2, AI랩 10-3 = 통합 10-5) → 번호 통일 필요</dd>
   <dt>주관 협의</dt><dd><span class="warn">과목별 특화 서비스</span>: AI랩 로드맵은 편집팀 주관, 통합 일정(07-2)은 AI랩 주관 → 협의 필요. <span class="warn">Deep Y Creator</span>: AI랩 = 도구 개발·운영, 편집2국 = 요구 정의·실제 원고 적용·효과 검증으로 나누는 안</dd>
   <dt>차기 교육과정</dt><dd>2031년 고시·심의 가정. 2027~2029년에는 검정 제출이 없으므로 이 기간을 차기 개발 준비기로 봄</dd>
-  <dt>수정 모드</dt><dd>일정을 끌어 시점·기간을, 글을 두 번 눌러 이름을 고쳐 볼 수 있음. 고친 내용은 보는 사람의 브라우저에만 저장됨. '수정 요청 보내기'로 보내면 작성자의 구글 시트에 접수번호와 함께 쌓이고, 반영 여부는 아래 '수정 요청 현황'에 보임. 시트 연결 전이거나 보내기가 막힌 화면에서는 '바뀐 것 복사'로 전달</dd><dt>시트 기준</dt><dd>일정의 시작·끝은 편집 시트의 시작·종료 분기를 따름. 01-2(품질관리 체계)는 2027년, 03-1(저자·전문가 Pool)은 2028년 6월에 끝남. 차기 집필진 구성처럼 시트에 없는 일정은 넣지 않음(차기 교육과정 대응 줄은 10대 전략 밖)</dd><dt>KPI</dt><dd>원안에 수치 목표가 없어 임의 목표를 만들지 않음. 2027년에 기준선을 확정하고 2028·2029년 목표를 입력</dd>
  </dl></div>
 </dialog>
 
 </div>
-<div id="ep" role="toolbar" aria-label="수정 도구"><b id="ecnt">바뀐 것 0건</b><button id="eundo" type="button">되돌리기</button><button id="esend" class="pri" type="button">수정 요청 보내기</button><button id="ecopy" type="button">바뀐 것 복사</button><button id="ereset" type="button">처음으로</button><button id="eend" type="button">수정 끝</button><span class="eh">일정 끌기: 옮기기 · 일정 오른쪽 끝 끌기: 기간 · 일정 글 두 번 클릭: 이름 고치기 · 다 고쳤으면 '수정 요청 보내기'</span></div>
-<dialog id="sendd" aria-labelledby="sdT">
- <div class="dh"><h2 id="sdT">수정 요청 보내기</h2><button class="dx" id="sdx" type="button" aria-label="닫기">×</button></div>
- <div class="db"><form id="sdf" class="sf" novalidate>
-  <label>이름<input id="sdn" maxlength="20" autocomplete="name" placeholder="홍길동"></label>
-  <label>팀<select id="sdt"></select></label>
-  <label class="w">메모(선택)<textarea id="sdm" maxlength="500" placeholder="바꾸는 이유를 적어 주면 반영할 때 도움이 돼요."></textarea></label>
-  <div class="w"><b>보낼 변경 <span id="sdc">0</span>건</b><ul id="sdl"></ul></div>
-  <p id="sds" class="w" role="status"></p>
-  <div class="w sb"><button type="button" id="sdclr" class="pbtn sec" hidden>보낸 수정 지우기</button><button type="submit" id="sdgo" class="pbtn">보내기</button></div>
- </form></div>
-</dialog>
-<dialog id="cpd" aria-labelledby="cpT">
- <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
- <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
-</dialog>
-<script src="data.js?v=12171353"></script>
-<script src="db.js?v=12171353"></script>
+
+<script src="data.js?v=12171407"></script>
+<script src="db.js?v=12171407"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -465,13 +448,11 @@ h+='<div class="hc" style="grid-column:40">협업</div>';return h}
 
 
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let HEAD=mkHead();const ORIG=JSON.parse(JSON.stringify(G)), S=JSON.parse(JSON.stringify(G)), KEY='editorial-roadmap-edits-v1', hist=[];
+let HEAD=mkHead();const ORIG=JSON.parse(JSON.stringify(G)), S=JSON.parse(JSON.stringify(G));
 const g=document.getElementById('g');
 let editing=false, drag=null, hr=null, hm=null;
-let LAYER=(typeof SUBMODE!=='undefined'&&SUBMODE)?'c':'auto';
-function layerBars(sid){if(typeof SUBMODE==='undefined'||!SUBMODE)return[];const L=LAYER==='auto'?((GRP.c[sid]||[]).length?'c':'s'):LAYER;
- if(L==='old')return (typeof DRAFT!=='undefined'&&DRAFT[sid]?DRAFT[sid]:[]).slice().sort((p,q)=>p[0]-q[0]).map(x=>({s:x[0],e:x[1],t:x[2],id:x[3],kind:'old'}));
- if(L!=='c'&&L!=='s'&&L!=='g')return[];const b=BARS[sid]||{},out=[];let lane=0,nn=0;
+/* 2층 실행 과제 막대: 확정(GRP.c). 제안 보기에선 GRP.c가 제안으로 바뀌어 있음 */
+function layerBars(sid){if(typeof SUBMODE==='undefined'||!SUBMODE)return[];const L='c',b=BARS[sid]||{},out=[];let lane=0,nn=0;
  ((GRP[L]||{})[sid]||[]).slice().sort((p,q)=>(p.st.length?0:1)-(q.st.length?0:1)||(p.s||99)-(q.s||99)).forEach(g=>{
   if(!g.st.length){out.push({s:b.s||1,e:b.e||36,t:g.name+' (일정 미정)',id:g.id,kind:L,owner:g.owner,un:1,lane:lane++});return}
   /* 실행 과제 하나 = 한 줄(막대가 겹칠 때만 줄을 더 씀). 번호는 실행 과제 차례 → 막대 시작 순서로 01-1-1, 01-1-2 … */
@@ -479,10 +460,7 @@ function layerBars(sid){if(typeof SUBMODE==='undefined'||!SUBMODE)return[];const
    out.push({s:x[0],e:x[1],t:x[4]||(g.st.length>1?g.name+' · '+(x[3]||''):g.name),id:g.id,kind:L,owner:g.owner,stg:x[2],stn:x[3],gname:g.name,dbar:1,lane:lane+k,num:sid+'-'+(++nn)})});
   lane+=Math.max(1,sl.length)});
  return out}
-document.getElementById('lay').addEventListener('change',e=>{LAYER=e.currentTarget.value;render()});
-document.querySelectorAll('.lyb').forEach(b=>b.addEventListener('click',()=>{LAYER=b.dataset.ly;document.querySelectorAll('.lyb').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
 function render(){
- {const gb=document.querySelector('.lyb[data-ly="g"]');if(gb)gb.hidden=!(typeof GRP!=='undefined'&&GRP.g&&Object.keys(GRP.g).length)}
  let h=HEAD,row=5;
  let rc=0;
  S.forEach((gr,gi)=>{
@@ -495,7 +473,7 @@ function render(){
    h+=`<div class="bk${zc}" data-r="${row}" style="${span}">${b.length?'':'<span class="bke">세부 계획이 정해지면 일정을 넣어요</span>'}</div>`;
    h+=(hideB?[]:b).map(([s0,e,k,l,tx],bi)=>{const o=ORIG[gi].r[ri][4][bi],ch=o[0]!==s0||o[1]!==e||o[4]!==tx;
     return `<div class="bar ${k}${ch?' chg':''}" data-k="${gi}-${ri}-${bi}" data-r="${row}" data-s="${s0}" data-e="${e}" data-x="${esc(tx)}" data-b="${BI[t]?BI[t][bi]:''}" data-row="${esc(t)}" style="grid-column:${C(s0)}/${C(e+1)};grid-row:${row+l};min-height:calc(var(--lane) + 16px)">${pfHtml(BI[t]&&BI[t][bi],s0,e)}<span class="t">${BI[t]?`<span class="bid">${BI[t][bi]}</span>`:''}${esc(tx)}</span><span class="l"></span></div>`}).join('');
-   h+=dr.map((x,i)=>x.dbar?`<div class="bar ${x.stg||'m'} gq${x.kind!=='c'?' sg':''}" data-gid="${esc(x.id)}" style="grid-column:${C(x.s)}/${C(x.e+1)};grid-row:${row+L0+DL[i]};min-height:calc(var(--lane) + 16px)" title="${x.kind==='c'?'실행 과제':x.kind==='g'?'GPT 제안':'Claude 제안'} · ${esc(x.gname)}${x.stn?' · '+esc(x.stn):''}${x.kind==='c'&&typeof GPR!=='undefined'&&GPR[x.id]?' · 진척 '+GPR[x.id].p+'%':''} · ${ym(x.s)}~${ym(x.e)}">${x.kind==='c'&&typeof GPR!=='undefined'&&GPR[x.id]&&GPR[x.id].p>0?`<i class="pf" style="width:${Math.min(100,GPR[x.id].p)}%"></i>`:''}<span class="t"><span class="bid">${esc(x.num)}</span>${esc(x.t)}</span></div>`:x.lab?`<div class="glab" style="grid-column:${C(x.s)}/${C(37)};grid-row:${row+L0+DL[i]}"><span>${esc(x.t)}</span></div>`:`<div class="${x.kind==='old'?'dbar':'gbar'+(x.kind==='s'||x.kind==='g'?' s':'')+(x.un?' un':'')+(x.stg?' st '+x.stg:'')}"${x.id?` data-gid="${esc(x.id)}"`:''} style="grid-column:${C(x.s)}/${C(x.e+1)};grid-row:${row+L0+DL[i]}" title="${x.kind==='old'?'단계 초안':x.kind==='c'?'실행 과제':'제안 실행 과제'} · ${esc(x.gname||x.t)}${x.stn?' · '+esc(x.stn)+(x.t&&x.stg?' — '+esc(x.t):''):''} · ${ym(x.s)}~${ym(x.e)}">${x.kind==='c'&&typeof GPR!=='undefined'&&GPR[x.id]&&GPR[x.id].p>0?`<i class="pf" style="width:${Math.min(100,GPR[x.id].p)}%"></i>`:''}<span class="dt">${esc(x.t)}</span></div>`).join('');
+   h+=dr.map((x,i)=>x.dbar?`<div class="bar ${x.stg||'m'} gq${x.kind!=='c'?' sg':''}" data-gid="${esc(x.id)}" role="button" tabindex="0" aria-label="${esc((x.num?x.num+' ':'')+x.t)} 실행 과제 자세히 보기" style="grid-column:${C(x.s)}/${C(x.e+1)};grid-row:${row+L0+DL[i]};min-height:calc(var(--lane) + 16px)" title="${x.kind==='c'?'실행 과제':x.kind==='g'?'GPT 제안':'Claude 제안'} · ${esc(x.gname)}${x.stn?' · '+esc(x.stn):''}${x.kind==='c'&&typeof GPR!=='undefined'&&GPR[x.id]?' · 진척 '+GPR[x.id].p+'%':''} · ${ym(x.s)}~${ym(x.e)}">${x.kind==='c'&&typeof GPR!=='undefined'&&GPR[x.id]&&GPR[x.id].p>0?`<i class="pf" style="width:${Math.min(100,GPR[x.id].p)}%"></i>`:''}<span class="t"><span class="bid">${esc(x.num)}</span>${esc(x.t)}</span></div>`:x.lab?`<div class="glab" style="grid-column:${C(x.s)}/${C(37)};grid-row:${row+L0+DL[i]}"><span>${esc(x.t)}</span></div>`:`<div class="${x.kind==='old'?'dbar':'gbar'+(x.kind==='s'||x.kind==='g'?' s':'')+(x.un?' un':'')+(x.stg?' st '+x.stg:'')}"${x.id?` data-gid="${esc(x.id)}"`:''} style="grid-column:${C(x.s)}/${C(x.e+1)};grid-row:${row+L0+DL[i]}" title="${x.kind==='old'?'단계 초안':x.kind==='c'?'실행 과제':'제안 실행 과제'} · ${esc(x.gname||x.t)}${x.stn?' · '+esc(x.stn)+(x.t&&x.stg?' — '+esc(x.t):''):''} · ${ym(x.s)}~${ym(x.e)}">${x.kind==='c'&&typeof GPR!=='undefined'&&GPR[x.id]&&GPR[x.id].p>0?`<i class="pf" style="width:${Math.min(100,GPR[x.id].p)}%"></i>`:''}<span class="dt">${esc(x.t)}</span></div>`).join('');
    h+=`<div class="hp${zc}" data-r="${row}" style="${span}">${hp.map(([a,c,dp])=>`<span class="bd ${c}" data-dept="${dp}" data-ids="${tg.filter(x=>D[x]).join(',')}" tabindex="0">${a}</span>`).join('')}</div>`;
    row=end;
   });
@@ -506,89 +484,15 @@ function render(){
  if(typeof applyFocus==='function'){applyFocus();setGlow(gLock,true)}
  if(typeof renderMV==='function')renderMV();
  const yh0=g.querySelector('.yh');if(yh0)g.style.setProperty('--yh',yh0.offsetHeight+'px');
- count();
 }
-function each(fn){ORIG.forEach((gr,gi)=>gr.r.forEach((r,ri)=>r[4].forEach((o,bi)=>fn(`${gi}-${ri}-${bi}`,o,S[gi].r[ri][4][bi],gr,r))))}
-function loadEdits(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in o){const [gi,ri,bi]=k.split('-').map(Number),ob=ORIG[gi]&&ORIG[gi].r[ri]&&ORIG[gi].r[ri][4][bi],v=o[k];
- if(ob&&ob[0]===v.os&&ob[1]===v.oe&&ob[4]===v.ox){const b=S[gi].r[ri][4][bi];b[0]=v.s;b[1]=v.e;b[4]=v.x}}}catch(e){}}
-function saveEdits(){const o={};each((k,ob,b)=>{if(ob[0]!==b[0]||ob[1]!==b[1]||ob[4]!==b[4])o[k]={s:b[0],e:b[1],x:b[4],os:ob[0],oe:ob[1],ox:ob[4]}});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
-const yq=m=>`${26+Math.ceil(m/12)}년 ${(m-1)%12+1}월`, span=b=>`${yq(b[0])}~${yq(b[1])}(${b[1]-b[0]+1}개월)`;
-function diffs(){const out=[];each((k,ob,b,gr,r)=>{const ch=[];if(ob[0]!==b[0]||ob[1]!==b[1])ch.push(`${span(ob)} → ${span(b)}`);if(ob[4]!==b[4])ch.push(`이름 "${ob[4]}" → "${b[4]}"`);
- if(ch.length)out.push(`[${gr.g||'과제 밖'}] ${r[0]} · "${ob[4]}": ${ch.join(', ')}`)});return out}
-function count(){const n=diffs().length;document.getElementById('ecnt').textContent=`바뀐 것 ${n}건`;
- document.getElementById('eundo').disabled=!hist.length;document.getElementById('ecopy').disabled=!n;document.getElementById('esend').disabled=!n;document.getElementById('ereset').disabled=!n;
- document.getElementById('ebtn').textContent=n&&!editing?`수정 모드 (${n})`:'수정 모드'}
-function commit(fn){hist.push(JSON.stringify(S));fn();saveEdits();render()}
-function restore(str){const o=JSON.parse(str);o.forEach((gr,gi)=>gr.r.forEach((r,ri)=>r[4].forEach((b,bi)=>{S[gi].r[ri][4][bi]=b})))}
-const etip=document.createElement('div');etip.id='etip';document.body.appendChild(etip);
-const ebtn=document.getElementById('ebtn');
-function setEdit(on){editing=on;document.body.classList.toggle('editing',on);ebtn.classList.toggle('on',on);ebtn.setAttribute('aria-pressed',on);hide();count()}
-ebtn.addEventListener('click',()=>setEdit(!editing));
-document.getElementById('eend').addEventListener('click',()=>setEdit(false));
-document.getElementById('eundo').addEventListener('click',()=>{if(!hist.length)return;restore(hist.pop());saveEdits();render()});
-const rb=document.getElementById('ereset');let rbT=0;
-rb.addEventListener('click',()=>{if(!rbT){rb.textContent='한 번 더 누르면 처음으로';rbT=setTimeout(()=>{rb.textContent='처음으로';rbT=0},3000);return}
- clearTimeout(rbT);rbT=0;rb.textContent='처음으로';commit(()=>restore(JSON.stringify(ORIG)))});
-const cpd=document.getElementById('cpd'),cpta=document.getElementById('cpta'),cpm=document.getElementById('cpm');
-document.getElementById('ecopy').addEventListener('click',()=>{const l=diffs();if(!l.length)return;const t='편집2국 3년 로드맵 수정 요청\n'+l.map(x=>'- '+x).join('\n');
- cpta.value=t;cpm.textContent='복사하는 중…';try{cpd.showModal()}catch(e){cpd.setAttribute('open','')}
- const fb=()=>{cpta.focus();cpta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}cpm.textContent=ok?'복사했어요. 로드맵 작성자에게 붙여 넣어 보내 주세요.':'자동 복사가 막혀 있어요. 아래 글을 전체 선택(Ctrl+A)해 복사(Ctrl+C)해 주세요.'};
- try{navigator.clipboard.writeText(t).then(()=>{cpm.textContent='복사했어요. 로드맵 작성자에게 붙여 넣어 보내 주세요.'},fb)}catch(e){fb()}});
-document.getElementById('cpx').addEventListener('click',()=>cpd.close());
-cpd.addEventListener('click',ev=>{if(ev.target===cpd)cpd.close()});
-addEventListener('keydown',e=>{if(editing&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.isContentEditable){e.preventDefault();document.getElementById('eundo').click()}});
-const barOf=el=>{const [gi,ri,bi]=el.dataset.k.split('-').map(Number);return S[gi].r[ri][4][bi]};
-g.addEventListener('pointerdown',e=>{if(!editing||e.button!==0)return;const el=e.target.closest('.bar');if(!el||e.target.isContentEditable)return;
- e.preventDefault();const b=barOf(el),r=el.getBoundingClientRect(),mw=g.querySelector('.mh').getBoundingClientRect().width;
- drag={el,b,mode:e.clientX>r.right-16?'len':'move',x0:e.clientX,mw,s:b[0],e:b[1],ns:b[0],ne:b[1]};
- try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('drag');hide()});
-g.addEventListener('pointermove',e=>{if(!drag)return;const dm=Math.round((e.clientX-drag.x0)/drag.mw);let s=drag.s,en=drag.e;
- if(drag.mode==='move'){const L=en-s;s=Math.min(Math.max(1,s+dm),36-L);en=s+L}else en=Math.min(Math.max(s,en+dm),36);
- drag.ns=s;drag.ne=en;drag.el.style.gridColumn=`${C(s)}/${C(en+1)}`;
- etip.textContent=`${yq(s)} ~ ${yq(en)} · ${en-s+1}개월`;etip.style.display='block';etip.style.left=(e.clientX+14)+'px';etip.style.top=(e.clientY-42)+'px'});
-const endDrag=()=>{if(!drag)return;const d0=drag;drag=null;etip.style.display='none';d0.el.classList.remove('drag');
- if(d0.ns!==d0.s||d0.ne!==d0.e)commit(()=>{d0.b[0]=d0.ns;d0.b[1]=d0.ne})};
-g.addEventListener('pointerup',endDrag);g.addEventListener('pointercancel',endDrag);
-g.addEventListener('dblclick',e=>{if(!editing)return;const br=e.target.closest('.bar'),t=br&&br.querySelector('.t');if(!t||t.isContentEditable)return;const b=barOf(t.parentElement);
- t.contentEditable='true';t.focus();getSelection().selectAllChildren(t);hide();
- const fin=ok=>{t.removeEventListener('blur',onb);t.removeEventListener('keydown',onk);t.contentEditable='false';const v=t.textContent.replace(/\s+/g,' ').trim();
-  if(ok&&v&&v!==b[4])commit(()=>{b[4]=v});else render()};
- const onb=()=>fin(true),onk=ev=>{if(ev.key==='Enter'){ev.preventDefault();t.blur()}else if(ev.key==='Escape'){t.removeEventListener('blur',onb);fin(false)}};
- t.addEventListener('blur',onb);t.addEventListener('keydown',onk)});
 function setRow(r){if(r===hr)return;g.querySelectorAll('.hov,.hb').forEach(x=>x.classList.remove('hov','hb'));hr=r;if(r){g.querySelectorAll(`.nm[data-r="${r}"],.bk[data-r="${r}"],.hp[data-r="${r}"],.wc[data-r="${r}"]`).forEach(x=>x.classList.add('hov'));g.querySelectorAll(`.bar[data-r="${r}"]`).forEach(x=>x.classList.add('hb'))}}
 function setMonth(m){if(m===hm)return;const ms=g.querySelectorAll('.mh');if(hm)ms[hm-1]&&ms[hm-1].classList.remove('mhov');hm=m;if(m)ms[m-1]&&ms[m-1].classList.add('mhov')}
 g.addEventListener('pointerover',e=>{const c=e.target.closest('[data-r]');setRow(c?c.dataset.r:null)});
 g.addEventListener('pointermove',e=>{const c=e.target.closest('.bk,.bar');if(!c){setMonth(null);return}const f=g.querySelector('.mh'),r=f.getBoundingClientRect(),m=Math.floor((e.clientX-r.left)/r.width)+1;setMonth(m>=1&&m<=36?m:null)});
 g.addEventListener('pointerleave',()=>{setRow(null);setMonth(null)});
 
-const ENDPOINT='https://script.google.com/macros/s/AKfycbxSc07Mo0kvVEAXXOI8xD4S0njZaX2E78tfvHQx0gp1WA6yGCrwCFugQ1HDkx_kT0pj4Q/exec';
-const TEAMS=['영어팀','수학팀','음악팀','체육팀','한문보건팀','정보실업팀','영어참고서팀','수학참고서팀','교과서지원팀','미래교실사업본부','AI랩','기타'];
-const sendd=document.getElementById('sendd'),sdf=document.getElementById('sdf'),sdn=document.getElementById('sdn'),sdt=document.getElementById('sdt'),sdm=document.getElementById('sdm'),sds=document.getElementById('sds'),sdgo=document.getElementById('sdgo'),sdclr=document.getElementById('sdclr');
-sdt.innerHTML=TEAMS.map(t=>`<option>${t}</option>`).join('');
-try{const me=JSON.parse(localStorage.getItem('editorial-roadmap-requester')||'{}');if(me.name)sdn.value=me.name;if(me.team)sdt.value=me.team}catch(e){}
-document.getElementById('esend').addEventListener('click',()=>{const l=diffs();if(!l.length)return;
- document.getElementById('sdc').textContent=l.length;document.getElementById('sdl').innerHTML=l.map(x=>`<li>${esc(x)}</li>`).join('');
- sds.textContent=ENDPOINT?'':'요청 수집 시트가 아직 연결되지 않았어요. 지금은 \'바뀐 것 복사\'로 보내 주세요.';sds.className='w'+(ENDPOINT?'':' err');
- sdgo.disabled=!ENDPOINT;sdclr.hidden=true;try{sendd.showModal()}catch(e){sendd.setAttribute('open','')}if(ENDPOINT&&!sdn.value)sdn.focus()});
-document.getElementById('sdx').addEventListener('click',()=>sendd.close());
-sendd.addEventListener('click',ev=>{if(ev.target===sendd)sendd.close()});
-sdf.addEventListener('submit',e=>{e.preventDefault();if(!ENDPOINT)return;
- const name=sdn.value.trim(),team=sdt.value,memo=sdm.value.trim(),lines=diffs();
- if(!name){sds.textContent='이름을 적어 주세요.';sds.className='w err';sdn.focus();return}
- if(!lines.length){sds.textContent='보낼 변경이 없어요.';sds.className='w err';return}
- try{localStorage.setItem('editorial-roadmap-requester',JSON.stringify({name,team}))}catch(e){}
- sdgo.disabled=true;sds.textContent='보내는 중…';sds.className='w';
- fetch(ENDPOINT,{method:'POST',body:JSON.stringify({name,team,memo,lines})}).then(r=>r.json()).then(j=>{
-  if(j&&j.ok){sds.textContent=`${j.no}번으로 접수됐어요. 반영되면 아래 '수정 요청 현황'의 상태가 바뀌어요.`;sdm.value='';sdclr.hidden=false;loadRq()}
-  else{sds.textContent='접수하지 못했어요: '+((j&&j.error)||'알 수 없는 오류');sds.className='w err';sdgo.disabled=false}
- }).catch(()=>{sds.textContent='보내지 못했어요. 인터넷 연결을 확인하거나 \'바뀐 것 복사\'로 보내 주세요.';sds.className='w err';sdgo.disabled=false})});
-sdclr.addEventListener('click',()=>{commit(()=>restore(JSON.stringify(ORIG)));sendd.close()});
-function loadRq(){if(!ENDPOINT)return;fetch(ENDPOINT).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;const rows=j.recent||[];
- document.getElementById('rq').hidden=false;
- document.getElementById('rqb').innerHTML=rows.length?rows.map(r=>{const st=String(r.status||'대기'),c=st==='반영'?'ok':st==='보류'?'hold':'';
-  return `<tr><td class="n">${esc(r.no)}</td><td>${esc(r.at)}</td><td>${esc(r.team)}</td><td class="n">${esc(r.count)}건</td><td><span class="sp ${c}">${esc(st)}</span></td></tr>`}).join(''):'<tr><td colspan="5">아직 들어온 요청이 없어요.</td></tr>'}).catch(()=>{})}
-
-
+/* 키보드: 실행 과제 막대에서 Enter·스페이스로 팝업 열기 */
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const b=e.target.closest&&e.target.closest('.bar.gq[data-gid][tabindex],.mvs[data-gid][tabindex]');if(!b||b!==e.target)return;e.preventDefault();b.click()});
 /* ① 과제 카드 → 그 과제만 강조  ② 연도 목표 → 관련 일정 강조 */
 const GK={};function buildGK(){for(const k in GK)delete GK[k];for(const k in GL){GK[k]=[];GL[k].forEach(([rt,bt])=>{G.forEach((gr,gi)=>gr.r.forEach((r,ri)=>{if(r[0]===rt)r[4].forEach((b,bi)=>{if(b[4]===bt)GK[k].push(`${gi}-${ri}-${bi}`)})}))})}}
 buildGK();
@@ -659,7 +563,6 @@ mvbody.addEventListener('click',e=>{const li=e.target.closest('.ys li[data-gk]')
  if(!on){li.classList.add('on');(GK[k]||[]).forEach(id=>{const st=mvbody.querySelector(`.mvs[data-k="${id}"]`);if(st)st.classList.add('glow')});const f=mvbody.querySelector('.mvs.glow');if(f)f.scrollIntoView({behavior:smooth,block:'center'})}});
 document.getElementById('mvc').addEventListener('click',()=>{const on=document.body.classList.toggle('gantt-on');document.getElementById('mvc').textContent=on?'연도별 목록으로 보기':'간트 차트로 보기(옆으로 밀어서 보기)'});
 
-loadEdits();
 
 const tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
 const ym=m=>`${2026+Math.ceil(m/12)}년 ${(m-1)%12+1}월`;
@@ -728,7 +631,6 @@ addEventListener('resize',()=>{const y=g.querySelector('.yh');if(y)g.style.setPr
 
 
 render();
-loadRq();
 function applySheet(d){try{document.documentElement.style.setProperty('--kx',JSON.stringify(txp('2층.핵심 딱지','핵심')))}catch(e){}const sp=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean);
  if((d.rows||[]).length&&(d.subs||[]).length){const subs={},tk={},ids=[],co={},by={};d.subs.forEach(x=>subs[x['세부과제 번호']]=x);(d.tasks||[]).forEach(t=>tk[t['과제 번호']]=t);
   d.rows.filter(r=>!['협업','과제 밖'].includes(r['묶음 종류'])).forEach(r=>sp(r['세부과제 번호']).forEach(id=>{if(!ids.includes(id))ids.push(id);if(r['묶음 종류']==='공통')co[id.slice(0,2)]=1}));
@@ -740,7 +642,7 @@ function applySheet(d){try{document.documentElement.style.setProperty('--kx',JSO
    const i=y.g.length;y.g.push(x['핵심']==='예'?[x['목표'],'o']:[x['목표']]);const l=sp(x['연결 막대 번호']).map(id=>bn[id]).filter(Boolean);if(l.length)GL[y.y+'-'+i]=l})}
  if((d.miles||[]).length){M.length=0;d.miles.forEach(m=>{if(+m['월(1~36)']>0)M.push([+m['월(1~36)'],m['표시'],m['내용']])})}
  HEAD=mkHead()}
-dbLoad().then(d=>{applySheet(d);const c=JSON.stringify(G);ORIG.length=0;ORIG.push(...JSON.parse(c));S.length=0;S.push(...JSON.parse(c));buildGK();loadEdits();render();dbStamp(d,true)}).catch(()=>dbStamp(null,false));
+dbLoad().then(d=>{applySheet(d);const c=JSON.stringify(G);ORIG.length=0;ORIG.push(...JSON.parse(c));S.length=0;S.push(...JSON.parse(c));buildGK();render();dbStamp(d,true)}).catch(dbFail);
 const d=document.getElementById('std');
 document.getElementById('openStd').addEventListener('click',()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}});
 document.getElementById('closeStd').addEventListener('click',()=>d.close());
