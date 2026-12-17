@@ -42,7 +42,7 @@ html.sm #lay{display:inline-flex}#lay{display:none;font-weight:700;padding:0 12p
 .gbar.st{color:#fff;border-color:transparent}.gbar.st.p{background:var(--gray,#94a3b8)}.gbar.st.m{background:var(--pm,#38bdf8);color:#062033}.gbar.st.a{background:var(--pa,#fdba74);color:#431407}.gbar.st.u{background:var(--pu,#4f46e5)}.gbar.s.st{opacity:.85;border:1.5px dashed rgba(255,255,255,.7)}
 .glab .gow{text-shadow:none}.glab{position:relative;z-index:3;align-self:center;display:flex;align-items:center;gap:6px;padding:0 8px;pointer-events:none;font-size:12.5px;font-weight:800;color:light-dark(#0f172a,#f8fafc);white-space:nowrap;text-shadow:0 0 3px light-dark(#fff,#000),0 0 3px light-dark(#fff,#000),0 0 5px light-dark(#fff,#000)}.gbar.st{min-height:22px}
 
-.bar.gq{cursor:default;padding-right:8px}.bar.gq.sg{border-style:dashed}.bar.gq>.pf{position:absolute;inset:0 auto 0 0;border-radius:6px;background:currentColor;opacity:.16;pointer-events:none}
+.bar.gq{cursor:pointer;padding-right:8px}.bar.gq.sg{border-style:dashed}.bar.gq>.pf{position:absolute;inset:0 auto 0 0;border-radius:6px;background:currentColor;opacity:.16;pointer-events:none}
 
 
 .nm .srow{display:flex;align-items:center;gap:10px;margin-top:6px}.nm .srow .tgs{margin:0!important;flex:none}.nm .smb{flex:1;height:6px;border-radius:99px;background:light-dark(#e2e8f0,#334155);overflow:hidden}.nm .smb i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#0e7490,#0cb0d2);transition:width .9s cubic-bezier(.2,.8,.2,1)}.nm .smp{flex:none;font-size:13px;font-weight:800;color:light-dark(#0e7490,#5ec1d8)}.nm .smp.nz{color:var(--sub);font-weight:600}
@@ -277,7 +277,15 @@ body.editing .fbar{bottom:120px}
 .bar .bid{font:700 10.5px Arial,sans-serif;opacity:.7;margin-right:5px;white-space:nowrap}
 .src{align-self:flex-start;margin-top:5px;font-size:11.5px;color:var(--sub);border-bottom:1px dotted currentColor;cursor:help}
 body:not(.editing) .bar{cursor:pointer}.mvs{cursor:pointer}.mvs .bid{font:700 11px Arial,sans-serif;opacity:.75;margin-right:5px}
-#bdd{max-width:640px;width:calc(100% - 24px)}#bdd .dh small{display:block;font:700 12px Arial,sans-serif;opacity:.85}
+#bdd{max-width:720px;width:calc(100% - 24px)}
+#bdd .gqo{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 10px}#bdd .gqo .og{font-size:12px}#bdd .og.tf small{color:#cbd5e1;font-weight:600}#bdd .gqc{font-size:12.5px;color:var(--sub);margin-left:4px}
+#bdd .gqk{display:grid;grid-template-columns:minmax(0,1fr) 86px 86px 92px;gap:8px;align-items:stretch;margin:0 0 14px}#bdd .gqk>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;justify-content:center}#bdd .gqk small{font-size:11.5px;color:var(--sub);font-weight:700}#bdd .gqk b{font-size:14.5px;line-height:1.4}#bdd .gqk .gqo2 b{font-size:13.5px;font-weight:700}#bdd .gqk .gqr{border:0;padding:0;align-items:center}#bdd .gqn{width:76px;height:76px;border-radius:50%;border:2px dashed var(--line2,#cbd5e1);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--sub);text-align:center;line-height:1.3}
+#bdd .gqh{font-size:14px;margin:14px 0 6px;display:flex;justify-content:space-between;align-items:baseline}#bdd .gqh small{font-size:11px;color:var(--sub);font-weight:600}#bdd .gqy{display:none}
+#bdd .gqs{display:grid;grid-template-columns:38px minmax(0,1fr) 38% 118px;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--line);font-size:13.5px}#bdd .gqs:first-of-type{border-top:0}#bdd .gqs .tk{position:relative;display:block;height:10px;border-radius:5px;background:repeating-linear-gradient(90deg,var(--line) 0 calc(33.333% - 1px),var(--line2,#cbd5e1) calc(33.333% - 1px) 33.333%)}#bdd .gqs .tk i{position:absolute;top:0;bottom:0;border-radius:5px}#bdd .gqs small{color:var(--sub);font-size:12px;text-align:right;white-space:nowrap}
+#bdd .gql{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.55}#bdd .gql li{padding:5px 0;border-top:1px solid var(--line)}#bdd .gql li:first-child{border-top:0}#bdd .gqe{color:var(--sub);font-size:13px;margin:4px 0}
+.bar.gq{cursor:pointer}
+@media(max-width:640px){#bdd .gqk{grid-template-columns:1fr 1fr}#bdd .gqk .gqo2{grid-column:1/-1}#bdd .gqs{grid-template-columns:38px 1fr;}#bdd .gqs .tk,#bdd .gqs small{grid-column:2}}
+#bdd .dh small{display:block;font:700 12px Arial,sans-serif;opacity:.85}
 #bdd .who{display:inline-block;font-weight:700;color:var(--acc);margin-right:6px}#bdd .pr{font-size:12px;color:var(--orange);font-weight:700}
 #bdd .tbd{color:var(--orange);font-weight:700}#bdd .bi{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}#bdd .bi ul{margin:6px 0 8px;padding:0;list-style:none}#bdd .bi li{padding:3px 0}#bdd .bi p{margin:6px 0 8px;color:var(--sub)}#bdd .bi small{color:var(--sub)}#bdd .bi a{font-weight:700;color:light-dark(#0e7490,#8fd6e6);text-decoration:none}#bdd .og{display:inline-block;font-size:11.5px;font-weight:700;border-radius:5px;padding:0 6px;margin-right:6px;background:var(--line);color:var(--sub)}#bdd .bn{margin:12px 0 0;font-size:12.5px;color:var(--sub);line-height:1.5}
 #tip{display:none;position:fixed;z-index:50;max-width:340px;background:#1f2329;color:#fff;border-radius:6px;padding:9px 12px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;line-height:1.45;font-size:13px}
@@ -389,8 +397,8 @@ dialog::backdrop{background:rgba(14,116,144,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12171130"></script>
-<script src="db.js?v=12171130"></script>
+<script src="data.js?v=12171134"></script>
+<script src="db.js?v=12171134"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -681,6 +689,24 @@ function openBD(el){const id=el.dataset.b,o=BD[id],r=RS[el.dataset.row]||[];if(!
  if(typeof DBD!=='undefined'&&DBD){const its=(DBD.items||[]).filter(x=>x['막대 번호(여러 개면 쉼표)'].split(',').map(v=>v.trim()).includes(id)),ymm=m=>`${2026+Math.ceil(m/12)}.${(m-1)%12+1}`;
   document.getElementById('bddB').insertAdjacentHTML('beforeend',`<div class="bi"><b>세부 실행 방안 ${its.length}건</b>${its.length?'<ul>'+its.map(x=>`<li><span class="og">${esc(x['과목·TFT'])}</span>${esc(x['할 일'])}${+x['시작 월(1~36)']?` <small>${ymm(+x['시작 월(1~36)'])} ~ ${ymm(+x['끝 월(1~36)'])}</small>`:''}</li>`).join('')+'</ul>':'<p>아직 없어요. ③ 과목·TF 화면에서 올려요.</p>'}<a href="teams.html">③ 과목·TF에서 보기 →</a></div>`)}
  try{bdd.showModal()}catch(_){bdd.setAttribute('open','')}}
+/* 실행 과제·제안 막대를 누르면 3층 카드처럼 팝업: 산출물·목표·달성·진척, 단계 일정, 묶인 실행 방안 */
+function openGQ(el){const id=el.dataset.gid;let g=null,L='c';['c','s','g'].forEach(k=>{const o=(typeof GRP!=='undefined'&&GRP[k])||{};for(const sid in o){const f=o[sid].find(x=>x.id===id);if(f&&!g){g=f;L=k}}});if(!g)return;
+ const key=L==='c'?'묶음':L==='g'?'GPT 제안 묶음':'제안 묶음',its=((typeof DBD!=='undefined'&&DBD&&DBD.pool)||[]).filter(x=>String(x[key]||'').trim()===id);
+ const TM=['영어팀','수학팀','음악팀','체육팀','한문보건팀','정보실업팀'],tc=t=>{const i=TM.indexOf(t);return i<0?'':' tc'+i},wn=typeof WN!=='undefined'?WN:{};
+ const own=String(g.owner||'').split(/[,·\/]/).map(o=>o.trim()).filter(Boolean).map(o=>/^TF\d/.test(o)?`<span class="og tf">${esc(o)}${wn['t'+o.slice(2)]?` <small>${esc(wn['t'+o.slice(2)])}</small>`:''}</span>`:`<span class="og">${esc(o==='과목팀'?'과목팀 전체':o)}</span>`).join('')||'<span class="og">맡을 곳 미정</span>';
+ const sg=L==='c'?'':L==='g'?'GPT 제안':'Claude 제안',pr=L==='c'&&typeof GPR!=='undefined'&&GPR[id]?GPR[id]:null,p=pr?pr.p:null,q=g.meas==='정량';
+ const goal=q?(g.goal?esc(g.goal+(g.unit||'')):'—'):(g.st.length?g.st.length+'단계':'—'),done=!pr?'—':q?esc(pr.q||'—'):(()=>{const v=Object.values(pr.vr||{}).map(Number).filter(x=>!isNaN(x));return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length)+'단계':Math.round(p/100*g.st.length)+'단계'})();
+ const R=34,C=2*Math.PI*R,ring=p==null?`<div class="gqn">${sg?'확정 전':'입력 전'}<br><small>진척 없음</small></div>`:`<svg viewBox="0 0 84 84" width="84" height="84" aria-label="진척 ${p}%"><circle cx="42" cy="42" r="${R}" fill="none" stroke="light-dark(#e2eef2,#1e3a44)" stroke-width="10"/><circle cx="42" cy="42" r="${R}" fill="none" stroke="${p>=100?'#10b981':'#0e7490'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-p/100)).toFixed(1)}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${p}%</text></svg>`;
+ const SC={p:'#94a3b8',m:'#38bdf8',a:'#fb923c',u:'#818cf8'},SN={'기획':'기획','개발·제작':'제작','적용·오픈':'적용','검증·운영·정착':'정착'};
+ const stg=g.st.length?g.st.map(x=>`<div class="gqs"><b style="color:${SC[x[2]]||'#64748b'}">${SN[x[3]]||esc(x[3])}</b><span>${esc(x[4]||'')}</span><i class="tk"><i style="left:${(x[0]-1)/36*100}%;width:${(x[1]-x[0]+1)/36*100}%;background:${SC[x[2]]||'#94a3b8'}"></i></i><small>${ym(x[0])} ~ ${ym(x[1])}</small></div>`).join(''):'<p class="gqe">일정 미정</p>';
+ document.getElementById('bddT').innerHTML=`<small>${esc(g.sub)}${sg?' · '+sg:' · 실행 과제'}</small>${esc(g.name)}`;
+ document.getElementById('bddB').innerHTML=`<div class="gqo">${own}<span class="gqc">실행 방안 ${its.length}개</span></div>
+<div class="gqk"><div class="gqo2"><small>산출물</small><b>${esc(g.out||'—')}</b></div><div><small>목표</small><b>${goal}</b></div><div><small>달성</small><b>${done}</b></div><div class="gqr">${ring}</div></div>
+<h3 class="gqh">단계 일정 <small>2027 ── 2029</small></h3><div class="gqy"><i></i><i></i></div>${stg}
+<h3 class="gqh">묶인 실행 방안</h3>${its.length?'<ul class="gql">'+its.map(x=>`<li><span class="og${tc(x['과목·TFT'])}">${esc(x['과목·TFT'])}</span>${esc(x['할 일'])}</li>`).join('')+'</ul>':'<p class="gqe">아직 없어요.</p>'}
+<p class="bn"><a href="teams.html${typeof DEMO!=='undefined'&&DEMO?'?demo':''}">③ 3층에서 보기 →</a>${sg?' · 제안은 관리 페이지 \'실행 과제 정리\'에서 가져와야 확정돼요.':''}</p>`;
+ try{bdd.showModal()}catch(_){bdd.setAttribute('open','')}}
+document.addEventListener('click',e=>{if(editing)return;const b=e.target.closest('.bar.gq[data-gid]');if(!b)return;e.stopImmediatePropagation();if(typeof hide==='function')hide();openGQ(b)},true);
 document.getElementById('bddX').addEventListener('click',()=>bdd.close());bdd.addEventListener('click',ev=>{if(ev.target===bdd)bdd.close()});
 document.addEventListener('focusin',e=>{const el=pick(e.target);if(el){const r=el.getBoundingClientRect();show(el,r.left,r.bottom)}});
 document.addEventListener('focusout',hide);
