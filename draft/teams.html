@@ -238,8 +238,8 @@ header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!importan
  <span data-tx="3층.바닥 4">진척은 승인된 실행 방안이 달린 일정만 평균해요. 실행 방안이 없는 일정은 계산에서 빠지니, 일정마다 실행 방안이 있어야 숫자가 정확해요.</span>
 </footer>
 </div>
-<script src="data.js?v=12171207"></script>
-<script src="db.js?v=12171207"></script>
+<script src="data.js?v=12171209"></script>
+<script src="db.js?v=12171209"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -273,7 +273,7 @@ function render(k){CUR=k;
  if(isT&&SMk&&typeof GRP!=='undefined')Object.values(GRP[GMk==='s'||GMk==='g'?GMk:'c']||{}).forEach(a=>a.forEach(g=>gOwn[g.id]=String(g.owner||'').split(/[,·\/]/).map(o=>o.trim())));
  /* TF 화면: TF가 올린 실행 방안 + 그 TF가 맡은 실행 과제(지금 보기 기준)에 묶인 실행 방안 */
  const pool=DBD&&DBD.pool?DBD.pool.filter(x=>isA||x['과목·TFT']===org||(isT&&SMk&&(gOwn[String(x[gkey]||'').trim()]||[]).indexOf(org)>=0)):[];
- if(SMk&&!isA){const nS=new Set(pool.map(x=>String(x['세부 추진 과제 번호']||''))).size,nG=new Set(pool.map(x=>String(x[gkey]||'').trim()).filter(Boolean)).size;h=h.replace(/<div><b>\d+<\/b><span>세부 추진 과제<\/span><\/div>/,`<div class="kp3"><span><b>${nS}</b><small>세부 추진 과제</small></span><span><b>${nG}</b><small>실행 과제</small></span><span><b>${pool.length}</b><small>실행 방안</small></span></div>`)}
+ if(SMk&&!isA){const nS=new Set(pool.map(x=>String(x['세부 추진 과제 번호']||''))).size,nG=new Set(pool.map(x=>String(x[gkey]||'').trim()).filter(Boolean)).size;h=h.replace(/<div><b>\d+<\/b><span>세부 추진 과제<\/span><\/div>/,`<div class="kp3"><span><b>${nG}</b><small>실행 과제</small></span><span><b>${pool.length}</b><small>실행 방안</small></span></div>`)}
  const SN={},TK={},STL={'대기':['검토 전',''],'승인':['확정','ok'],'보완 요청':['보완 요청','re']};if(DBD){(DBD.subs||[]).forEach(s=>SN[s['세부과제 번호']]=s['세부과제']);(DBD.tasks||[]).forEach(t=>TK[t['과제 번호']]=t['전략 과제'])}
  const src=v=>String(v||'').replace(/^0811 /,'').replace('정보실업팀 · 실행형 세부과제','').replace(/^(수학팀|음악팀|체육팀|정보실업팀)$/,'').replace('보건·한문팀 · ','').replace(/^(초등|중학|고등)영어팀/,'$1');
  const RO={};G.forEach(gr=>gr.r.forEach(r=>(r[2]||[]).forEach(n=>{n=String(n).trim();if(n&&!(n in RO))RO[n]=r[0]})));
