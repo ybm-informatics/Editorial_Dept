@@ -54,8 +54,13 @@ function grpBuild(d){GRP.c={};GRP.s={};GRP.g={};const cnt={};(d.pool||[]).forEac
  if(PV==='s'||PV==='g'){GRP.real=GRP.c;GRP.c=GRP[PV]}}
 const GPR={};
 function gprogBuild(d){for(const k in GPR)delete GPR[k];const last={};(d.gprog||[]).forEach(o=>{const k=o['묶음 번호']+'|'+o['입력 단위'];if(!last[k]||String(o['분기'])>String(last[k]['분기']))last[k]=o});
- Object.values(last).forEach(o=>{const g=GPR[o['묶음 번호']]=GPR[o['묶음 번호']]||{u:{},v:{},vr:{}};g.u[o['입력 단위']]=+o['진척 %']||0;g.v[o['입력 단위']]=+o['실적값']||0;g.vr[o['입력 단위']]=o['실적값']});
  const GM_={};(d.groups||[]).forEach(g=>GM_[g['묶음 번호']]=g);
+ /* 단계형은 지금 단계 수로 다시 셈(단계를 늘리거나 줄여도 %가 맞게), 과목팀 실행 과제는 지금 참여 중인 팀 값만 */
+ const NS={};(d.gbars||[]).forEach(b=>{const k=b['묶음 번호'];NS[k]=(NS[k]||0)+1});const SK=['기획','개발·제작','적용·오픈','검증·운영·정착'],T6=['영어팀','수학팀','음악팀','체육팀','한문보건팀','정보실업팀'];
+ const nSt=id=>{const g=GM_[id]||{};return NS[id]||SK.filter(k=>+g[k+' 시작']&&+g[k+' 끝']).length};
+ const PT={},part=id=>{if(id in PT)return PT[id];const g=GM_[id];if(!g||g['맡을 곳']!=='과목팀')return PT[id]=null;const t=new Set(String(g['참여 팀']||'').split(/[,\s]+/).filter(x=>T6.includes(x)));(d.items||[]).forEach(o=>{if(String(o['묶음']||'').trim()===id&&T6.includes(o['과목·TFT']))t.add(o['과목·TFT'])});return PT[id]=t};
+ Object.values(last).forEach(o=>{const id=o['묶음 번호'],un=o['입력 단위'],ps=part(id);if(ps&&!ps.has(un))return;const m=GM_[id]||{};let pc=+o['진척 %']||0;const sv=String(o['실적값']||'').trim();if(m['측정 방식']!=='정량'&&sv!==''&&!isNaN(+sv)){const N=nSt(id);if(N>0)pc=Math.min(100,Math.round(+sv/N*100))}
+  const g=GPR[id]=GPR[id]||{u:{},v:{},vr:{}};g.u[un]=pc;g.v[un]=+o['실적값']||0;g.vr[un]=o['실적값']});
  for(const id in GPR){const m=GM_[id]||{},v=Object.values(GPR[id].u);if(m['측정 방식']==='정량'&&+m['목표값']>0){const sum=Object.values(GPR[id].v).reduce((a,b)=>a+b,0);GPR[id].p=Math.min(100,Math.round(sum/+m['목표값']*100));GPR[id].q=sum+(m['단위']||'')+' / '+m['목표값']+(m['단위']||'')}else GPR[id].p=Math.round(v.reduce((a,b)=>a+b,0)/v.length)}
  if(typeof SUBMODE!=='undefined'&&SUBMODE&&typeof PROG_REAL!=='undefined'){for(const k in PROG_REAL)delete PROG_REAL[k];if(PV)return;const by={};Object.keys(GRP.c).forEach(sid=>GRP.c[sid].forEach(g=>{if(GPR[g.id])(by[sid]=by[sid]||[]).push(GPR[g.id].p)}));
   for(const sid in by){const a=by[sid];PROG_REAL[sid]={p:Math.round(a.reduce((x,y)=>x+y,0)/a.length),n:a.length,m:(GRP.c[sid]||[]).length,ok:a.filter(x=>x>=100).length,sum:0}}}}

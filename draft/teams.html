@@ -240,8 +240,8 @@ header.top.hx2{display:block!important;border-radius:8px;padding:0 24px!importan
  <span data-tx="3층.바닥 4">진척은 승인된 실행 방안이 달린 일정만 평균해요. 실행 방안이 없는 일정은 계산에서 빠지니, 일정마다 실행 방안이 있어야 숫자가 정확해요.</span>
 </footer>
 </div>
-<script src="data.js?v=12171348"></script>
-<script src="db.js?v=12171348"></script>
+<script src="data.js?v=12171353"></script>
+<script src="db.js?v=12171353"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -323,7 +323,7 @@ function render(k){CUR=k;
      const last=ps[ps.length-1],pc=last?(qn?Math.min(100,Math.round(+last['실적값(정량)']/(+x['목표값']||1)*100)):+last['진척 단계 %(산출물·정성)']):null,multi=x['막대 번호(여러 개면 쉼표)'].includes(',');
      h+=`<div class="gr gi"><div class="gl"><span class="ar"><i class="ln"></i></span><span class="tn"><span class="og${x['과목·TFT']===org?' me':''}">${esc(x['과목·TFT'])}</span><b>${esc(x['할 일'])}</b><span class="im">${esc(x['측정 유형'])}${qn?` · 목표 ${esc(x['목표값'])}${esc(x['단위'])}`:''}</span>${multi?`<span class="im">여러 일정: ${esc(x['막대 번호(여러 개면 쉼표)'])}</span>`:''}${x['2026년 업무와의 연결']?`<small class="lk">올해 하던 일: ${esc(x['2026년 업무와의 연결'])}</small>`:''}</span>${x['과목·TFT']===org?`<button type="button" class="ib s" data-prog="${esc(x['항목 번호'])}">진척 올리기</button>`:''}</div>`+
       `<div class="tl"><span class="sb" style="${pos(s0,e0)}" title="${per(s0,e0)}${ps.length?' · '+ps.map(p=>p['분기']).join(', ')+' 진척 있음':''}"><i style="width:${pc||0}%"></i></span></div><div class="gp">${pc==null?(wp.length?'<span class="pw">대기</span>':'<span class="pn">입력 전</span>'):`${pc}%`+(wp.length?' <span class="pw">대기</span>':'')}</div></div>`});
-    LP.filter(l=>l.kind==='item'&&l.org===org&&String(l.bars).split(',').map(v=>v.trim()).includes(id)).forEach(l=>{h+=`<div class="gr gi w"><div class="gl"><span class="ar"><i class="ln"></i></span><span class="tn"><b>${esc(l.todo)}</b><span class="im">${esc(l.type)}</span></span></div><div class="tl"><span class="sb w" style="${pos(+l.start||b.s,+l.end||b.e)}"></span></div><div class="gp"><span class="pw">승인 대기</span></div></div>`})});
+    LP.filter(l=>l.kind==='item'&&l.org===org&&String(l.sub||l.bars||'').split(',').map(v=>v.trim()).includes(id)).forEach(l=>{h+=`<div class="gr gi w"><div class="gl"><span class="ar"><i class="ln"></i></span><span class="tn"><b>${esc(l.todo)}</b><span class="im">${esc(l.type||'승인 대기')}</span></span></div><div class="tl"><span class="sb w" style="${pos(+l.start||b.s,+l.end||b.e)}"></span></div><div class="gp"><span class="pw">승인 대기</span></div></div>`})});
    if(pr.length&&SM_)h+=pid?`<div class="ptl" id="pt-${pid}" hidden>${grpList(pr,sn)}</div>`:grpList(pr,sn);
    if(SM_)h+='</div>';
    });
@@ -362,27 +362,13 @@ const ind=document.getElementById('ind'),inf=document.getElementById('inf');let 
 let tT=0;function toast(t){let el=document.getElementById('tst');if(!el){el=document.createElement('div');el.id='tst';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),3500)}
 const optq=()=>{const s=(DBD.settings||[]).map(r=>r['분기']).filter(Boolean);return s.map(q=>`<option>${esc(q)}</option>`).join('')};
 function openAdd(pre){const k=CUR,isT=/^t\d$/.test(k),ids=idsFor(k).sort();MODE={kind:'item',org:isT?'TF'+k[1]:k};
- const types=(DBD.settings||[]).map(r=>r['측정 유형']).filter(Boolean);
- inf.innerHTML=`<h4>${tx('3층.올리기 제목','실행 방안 올리기')} · ${esc(MODE.org)}</h4><p>${tx('3층.올리기 안내','올리면 \'승인 대기\'로 들어가고, 팀장·PM이 승인하면 확정돼요.')}</p>`+
-  `<div class="f"><label>${tx('3층.물음 막대','어느 일정의 실행 방안인가요?')}</label><select name="bar1">${ids.map(id=>`<option value="${id}"${id===pre?' selected':''}>${id} · ${esc(BAR[id].x)}</option>`).join('')}</select></div>`+
-  `<div class="f"><label>${tx('3층.물음 할 일','할 일')}</label><input name="todo" maxlength="200" required placeholder="${tx('3층.예시 할 일','예: 우리 과목 성취기준 매핑표 작성')}"></div>`+
-  `<div class="f"><label>${tx('3층.물음 기간','언제 하나요?')} <span class="mh2" id="mpt"></span></label><div class="mp" id="mp"></div><small class="mn">${tx('3층.기간 안내','일정 기간 안에서만 골라요. 달을 누르면 가까운 쪽 끝(시작 또는 끝)이 그 달로 옮겨져요. 끝에 있는 달을 한 번 더 누르면 그 달 하나만 남아요.')}</small><input type="hidden" name="start"><input type="hidden" name="end"></div>`+
-  `<div><label>${tx('3층.물음 측정','어떻게 잴까요?')}</label><select name="type">${types.map(t=>`<option value="${esc(t)}"${t==='산출물'?' selected':''}>${esc(t)}${t==='정량'?'(숫자로 셈)':t==='산출물'?'(결과물이 나옴)':'(단계로 판단)'}</option>`).join('')}</select></div>`+
+ inf.innerHTML=`<h4>${tx('3층.올리기 제목','실행 방안 올리기')} · ${esc(MODE.org)}</h4><p>${tx('3층.올리기 안내2','올리면 \'승인 대기\'로 들어가고, 팀장·PM이 승인하면 확정돼요. 기간과 측정 방법은 실행 방안을 실행 과제로 묶을 때 정해요.')}</p>`+
+  `<div class="f"><label>${tx('3층.물음 세부','어느 세부 추진 과제의 실행 방안인가요?')}</label><select name="sub">${ids.map(id=>`<option value="${id}"${id===pre?' selected':''}>${id} · ${esc(BAR[id].x)}</option>`).join('')}</select></div>`+
+  `<div class="f"><label>${tx('3층.물음 실행 방안','실행 방안')}</label><input name="todo" maxlength="200" required placeholder="${tx('3층.예시 할 일','예: 우리 과목 성취기준 매핑표 작성')}"></div>`+
   `<div><label>${tx('3층.물음 이름','입력자 이름')}</label><input name="by" maxlength="40" required></div>`+
-  `<div class="qn" hidden><label>${tx('3층.물음 목표값','목표값(숫자)')}</label><input name="goal" type="number" min="0" step="any" placeholder="예: 6"></div>`+
-  `<div class="qn" hidden><label>${tx('3층.물음 단위','단위')}</label><input name="unit" maxlength="20" placeholder="예: 개, 교, 명"></div>`+
-  `<details class="f"><summary>${tx('3층.더 적기','더 적기(선택)')}</summary><div class="mo"><div><label>${tx('3층.물음 담당','담당')}</label><input name="owner" maxlength="40"></div><div><label>${tx('3층.물음 올해 일','올해(2026년) 하던 일과 이어지면')}</label><input name="link" maxlength="200" placeholder="${tx('3층.예시 올해 일','예: 올해 만든 학습맵 코드표를 이어서 씀')}"></div>`+
-  `</div></details>`+foot();
- const tg=()=>inf.querySelectorAll('.qn').forEach(el=>el.hidden=inf.type.value!=='정량');inf.type.addEventListener('change',tg);tg();
- const mp=document.getElementById('mp'),mpt=document.getElementById('mpt');
- const range=()=>{const b=BAR[inf.bar1.value];return [b.s,b.e]};
- const paint=()=>{const [lo,hi]=range();let st=+inf.start.value,en=+inf.end.value;if(!(st>=lo&&st<=hi))st=lo;if(!(en>=st&&en<=hi))en=hi;inf.start.value=st;inf.end.value=en;
-  let h='';for(let y=Math.ceil(lo/12);y<=Math.ceil(hi/12);y++){h+=`<div class="my"><b>${2026+y}</b><div>`;for(let m=(y-1)*12+1;m<=y*12;m++){const ok=m>=lo&&m<=hi;h+=`<button type="button" data-m="${m}"${ok?'':' disabled'} class="${m>=st&&m<=en?'on':''}${m===st?' a':''}${m===en?' z':''}" aria-pressed="${m>=st&&m<=en}" aria-label="${ym(m)}">${(m-1)%12+1}</button>`}h+='</div></div>'}
-  mp.innerHTML=h;mpt.textContent=`${ym(st)} ~ ${ym(en)} · ${en-st+1}개월`};
- mp.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||b.disabled)return;const m=+b.dataset.m,st=+inf.start.value,en=+inf.end.value;
-  if(m===st||m===en){inf.start.value=m;inf.end.value=m}else if(m<st)inf.start.value=m;else if(m>en)inf.end.value=m;else if(m-st<en-m)inf.start.value=m;else inf.end.value=m;paint()});
- inf.bar1.addEventListener('change',()=>{inf.start.value='';inf.end.value='';paint()});
- paint();
+  `<div><label>${tx('3층.물음 맡을 사람','맡을 사람(선택)')}</label><input name="owner" maxlength="40"></div>`+
+  `<details class="f"><summary>${tx('3층.더 적기','더 적기(선택)')}</summary><div class="mo"><div class="f"><label>${tx('3층.물음 올해 일','올해(2026년) 하던 일과 이어지면')}</label><input name="link" maxlength="200" placeholder="${tx('3층.예시 올해 일','예: 올해 만든 학습맵 코드표를 이어서 씀')}"></div>`+
+  `</div></details><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">`+foot();
  try{inf.by.value=localStorage.getItem('rm-by')||''}catch(_){}
  ind.showModal()}
 function openProg(id){const o=(DBD.items||[]).find(x=>x['항목 번호']===id);if(!o)return;const q=o['측정 유형']==='정량';MODE={kind:'progress',item:id};
@@ -398,10 +384,9 @@ function openProg(id){const o=(DBD.items||[]).find(x=>x['항목 번호']===id);i
 const foot=()=>`<div class="bt"><span class="ms" id="inm"></span><button type="button" class="ib s" data-x="1">닫기</button><button type="submit" class="ib">올리기</button></div>`;
 inf.addEventListener('click',e=>{if(e.target.closest('[data-x]'))ind.close()});
 inf.addEventListener('submit',e=>{e.preventDefault();const d=Object.assign({},MODE);[...inf.elements].forEach(el=>{if(el.name)d[el.name]=el.value.trim()});
- if(d.kind==='item'){d.bars=d.bar1;delete d.bar1}
+ 
  const m=document.getElementById('inm'),btn=inf.querySelector('[type=submit]');
- if(d.kind==='item'&&d.type==='정량'&&!(+d.goal>0)){m.className='ms e';m.textContent=txp('3층.오류 목표값','정량 항목은 목표값이 필요해요.');return}
- if(d.kind==='item'&&+d.end<+d.start){m.className='ms e';m.textContent='끝나는 달이 시작하는 달보다 빨라요.';return}
+ if(d.kind==='item'&&!d.todo){m.className='ms e';m.textContent='실행 방안을 적어 주세요.';return}
  try{localStorage.setItem('rm-by',d.by)}catch(_){}
  btn.disabled=true;m.className='ms';m.textContent='올리는 중…';
  dbPost(d).then(r=>{btn.disabled=false;if(!r.ok){m.className='ms e';m.textContent=r.error||'올리지 못했어요.';return}
