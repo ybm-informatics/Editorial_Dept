@@ -380,9 +380,12 @@ ${it('index.html',1,'10대 전략',pg==='index.html','','전략')}<div class="gn
    const SP=progSubs(ids),avg=SP.p;
    const lab=`실행 과제 ${cg.length}`;
    let mt=t.querySelector('.mt');if(!mt){t.querySelector('h3').insertAdjacentHTML('afterend','<div class="mt"><span></span><b></b></div><div class="mb"><i></i></div>');mt=t.querySelector('.mt')}
-   mt.firstChild.textContent=`세부 ${n} · ${lab}`;mt.lastChild.textContent=avg==null?'—':avg+'%';
+   mt.firstChild.textContent=`${lab} · 세부 ${n}`;mt.lastChild.textContent=avg==null?'':'· '+avg+'%';
+   t.style.setProperty('--ng',Math.max(cg.length,4));t.querySelector('.mb').classList.toggle('np',avg==null);
+   {const ul=t.querySelector('ul');if(ul&&!ul.querySelector('.tth')){const li=document.createElement('li');li.className='tth';li.textContent=t.dataset.n+' '+(t.dataset.t||'');ul.prepend(li)}}
    const bar=t.querySelector('.mb i'),w=(avg||0)+'%';
    if(!anim&&typeof DBD!=='undefined'&&DBD&&!matchMedia('(prefers-reduced-motion:reduce)').matches){bar.style.width=w;bar.animate([{width:'0%'},{width:w}],{duration:900,delay:300,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}else bar.style.width=w});
+  if(!box.nextElementSibling||!box.nextElementSibling.classList.contains('tclg'))box.insertAdjacentHTML('afterend','<div class="tclg"><span><i></i>편집 주관</span><span><i class="co"></i>다른 부서 주관</span><span>칸 폭은 실행 과제 수예요 · 누르면 그 전략만 강조</span></div>');
   if(typeof DBD!=='undefined'&&DBD)anim=true}
  new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.classList&&n.classList.contains('tc'))))fill()}).observe(box,{childList:true});fill();
  window.tcFill=fill;

@@ -96,6 +96,16 @@ section.tf .tfl{display:none!important}section.tf{display:block!important;margin
 #tasks .tc ul li{font-size:13.5px;line-height:1.6;color:#f3f4f6}#tasks .tc ul li b{color:#fde047;margin-right:8px;font-family:Arial,sans-serif}
 #tasks .tc:hover ul,#tasks .tc:focus-visible ul{display:block}
 #tasks .tc>:not(h3):not(ul):not(.mt):not(.mb){display:none}
+/* 한 줄 비율 띠: 칸 폭 = 실행 과제 수, 색 = 주관(편집 / 다른 부서) */
+#tasks.tcs{display:flex!important;gap:4px;align-items:stretch}
+#tasks .tc{flex:var(--ng,4) 1 0;min-width:0;border:0;padding:8px 10px;background:light-dark(#e3f4f8,#0b3f4f)}
+#tasks .tc.co{background:light-dark(#eef0fe,#25234a)}
+#tasks .tc h3{font-size:13.5px;color:light-dark(#0b4f63,#cdeef6)}#tasks .tc.co h3{color:light-dark(#3c3489,#d6d3fb)}#tasks .tc.co h3 .num{color:light-dark(#534ab7,#afa9ec)}
+#tasks .tc .mt{justify-content:flex-start;gap:6px;margin-top:3px;color:light-dark(#0e7490,#8fd6e6);overflow:hidden;text-overflow:ellipsis}#tasks .tc.co .mt{color:light-dark(#534ab7,#afa9ec)}
+#tasks .tc .mb{height:4px;background:rgba(255,255,255,.7)}#tasks .tc .mb.np{display:none}
+#tasks .tc:nth-last-child(-n+3) ul{left:auto;right:0}#tasks .tc ul li.tth{font-weight:700;color:#fff;margin-bottom:4px;padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,.2)}
+.tclg{display:flex;gap:14px;font-size:11.5px;color:var(--sub);margin-top:6px}.tclg i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px;background:light-dark(#e3f4f8,#0b3f4f)}.tclg i.co{background:light-dark(#eef0fe,#25234a)}
+@media (max-width:760px){#tasks.tcs{display:grid!important;grid-template-columns:1fr 1fr}#tasks .tc ul{right:auto!important;left:0!important}}
 
 @media (max-width:980px){.hx2 .hr2{flex-wrap:wrap;gap:14px}.hx2 .hr2 h1{flex-basis:100%}.hx2 .bslot{flex:1 1 280px}}
 @media (max-width:640px){.hx2 .gk2>div{padding:0 10px;min-width:0}.hx2 .gk2 b{font-size:22px}.hx2 .bslot{flex-basis:100%}.hx2 .tb1{gap:4px 16px;overflow-x:auto;flex-wrap:nowrap}}
@@ -397,8 +407,8 @@ dialog::backdrop{background:rgba(14,116,144,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12171337"></script>
-<script src="db.js?v=12171337"></script>
+<script src="data.js?v=12171342"></script>
+<script src="db.js?v=12171342"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
