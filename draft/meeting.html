@@ -264,6 +264,31 @@ tr[hidden],.tk[hidden]{display:none}
 .cv .ai2 .two2 .bx{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.cv .ai2 .two2 .bx i{width:22px;height:14px;border-radius:3px;border:2px solid}
 .cv .ai2 .two2 div.c .bx i{border-color:var(--cl)}.cv .ai2 .two2 div.g .bx i{border-color:var(--gp)}
 @media (max-width:900px){.cv .bld,.cv .lad,.cv .pic,.cv .ai2{grid-template-columns:1fr}.cv .arr i{transform:rotate(90deg)}.cv .notes{height:300px}}
+
+/* ── Apple 디자인 원칙 적용(회의 자료만) ──
+   ① 누르는 순간 반응 ② 지금 어디쯤인지 보이는 차례 띠 ③ 크기별 자간 ④ 막대가 왼쪽에서 자라며 방향을 알려 줌
+   ⑤ 05 비교가 바뀔 때 부드럽게(누르다 다시 눌러도 그 자리에서 이어짐) ⑥ 동작 줄이기·대비 높이기 설정 존중 */
+.cv .toc{position:sticky;top:0;z-index:20;background:var(--bg);margin:12px -6px 0;padding:10px 6px;gap:6px}
+.cv .toc::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+.cv .toc a{padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.cv .toc a:hover{text-decoration:none;border-color:#2a9fba}
+.cv .toc a.on{background:#0e7490;border-color:#0e7490;color:#fff}
+.cv .sec{scroll-margin-top:64px}
+.cv .dl button,.cv .demo a,.cv .toc a{transition:transform .28s cubic-bezier(.2,.8,.2,1),background-color .2s,border-color .2s,box-shadow .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.cv .dl button:active,.cv .demo a:active,.cv .toc a:active{transform:scale(.97);transition-duration:.1s}
+.cv .dl button:hover{border-color:#2a9fba}
+.cv .dl button:focus-visible,.cv .demo a:focus-visible,.cv .toc a:focus-visible,.cv .pick select:focus-visible{outline:3px solid #fde047;outline-offset:2px}
+.cv .top h1{letter-spacing:-.02em;line-height:1.15}
+.cv .sh h2{letter-spacing:-.012em;line-height:1.25}
+.cv .s0 h3,.cv .col h3,.cv .demo h3{letter-spacing:-.01em}
+.cv table.mx td.v,.cv .flow div b,.cv .gauge .ring b,.cv .sh .no{letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cv .pr i{transform-origin:left center;transition:transform .75s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 45ms)}
+.cv .bars.pre .pr i{transform:scaleX(0)}
+.cv .pr em{transition:opacity .4s ease-out;transition-delay:calc(var(--i,0) * 45ms + .25s)}
+.cv .bars.pre .pr em{opacity:0}
+@media (prefers-reduced-motion:reduce){.cv .pr i,.cv .pr em{transition:none}.cv .bars.pre .pr i{transform:none}.cv .bars.pre .pr em{opacity:1}.cv .dl button:active,.cv .demo a:active,.cv .toc a:active{transform:none}}
+@media (prefers-contrast:more){.cv .sec,.cv .gc,.cv .dl button,.cv .toc a,.cv .dec div,.cv .flow div{border-color:var(--ink)}.cv .toc::after{display:none}}
+@media print{.cv .toc{position:static}.cv .toc::after{display:none}.cv .bars.pre .pr i{transform:none}.cv .bars.pre .pr em{opacity:1}}
 @media (max-width:900px){.cv .dec,.cv .two,.cv .sbs,.cv .demo,.cv .steps{grid-template-columns:1fr}.cv .dl{grid-template-columns:1fr 1fr}.cv .bars{grid-template-columns:100px 1fr}.cv .flow{flex-direction:column}.cv .flow i{transform:rotate(90deg)}}
 @media print{.gnb,.pvw{display:none!important}body.hg{padding-left:0}.cv .sec{break-inside:avoid}}
 </style>
@@ -405,7 +430,7 @@ const S=M.k.s,G=M.k.g,T6=['영어팀','수학팀','음악팀','체육팀','한�
 const rows=[['tasks','상자(실행 과제)는 모두 몇 개?','많을수록 일이 잘게 나뉘어 있어요'],['bars','2층 달력에 그려질 막대는 몇 개?','상자마다 단계별로 막대가 하나씩 그려져요'],['avg_items','상자 하나에 포스트잇은 평균 몇 장?','실행 과제 하나에 묶인 실행 방안 수'],['single','포스트잇이 1장뿐인 상자','너무 잘게 나눈 건 아닌지 볼 곳'],['big','포스트잇이 8장 넘게 든 큰 상자','한 곳이 감당하기엔 너무 크게 묶인 건 아닌지 볼 곳'],['max','가장 큰 상자에 든 포스트잇 수',''],['four','기획부터 검증·운영·정착까지 네 단계를 다 거치는 상자','기획 → 개발·제작 → 적용·오픈 → 검증·운영·정착'],['quant','"20종 만들기"처럼 숫자 목표가 있는 상자','나머지는 "몇 단계까지 끝냈나"로 진척을 재요'],['tf','TF 한 곳이 책임지는 상자','TF PM이 챙겨요'],['subj','여러 과목팀이 함께 하는 상자','참여한 팀마다 진척을 따로 넣어요']];
 $('mx').innerHTML=rows.map(([k,l,n])=>{const a=S.m[k],b=G.m[k],hi=Math.abs(a-b)/Math.max(a,b,1)>=.2?' hi':'';return `<tr><td>${l}${n?`<small>${n}</small>`:''}</td><td class="v c${hi}">${a}</td><td class="v g${hi}">${b}</td></tr>`}).join('');
 /* 막대 쌍 */
-const pair=(el,keys,lab,get,sub)=>{const mx=Math.max(1,...keys.flatMap(k=>[get(S,k),get(G,k)]));$(el).innerHTML=keys.map(k=>`<div class="lb">${lab(k)}</div><div class="pr"><div class="c"><i style="width:${get(S,k)/mx*80}%"></i><em>${get(S,k)}${sub?`<small>(${sub(S,k)})</small>`:''}</em></div><div class="g"><i style="width:${get(G,k)/mx*80}%"></i><em>${get(G,k)}${sub?`<small>(${sub(G,k)})</small>`:''}</em></div></div>`).join('')};
+const pair=(el,keys,lab,get,sub)=>{const mx=Math.max(1,...keys.flatMap(k=>[get(S,k),get(G,k)]));$(el).innerHTML=keys.map((k,ix)=>`<div class="lb">${lab(k)}</div><div class="pr" style="--i:${ix}"><div class="c"><i style="width:${get(S,k)/mx*80}%"></i><em>${get(S,k)}${sub?`<small>(${sub(S,k)})</small>`:''}</em></div><div class="g"><i style="width:${get(G,k)/mx*80}%"></i><em>${get(G,k)}${sub?`<small>(${sub(G,k)})</small>`:''}</em></div></div>`).join('')};
 pair('own',['TF1','TF2','TF3','TF4','TF5','TF6','과목팀'],k=>k==='과목팀'?'과목팀<small>참여 팀이 함께</small>':`${k}<small>${TFN[k]}</small>`,(P,k)=>P.own_t[k]||0,(P,k)=>'포스트잇 '+(P.own_i[k]||0)+'장');
 pair('team',T6,k=>k,(P,k)=>P.team_t[k]||0);
 pair('strat',Object.keys(M.strat).sort(),k=>`${k}<small>${E(M.strat[k])}</small>`,(P,k)=>P.strat[k]||0);
@@ -422,13 +447,20 @@ const card=g=>`<div class="gc"><div class="hd"><span class="${tc(g.o)}">${E(g.o)
  `<ul>${g.it.map(id=>{const x=IT[id];return x?`<li><span class="${tc(x[1])}">${E(x[1].replace('팀',''))}</span><span title="${E(x[2])}">${E(x[2])}</span></li>`:''}).join('')}</ul></div>`;
 const show=sid=>{$('sel').value=sid;document.querySelectorAll('#dl button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===sid)));
  const col=(P,c)=>{const gs=P.groups.filter(g=>g.sid===sid);return `<div class="col ${c}"><h3><i style="background:var(--${c==='c'?'cl':'gp'})"></i>${P.label} · 상자 ${gs.length}개</h3>${gs.map(card).join('')}</div>`};
- $('sbs').innerHTML=col(S,'c')+col(G,'g')};
+ const box=$('sbs');box.getAnimations({subtree:true}).forEach(a=>a.cancel());box.innerHTML=col(S,'c')+col(G,'g');
+ if(SOFT){const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;[...box.querySelectorAll('.gc')].forEach((g,i)=>g.animate(RM?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:RM?160:420,delay:RM?0:Math.min(i,8)*35,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}SOFT=true};let SOFT=false;
 $('dl').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)show(b.dataset.s)});
 $('sel').addEventListener('change',e=>show(e.target.value));
 show(top[0][0]);
+/* 막대: 화면에 들어올 때 왼쪽에서 자람(처음 한 번) */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{threshold:.2});document.querySelectorAll('.cv .bars').forEach(b=>{b.classList.add('pre');io.observe(b)});
+/* 차례 띠: 지금 보고 있는 구역을 칠함 */
+ const links=[...document.querySelectorAll('.cv .toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ const mark=id=>links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+ const so=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(v)mark(v.target.id)},{rootMargin:'-70px 0px -60% 0px'});secs.forEach(x=>so.observe(x))}
 })();
 </script>
-<script src="data.js?v=12180846"></script>
-<script src="db.js?v=12180846"></script>
+<script src="data.js?v=12180848"></script>
+<script src="db.js?v=12180848"></script>
 </body>
 </html>
