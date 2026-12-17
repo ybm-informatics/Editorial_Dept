@@ -393,7 +393,7 @@ ${it('index.html',1,'10대 전략',pg==='index.html','','전략')}<div class="gn
    const SP=progSubs(ids),avg=SP.p;
    const lab=`실행 과제 ${cg.length}`;
    let mt=t.querySelector('.mt');if(!mt){t.querySelector('h3').insertAdjacentHTML('afterend','<div class="mt"><span></span><b></b></div><div class="mb"><i></i></div>');mt=t.querySelector('.mt')}
-   mt.firstChild.textContent=`${lab} · 세부 ${n}`;mt.lastChild.textContent=avg==null?'':'· '+avg+'%';
+   mt.firstChild.textContent=lab;mt.lastChild.textContent=avg==null?'':'· '+avg+'%';
    t.style.setProperty('--ng',Math.max(cg.length,4));t.querySelector('.mb').classList.toggle('np',avg==null);
    {const ul=t.querySelector('ul');if(ul&&!ul.querySelector('.tth')){const li=document.createElement('li');li.className='tth';li.textContent=t.dataset.n+' '+(t.dataset.t||'');ul.prepend(li)}}
    const bar=t.querySelector('.mb i'),w=(avg||0)+'%';
