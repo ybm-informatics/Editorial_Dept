@@ -397,8 +397,8 @@ dialog::backdrop{background:rgba(14,116,144,.4)}
  <div class="dh"><h2 id="cpT">바뀐 것 복사</h2><button class="dx" id="cpx" type="button" aria-label="닫기">×</button></div>
  <div class="db"><p id="cpm"></p><textarea id="cpta" readonly aria-label="수정 요청 내용"></textarea></div>
 </dialog>
-<script src="data.js?v=12171335"></script>
-<script src="db.js?v=12171335"></script>
+<script src="data.js?v=12171337"></script>
+<script src="db.js?v=12171337"></script>
 <script>
 {
 const esc0=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -697,7 +697,7 @@ function openBD(el){const id=el.dataset.b,o=BD[id],r=RS[el.dataset.row]||[];if(!
 function openGQ(el){const id=el.dataset.gid;let g=null,L='c';['c','s','g'].forEach(k=>{const o=(typeof GRP!=='undefined'&&GRP[k])||{};for(const sid in o){const f=o[sid].find(x=>x.id===id);if(f&&!g){g=f;L=k}}});if(!g)return;
  const key=L==='c'?'_g':L==='g'?'GPT 제안 묶음':'제안 묶음',its=((typeof DBD!=='undefined'&&DBD&&DBD.pool)||[]).filter(x=>String(x[key]||'').trim()===id);
  const TM=['영어팀','수학팀','음악팀','체육팀','한문보건팀','정보실업팀'],tc=t=>{const i=TM.indexOf(t);return i<0?'':' tc'+i},wn=typeof WN!=='undefined'?WN:{};
- const own=String(g.owner||'').split(/[,·\/]/).map(o=>o.trim()).filter(Boolean).map(o=>/^TF\d/.test(o)?`<span class="og tf">${esc(o)}${wn['t'+o.slice(2)]?` <small>${esc(wn['t'+o.slice(2)])}</small>`:''}</span>`:`<span class="og">${esc(o==='과목팀'?'과목팀 전체':o)}</span>`).join('')||'<span class="og">맡을 곳 미정</span>';
+ const own=String(g.owner||'').split(/[,·\/]/).map(o=>o.trim()).filter(Boolean).map(o=>/^TF\d/.test(o)?`<span class="og tf">${esc(o)}${wn['t'+o.slice(2)]?` <small>${esc(wn['t'+o.slice(2)])}</small>`:''}</span>`:`<span class="og">${esc(o)}</span>`).join('')||'<span class="og">맡을 곳 미정</span>';
  const sg=L==='c'?(typeof PV!=='undefined'&&PV?(PV==='g'?'GPT 제안':'Claude 제안'):''):L==='g'?'GPT 제안':'Claude 제안',pr=L==='c'&&typeof GPR!=='undefined'&&GPR[id]?GPR[id]:null,p=pr?pr.p:null,q=g.meas==='정량';
  const goal=q?(g.goal?esc(g.goal+(g.unit||'')):'—'):(g.st.length?g.st.length+'단계':'—'),done=!pr?'—':q?esc(pr.q||'—'):(()=>{const v=Object.values(pr.vr||{}).map(Number).filter(x=>!isNaN(x));return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length)+'단계':Math.round(p/100*g.st.length)+'단계'})();
  const R=34,C=2*Math.PI*R,ring=p==null?`<div class="gqn">${sg?'확정 전':'입력 전'}<br><small>진척 없음</small></div>`:`<svg viewBox="0 0 84 84" width="92" height="92" aria-label="진척 ${p}%"><circle cx="42" cy="42" r="${R}" fill="none" stroke="light-dark(#e2eef2,#1e3a44)" stroke-width="10"/><circle cx="42" cy="42" r="${R}" fill="none" stroke="${p>=100?'#10b981':'#0e7490'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-p/100)).toFixed(1)}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${p}%</text></svg>`;

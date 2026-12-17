@@ -431,7 +431,7 @@ ${it('index.html',1,'10대 전략',pg==='index.html','','전략')}<div class="gn
   const es=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ALL=['영어팀','수학팀','음악팀','체육팀','한문보건팀','정보실업팀'],teams=Object.keys(own).filter(o=>ALL.includes(o)),other=Object.keys(own).filter(o=>!ALL.includes(o)&&o!=='과목팀');
   const allT=own['과목팀']||ALL.every(t=>own[t]);
-  if(allT)wc.insertAdjacentHTML('beforeend',`<span class="og own" title="${ALL.map(t=>t+(own[t]?' '+own[t]:'')).join(' · ')}">과목팀 전체</span>`);
+  if(allT)wc.insertAdjacentHTML('beforeend',`<span class="og own" title="${ALL.map(t=>t+(own[t]?' '+own[t]:'')).join(' · ')}">과목팀</span>`);
   else teams.forEach(o=>wc.insertAdjacentHTML('beforeend',`<span class="og own tc${ALL.indexOf(o)}" title="확정된 실행 과제 ${own[o]}개 담당">${es(o)}</span>`));
   other.forEach(o=>{const m=o.match(/^TF(\d)/),pm=m&&typeof WN!=='undefined'&&WN['t'+m[1]];wc.insertAdjacentHTML('beforeend',m?`<span class="wt wf own" title="확정된 실행 과제 ${own[o]}개 담당">TF${m[1]}${pm?`<small>${es(pm)}</small>`:''}</span>`:`<span class="og own" title="확정된 실행 과제 ${own[o]}개 담당">${es(o)}</span>`)});
   const src=nm.querySelector('.src'),nb=nm.querySelector('b');if(src&&nb&&!nb.title)nb.title=src.textContent.trim();
