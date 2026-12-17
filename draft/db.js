@@ -45,8 +45,11 @@ function dbApply(d){
 /* 실행 과제(3층에서 정리): GRP.c = 확정, GRP.s = Claude 제안, GRP.g = GPT 제안. 세부 추진 과제 번호별 목록 */
 const GST=[['기획','p'],['개발·제작','m'],['적용·오픈','a'],['검증·운영·정착','u']];
 const GRP={c:{},s:{},g:{}};let GMODE='auto';
+/* 제안 미리보기: 'Claude 제안' 또는 'GPT 제안'대로 실행 방안을 묶었다고 치고 1·2·3층을 모두 그린다. 층을 옮겨도 유지(세션), ?view=s|g|c 로도 바꿈 */
+const PV=(()=>{try{const q=new URLSearchParams(location.search).get('view');if(q!==null){sessionStorage.setItem('rmView',q==='c'?'':q);return q==='c'?'':q}return sessionStorage.getItem('rmView')||''}catch(e){return ''}})();
 function grpBuild(d){GRP.c={};GRP.s={};GRP.g={};const cnt={};(d.pool||[]).forEach(x=>{['묶음','제안 묶음','GPT 제안 묶음'].forEach(k=>{const g=x[k];if(g)cnt[g]=(cnt[g]||0)+1})});
- (d.groups||[]).forEach(g=>{const k=g['구분']==='확정'?'c':g['구분']==='제안'?'s':g['구분']==='GPT 제안'?'g':'';if(!k)return;const sid=String(g['세부 추진 과제 번호']||'').trim();const own=(d.gbars||[]).filter(b=>b['묶음 번호']===g['묶음 번호']).sort((p,q)=>(+p['순서']||0)-(+q['순서']||0)),cOf=k=>(GST.find(y=>y[0]===k)||['',''])[1],st=(own.length?own.map(b=>[+b['시작 월(1~36)']||0,+b['끝 월(1~36)']||0,cOf(b['단계']),b['단계'],String(b['이름']||'').trim()]):GST.map(([nm,c])=>[+g[nm+' 시작']||0,+g[nm+' 끝']||0,c,nm,String(g[nm+' 이름']||'').trim()])).filter(x=>x[0]&&x[1]>=x[0]),ss=st.map(x=>x[0]),ee=st.map(x=>x[1]);(GRP[k][sid]=GRP[k][sid]||[]).push({id:g['묶음 번호'],sub:sid,name:g['묶음 이름'],owner:g['맡을 곳']||'',out:String(g['산출물']||'').trim(),meas:g['측정 방식']||'단계',goal:g['목표값']||'',unit:g['단위']||'',st,s:ss.length?Math.min(...ss):(+g['시작 월(1~36)']||0),e:ee.length?Math.max(...ee):(+g['끝 월(1~36)']||0),n:cnt[g['묶음 번호']]||0})})}
+ (d.groups||[]).forEach(g=>{const k=g['구분']==='확정'?'c':g['구분']==='제안'?'s':g['구분']==='GPT 제안'?'g':'';if(!k)return;const sid=String(g['세부 추진 과제 번호']||'').trim();const own=(d.gbars||[]).filter(b=>b['묶음 번호']===g['묶음 번호']).sort((p,q)=>(+p['순서']||0)-(+q['순서']||0)),cOf=k=>(GST.find(y=>y[0]===k)||['',''])[1],st=(own.length?own.map(b=>[+b['시작 월(1~36)']||0,+b['끝 월(1~36)']||0,cOf(b['단계']),b['단계'],String(b['이름']||'').trim()]):GST.map(([nm,c])=>[+g[nm+' 시작']||0,+g[nm+' 끝']||0,c,nm,String(g[nm+' 이름']||'').trim()])).filter(x=>x[0]&&x[1]>=x[0]),ss=st.map(x=>x[0]),ee=st.map(x=>x[1]);(GRP[k][sid]=GRP[k][sid]||[]).push({id:g['묶음 번호'],sub:sid,name:g['묶음 이름'],owner:g['맡을 곳']||'',out:String(g['산출물']||'').trim(),meas:g['측정 방식']||'단계',goal:g['목표값']||'',unit:g['단위']||'',st,s:ss.length?Math.min(...ss):(+g['시작 월(1~36)']||0),e:ee.length?Math.max(...ee):(+g['끝 월(1~36)']||0),n:cnt[g['묶음 번호']]||0})})
+ if(PV==='s'||PV==='g'){GRP.real=GRP.c;GRP.c=GRP[PV];const key=PV==='g'?'GPT 제안 묶음':'제안 묶음';[d.pool||[],d.items||[]].forEach(a=>a.forEach(x=>{x['묶음']=x[key]||'';x['단계']=''}))}}
 const GPR={};
 function gprogBuild(d){for(const k in GPR)delete GPR[k];const last={};(d.gprog||[]).forEach(o=>{const k=o['묶음 번호']+'|'+o['입력 단위'];if(!last[k]||String(o['분기'])>String(last[k]['분기']))last[k]=o});
  Object.values(last).forEach(o=>{const g=GPR[o['묶음 번호']]=GPR[o['묶음 번호']]||{u:{},v:{},vr:{}};g.u[o['입력 단위']]=+o['진척 %']||0;g.v[o['입력 단위']]=+o['실적값']||0;g.vr[o['입력 단위']]=o['실적값']});
@@ -54,7 +57,7 @@ function gprogBuild(d){for(const k in GPR)delete GPR[k];const last={};(d.gprog||
  for(const id in GPR){const m=GM_[id]||{},v=Object.values(GPR[id].u);if(m['측정 방식']==='정량'&&+m['목표값']>0){const sum=Object.values(GPR[id].v).reduce((a,b)=>a+b,0);GPR[id].p=Math.min(100,Math.round(sum/+m['목표값']*100));GPR[id].q=sum+(m['단위']||'')+' / '+m['목표값']+(m['단위']||'')}else GPR[id].p=Math.round(v.reduce((a,b)=>a+b,0)/v.length)}
  if(typeof SUBMODE!=='undefined'&&SUBMODE&&typeof PROG_REAL!=='undefined'){const by={};Object.keys(GRP.c).forEach(sid=>GRP.c[sid].forEach(g=>{if(GPR[g.id])(by[sid]=by[sid]||[]).push(GPR[g.id].p)}));
   for(const sid in by){const a=by[sid];PROG_REAL[sid]={p:Math.round(a.reduce((x,y)=>x+y,0)/a.length),n:a.length,ok:a.filter(x=>x>=100).length,sum:0}}}}
-function gmode(){return GMODE==='auto'?(Object.keys(GRP.c).length?'c':'s'):GMODE}
+function gmode(){return GMODE==='auto'?'c':GMODE}
 let DBD=null;
 /* 문구 탭: data-tx="열쇠"가 붙은 자리의 글을 시트 글로 바꾼다. 굵게(<b>)·줄 바꿈(<br>)·작게(<small>)만 허용 */
 const TXT={};
@@ -231,7 +234,8 @@ function subMode(d){for(const k in DRAFT)delete DRAFT[k];(d.bars||[]).forEach(b=
  '.gnb .gnb-sm a.gnb-i{font-size:13.5px}.gnb .gnb-sm .gnb-n{background:transparent;color:#b9e6f0}'+
  '.gnb .gnb-tc{margin:2px 8px 6px 34px;border-left:2px solid #2a9fba;padding:2px 0 2px 4px;max-height:46vh;overflow:auto;scrollbar-width:thin}'+
  '.gnb .gnb-tc button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:3px 6px;font:12.5px/1.6 inherit;color:#b9e6f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}'+
- '.gnb .gnb-tc button:hover,.gnb .gnb-tc button:focus-visible{color:#fff;font-weight:700;outline:none}.gnb .gnb-tc button[aria-current=true]{color:#fff;font-weight:700;background:rgba(236,253,245,.16)}'+
+ '.gnb .gnb-tc button.cp{display:inline-block;width:auto;margin:3px 4px 3px 0;padding:1px 9px;font-size:12.5px;font-weight:700;line-height:1.7;border-radius:6px;overflow:visible}.gnb .gnb-tc button.cp:not(.tf):not([class*=tc]){background:#d9f1f7;color:#0e7490}.gnb .gnb-tc button.cp:hover,.gnb .gnb-tc button.cp[aria-current=true]{box-shadow:0 0 0 2px #fde047;font-weight:800}.gnb .gnb-tc button.cp.tf:hover,.gnb .gnb-tc button.cp.tf[aria-current=true]{color:#fde047;background:#334155}'+
+  '.gnb .gnb-tc button:hover,.gnb .gnb-tc button:focus-visible{color:#fff;font-weight:700;outline:none}.gnb .gnb-tc button[aria-current=true]{color:#fff;font-weight:700;background:rgba(236,253,245,.16)}'+
  '.gnb .gnb-t,.gnb .gnb-tc,.gnb .gnb-br small,.gnb .gnb-sc span{opacity:0;transition:opacity .12s}'+
  '.gnb:hover .gnb-t,.gnb:hover .gnb-tc,.gnb:hover .gnb-br small,.gnb:hover .gnb-sc span,.gnb:focus-within .gnb-t,.gnb:focus-within .gnb-tc,.gnb:focus-within .gnb-br small,.gnb:focus-within .gnb-sc span{opacity:1}'+
  '.gnb:not(:hover):not(:focus-within) .gnb-tc{display:none}.gnb:not(:hover):not(:focus-within) .gnb-sc{height:1px;padding:0;margin:10px 14px 4px;background:#0a8bad}'+
@@ -274,8 +278,8 @@ ${it('index.html',1,'10대 전략',pg==='index.html','','전략')}<div class="gn
  window.gnbToc=function(){const box=document.querySelector('.gnb .gnb-tc');if(!box)return;let L=[];
   if(pg==='roadmap.html')L=[...document.querySelectorAll('#g .gp')].map(e=>({el:e,t:((e.querySelector('.num')?.textContent||'')+' '+[...e.childNodes].filter(n=>!(n.classList&&n.classList.contains('num'))).map(n=>n.textContent).join('')).trim(),go:()=>e.scrollIntoView({behavior:'smooth',block:'start'})}));
   else if(pg==='index.html')L=[...document.querySelectorAll('#grid .tk')].filter(e=>!e.hidden).map(e=>({el:e,t:(e.querySelector('.no')?.textContent||'')+' '+(e.querySelector('h2')?.textContent||''),go:()=>e.scrollIntoView({behavior:'smooth',block:'start'})}));
-  else if(pg==='teams.html')L=[...document.querySelectorAll('#pa button,#pt button,#ps button')].map(b=>({t:[...b.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(' '),on:b.getAttribute('aria-pressed')==='true',go:()=>{b.click();window.scrollTo({top:0,behavior:'smooth'});setTimeout(gnbToc,50)}}));
-  box.querySelectorAll('button').forEach(b=>b.remove());L.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.t;b.title=o.t;if(o.on)b.setAttribute('aria-current','true');b.onclick=()=>{box.querySelectorAll('button[aria-current]').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','true');if(window.gnbTocKick)gnbTocKick(b);o.go()};box.appendChild(b)});box.hidden=!L.length;box.__els=L.map(o=>o.el||null);if(window.gnbTocKick)gnbTocKick()};
+  else if(pg==='teams.html')L=[...document.querySelectorAll('#pa button,#pt button,#ps button')].map(b=>({t:[...b.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(' '),ck:b.closest('#pt')?'tf':b.closest('#ps')?'sj':'',lb:b.closest('#pt')?(b.childNodes[0]||{}).textContent:b.closest('#ps')?String((b.childNodes[0]||{}).textContent||'').replace(/팀$/,'').trim():'',k:b.dataset.k,on:b.getAttribute('aria-pressed')==='true',go:()=>{b.click();window.scrollTo({top:0,behavior:'smooth'});setTimeout(gnbToc,50)}}));
+  box.querySelectorAll('button').forEach(b=>b.remove());const TM6=['영어팀','수학팀','음악팀','체육팀','한문보건팀','정보실업팀'];L.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.ck?o.lb:o.t;b.title=o.t;if(o.ck){b.className='cp og'+(o.ck==='tf'?' tf':(i=>i<0?'':' tc'+i)(TM6.findIndex(t=>o.t.indexOf(t.replace(/팀$/,''))===0)))}if(o.on)b.setAttribute('aria-current','true');b.onclick=()=>{box.querySelectorAll('button[aria-current]').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','true');if(window.gnbTocKick)gnbTocKick(b);o.go()};box.appendChild(b)});box.hidden=!L.length;box.__els=L.map(o=>o.el||null);if(window.gnbTocKick)gnbTocKick()};
  if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
 })();
 
@@ -460,3 +464,18 @@ ${it('index.html',1,'10대 전략',pg==='index.html','','전략')}<div class="gn
     [...m.target.querySelectorAll(':scope>.pi,:scope>.kbx,:scope>.gr,:scope>.ih')].slice(0,40).forEach((r,i)=>{r.classList.remove('fxr');void r.offsetWidth;r.style.setProperty('--i',i);r.classList.add('fxr')});
     arm(m.target)}});if(re)requestAnimationFrame(()=>arm(out))}).observe(out,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
  arm(out)})();
+
+/* 보기 바꾸개: 화면 오른쪽 위. 제안 미리보기일 땐 노란 띠로 알림 */
+(function(){if(!/(index|roadmap|teams)\.html$|\/draft\/$/.test(location.pathname))return;
+ const st=document.createElement('style');st.textContent='.lyb{display:none!important}.gms [data-gm=s],.gms [data-gm=g]{display:none!important}'+
+ '.pvw{position:fixed;top:10px;right:14px;z-index:60;display:flex;gap:4px;align-items:center;background:light-dark(#fff,#0f172a);border:1px solid light-dark(#cbd5e1,#334155);border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:13.5px}'+
+ '.pvw>span{padding:0 6px 0 8px;font-weight:700;color:light-dark(#475569,#94a3b8)}.pvw button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:5px 12px;background:none;color:light-dark(#334155,#cbd5e1);cursor:pointer}.pvw button[aria-pressed=true]{background:#0e7490;color:#fff}.pvw button.s[aria-pressed=true]{background:#7c3aed}.pvw button.g[aria-pressed=true]{background:#0f766e}.pvw button[hidden]{display:none}'+
+ '.pvb{position:sticky;top:0;z-index:55;background:#fde047;color:#1f2937;text-align:center;font-weight:700;font-size:14px;padding:7px 12px}.pvb small{font-weight:600;margin-left:8px}'+
+ '@media(max-width:760px){.pvw{top:auto;bottom:70px;right:10px}}@media print{.pvw{display:none}}';document.head.appendChild(st);
+ const go=v=>{try{sessionStorage.setItem('rmView',v)}catch(e){}const u=new URL(location.href);u.searchParams.delete('view');if(v)u.searchParams.set('view',v);location.href=u.toString()};
+ const mk=()=>{const w=document.createElement('div');w.className='pvw';w.setAttribute('role','group');w.setAttribute('aria-label','보기');
+  w.innerHTML='<span>보기</span>'+[['','c','실행 과제'],['s','s','Claude 제안'],['g','g','GPT 제안']].map(([v,c,t])=>`<button type="button" class="${c}" data-v="${v}" aria-pressed="${PV===v}"${v==='g'?' hidden':''}>${t}</button>`).join('');
+  w.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b&&b.dataset.v!==PV)go(b.dataset.v)});document.body.appendChild(w);
+  if(PV){const b=document.createElement('div');b.className='pvb';b.innerHTML=`${PV==='g'?'GPT':'Claude'} 제안대로 묶었을 때의 미리보기예요<small>확정 아님 · 진척은 비어 있어요 · 오른쪽 위 ‘실행 과제’를 누르면 돌아가요</small>`;document.body.prepend(b)}
+  const chk=()=>{const g=w.querySelector('[data-v=g]');if(g)g.hidden=!(Object.keys(GRP.g||{}).length||PV==='g')};chk();setInterval(chk,1500)};
+ if(document.body)mk();else document.addEventListener('DOMContentLoaded',mk)})();
