@@ -4,6 +4,9 @@
     { group: '단원 구성', items: [
       { href: '', title: '단원 구성 교차 검증', note: '사람·클로드·GPT 세 안, 차시 합의안', date: '12. 18.' },
       { href: 'toc/', title: '목차 구성안', note: '확정 목차, 제목안 비교, 집필 키워드', date: '12. 18.' }
+    ] },
+    { group: '책 구조', items: [
+      { href: 'map/', title: '책 구조 한눈에', note: '관계도·흐름도·플랫폼·보안 등 그림 9장', date: '12. 18.' }
     ] }
   ];
 

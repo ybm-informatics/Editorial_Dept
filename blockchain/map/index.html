@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디사블 책 구조 한눈에</title>
+<meta name="claude:search" content="고등학교 「디지털 사회와 블록체인」 교과서의 확정 목차를 바탕으로 책 구조를 아홉 장의 그림으로 보여 주는 내부 검토 페이지이다. 개념 관계도, 개념·이해·실습 흐름도, 초고에서 확정 목차로의 재배치도, 책과 실습 플랫폼 노선도, 정보 보안 특색, 역량 분포, 평가 지도, 질문 사다리, 용어 지도를 담았고, 그림마다 설명과 읽는 법, 근거를 붙였다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f172a);--ink:light-dark(#0b1220,#e2e8f0);--sub:light-dark(#36445a,#94a3b8);--mut:light-dark(#64748b,#7c8aa0);--card:light-dark(#f1f5f9,#1e293b);--line:light-dark(#c3cdd9,#334155);--line2:light-dark(#94a3b8,#64748b);--acc:light-dark(#0e7490,#5ec1d8);--yel:#fde047;--sp:cubic-bezier(.2,.8,.2,1);
+--tl:light-dark(#E1F5EE,#04342C);--tb:light-dark(#1D9E75,#5DCAA5);--td:light-dark(#085041,#E1F5EE);
+--cl:light-dark(#FAECE7,#4A1B0C);--cb:light-dark(#D85A30,#F0997B);--cd:light-dark(#712B13,#FAECE7);
+--pl:light-dark(#EEEDFE,#26215C);--pb:light-dark(#7F77DD,#AFA9EC);--pd:light-dark(#3C3489,#EEEDFE);
+--gl:light-dark(#EFEFEF,#2C2C2C);--gb:light-dark(#878787,#B3B3B3);--gd:light-dark(#444444,#EFEFEF);
+--kl:light-dark(#FBEAF0,#4B1528);--kb:light-dark(#D4537E,#ED93B1);--kd:light-dark(#72243E,#FBEAF0);
+--al:light-dark(#FAEEDA,#412402);--ab:light-dark(#BA7517,#EF9F27);--ad:light-dark(#633806,#FAEEDA)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:20px max(2.5vw,14px) 60px}
+h1,h2{font-weight:900;letter-spacing:-.02em;margin:0;line-height:1.2}
+h3{font-weight:800;margin:0;font-size:15px}
+.top{position:relative;background:linear-gradient(120deg,#0b5a72 0%,#0e7490 100%);color:#fff;border-radius:14px;padding:0 24px;overflow:hidden}
+.hr{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:20px 0}
+.hr .tt{flex:1 1 360px}
+.eb{font-size:13px;font-weight:700;color:#b9e6f0}.eb a{color:var(--yel);text-decoration:none}
+.top h1{font-size:clamp(24px,2.8vw,32px);margin-top:4px}
+.st{margin:6px 0 0;color:#d9f1f7;font-size:14.5px;max-width:64ch}
+.gk{display:flex;flex:none}
+.gk>div{padding:0 18px;border-left:1.5px solid rgba(165,243,252,.3);text-align:center;min-width:72px}
+.gk>div:first-child{border-left:0}
+.gk b{display:block;font-size:32px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.gk b.y{color:var(--yel)}
+.gk span{font-size:12px;color:#b9e6f0;white-space:nowrap}
+.tb{position:sticky;top:0;z-index:20;display:flex;gap:4px 20px;overflow-x:auto;margin:0 -24px;padding:0 24px;background:rgba(6,60,78,.55);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-top:1px solid rgba(165,243,252,.18);scrollbar-width:none}
+.tb a{position:relative;flex:none;color:#d9f1f7;text-decoration:none;font-size:14px;font-weight:700;padding:11px 0 10px}
+.tb a.on{color:#fff}
+.tb .ind{position:absolute;bottom:0;height:3px;background:var(--yel);border-radius:2px;transition:transform .45s var(--sp),width .45s var(--sp)}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);transform:translateX(-100%);animation:sheen 1.6s .3s var(--sp) both;pointer-events:none}@keyframes sheen{to{transform:translateX(100%)}}
+@media(max-width:640px){.top{padding:0 16px}.tb{margin:0 -16px;padding:0 16px}.gk{width:100%}.gk>div{flex:1;padding:0 8px;min-width:0}.gk b{font-size:26px}}
+section{margin-top:44px}
+.fh{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}
+.fh .no{flex:none;width:44px;height:44px;border-radius:12px;background:#0e7490;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
+.fh h2{font-size:clamp(20px,2.2vw,24px)}
+.fh .lead{margin:4px 0 0;color:var(--sub);font-size:14.5px}
+.how{background:var(--card);border-radius:12px;padding:10px 14px;font-size:13.5px;color:var(--sub);margin:0 0 14px}
+.how b{color:var(--ink);font-weight:800;margin-right:6px}
+.fig{border:1px solid var(--line);border-radius:14px;padding:18px}
+.src{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:12.5px;color:var(--mut)}
+.tag{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--sub)}
+.tag.j{border-style:dashed}
+.scx{overflow-x:auto}
+.scx svg{display:block;min-width:620px}
+svg .th{font:700 14px "Pretendard Variable",Pretendard,system-ui,sans-serif}
+svg .ts{font:500 12px "Pretendard Variable",Pretendard,system-ui,sans-serif;fill:var(--sub)}
+svg .t13{font:600 13px "Pretendard Variable",Pretendard,system-ui,sans-serif}
+.nt rect{fill:var(--tl);stroke:var(--tb)}.nt text{fill:var(--td)}
+.nc rect{fill:var(--cl);stroke:var(--cb)}.nc text{fill:var(--cd)}
+.np rect{fill:var(--pl);stroke:var(--pb)}.np text{fill:var(--pd)}
+.ng rect{fill:var(--gl);stroke:var(--gb)}.ng text{fill:var(--gd)}
+.lt{stroke:var(--tb)}.lc{stroke:var(--cb)}.lp{stroke:var(--pb)}.lg{stroke:var(--gb)}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--sub);margin:0 0 12px}
+.lgd i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* 2 흐름도 */
+.un{font-size:15px;font-weight:900;margin:18px 0 8px}.un:first-child{margin-top:0}
+.un small{font-size:12px;font-weight:600;color:var(--mut);margin-left:6px}
+.rw{margin:0 0 12px}
+.rt{font-size:13px;font-weight:700;margin:0 0 5px}
+.rt em{font-style:normal;color:var(--mut);font-weight:500;margin-left:6px;font-size:12px}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr);align-items:stretch}
+.bx{font-size:12.5px;line-height:1.45;border-radius:9px;padding:7px 9px;border:1px solid}
+.bk{background:var(--gl);color:var(--gd);border-color:var(--gb)}.be{background:var(--pl);color:var(--pd);border-color:var(--pb)}.bp{background:var(--tl);color:var(--td);border-color:var(--tb)}.bp.big{border-width:2.5px}
+.ar{display:flex;align-items:center;justify-content:center;color:var(--line2)}
+/* 4 노선도 */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 20px;max-width:520px}
+.sc{text-align:center}.sc .n{width:66px;height:66px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:900}
+.sc span{font-size:12.5px;color:var(--sub);line-height:1.35;display:block}
+.n1{background:var(--tl);color:var(--td)}.n2{background:var(--gl);color:var(--gd)}.n3{background:var(--cl);color:var(--cd)}
+.track{position:relative;padding-left:36px;columns:2 420px;column-gap:40px}
+.ub{font-size:14px;font-weight:900;margin:0 0 8px;break-after:avoid}
+.ug{break-inside:avoid;position:relative;margin:0 0 14px}
+.ug::before{content:"";position:absolute;left:-24px;top:28px;bottom:6px;width:3px;background:var(--line)}
+.sn{position:relative;margin:0 0 12px}
+.dt{position:absolute;left:-30px;top:2px;width:15px;height:15px;border-radius:50%;border:2.5px solid}
+.d1{background:var(--tb);border-color:var(--tb)}.d2{background:var(--gb);border-color:var(--gb)}.d0{background:var(--bg);border-color:var(--line2)}
+.sn p{margin:0 0 5px;font-size:13.5px;line-height:1.4}.sn p em{font-style:normal;color:var(--mut);font-size:12px}
+.bd{display:flex;flex-wrap:wrap;gap:5px}
+.pc{width:24px;height:24px;border-radius:50%;background:var(--tb);color:light-dark(#fff,#04342C);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.tl{font-size:12px;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:4px}
+.tg{background:var(--gl);color:var(--gd)}.tm{color:var(--cd);border:1px dashed var(--cb)}.tp{color:var(--sub);border:1px solid var(--line)}
+/* 5 보안 */
+.hd{display:flex;align-items:center;gap:16px;margin:0 0 14px}
+.big{font-size:46px;font-weight:900;line-height:1}.big small{font-size:20px;color:var(--mut)}
+.hd p{margin:0;font-size:13.5px;color:var(--sub)}
+.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
+.tile{height:38px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff}
+.cr{background:var(--cb)}.cs{background:var(--tb)}.cp{background:var(--pb)}
+.cr,.cs,.cp{color:light-dark(#fff,#0f172a)}
+.lab{display:grid;grid-template-columns:3fr 3fr 3fr 2fr 3fr;gap:4px;font-size:12px;color:var(--mut);margin:4px 0 18px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.cd3{border-radius:14px;padding:14px 16px}
+.cd3 .ic{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:8px}
+.cd3 h3{font-size:15px}.cd3 .k{font-size:12.5px;margin:2px 0 8px;opacity:.85}
+.cd3 ul{margin:0;padding-left:17px;font-size:13px;line-height:1.6}
+.r1{background:var(--cl);color:var(--cd)}.r1 .ic{background:var(--cb);color:light-dark(#fff,#0f172a)}
+.s1{background:var(--tl);color:var(--td)}.s1 .ic{background:var(--tb);color:light-dark(#fff,#0f172a)}
+.p1{background:var(--pl);color:var(--pd)}.p1 .ic{background:var(--pb);color:light-dark(#fff,#0f172a)}
+/* 6 역량, 7 평가 */
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cpc{border:1px solid var(--line);border-radius:14px;padding:14px}
+.cpc .ic{width:40px;height:40px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:8px}
+.cpc h3{font-size:14.5px}.cpc p{font-size:12.5px;color:var(--sub);margin:2px 0 10px}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;text-align:center}
+.dt2{width:24px;height:24px;border-radius:50%;margin:0 auto 3px;border:2px solid var(--pb)}
+.v0{background:transparent;border-color:var(--line)}.v1{background:var(--pl)}.v2{background:var(--pb)}
+.dots span{font-size:11.5px;color:var(--mut)}
+.lg4{display:flex;gap:16px;font-size:12.5px;color:var(--sub);margin:14px 0 0;align-items:center;flex-wrap:wrap}
+.lg4 i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-2px;border:2px solid var(--pb)}
+.sp{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
+.sq{height:34px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.on5{background:var(--tb);color:light-dark(#fff,#0f172a)}.off5{border:1.5px dashed var(--line2);color:var(--mut)}
+.ev .ic{background:var(--tl);color:var(--td)}
+.ch5{display:flex;flex-wrap:wrap;gap:4px}.ch5 span{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--card)}
+/* 8 질문 사다리 */
+.ld{max-width:720px}
+.uh6{display:flex;align-items:center;gap:10px;margin:16px 0 8px}.uh6:first-child{margin-top:0}
+.uh6 .nm{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex:none}
+.uh6 b{font-size:14.5px;font-weight:900}.uh6 span{font-size:12.5px;color:var(--sub)}
+.q{display:block;border-radius:11px;padding:8px 12px;font-size:14px;line-height:1.4;border:1px solid;margin:0 0 6px}
+.q i{font-style:normal;font-size:11.5px;opacity:.7;margin-right:8px;font-weight:800}
+.k1 .nm,.k1 .q{background:var(--tl);color:var(--td);border-color:var(--tb)}
+.k2 .nm,.k2 .q{background:var(--cl);color:var(--cd);border-color:var(--cb)}
+.k3 .nm,.k3 .q{background:var(--pl);color:var(--pd);border-color:var(--pb)}
+.k4 .nm,.k4 .q{background:var(--kl);color:var(--kd);border-color:var(--kb)}
+.k5 .nm,.k5 .q{background:var(--al);color:var(--ad);border-color:var(--ab)}
+.dn{text-align:center;color:var(--line2);font-size:18px;line-height:1;margin:4px 0}
+/* 9 용어 */
+.tmx{display:grid;grid-template-columns:minmax(0,1.8fr) repeat(5,minmax(0,1fr));align-items:center;max-width:640px}
+.tmx .h{font-size:12.5px;color:var(--mut);text-align:center;padding:0 0 8px;font-weight:800}
+.tmx .t{font-size:13.5px;padding:8px 0;border-top:1px solid var(--line)}
+.tmx .c{display:flex;justify-content:center;align-items:center;height:100%;border-top:1px solid var(--line);padding:8px 0}
+.f{width:17px;height:17px;border-radius:50%;background:var(--tb)}
+.o{width:17px;height:17px;border-radius:50%;border:2.5px solid var(--tb)}
+.w{width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:17px solid var(--cb)}
+.lg7{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--sub);margin:0 0 12px;align-items:center}.lg7 span{display:inline-flex;align-items:center;gap:7px}
+.nt2{font-size:13px;line-height:1.65;background:var(--card);border-radius:12px;padding:12px 14px;margin:16px 0 0;max-width:640px}
+.nt2 b{font-weight:800}
+.gpt{background:var(--card);border-radius:14px;padding:16px 18px;font-size:13.5px;line-height:1.65}
+.gpt ul{margin:6px 0 0;padding-left:18px}
+footer{margin-top:40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.rv{opacity:0;transform:translateY(16px)}.rv.in{opacity:1;transform:none;transition:opacity .6s ease-out,transform .7s var(--sp)}
+@media(max-width:560px){.fig{padding:12px}.fl{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) 10px minmax(0,1fr)}.bx{font-size:11.5px;padding:6px 7px}.track{columns:1}.tile,.sq{font-size:9.5px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-transparency:reduce){.tb{background:#0b5a72;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="hr"><div class="tt"><div class="eb">고등학교 「디지털 사회와 블록체인」 · 정보실업팀 · <a href="../toc/">확정 목차 보기 →</a></div><h1>책 구조 한눈에</h1><p class="st">확정 목차(2026. 12. 18.)를 바탕으로 교육과정과 원고 초고를 맞대어, 책이 어떻게 짜여 있는지 아홉 장의 그림으로 정리했습니다. 그림마다 무엇을 보여 주는지, 읽는 법, 근거를 붙였습니다.</p></div>
+<div class="gk" aria-label="요약 숫자"><div><b>5</b><span>대단원</span></div><div><b>14</b><span>중단원</span></div><div><b class="y">9</b><span>그림</span></div></div></div>
+<nav class="tb" id="tb" aria-label="그림 바로 가기"><a href="#f1">관계도</a><a href="#f2">개념·이해·실습</a><a href="#f3">초고 재배치</a><a href="#f4">플랫폼</a><a href="#f5">보안</a><a href="#f6">역량</a><a href="#f7">평가</a><a href="#f8">질문 사다리</a><a href="#f9">용어</a><a href="#gpt">검증</a><span class="ind" id="ind"></span></nav>
+</header>
+
+<section id="f1">
+<div class="fh"><span class="no">01</span><div><h2>개념 관계도: 책을 꿰는 세 줄기</h2><p class="lead">단원마다 핵심 개념 셋을 골라, 책 전체를 꿰는 세 줄기 위에 놓았어요. 거래 기록, 보안·신뢰, 중앙에서 분산으로 가는 흐름이에요.</p></div></div>
+<div class="how"><b>읽는 법</b>세로로 읽으면 한 줄기가 단원을 따라 깊어지는 모습이에요. 화살표는 배우는 순서이고, 가로 화살표는 단원 안에서 개념이 모이는 곳이에요. 점선은 Ⅱ의 해시가 Ⅲ의 해시 체인을 만드는 재료라는 뜻이에요. Ⅴ-02 린 캔버스는 기획 도구라 줄기 밖에 두었어요.</div>
+<div class="fig scx">
+<svg viewBox="0 0 680 610" role="img" aria-labelledby="f1t"><title id="f1t">세 줄기를 따라 다섯 단원의 핵심 개념이 이어지는 관계도</title>
+<defs>
+<marker id="mt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" class="lt" stroke-width="1.6"/></marker>
+<marker id="mc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" class="lc" stroke-width="1.6"/></marker>
+<marker id="mp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" class="lp" stroke-width="1.6"/></marker>
+</defs>
+<text class="ts" x="205" y="48" text-anchor="middle">거래 기록 줄기</text><text class="ts" x="385" y="48" text-anchor="middle">보안·신뢰 줄기</text><text class="ts" x="565" y="48" text-anchor="middle">중앙 → 분산 줄기</text>
+<text class="ts" x="40" y="91">Ⅰ 디지털</text><text class="ts" x="40" y="109">사회</text><text class="ts" x="40" y="201">Ⅱ 정보</text><text class="ts" x="40" y="219">보안</text><text class="ts" x="40" y="311">Ⅲ 작동</text><text class="ts" x="40" y="329">원리</text><text class="ts" x="40" y="421">Ⅳ 사회적</text><text class="ts" x="40" y="439">활용</text><text class="ts" x="40" y="531">Ⅴ 문제</text><text class="ts" x="40" y="549">해결</text>
+<g id="nodes"></g>
+<g fill="none" stroke-width="1.6">
+<line class="lt" x1="282" y1="98" x2="306" y2="98" marker-end="url(#mt)"/><line class="lp" x1="488" y1="98" x2="464" y2="98" marker-end="url(#mp)"/>
+<line class="lt" x1="205" y1="128" x2="205" y2="176" marker-end="url(#mt)"/><line class="lc" x1="385" y1="128" x2="385" y2="176" marker-end="url(#mc)"/><line class="lp" x1="565" y1="128" x2="565" y2="176" marker-end="url(#mp)"/>
+<line class="lt" x1="205" y1="238" x2="205" y2="286" marker-end="url(#mt)"/><line class="lc" x1="385" y1="238" x2="385" y2="286" marker-end="url(#mc)"/><line class="lp" x1="565" y1="238" x2="565" y2="286" marker-end="url(#mp)"/>
+<line class="lc" x1="330" y1="238" x2="262" y2="287" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#mc)"/>
+<line class="lt" x1="205" y1="348" x2="205" y2="396" marker-end="url(#mt)"/><line class="lc" x1="385" y1="348" x2="385" y2="396" marker-end="url(#mc)"/><line class="lp" x1="565" y1="348" x2="565" y2="396" marker-end="url(#mp)"/>
+<line class="lc" x1="308" y1="428" x2="284" y2="428" marker-end="url(#mc)"/>
+<line class="lt" x1="205" y1="458" x2="205" y2="506" marker-end="url(#mt)"/><line class="lc" x1="385" y1="458" x2="385" y2="506" marker-end="url(#mc)"/><line class="lp" x1="565" y1="458" x2="565" y2="506" marker-end="url(#mp)"/>
+<line class="lp" x1="488" y1="538" x2="464" y2="538" marker-end="url(#mp)"/><line class="lc" x1="308" y1="538" x2="284" y2="538" marker-end="url(#mc)"/>
+</g>
+</svg></div>
+<div class="src">근거 <span class="tag">교육과정 핵심 아이디어·성취기준</span><span class="tag">확정 목차</span><span class="tag j">줄기 구분은 판단</span></div>
+</section>
+
+<section id="f2">
+<div class="fh"><span class="no">02</span><div><h2>개념 → 이해 활동 → 실습</h2><p class="lead">중단원마다 무엇을 배우고(개념), 어떻게 이해시키고(이해 활동), 무엇을 직접 해 보는지(실습)를 한 줄로 이었어요.</p></div></div>
+<div class="how"><b>읽는 법</b>회색은 개념, 보라는 이해 활동, 초록은 실습이에요. 초록 테두리가 굵은 칸은 직접 만들어 보는 큰 실습이에요. Ⅱ-03 지갑, Ⅳ-01 토큰, Ⅴ-03 캡스톤이 단원 끝마다 박자를 만들어요.</div>
+<div class="fig"><div class="lgd"><span><i style="background:var(--gb)"></i>개념</span><span><i style="background:var(--pb)"></i>이해 활동</span><span><i style="background:var(--tb)"></i>실습</span></div><div id="flow"></div></div>
+<div class="src">근거 <span class="tag">교육과정 해설·고려 사항·교수·학습</span><span class="tag">초고 활동</span><span class="tag j">제안: Ⅰ-01 학급 장터 기록, Ⅴ-02 블록체인 예시 린 캔버스</span></div>
+</section>
+
+<section id="f3">
+<div class="fh"><span class="no">03</span><div><h2>초고 → 확정 목차 재배치</h2><p class="lead">원고 초고(2026. 3. 30.)의 14개 단원이 확정 목차의 14개 중단원으로 어떻게 옮겨 가는지 보여 줘요.</p></div></div>
+<div class="how"><b>읽는 법</b>회색 선은 그대로 옮기는 곳, 주황 선은 나누거나 합치는 곳, 주황 점선은 일부만 옮기는 곳이에요. 초고 Ⅱ-02의 '블록체인과 해시함수'는 확정 Ⅲ-02와 겹쳐서 Ⅲ-02로 보내요. 보라 선은 순서를 바꾼 Ⅴ단원이에요.</div>
+<div class="fig scx">
+<svg viewBox="0 0 900 670" role="img" aria-labelledby="f3t" style="min-width:760px"><title id="f3t">초고 단원에서 확정 목차 중단원으로의 재배치도</title>
+<defs>
+<marker id="mg3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" class="lg" stroke-width="1.6"/></marker>
+<marker id="mc3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" class="lc" stroke-width="1.6"/></marker>
+<marker id="mp3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" class="lp" stroke-width="1.6"/></marker>
+</defs>
+<text class="ts" x="165" y="46" text-anchor="middle">초고 (2026. 3. 30.)</text><text class="ts" x="710" y="46" text-anchor="middle">확정 목차 (2026. 12. 18.)</text>
+<g id="remap"></g>
+</svg></div>
+<div class="src">근거 <span class="tag">초고 목차·본문 소제목</span><span class="tag">확정 목차</span></div>
+</section>
+
+<section id="f4">
+<div class="fh"><span class="no">04</span><div><h2>책과 실습 플랫폼 노선도</h2><p class="lead">인하대 실습 플랫폼 프로토의 활동 9개와 초고에 나오는 바깥 도구를 중단원(역)에 붙였어요. 플랫폼을 우리가 고칠 때 무엇을 더 만들지 보여 줘요.</p></div></div>
+<div class="how"><b>읽는 법</b>초록 역은 플랫폼 활동이 있는 곳, 회색 역은 바깥 도구만 쓰는 곳, 빈 원은 디지털 실습이 없는 곳이에요. 초록 동그라미 숫자는 프로토 활동 번호(①개인키·공개키 ②해시함수 ③디지털 서명 ④P2P ⑤블록 ⑥트랜잭션 ⑦블록체인 ⑧분산 ⑨컨트랙트 마법사)예요. 주황 점선은 새로 만들 후보예요. 거래와 배포는 모두 연습용 토큰 환경에서 해요.</div>
+<div class="fig">
+<div class="stats"><div class="sc"><div class="n n1">9</div><span>플랫폼 활동<br>Ⅱ·Ⅲ에 몰림</span></div><div class="sc"><div class="n n2">3</div><span>바깥 도구<br>지갑·테스트넷·탐색기</span></div><div class="sc"><div class="n n3">6</div><span>새로 만들<br>실습 후보</span></div></div>
+<div class="track" id="track"></div></div>
+<div class="src">근거 <span class="tag">프로토 활동 이름</span><span class="tag">초고 실습</span><span class="tag j">배치는 후보: 활동 기능 확인 필요</span><span class="tag j">만들 것은 제안</span></div>
+</section>
+
+<section id="f5">
+<div class="fh"><span class="no">05</span><div><h2>정보 보안 특색</h2><p class="lead">중단원 14개 모두에 정보 보안 관점이 하나씩 들어가요. 위협을 알고, 지키는 기술을 배우고, 내가 책임지는 쪽으로 무게가 옮겨 가요.</p></div></div>
+<div class="how"><b>읽는 법</b>위의 띠는 책 순서대로 놓은 14칸이에요. 주황은 위협 알기, 초록은 지키는 기술, 보라는 내가 책임지기예요. 아래 카드에서 칸마다 무엇을 다루는지 볼 수 있어요.</div>
+<div class="fig">
+<div class="hd"><div class="big">14<small>/14</small></div><p>중단원마다 보안 관점이 하나씩 들어가요.<br>앞쪽은 기술, 뒤쪽은 책임이 많아요.</p></div>
+<div class="strip" id="strip"></div><div class="lab"><span>Ⅰ</span><span>Ⅱ</span><span>Ⅲ</span><span>Ⅳ</span><span>Ⅴ</span></div>
+<div class="cards" id="seccards"></div></div>
+<div class="src">근거 <span class="tag">교육과정 가치·태도 '보안에 대한 주도적인 책임감'</span><span class="tag">교수·학습 방향 (라)</span><span class="tag j">세 갈래 분류는 판단</span><span class="tag j">Ⅴ-02·03 보안 점검은 교과서에서 더한 활동</span></div>
+</section>
+
+<section id="f6">
+<div class="fh"><span class="no">06</span><div><h2>역량 분포</h2><p class="lead">교육과정이 기르려는 역량 네 가지가 단원마다 얼마나 들어가는지 보여 줘요.</p></div></div>
+<div class="how"><b>읽는 법</b>점이 진할수록 그 단원에서 중심으로 다루는 역량이에요. Ⅴ는 네 역량이 모두 모이는 단원이고, 비판적 사고는 Ⅲ(합의 방식 비교)과 Ⅴ(도입 타당성)에서 가장 커요.</div>
+<div class="fig"><div class="g4" id="comp"></div><div class="lg4"><span><i class="v2"></i>중심</span><span><i class="v1"></i>함께 다룸</span><span><i class="v0"></i>약함</span></div></div>
+<div class="src">근거 <span class="tag">교육과정 성격(역량 네 가지)</span><span class="tag j">단원별 강조도는 집필진 판단 (교육과정에 단원 배분 없음)</span></div>
+</section>
+
+<section id="f7">
+<div class="fh"><span class="no">07</span><div><h2>평가 지도</h2><p class="lead">교육과정이 제시한 평가 방법 여섯 가지가 어느 중단원에 붙는지 보여 줘요.</p></div></div>
+<div class="how"><b>읽는 법</b>위의 띠에서 초록 칸은 교육과정 평가 방법이 붙는 중단원(8개), 점선 칸은 붙지 않는 중단원(6개)이에요. 점선 칸은 교과서 중단원 마무리 문제로 채워야 해요.</div>
+<div class="fig">
+<div class="hd"><div class="big">8<small>/14</small></div><p>교육과정 평가 방법이 붙는 중단원이에요.<br>점선 칸은 교과서 문제로 채워요.</p></div>
+<div class="sp" id="asq"></div><div class="lab"><span>Ⅰ</span><span>Ⅱ</span><span>Ⅲ</span><span>Ⅳ</span><span>Ⅴ</span></div>
+<div class="g4" id="assess"></div></div>
+<div class="src">근거 <span class="tag">교육과정 평가 방법 (가)~(바)</span><span class="tag">성취기준 적용 시 고려 사항</span></div>
+</section>
+
+<section id="f8">
+<div class="fh"><span class="no">08</span><div><h2>질문 사다리</h2><p class="lead">확정한 중단원 제목 14개를 차례로 이어 읽어요. 모두 질문이라 책이 학생에게 던지는 이야기 흐름이 보여요.</p></div></div>
+<div class="how"><b>읽는 법</b>단원 이름 아래 한 줄은 단원을 한 질문으로 줄인 요약이에요. 다섯 줄만 읽으면 '왜 필요해졌나 → 나를 어떻게 지키나 → 속은 어떻게 돌아가나 → 어디에 쓰이나 → 나는 무엇을 만들까'예요.</div>
+<div class="fig"><div class="ld" id="ladder"></div></div>
+<div class="src">근거 <span class="tag">확정 목차</span><span class="tag j">단원 요약 한 줄은 판단</span><span class="tag j">Ⅴ는 성취기준 번호 순서를 바꿔 배열</span></div>
+</section>
+
+<section id="f9">
+<div class="fh"><span class="no">09</span><div><h2>용어 지도</h2><p class="lead">핵심 용어가 어느 단원에서 처음 배우고 어디서 다시 쓰이는지, 그리고 배우기 전에 먼저 쓰이는 곳을 보여 줘요.</p></div></div>
+<div class="how"><b>읽는 법</b>초록 점은 처음 배우는 곳, 초록 고리는 다시 쓰는 곳이에요. 주황 세모는 배우기 전에 먼저 쓰이는 곳이라, 원고에서 한 줄 예고를 넣거나 쉬운 말로 풀어야 해요. 세모가 실제로 문제인지는 고친 원고에서 다시 확인해요.</div>
+<div class="fig"><div class="lg7"><span><span class="f"></span>처음 배움</span><span><span class="o"></span>다시 씀</span><span><span class="w"></span>배우기 전에 먼저 쓰임</span></div><div class="tmx" id="terms"></div><div class="nt2" id="tnotes"></div></div>
+<div class="src">근거 <span class="tag">확정 목차</span><span class="tag">교육과정 성취기준·해설</span><span class="tag j">원고 수정 뒤 다시 점검</span></div>
+</section>
+
+<section id="gpt">
+<div class="fh"><span class="no"><i class="ti ti-checks" aria-hidden="true"></i></span><div><h2>GPT 교차 검증</h2><p class="lead">아홉 장의 내용을 교육과정 원문 기준으로 GPT에 따로 검증받고, 받아들인 것만 고쳤어요.</p></div></div>
+<div class="gpt"><b>반영한 것</b><ul>
+<li>자동으로 실행되는 계약 설명: '조건이 맞으면 저절로'가 아니라, <b>거래가 계약을 호출하면</b> 코드가 조건을 확인해 실행하고, 네트워크가 결과를 검증해 상태 변화를 기록함. 원고에도 이 문장으로 씀.</li>
+<li>보안 문구를 정확하게: 해시와 체인은 위·변조를 '알아채게' 하고, 복구 단어는 '기기까지 잃으면' 되찾을 수 없음.</li>
+<li>Ⅴ-01 보안 관점을 '키 분실'(Ⅱ-03 내용)에서 '데이터와 수익이 누구에게 돌아가나'로 바꿈.</li>
+<li>역량: Ⅱ의 비판적 사고를 '함께 다룸'으로 올림(보안 조건 토의, 해시값 관찰).</li>
+<li>플랫폼 배치는 활동 이름만 보고 붙인 '후보'로 표시. 오라클의 Ⅴ 재사용 표시는 뺌.</li>
+<li>Ⅰ-02 개념에 '산업혁명과 연결의 확장'을, Ⅳ-01 실습에 '보내며 잔액 변화 확인'을 더함.</li>
+</ul>
+<b style="display:block;margin-top:10px">받아들이지 않은 것</b><ul>
+<li>'대칭키·비대칭키는 교육과정에 없다' → 교육과정 목표 (2)에 '대칭키와 비대칭키, 해시함수'가 명시되어 있어 유지.</li>
+<li>중단원 제목을 다시 길게 바꾸자는 제안 → 12월 18일 확정 제목 유지. 빠진 내용은 본문과 소제목에서 다룸.</li>
+</ul></div>
+</section>
+
+<footer>2026. 12. 18. · 정보실업팀 내부 검토용 · 확정 목차와 교육과정, 원고 초고(3. 30.)를 바탕으로 정리했고, 판단이 들어간 부분은 그림마다 점선 표시로 밝혔습니다.</footer>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+const M=window.MAP,$=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const all=[];M.units.forEach(u=>u.mids.forEach(m=>all.push(m)));
+const byC=c=>all.find(m=>m.c===c);
+/* 1 관계도 노드 */
+const N=[[130,70,'nt','거래 기록','Ⅰ-01 장부·부기'],[310,70,'ng','블록체인','Ⅰ-03 정의·특징'],[490,70,'np','중앙 관리의 한계','Ⅰ-02 이중지불'],
+[130,180,'nt','내 거래 추적','Ⅱ-03 블록 탐색기'],[310,180,'nc','해시·전자 서명','Ⅱ-01·02'],[490,180,'np','자기 주권','Ⅱ-03 니모닉'],
+[130,290,'nt','해시 체인','Ⅲ-02 블록 구조'],[310,290,'nc','합의','Ⅲ-03 작업·지분증명'],[490,290,'np','분산 기록','Ⅲ-01 노드·P2P'],
+[130,400,'nt','자동 실행 계약','Ⅳ-01 상태 변화'],[310,400,'nc','오라클','Ⅳ-02 바깥 정보'],[490,400,'np','탈중앙 서비스','Ⅳ-02 서명 로그인'],
+[130,510,'nt','서비스 기획','Ⅴ-03 캡스톤'],[310,510,'nc','필요성 검토','Ⅴ-03 꼭 필요한가'],[490,510,'np','데이터 소유권','Ⅴ-01 Web 3.0']];
+$('nodes').innerHTML=N.map(([x,y,c,a,b])=>`<g class="${c}"><rect x="${x}" y="${y}" width="150" height="56" rx="8" stroke-width="1"/><text class="th" x="${x+75}" y="${y+20}" text-anchor="middle" dominant-baseline="central">${a}</text><text class="t13" x="${x+75}" y="${y+39}" text-anchor="middle" dominant-baseline="central" style="font-size:12px;font-weight:500">${b}</text></g>`).join('');
+/* 2 흐름도 */
+$('flow').innerHTML=M.units.map(u=>`<p class="un">${u.no}. ${u.title}<small>${u.area}</small></p>`+u.mids.map(m=>`<div class="rw"><p class="rt">${m.c.slice(-2)} ${esc(m.t)}<em>[${m.s}]${m.h===4?' · 4차시':''}</em></p><div class="fl"><div class="bx bk">${esc(m.k)}</div><div class="ar"><i class="ti ti-chevron-right" aria-hidden="true"></i></div><div class="bx be">${esc(m.e)}</div><div class="ar"><i class="ti ti-chevron-right" aria-hidden="true"></i></div><div class="bx bp${m.big?' big':''}">${esc(m.p)}</div></div></div>`).join('')).join('');
+/* 3 재배치도 */
+const L=[[70,'Ⅰ-01 장부와 신뢰'],[104,'Ⅰ-02 디지털 세상에서의 가치 연결'],[186,'Ⅱ-01 암호학 기초'],[220,'Ⅱ-02 해시함수'],[254,'Ⅱ-03 개인키, 공개키, 주소, 디지털 서명'],[288,'Ⅱ-04 개인지갑 만들기'],[336,'Ⅲ-01 블록체인 네트워크의 구조'],[370,'Ⅲ-02 블록 생성 방법'],[404,'Ⅲ-03 합의 알고리즘'],[452,'Ⅳ-01 스마트 컨트랙트'],[486,'Ⅳ-02 탈중앙 애플리케이션'],[534,'Ⅴ-01 비즈니스 모델 프레임워크'],[568,'Ⅴ-02 Web 3 비즈니스의 이해'],[602,'Ⅴ-03 스마트팜 비즈니스 모델 구현']];
+const RY={'Ⅰ-01':70,'Ⅰ-02':104,'Ⅰ-03':138,'Ⅱ-01':203,'Ⅱ-02':254,'Ⅱ-03':288,'Ⅲ-01':336,'Ⅲ-02':370,'Ⅲ-03':404,'Ⅳ-01':452,'Ⅳ-02':486,'Ⅴ-01':534,'Ⅴ-02':568,'Ⅴ-03':602};
+const LK=[[70,'Ⅰ-01','g'],[70,'Ⅰ-02','cd'],[104,'Ⅰ-02','c'],[104,'Ⅰ-03','c'],[186,'Ⅱ-01','c'],[220,'Ⅱ-01','c'],[220,'Ⅲ-02','cd'],[254,'Ⅱ-02','g'],[288,'Ⅱ-03','g'],[336,'Ⅲ-01','g'],[370,'Ⅲ-02','g'],[404,'Ⅲ-03','g'],[452,'Ⅳ-01','g'],[486,'Ⅳ-02','g'],[534,'Ⅴ-02','p'],[568,'Ⅴ-01','p'],[602,'Ⅴ-03','g']];
+let s3=L.map(([y,t])=>`<g class="ng"><rect x="20" y="${y}" width="290" height="28" rx="5" stroke-width="1"/><text class="t13" x="32" y="${y+14}" dominant-baseline="central">${esc(t)}</text></g>`).join('');
+s3+=Object.entries(RY).map(([c,y])=>`<g class="nt"><rect x="540" y="${y}" width="340" height="28" rx="5" stroke-width="1"/><text class="t13" x="552" y="${y+14}" dominant-baseline="central">${c} ${esc(byC(c).t)}</text></g>`).join('');
+s3+=LK.map(([ly,rc,k])=>{const cls=k[0]==='g'?'lg':k[0]==='c'?'lc':'lp',mk=k[0]==='g'?'mg3':k[0]==='c'?'mc3':'mp3';return `<line class="${cls}" x1="312" y1="${ly+14}" x2="536" y2="${RY[rc]+14}" stroke-width="${k==='p'?1.8:1.3}" ${k==='cd'?'stroke-dasharray="5 4"':''} marker-end="url(#${mk})" fill="none"/>`}).join('');
+$('remap').innerHTML=s3;
+/* 4 노선도 */
+const W={w:'<i class="ti ti-wallet" aria-hidden="true"></i>메타마스크',t:'<i class="ti ti-flask" aria-hidden="true"></i>테스트넷',x:'<i class="ti ti-search" aria-hidden="true"></i>탐색기'};
+$('track').innerHTML=M.units.map(u=>`<div class="ug"><div class="ub">${u.no}. ${u.title}</div>`+u.mids.map(m=>{const P=M.platform[m.c]||{},p=P.p||[],w=P.w||[],mm=P.m||[];const d=p.length?'d1':(w.length?'d2':'d0');return `<div class="sn"><div class="dt ${d}"></div><p>${m.c.slice(-2)} ${esc(m.t)}${m.h===4?' <em>· 4차시</em>':''}</p><div class="bd">${p.map(n=>`<span class="pc">${n}</span>`).join('')}${w.map(k=>`<span class="tl tg">${W[k]}</span>`).join('')}${mm.map(x=>`<span class="tl tm"><i class="ti ti-plus" aria-hidden="true"></i>${x}</span>`).join('')}${P.pp?`<span class="tl tp">${P.pp}</span>`:''}</div></div>`}).join('')+'</div>').join('');
+/* 5 보안 */
+const SC={r:'cr',s:'cs',p:'cp'};
+$('strip').innerHTML=M.security.map(([c,k])=>`<div class="tile ${SC[k]}" title="${c}">${c.slice(-2)}</div>`).join('');
+const G=[['r','r1','ti-alert-triangle','위협 알기','무엇이 위험한가'],['s','s1','ti-lock','지키는 기술','어떻게 막는가'],['p','p1','ti-user-check','내가 책임지기','나는 무엇을 지켜야 하나']];
+$('seccards').innerHTML=G.map(([k,cls,ic,n,q])=>{const it=M.security.filter(x=>x[1]===k);return `<div class="cd3 ${cls}"><div class="ic"><i class="ti ${ic}" aria-hidden="true"></i></div><h3>${n} · ${it.length}</h3><p class="k">${q}</p><ul>${it.map(([c,,t])=>`<li>${esc(t)} (${c})</li>`).join('')}</ul></div>`}).join('');
+/* 6 역량 */
+const R=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'];
+$('comp').innerHTML=M.competency.map(([ic,n,d,v])=>`<div class="cpc"><div class="ic"><i class="ti ${ic}" aria-hidden="true"></i></div><h3>${n}</h3><p>${d}</p><div class="dots">${v.map((x,i)=>`<div><div class="dt2 v${x}"></div><span>${R[i]}</span></div>`).join('')}</div></div>`).join('');
+/* 7 평가 */
+const has=new Set();M.assessment.forEach(a=>a[3].forEach(c=>has.add(c)));
+$('asq').innerHTML=all.map(m=>`<div class="sq ${has.has(m.c)?'on5':'off5'}" title="${m.c}">${m.c.slice(-2)}</div>`).join('');
+$('assess').innerHTML=M.assessment.map(([ic,n,d,cs])=>`<div class="cpc ev"><div class="ic"><i class="ti ${ic}" aria-hidden="true"></i></div><h3>${n}</h3><p>${d}</p><div class="ch5">${cs.map(c=>`<span>${c}</span>`).join('')}</div></div>`).join('');
+/* 8 질문 사다리 */
+$('ladder').innerHTML=M.units.map((u,i)=>`<div class="k${i+1}" style="margin-left:${i*18}px"><div class="uh6"><div class="nm">${u.no}</div><div><b>${u.title}</b><br><span>${u.sum}</span></div></div>${u.mids.map((m,j)=>`<span class="q" style="margin-left:${j*10}px"><i>${m.c.slice(-2)}</i>${esc(m.t)}</span>`).join('')}</div>${i<4?'<div class="dn"><i class="ti ti-chevron-down" aria-hidden="true"></i></div>':''}`).join('');
+/* 9 용어 */
+$('terms').innerHTML='<div></div>'+R.map(x=>`<div class="h">${x}</div>`).join('')+M.terms.map(([n,v])=>`<div class="t">${n}</div>`+v.map(c=>`<div class="c">${c?`<span class="${c}"></span>`:''}</div>`).join('')).join('');
+$('tnotes').innerHTML='<b>세모 네 곳 점검</b><br>'+M.termNotes.map(esc).join('<br>');
+/* 움직임·탭 */
+const rvs=[...document.querySelectorAll('section')];rvs.forEach(x=>x.classList.add('rv'));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});rvs.forEach(x=>io2.observe(x));
+const ind=$('ind'),links=[...document.querySelectorAll('#tb a')];
+const mark=a=>{links.forEach(x=>x.classList.toggle('on',x===a));ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`;};mark(links[0]);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id);if(a){mark(a);const tb=$('tb');tb.scrollTo({left:Math.max(0,a.offsetLeft-40),behavior:'smooth'})}}}),{rootMargin:'-40% 0px -55% 0px'});
+rvs.forEach(s=>io.observe(s));
+new ResizeObserver(()=>{const a=links.find(l=>l.classList.contains('on'));if(a)mark(a)}).observe(document.body);
+})();
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>
