@@ -305,6 +305,10 @@ body:has(.cv){background:var(--ap-bg)}
 .cv table.dtb thead th{font-size:13.5px;color:var(--ap-sub);font-weight:800}
 .cv table.dtb tbody th{white-space:nowrap;font-weight:800;color:var(--ap-acc)}
 .cv table.dtb tr:last-child>*{border-bottom:0}
+.cv .ask{display:grid;grid-template-columns:40px 1fr;gap:14px;margin:0 0 26px}.cv .ask>em{font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--ap-acc);color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}.cv .ask>div>b{display:block;font-size:21px;font-weight:900;letter-spacing:-.02em;margin:4px 0 8px}.cv .ask p{margin:10px 0;font-size:16px;line-height:1.7;color:var(--ap-sub)}
+.cv table.dtb.pt td.n{font-weight:900;text-align:right;color:var(--ap-acc)}
+.cv ul.crit{list-style:none;margin:0;padding:0}.cv ul.crit li{padding:10px 0;border-bottom:1px solid var(--ap-line);font-size:15.5px;line-height:1.6}.cv ul.crit li b{display:inline-block;min-width:64px;font-weight:900;color:var(--ap-acc)}
+.cv details.ref{margin:40px 0 0}.cv details.ref>summary{cursor:pointer;list-style:none;font-size:18px;font-weight:800;padding:20px 26px;border-radius:22px;background:var(--ap-card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px light-dark(rgba(0,0,0,.05),rgba(0,0,0,.4));display:flex;align-items:center;gap:12px}.cv details.ref>summary::-webkit-details-marker{display:none}.cv details.ref>summary::before{content:"+";display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;background:var(--ap-ink);color:var(--ap-bg);font-weight:800}.cv details[open].ref>summary::before{content:"−"}.cv details[open].ref>summary{margin-bottom:24px}
 .cv details.more{margin:14px 0;border-radius:16px;background:light-dark(#f5f5f7,#1c1c1e);padding:12px 18px}.cv details.more>summary{cursor:pointer;font-size:16px;font-weight:700;color:var(--ap-acc);list-style:none;display:flex;align-items:center;gap:10px}.cv details.more>summary::-webkit-details-marker{display:none}.cv details.more>summary::before{content:"+";display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;background:var(--ap-acc);color:#fff;font-weight:800;flex:none}.cv details[open].more>summary::before{content:"−"}.cv details[open].more>summary{margin-bottom:14px}
 .cv details.cmp{margin-top:30px;border-top:1px solid var(--ap-line);padding-top:14px}
 .cv details.cmp>summary,.cv details.ml>summary{cursor:pointer;font-size:17px;font-weight:800;list-style:none;display:flex;align-items:center;gap:10px}
@@ -357,7 +361,7 @@ body:has(.cv){background:var(--ap-bg)}
 </head>
 <body>
 <div class="wrap cv">
-<nav class="toc" aria-label="이 페이지 차례"><b class="tn">실행 과제 통합안</b><a href="#s0">먼저 알아 두기·용어</a><a href="#s1">오늘 정해야 하는 것</a><a href="#s2">한눈에</a><a href="#s3">맡을 곳</a><a href="#s5">TF 역할·합의 내용</a><a href="#s9">실행 과제 목록</a><a href="#s6">데모</a><a href="#s7">고칠 때 볼 것</a><a href="#s8">확정 뒤</a></nav>
+<nav class="toc" aria-label="이 페이지 차례"><b class="tn">실행 과제 통합안</b><a href="#a1">오늘 정할 것</a><a href="#a2">검토표 쓰는 법</a><a href="#a3">데모</a><a href="#ref">참고 자료</a></nav>
 <header class="hero">
  <p class="ey">편집2국 팀장 회의 · 2026년 12월</p>
  <h1>통합안 하나로<br>시작해요</h1>
@@ -369,7 +373,37 @@ body:has(.cv){background:var(--ap-bg)}
  </div>
 </header>
 
-<section class="sec s0" id="s0"><div class="sh"><span class="no">00</span><h2>먼저, 이 사이트는 뭔가요?</h2><p>처음 보는 분을 위한 3분 설명</p></div><div class="sb">
+<section class="sec" id="a1"><div class="sh"><span class="no">01</span><h2>오늘 정할 것은 세 가지</h2></div><div class="sb">
+ <div class="ask"><em>1</em><div><b>통합안 104개로 시작할까요?</b><p>두 AI가 각자 분류한 뒤, 다르게 본 13곳은 토론으로 합의해 실행 과제 104개를 만들었어요. 이걸 출발점으로 삼고, 고칠 곳은 검토표로 고쳐요.</p></div></div>
+ <div class="ask"><em>2</em><div><b>TF는 어디까지 맡을까요?</b>
+  <div class="rule"><b>제안하는 원칙</b>TF는 <u>공통 기준·도구·창구</u>를 만들고, 과목별로 <u>실제 하는 일</u>은 과목팀이 해요.</div>
+  <p>과목팀이 "우리 팀이 하겠다"고 쓴 일을 AI가 TF에 맡겨 둔 곳이 6곳 있어요. 원칙에 동의하면 이렇게 바뀌어요. (검토표 'TF 역할 6곳' 시트)</p>
+  <div class="ftw"><table class="dtb"><thead><tr><th>실행 과제</th><th>지금</th><th>원칙대로 하면</th></tr></thead><tbody><tr><td>과목 공통 매핑표로 성취기준 반영 점검 방식 통일</td><td><span class="og tf">TF2</span></td><td><b>과목팀 (TF2는 양식 제공)</b></td></tr><tr><td>교과서부터 평가·기록까지 한 흐름으로 만드는 개발 틀 마련</td><td><span class="og tf">TF2</span></td><td><b>과목팀 (TF2는 틀 제공)</b></td></tr><tr><td>검토진·저자 지인 학교 중심으로 채택 기반 마련</td><td><span class="og tf">TF1</span></td><td><b>과목팀</b></td></tr><tr><td>채택교에 맞춤 자료 정기 제공·24시간 안에 1차 응답</td><td><span class="og tf">TF1</span></td><td><b>과목팀</b></td></tr><tr><td>과목별 VOC를 분석해 개선 과제 도출</td><td><span class="og tf">TF1</span></td><td><b>과목팀 (TF1은 기준 제공)</b></td></tr><tr><td>채택 교사 조사로 처음 쓸 때 불편한 점 개선</td><td><span class="og tf">TF1</span></td><td><b>과목팀 (TF1은 문항 제공)</b></td></tr></tbody></table></div></div></div>
+ <div class="ask"><em>3</em><div><b>검토표는 언제까지 낼까요?</b><p>팀장님마다 자기 몫을 보고 유지·수정·합치기·빼기를 골라 내는 마감일이에요. 다 모이면 확정본을 만들어요.</p></div></div>
+</div></section>
+
+<section class="sec" id="a2"><div class="sh"><span class="no">02</span><h2>검토표는 이렇게 써요</h2><p>구글 시트 「통합안 실행과제 검토표」</p></div><div class="sb">
+ <div class="steps">
+  <div><b>내 이름 시트 열기</b><span>내 과목팀이 함께 맡는 실행 과제와 내가 PM인 TF의 실행 과제가 들어 있어요</span></div>
+  <div><b>[결정] 고르기</b><span>유지 · 수정 · 합치기 · 빼기 중 하나</span></div>
+  <div><b>[고칠 내용] 적기</b><span>수정이면 바꿀 이름·맡을 곳·기간, 합치기면 합칠 실행 과제 번호</span></div>
+  <div><b>마감까지 저장</b><span>노란 칸만 채우면 돼요. 나머지 칸은 잠겨 있어요</span></div>
+ </div>
+ <div class="two" style="margin-top:22px">
+  <div><h3 class="fh0">팀장님마다 볼 실행 과제</h3><div class="ftw"><table class="dtb pt"><thead><tr><th>시트</th><th>들어 있는 것</th><th>합계</th></tr></thead><tbody><tr><td><b>박기역 부장</b></td><td>한문보건팀 22 + TF1 28</td><td class="n">50개</td></tr><tr><td><b>이재직 과장</b></td><td>정보실업팀 14 + TF2 20</td><td class="n">34개</td></tr><tr><td><b>이유나 차장</b></td><td>영어팀 26 + TF5 6</td><td class="n">32개</td></tr><tr><td><b>고영일 차장</b></td><td>수학팀 15 + TF4 5</td><td class="n">20개</td></tr><tr><td><b>김혜자 부장</b></td><td>음악팀 14 + TF3 2</td><td class="n">16개</td></tr><tr><td><b>김선중 부장</b></td><td>체육팀 10 + TF6 2</td><td class="n">12개</td></tr></tbody></table></div></div>
+  <div><h3 class="fh0">고르는 기준</h3><ul class="crit"><li><b>유지</b>그대로 해요</li><li><b>수정</b>이름·맡을 곳·기간을 고쳐요. 맡을 곳은 01의 2번 원칙을 기준으로 봐요</li><li><b>합치기</b>비슷한 실행 과제와 하나로 묶어요</li><li><b>빼기</b>3년 안에 하지 않을 일이에요</li></ul>
+  <p class="note">과목팀 실행 과제는 함께하는 팀장님 시트에 똑같이 들어가요. 서로 다른 결정이 나오면 모아서 다시 여쭤요.</p></div>
+ </div>
+</div></section>
+
+<section class="sec" id="a3"><div class="sh"><span class="no">03</span><h2>확정하면 사이트가 이렇게 보여요</h2></div><div class="sb">
+ <div class="demo demo1">
+  <div class="m"><h3>통합안으로 확정했다고 치고 예시 진척을 넣은 화면</h3><p>오늘을 2027년 7월 15일로 가정했어요 · 화면 위에 노란 띠가 보이면 예시 화면이에요.</p><a href="index.html?demo">1층 10대 전략</a><a href="roadmap.html?demo">2층 실행 일정</a><a href="teams.html?demo">3층 팀·TF</a></div>
+ </div>
+</div></section>
+
+<details class="ref" id="ref"><summary>참고 자료 — 용어, 통합안 숫자, 맡을 곳, 합의 내용, 실행 과제 전체 목록</summary>
+<section class="sec s0" id="s0"><div class="sh"><span class="no">참고 1</span><h2>먼저, 이 사이트는 뭔가요?</h2><p>처음 보는 분을 위한 3분 설명</p></div><div class="sb">
  <details class="more"><summary>사이트는 3층 건물이에요 — 1·2·3층이 뭔지 펼쳐 보기</summary>
 
  <div class="bld">
@@ -434,16 +468,7 @@ body:has(.cv){background:var(--ap-bg)}
  </div>
 </div></section>
 
-<section class="sec" id="s1"><div class="sh"><span class="no">01</span><h2>오늘 정해야 하는 것은 세 가지</h2></div><div class="sb">
- <div class="dec">
-  <div><b>① 통합안으로 시작할까요?</b><span>두 AI가 합의한 실행 과제 104개를 출발점으로 삼을지 정해요. 고칠 곳은 다음 단계에서 고쳐요.</span></div>
-  <div><b>② TF는 어디까지 맡나요?</b><span>"TF는 공통 기준·도구·창구를 만들고, 과목별로 실제 하는 일은 과목팀이 한다." 이 원칙에 동의하면 맡을 곳이 애매한 6곳이 한 번에 정리돼요(05).</span></div>
-  <div><b>③ 언제까지 고칠까요?</b><span>팀장·PM이 자기 몫의 실행 과제 이름·맡을 곳·기간을 고쳐 낼 마감일이에요.</span></div>
- </div>
- <div class="flow" style="margin-top:14px"><div><b>__NITEMS__개</b><span>실행 방안<br>팀·TF가 낸 아이디어</span></div><i>›</i><div><b>104개</b><span>실행 과제<br>통합안</span></div><i>›</i><div><b>402개</b><span>2층 달력의 막대<br>실행 과제마다 단계별로 그려짐</span></div><i>›</i><div><b>3개월마다</b><span>진척 체크<br>2027년 1분기부터</span></div></div>
-</div></section>
-
-<section class="sec" id="s2"><div class="sh"><span class="no">02</span><h2>통합안을 숫자로 보면</h2><p>두 AI 초안과 나란히</p></div><div class="sb">
+<section class="sec" id="s2"><div class="sh"><span class="no">참고 2</span><h2>통합안을 숫자로 보면</h2><p>두 AI 초안과 나란히</p></div><div class="sb">
  <p class="say" style="font-size:16px;line-height:1.7;margin:0 0 12px">통합안은 두 초안의 중간쯤이에요. 실행 방안이 너무 많이 몰린 실행 과제(GPT 초안의 12개짜리)는 나누고, 따로 떨어진 작은 실행 과제는 성격이 같은 곳에 합쳤어요.</p>
  <details class="more"><summary>세 안을 숫자로 비교한 표 펼쳐 보기</summary>
  <table class="mx mx3"><thead><tr><th>항목</th><th class="v">Claude 제안</th><th class="v">GPT 제안</th><th class="v">통합안</th></tr></thead><tbody id="mx"></tbody></table>
@@ -451,7 +476,7 @@ body:has(.cv){background:var(--ap-bg)}
 
 </div></section>
 
-<section class="sec" id="s3"><div class="sh"><span class="no">03</span><h2>누가 얼마나 맡나요</h2><p>막대 = 실행 과제 수 · 괄호 = 그 안의 실행 방안 수</p></div><div class="sb">
+<section class="sec" id="s3"><div class="sh"><span class="no">참고 3</span><h2>누가 얼마나 맡나요</h2><p>막대 = 실행 과제 수 · 괄호 = 그 안의 실행 방안 수</p></div><div class="sb">
  <p class="say" style="font-size:16px;line-height:1.7;margin:0 0 12px">막대가 길수록 챙길 일이 많아요. 예를 들어 TF1이 28이면, TF1 PM이 실행 과제 28개의 진행을 챙기고 분기마다 진척을 넣는다는 뜻이에요.</p>
  <div class="key"><span><i style="background:var(--ap-acc)"></i>통합안</span></div>
  <div class="two"><div><h3 style="margin:0 0 10px;font-size:17px">맡을 곳별(TF·과목팀)</h3><div class="bars" id="own"></div></div>
@@ -471,7 +496,7 @@ body:has(.cv){background:var(--ap-bg)}
  </div>
 </div></section>
 
-<section class="sec" id="s5"><div class="sh"><span class="no">05</span><h2>통합안은 이렇게 정했어요</h2><p>먼저 TF의 역할부터</p></div><div class="sb">
+<section class="sec" id="s5"><div class="sh"><span class="no">참고 4</span><h2>통합안은 이렇게 정했어요</h2><p>먼저 TF의 역할부터</p></div><div class="sb">
  <h3 class="fh0">TF는 어디까지 맡나요?</h3>
  <div class="rule"><b>제안하는 원칙</b>TF는 <u>공통 기준·도구·창구</u>를 만들고, 과목별로 <u>실제 하는 일</u>은 과목팀이 해요.</div>
  <p class="say" style="font-size:16px;line-height:1.7;margin:14px 0 12px">두 AI는 "여러 팀이 비슷한 일을 하면 TF가 모아서 한다"고 판단했어요. 그래서 과목팀이 <b>"우리 팀이 하겠다"</b>고 쓴 실행 방안 6곳이 TF 몫이 됐어요. 예를 들어 영어·수학·음악·체육팀이 각자 쓴 "우리 과목 VOC 분석"이 지금은 TF1(박기역 부장님) 일이에요. 위 원칙에 동의하면 이 6곳이 이렇게 바뀌어요.</p>
@@ -490,20 +515,12 @@ body:has(.cv){background:var(--ap-bg)}
  </details>
 </div></section>
 
-<section class="sec" id="s9"><div class="sh"><span class="no">06</span><h2>통합안 실행 과제 104개</h2><p>10대 전략별로 펼쳐 보기</p></div><div class="sb">
+<section class="sec" id="s9"><div class="sh"><span class="no">참고 5</span><h2>통합안 실행 과제 104개</h2><p>10대 전략별로 펼쳐 보기</p></div><div class="sb">
  <p class="say" style="font-size:16px;line-height:1.7;margin:0 0 12px">실행 과제 이름은 <b>"무엇을 해서 어떻게 되는지"</b>가 보이게 썼어요. 펼치면 맡을 곳과 묶인 실행 방안 수가 나와요.</p>
  <div id="mlist"></div>
 </div></section>
 
-<section class="sec" id="s6"><div class="sh"><span class="no">07</span><h2>확정하면 사이트가 이렇게 보여요</h2><p>예시 진척을 넣은 미리보기</p></div><div class="sb">
- <p class="say" style="font-size:16px;line-height:1.7;margin:0 0 12px">지금은 아직 확정된 게 없어서 진짜 화면은 비어 있어요. 그래서 "통합안대로 확정하고 2027년 7월 15일까지 일했다"고 치고, <b>예시 진척</b>을 넣어 본 화면을 준비했어요. 화면 위에 노란 띠가 보이면 예시 화면이에요.</p>
- <div class="demo demo1">
-  <div class="m"><h3>통합안으로 확정하면</h3><p>실행 과제 104개 · 일정대로 가는 것, 앞선 것, 늦은 것, 아직 체크 안 한 것을 섞어 넣었어요.</p><a href="index.html?demo">1층 10대 전략</a><a href="roadmap.html?demo">2층 실행 일정</a><a href="teams.html?demo">3층 팀·TF</a></div>
- </div>
- <p class="note">두 AI 초안 그대로의 화면도 볼 수 있어요: <a href="index.html?demo=s">Claude 제안</a> · <a href="index.html?demo=g">GPT 제안</a></p>
-</div></section>
-
-<section class="sec" id="s7"><div class="sh"><span class="no">08</span><h2>고칠 때 이것만 보세요</h2></div><div class="sb">
+<section class="sec" id="s7"><div class="sh"><span class="no">참고 6</span><h2>고칠 때 이것만 보세요</h2></div><div class="sb">
  <details class="more"><summary>팀장님이 자기 몫을 고칠 때 볼 네 가지 — 펼쳐 보기</summary>
  <ol class="q">
   <li><b>맡을 곳이 맞나요?</b> <small>우리 팀이 낸 실행 방안이 TF로 갔는지, TF 실행 과제에 우리 팀 일이 섞였는지 보세요. 05의 원칙(TF는 공통의 것을 만들고, 실제 일은 과목팀)을 기준으로 봐 주세요.</small></li>
@@ -515,7 +532,7 @@ body:has(.cv){background:var(--ap-bg)}
 
 </div></section>
 
-<section class="sec" id="s8"><div class="sh"><span class="no">09</span><h2>정하고 나면 이렇게 진행돼요</h2></div><div class="sb">
+<section class="sec" id="s8"><div class="sh"><span class="no">참고 7</span><h2>정하고 나면 이렇게 진행돼요</h2></div><div class="sb">
  <div class="steps">
   <div><b>통합안 넣기</b><span>통합안 실행 과제 104개를 시트에 넣어 관리 페이지에서 가져올 수 있게 해요</span></div>
   <div><b>우리 몫 다듬기</b><span>팀장·PM이 자기 실행 과제의 이름, 맡을 곳, 기간을 고쳐요</span></div>
@@ -523,6 +540,7 @@ body:has(.cv){background:var(--ap-bg)}
   <div><b>모두가 보는 사이트로</b><span>지금 작업본을 편집2국 모두가 보는 공개 주소로 바꿔요</span></div>
  </div>
 </div></section>
+</details>
 <footer class="ft"><span>출처: 「편집2국 로드맵 DB」 구글 시트(2026.12.17)의 실행 방안 __NITEMS__개와 두 AI 초안, 두 AI의 토론으로 합의한 통합안(2026.12.18).</span></footer>
 </div>
 <script>const M=__DATA__;</script>
