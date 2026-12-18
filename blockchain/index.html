@@ -229,5 +229,6 @@ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const
 const ro=new ResizeObserver(()=>{const a=links.find(l=>l.classList.contains('on'));if(a)mark(a);const b=btns.find(x=>x.getAttribute('aria-selected')==='true');if(b)thumb(b)});ro.observe(document.body);
 }
 </script>
+<script src="nav.js"></script>
 </body>
 </html>

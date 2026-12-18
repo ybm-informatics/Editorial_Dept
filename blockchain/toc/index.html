@@ -171,5 +171,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const 
 ['pick','units','read','chk'].forEach(id=>io.observe($(id)));
 new ResizeObserver(()=>{const a=links.find(l=>l.classList.contains('on'));if(a)mark(a)}).observe(document.body);
 </script>
+<script src="../nav.js"></script>
 </body>
 </html>
