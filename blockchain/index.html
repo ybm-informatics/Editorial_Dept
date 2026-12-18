@@ -18,7 +18,9 @@ h2{font-size:clamp(21px,2.2vw,26px)}
 h3{font-weight:800;letter-spacing:-.01em;margin:0 0 8px;font-size:16px}
 button{font:inherit;cursor:pointer}
 .scroll{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.rv{opacity:0;transform:translateY(18px)}.rv.in{opacity:1;transform:none;transition:opacity .6s ease-out,transform .7s var(--sp)}
+button:active,.seg span:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -44,7 +46,8 @@ button{font:inherit;cursor:pointer}
 .tb a:focus-visible{box-shadow:0 0 0 2px var(--yel)}
 .tb a.on{color:#fff}
 .tb .ind{position:absolute;bottom:0;height:3px;background:var(--yel);border-radius:2px;transition:transform .45s var(--sp),width .45s var(--sp)}
-@media(max-width:640px){.gk>div{padding:0 10px;min-width:0}.gk b{font-size:24px}}
+@media(max-width:640px){.top{padding:0 16px}.tb{margin:0 -16px;padding:0 16px}.hr{padding:16px 0}.gk{width:100%}.gk>div{flex:1;padding:0 8px;min-width:0}.gk b{font-size:26px}.st{font-size:14px}}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);transform:translateX(-100%);animation:sheen 1.6s .3s var(--sp) both;pointer-events:none}@keyframes sheen{to{transform:translateX(100%)}}
 @media (prefers-reduced-transparency:reduce){.tb{background:#0b5a72;backdrop-filter:none}}
 </style>
 <header class="top">
@@ -66,12 +69,21 @@ section{margin-top:28px}
 @keyframes grow{from{transform:scaleX(0);opacity:0}}
 .seg span small{font-size:12px;font-weight:600;opacity:.85}
 .br.ag .seg span{box-shadow:inset 0 0 0 2px var(--yel)}
+.bars{position:relative}.seg span{cursor:pointer;transition:opacity .25s,filter .25s}
+.seg.dim span:not(.on){opacity:.35;filter:saturate(.4)}
+.seg span.on{outline:3px solid var(--ink);outline-offset:2px}
+#pop{position:absolute;z-index:15;width:min(320px,calc(100% - 24px));background:light-dark(rgba(255,255,255,.86),rgba(15,23,42,.88));-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid light-dark(rgba(255,255,255,.7),rgba(148,163,184,.25));border-radius:14px;box-shadow:0 18px 40px rgba(15,23,42,.22);padding:12px 14px;opacity:0;transform:scale(.92);pointer-events:none;transition:opacity .2s,transform .35s var(--sp)}
+#pop.on{opacity:1;transform:none;pointer-events:auto}
+#pop h4{margin:0 0 6px;font-size:14px;font-weight:800}
+#pop li{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:4px 0;border-top:1px solid var(--line)}
+#pop ul{list-style:none;margin:0;padding:0}#pop b{font-variant-numeric:tabular-nums}
+.hint{font-size:13px;color:var(--sub);margin-top:8px}
 .lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--sub)}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 @media(max-width:560px){.br{grid-template-columns:1fr;gap:4px}}
 </style>
 <section id="bars"><div class="sh"><h2>단원별 차시</h2><p>막대 안 숫자가 차시예요. 합의안은 노란 테두리.</p></div>
-<div class="bars" id="barbox"></div><div class="lg" id="lg"></div></section>
+<div class="bars" id="barbox"></div><div class="lg" id="lg"></div><p class="hint">막대 한 칸을 누르면 그 단원의 성취기준별 차시가 나와요.</p></section>
 
 <style>
 .tw{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
@@ -82,13 +94,17 @@ thead th{font-size:13px;color:var(--sub);background:var(--card);white-space:nowr
 .n{text-align:center;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;width:76px}
 thead .n{font-size:13px}
 .n.d{background:light-dark(#fef9c3,#3a3214)}
+.fl .n.d{animation:fl 1.1s var(--sp) both;animation-delay:calc(var(--i)*45ms)}@keyframes fl{0%{background:var(--yel);transform:scale(1.12)}100%{}}
+#t1 tbody tr{transition:background .2s}#t1 tbody tr:hover{background:var(--card)}
+.nm small{display:block;font:700 12px/1.3 ui-monospace,Menlo,monospace;color:var(--sub);margin-bottom:2px}
+@media(max-width:640px){th,td{padding:9px 8px}.n{width:52px;font-size:15px}thead .n{font-size:12px}.nm{font-size:14px}}
 .n.ag{background:var(--soft);color:var(--acc)}
 .cd{font:700 12.5px/1.4 ui-monospace,Menlo,monospace;color:var(--sub);white-space:nowrap}
 tr.sum td{background:var(--card);font-weight:800}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
 </style>
 <section id="cmp"><div class="sh"><h2>성취기준별 비교</h2><p>노란 칸은 사람 수정본과 다른 곳, 청록 칸이 합의안이에요.</p></div>
-<div class="tw scroll"><table id="t1"><thead><tr><th scope="col">성취기준</th><th scope="col">내용</th><th scope="col" class="n"><span class="dot" style="background:var(--hu)"></span>사람</th><th scope="col" class="n"><span class="dot" style="background:var(--cl)"></span>클로드</th><th scope="col" class="n"><span class="dot" style="background:var(--gp)"></span>GPT</th><th scope="col" class="n">합의안</th></tr></thead><tbody></tbody></table></div></section>
+<div class="tw scroll"><table id="t1"><thead><tr><th scope="col">성취기준</th><th scope="col" class="n"><span class="dot" style="background:var(--hu)"></span>사람</th><th scope="col" class="n"><span class="dot" style="background:var(--cl)"></span>클로드</th><th scope="col" class="n"><span class="dot" style="background:var(--gp)"></span>GPT</th><th scope="col" class="n">합의안</th></tr></thead><tbody></tbody></table></div></section>
 
 <style>
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -135,9 +151,16 @@ tr.sum td{background:var(--card);font-weight:800}
 #t2 tbody{transition:opacity .2s}
 #t2 tbody.fd{opacity:0}
 #t2 td.u{font-weight:800;color:var(--acc);white-space:nowrap}
+@media(min-width:701px){#t2 tr:not(:first-child) td.u{color:transparent}#t2 tr.nu td.u{color:var(--acc)}}
 #t2 td.k{text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
 #t2 small{color:var(--sub)}
 #t2 .src{font-size:12.5px;color:var(--sub);white-space:nowrap}
+#t2 tbody tr{animation:up .45s var(--sp) both;animation-delay:calc(var(--i)*30ms)}@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:700px){#t2 thead{display:none}#t2,#t2 tbody,#t2 tr,#t2 td{display:block}#t2 tr{padding:14px 14px 12px;border-bottom:1px solid var(--line);position:relative}#t2 td{border:0;padding:0;font-size:14.5px}
+#t2 td:empty{display:none}#t2 td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--sub);margin-top:8px}
+#t2 td.u{font-size:13px;margin-bottom:4px}#t2 td.u::before,#t2 td.k::before,#t2 td.c2::before{display:none}
+#t2 td.c2{font-size:17px;font-weight:800;padding-right:64px}#t2 td.k{position:absolute;top:12px;right:14px;background:var(--soft);color:var(--acc);border-radius:999px;padding:2px 10px;font-size:14px}#t2 td.k::after{content:"차시";font-size:11px;margin-left:1px}
+#t2 .src{white-space:normal}.seg2{display:flex}.seg2 button{flex:1;padding:8px 6px}}
 </style>
 <section id="detail"><div class="sh"><h2>안별 상세</h2><p>단원 이름, 주요 활동, 보안 관점까지 나란히 봐요.</p></div>
 <div class="seg2" role="tablist" id="tabs"><span class="th" id="th"></span></div>
@@ -163,11 +186,12 @@ const $=id=>document.getElementById(id);
 $('barbox').innerHTML=V.map(([n,c,m,x])=>{const u=unitSum(m);return`<div class="br ${x}"><b><i style="background:${c}"></i>${n}</b><div class="seg">${u.map((v,i)=>`<span style="flex:${v} 1 0;background:${UC[i]};animation-delay:${(['사람 수정본','클로드','GPT','합의안'].indexOf(n))*70+i*35}ms" title="${UN[i]}단원 ${v}차시">${UN[i]}<small>${v}</small></span>`).join('')}</div></div>`}).join('');
 $('lg').innerHTML=UN.map((u,i)=>`<span><i style="background:${UC[i]}"></i>${u}단원</span>`).join('');
 const tot=m=>Object.values(m).reduce((a,b)=>a+b,0);
-document.querySelector('#t1 tbody').innerHTML=STD.map(([k,n])=>{const h=H[k]||0;return`<tr><td class="cd">${k}</td><td>${n}</td>${[h,C[k]||0,G[k]||0].map((v,i)=>`<td class="n${i&&v!==h?' d':''}">${v}</td>`).join('')}<td class="n ag">${A[k]||0}</td></tr>`}).join('')+`<tr class="sum"><td></td><td>합계</td>${[H,C,G].map(m=>`<td class="n">${tot(m)}</td>`).join('')}<td class="n ag">${tot(A)}</td></tr>`;
+let di=0;document.querySelector('#t1 tbody').innerHTML=STD.map(([k,n])=>{const h=H[k]||0;return`<tr><td class="nm"><small>${k}</small>${n}</td>${[h,C[k]||0,G[k]||0].map((v,i)=>`<td class="n${i&&v!==h?' d':''}" style="--i:${i&&v!==h?di++:0}">${v}</td>`).join('')}<td class="n ag">${A[k]||0}</td></tr>`}).join('')+`<tr class="sum"><td>합계</td>${[H,C,G].map(m=>`<td class="n">${tot(m)}</td>`).join('')}<td class="n ag">${tot(A)}</td></tr>`;
 const TABS=[['agree','합의안'],['human','사람 수정본'],['claude','클로드'],['gpt','GPT']];
 const head={agree:['대단원','중단원','소단원','주요 내용','차시','주요 활동(실습 연계)','보안 관점','근거'],human:['대단원','중단원','소단원','내용','차시','성취기준'],claude:['대단원','중단원','소단원','주요 내용','차시','주요 활동(실습 연계)','보안 관점'],gpt:['대단원','중단원','소단원','주요 내용','차시','주요 활동(실습 연계)','보안 관점']};
 const short=s=>esc(String(s).split('\n')[0].replace(/\s*\(.*$/,''));
-const body=k=>k==='human'?D.human.map(r=>`<tr><td class="u">${r.n0?short(r['대']):''}</td><td>${r.n1?esc(r['중']):''}</td><td>${esc(r['소'])}</td><td>${esc(r['내용'])}</td><td class="k">${esc(r['차시'])}</td><td class="cd">${esc(r['성취'])}</td></tr>`).join(''):D[k].map(r=>`<tr><td class="u">${short(r[0])}</td><td>${esc(r[1])}<br><small class="cd">${esc(r[4])}</small></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="k">${r[5]}</td><td>${esc(r[6])}</td><td>${esc(r[7])}</td>${k==='agree'?`<td class="src">${esc(r[8])}</td>`:''}</tr>`).join('');
+const L=k=>head[k];
+const body=k=>{let ux='';return k==='human'?D.human.map((r,i)=>`<tr style="--i:${i}"><td class="u">${r.n0?short(r['대']):''}</td><td class="c2">${r.n1?esc(r['중']):''}</td><td data-l="소단원">${esc(r['소'])}</td><td data-l="내용">${esc(r['내용'])}</td><td class="k">${esc(r['차시'])}</td><td class="cd" data-l="성취기준">${esc(r['성취'])}</td></tr>`).join(''):D[k].map((r,i)=>{if(r[0])ux=short(r[0]);return`<tr class="${r[0]?'nu':''}" style="--i:${i}"><td class="u">${ux}</td><td class="c2">${esc(r[1])}<br><small class="cd">${esc(r[4])}</small></td><td data-l="소단원">${esc(r[2])}</td><td data-l="주요 내용">${esc(r[3])}</td><td class="k">${r[5]}</td><td data-l="주요 활동">${esc(r[6])}</td><td data-l="보안 관점">${esc(r[7])}</td>${k==='agree'?`<td class="src" data-l="근거">${esc(r[8])}</td>`:''}</tr>`}).join('')};
 const tabs=$('tabs'),th=$('th');
 tabs.insertAdjacentHTML('beforeend',TABS.map(([k,n],i)=>`<button role="tab" data-k="${k}" aria-selected="${i===0}">${n}</button>`).join(''));
 const btns=[...tabs.querySelectorAll('button')];
@@ -177,6 +201,25 @@ const show=k=>{if(k===cur)return;cur=k;const tb=document.querySelector('#t2 tbod
 tabs.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
 tabs.addEventListener('keydown',e=>{const b=e.target.closest('button');if(!b)return;const i=btns.indexOf(b);if(e.key==='Enter'||e.key===' '){e.preventDefault();show(b.dataset.k)}if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=btns[(i+(e.key==='ArrowRight'?1:btns.length-1))%btns.length];n.focus();show(n.dataset.k)}});
 show('agree');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.gk b').forEach(b=>{const t=b.firstChild,to=parseInt(t.textContent);if(rm||!to)return;const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/900),e=1-(1-p)**3;t.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f)};t.textContent='0';requestAnimationFrame(f)});
+const rvs=[...document.querySelectorAll('section,.g3>div')];rvs.forEach(x=>x.classList.add('rv'));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='cmp')e.target.classList.add('fl');io2.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+rvs.forEach((x,i)=>{x.style.transitionDelay=(x.parentElement.classList.contains('g3')?[...x.parentElement.children].indexOf(x)*80:0)+'ms';io2.observe(x)});
+const box=$('barbox'),pop=document.createElement('div');pop.id='pop';pop.setAttribute('role','dialog');box.appendChild(pop);
+let openSp=null;
+const close=()=>{pop.classList.remove('on');box.querySelectorAll('.seg').forEach(g=>g.classList.remove('dim'));box.querySelectorAll('.seg span.on').forEach(x=>x.classList.remove('on'));openSp=null};
+box.addEventListener('click',e=>{const sp=e.target.closest('.seg span');if(!sp)return;if(sp===openSp)return close();close();openSp=sp;
+ const vi=[...box.querySelectorAll('.br')].indexOf(sp.closest('.br')),ui=[...sp.parentElement.children].indexOf(sp),[vn,,m]=V[vi];
+ const list=STD.filter(([k])=>k.slice(4,6)==='0'+(ui+1));
+ pop.innerHTML=`<h4>${vn} · ${UN[ui]}단원 ${list.reduce((s,[k])=>s+(m[k]||0),0)}차시</h4><ul>${list.map(([k,n])=>`<li><span>${n}</span><b>${m[k]||0}</b></li>`).join('')}</ul>`;
+ sp.classList.add('on');sp.parentElement.classList.add('dim');
+ const bb=box.getBoundingClientRect(),sb=sp.getBoundingClientRect(),w=pop.offsetWidth;
+ let x=sb.left-bb.left+sb.width/2-w/2;x=Math.max(12,Math.min(x,bb.width-w-12));
+ pop.style.left=x+'px';pop.style.top=(sb.bottom-bb.top+10)+'px';pop.style.transformOrigin=`${sb.left-bb.left+sb.width/2-x}px -10px`;
+ requestAnimationFrame(()=>pop.classList.add('on'))});
+document.addEventListener('pointerdown',e=>{if(openSp&&!e.target.closest('#pop')&&!e.target.closest('.seg span'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const ind=$('ind'),links=[...document.querySelectorAll('#tb a')];
 const mark=a=>{links.forEach(x=>x.classList.toggle('on',x===a));ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`};
 mark(links[0]);
