@@ -382,6 +382,40 @@ body:has(.cv){background:var(--ap-bg)}
 @media (prefers-reduced-transparency:reduce){.cv .toc{background:var(--ap-bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (max-width:900px){.cv .hero{padding:56px 0 48px}.cv .stats{grid-template-columns:1fr}.cv .stats div+div{border-left:0;border-top:1px solid var(--ap-line);padding-top:18px;margin-top:12px}.cv .sec{padding:48px 20px;border-radius:24px}.cv .toc a{padding:5px 8px}.cv .toc .tn{display:none}}
 @media print{.cv .rv2{opacity:1;transform:none}.cv .toc{position:static;backdrop-filter:none}.cv .sec{break-inside:avoid}}
+
+
+/* ② 크기 순서(겹친 상자) */
+.cv .nest{margin:4px 0 26px}
+.cv .nest .n1,.cv .nest .n2,.cv .nest .n3,.cv .nest .n4{border-radius:24px;padding:16px 18px 18px}
+.cv .nest .n1{background:light-dark(#e6f4f8,#0b2a33)}
+.cv .nest .n2{background:light-dark(#cdeaf2,#0e3a47);margin-top:12px}
+.cv .nest .n3{background:light-dark(#fff,#1d1d1f);margin-top:12px;box-shadow:0 0 0 3px var(--ap-acc)}
+.cv .nest .n4{background:light-dark(#fff8d6,#2a2410);margin-top:12px}
+.cv .nest p{margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cv .nest p em{font-style:normal;align-self:center;width:26px;height:26px;border-radius:50%;background:var(--ap-ink);color:var(--ap-bg);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none}
+.cv .nest p b{font-size:21px;font-weight:900;letter-spacing:-.025em}
+.cv .nest p span{font-size:15px;color:var(--ap-sub)}.cv .nest p span b{font-size:15px;color:var(--ap-ink)}
+.cv .nest .tg{font-style:normal;font-size:12.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--ap-ink);color:#fde047;align-self:center}
+.cv .nest .pis{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.cv .nest .pis i{font-style:normal;font-size:12px;padding:4px 10px;border-radius:3px;color:#1f2937;box-shadow:0 2px 5px rgba(0,0,0,.12)}
+.cv .nest .ord{display:block;margin:16px 4px 0;font-size:16px;line-height:1.6;color:var(--ap-sub)}.cv .nest .ord b{color:var(--ap-ink)}
+/* ② 용어 정리 */
+.cv .gls{display:grid;grid-template-columns:190px 1.6fr 1.1fr 150px;border-radius:22px;overflow:hidden;background:var(--ap-card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px light-dark(rgba(0,0,0,.06),rgba(0,0,0,.4))}
+.cv .gls>div{padding:16px 18px;border-bottom:1px solid light-dark(#ececf0,#2c2c2e);font-size:16px;line-height:1.55}
+.cv .gls>div:nth-last-child(-n+4){border-bottom:0}
+.cv .gls .gh{background:var(--ap-ink);color:var(--ap-bg);font-weight:800;font-size:14px;padding:12px 18px}
+.cv .gls .gw{display:flex;gap:10px;align-items:flex-start;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.cv .gls .gw em{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ap-acc);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;margin-top:1px}
+.cv .gls .gw small{display:block;font-size:13px;font-weight:600;color:var(--ap-sub);letter-spacing:0;margin-top:2px}
+.cv .gls .gd{color:var(--ap-ink)}.cv .gls .ge{color:var(--ap-sub);font-size:15px}.cv .gls .gp2{color:var(--ap-sub);font-size:14.5px}
+.cv .gls .k{background:light-dark(#fff8d6,#2a2410)}
+.cv .vs{display:grid;grid-template-columns:1fr 56px 1fr;align-items:center;margin:22px 0 0}
+.cv .vs>div{background:var(--ap-card);border-radius:20px;padding:20px 22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px light-dark(rgba(0,0,0,.05),rgba(0,0,0,.4))}
+.cv .vs b{display:block;font-size:24px;font-weight:900;letter-spacing:-.03em}.cv .vs span{display:block;font-size:16px;margin-top:4px}.cv .vs span i{font-style:normal;font-weight:800;color:var(--ap-acc)}.cv .vs small{display:block;font-size:14px;color:var(--ap-sub);margin-top:4px}
+.cv .vs .vx{font-style:normal;text-align:center;font-size:34px;font-weight:300;color:var(--ap-sub)}
+.cv .gl2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin:26px 0 0}
+.cv .gl2>div{padding:14px 0;border-top:1px solid var(--ap-line)}
+.cv .gl2 dt{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px}.cv .gl2 dd{margin:0;font-size:15.5px;line-height:1.6;color:var(--ap-sub)}
+@media (max-width:900px){.cv .gls{grid-template-columns:1fr}.cv .gls .gh:not(:first-child){display:none}.cv .gls>div{border-bottom:0}.cv .gls .gp2{border-bottom:1px solid var(--ap-line)!important}.cv .vs{grid-template-columns:1fr}.cv .gl2{grid-template-columns:1fr}}
 @media (max-width:900px){.cv .dec,.cv .two,.cv .sbs,.cv .demo,.cv .steps{grid-template-columns:1fr}.cv .dl{grid-template-columns:1fr 1fr}.cv .bars{grid-template-columns:100px 1fr}.cv .flow{flex-direction:column}.cv .flow i{transform:rotate(90deg)}}
 @media print{.gnb,.pvw{display:none!important}body.hg{padding-left:0}.cv .sec{break-inside:avoid}}
 </style>
@@ -389,7 +423,7 @@ body:has(.cv){background:var(--ap-bg)}
 </head>
 <body>
 <div class="wrap cv">
-<nav class="toc" aria-label="이 페이지 차례"><b class="tn">묶음안 비교</b><a href="#s0">먼저 알아 두기</a><a href="#s1">오늘 정할 것</a><a href="#s2">한눈에</a><a href="#s3">맡을 곳</a><a href="#s4">전략별</a><a href="#s5">다르게 묶은 곳</a><a href="#s6">데모</a><a href="#s7">고르는 기준</a><a href="#s8">확정 뒤</a></nav>
+<nav class="toc" aria-label="이 페이지 차례"><b class="tn">묶음안 비교</b><a href="#s0">먼저 알아 두기·용어</a><a href="#s1">오늘 정할 것</a><a href="#s2">한눈에</a><a href="#s3">맡을 곳</a><a href="#s4">전략별</a><a href="#s5">다르게 묶은 곳</a><a href="#s6">데모</a><a href="#s7">고르는 기준</a><a href="#s8">확정 뒤</a></nav>
 <header class="hero">
  <p class="ey">편집2국 팀장 회의 · 2026년 12월</p>
  <h1>어느 초안으로<br>시작할까요?</h1>
@@ -415,16 +449,26 @@ body:has(.cv){background:var(--ap-bg)}
   </div>
  </div>
 
- <h3>② 학교 축제 준비에 빗대 보면</h3>
- <p class="say">학교에서 축제를 준비한다고 해 볼게요. 반마다 아이디어를 포스트잇에 적어 내면, 학생회가 비슷한 것끼리 묶어서 "먹거리 부스 운영 — 1·2반 담당, 10월"처럼 진짜 할 일로 정하죠. 이 사이트도 똑같아요.</p>
- <div class="lad">
-  <div class="hd">말</div><div class="hd">학교 축제라면</div><div class="hd">우리 사이트에서는(실제 예)</div>
-  <div class="w"><em>1</em>10대 전략</div><div>올해 학교 목표<br>"즐거운 학교 만들기"</div><div class="ex"><b>01 현장 최적화 교과서 개발</b><br>3년 동안 이룰 큰 목표 10개 중 하나</div>
-  <div class="w"><em>2</em>세부 추진 과제</div><div>목표를 위한 큰일<br>"축제 열기"</div><div class="ex"><b>01-1 교육과정 구현 완성도 강화</b><br>큰 목표 밑의 큰일, 모두 40개</div>
-  <div class="w"><em>3</em>실행 방안</div><div>반마다 낸 아이디어 포스트잇<br>"떡볶이 팔자", "재료는 마트에서"</div><div class="ex"><b>영어팀</b> "교육과정을 AI로 분석", <b>한문보건팀</b> "소재 탐색 AI 툴 제작" …<br>팀마다 낸 아이디어, 모두 415개</div>
-  <div class="w k"><em>4</em>실행 과제</div><div class="k">아이디어를 묶어 정한 진짜 할 일<br>"먹거리 부스 운영 — 1·2반, 10월"</div><div class="ex k"><b>교육과정 분석·소재 탐색 AI 도구</b><br>맡을 곳 TF2 · 2027년 1~12월 · 4단계<br><b>오늘 정할 것이 바로 이 묶음이에요</b></div>
-  <div class="w"><em>5</em>진척</div><div>"부스 준비 얼마나 됐어?"<br>중간 점검</div><div class="ex">분기마다 실행 과제가 몇 단계까지 끝났는지 체크해요. 4단계 중 2단계 끝 = 50%</div>
+ <h3>② 사이트에서 쓰는 말과 크기 순서</h3>
+ <p class="say">가장 중요한 건 <b>크기 순서</b>예요. 큰 것 안에 작은 것이 들어 있어요. 이름이 비슷한 <b>실행 과제</b>(상자)가 <b>실행 방안</b>(포스트잇)을 담는다는 것만 기억하면 돼요.</p>
+ <div class="nest" role="img" aria-label="크기 순서: 10대 전략 10개 안에 세부 추진 과제 40개, 그 안에 실행 과제 107~108개, 그 안에 실행 방안 415개">
+  <div class="n1"><p><em>1</em><b>10대 전략</b><span>10개 · 예) 01 현장 최적화 교과서 개발</span></p>
+   <div class="n2"><p><em>2</em><b>세부 추진 과제</b><span>모두 40개 · 예) 01-1 교육과정 구현 완성도 강화</span></p>
+    <div class="n3"><p><em>3</em><b>실행 과제</b><i class="tg">상자</i><span>초안 107~108개 · 예) 교육과정 분석·소재 탐색 AI 도구 (맡을 곳 TF2) · <b>오늘 정할 것</b></span></p>
+     <div class="n4"><p><em>4</em><b>실행 방안</b><i class="tg">포스트잇</i><span>모두 415개 · 예) 영어팀 "초등영어 교육과정을 AI로 분석" · 시트에서는 '실행 항목' 탭</span></p>
+      <div class="pis"><i style="background:#bfdbfe">영어</i><i style="background:#fef08a">한문보건</i><i style="background:#fef08a">한문보건</i><i style="background:#fef08a">한문보건</i></div></div>
+    </div></div></div>
+  <p class="ord">만드는 순서는 거꾸로예요. 팀이 <b>실행 방안</b>을 먼저 올리고 → 비슷한 것을 묶어 <b>실행 과제</b>를 만들어요. 진척은 <b>실행 과제</b>마다 넣고, 세부 추진 과제 → 전략 → 전체로 모여 올라가요.</p>
  </div>
+ <div class="gls">
+  <div class="gh">용어</div><div class="gh">뜻</div><div class="gh">실제 예</div><div class="gh">어디서 보여요</div>
+  <div class="gw"><em>1</em><span>10대 전략</span></div><div class="gd">편집2국이 3년(2027~2029년) 동안 이루려는 큰 목표예요. 01~10 번호가 붙어 있어요.</div><div class="ge">01 현장 최적화 교과서 개발</div><div class="gp2">1층 카드</div>
+  <div class="gw"><em>2</em><span>세부 추진 과제</span></div><div class="gd">전략 하나를 이루기 위한 큰일이에요. 전략마다 3~6개, 모두 40개예요. 주관 부서(편집·미사본·AI랩)가 정해져 있어요.</div><div class="ge">01-1 교육과정 구현 완성도 강화</div><div class="gp2">1층 표 · 2층 줄</div>
+  <div class="gw k"><em>3</em><span>실행 과제<small>쉽게: 상자</small></span></div><div class="gd k">비슷한 실행 방안을 묶어 <b>맡을 곳, 단계별 기간, 재는 방법</b>을 정한 진짜 할 일이에요. 진척은 이 단위로 체크해요. <b>오늘 정할 것이 이거예요.</b></div><div class="ge k">교육과정 분석·소재 탐색 AI 도구 (맡을 곳 TF2)</div><div class="gp2 k">2층 막대 · 3층 카드</div>
+  <div class="gw"><em>4</em><span>실행 방안<small>쉽게: 포스트잇</small></span></div><div class="gd">세부 추진 과제를 위해 팀·TF가 낸 구체적인 아이디어 한 건이에요. 3층에서 올리고 팀장·PM이 승인해요. 지금 415개예요. 구글 시트에서는 '실행 항목' 탭에 한 줄씩 있어요.</div><div class="ge">영어팀 "초등영어 교육과정을 AI로 분석"</div><div class="gp2">3층 펼쳐 보기 안</div>
+ </div>
+ <div class="vs"><div><b>실행 과제</b><span>실행 방안을 <i>묶어</i> 맡을 곳·기간을 정한 일 · 상자</span><small>"누가 언제까지 어떻게" · 진척을 넣는 단위</small></div><i class="vx">⊃</i><div><b>실행 방안</b><span>팀이 낸 아이디어 <i>한 건</i> · 포스트잇</span><small>"무엇을 해 보자" · 시트의 '실행 항목'</small></div></div>
+ <dl class="gl2"><div><dt>맡을 곳</dt><dd>실행 과제를 책임지는 곳이에요. TF 한 곳(TF1~TF6)이 맡거나, 여러 과목팀이 함께 맡아요('과목팀'). 과목팀이 함께 맡으면 진척도 팀마다 넣어요.</dd></div><div><dt>PM</dt><dd>TF를 이끄는 사람이에요. TF가 맡은 실행 과제를 챙기고 진척을 넣어요.</dd></div><div><dt>단계</dt><dd>실행 과제를 진행하는 순서예요. <b>기획 → 개발·제작 → 적용·오픈 → 검증·운영·정착</b> 중 필요한 것만 써요. 단계마다 기간이 있어서 2층 달력에 막대 하나로 그려져요.</dd></div><div><dt>진척</dt><dd>실행 과제가 얼마나 진행됐는지예요. 3개월(분기)마다 관리 페이지 '진척 체크'에서 넣어요. 보통 "몇 단계까지 끝냈나"로 재고(4단계 중 2단계 = 50%), 숫자 목표가 있으면 "20종 중 몇 종"처럼 재요. 세부 추진 과제 진척은 그 안 실행 과제의 평균이에요.</dd></div><div><dt>초안(Claude 제안·GPT 제안)</dt><dd>AI가 실행 방안 415개를 실행 과제로 묶어 본 안이에요. 아직 확정 전이라 진척이 없어요. 오른쪽 아래 '보기'에서 사이트에 미리 띄워 볼 수 있어요.</dd></div><div><dt>확정</dt><dd>팀장·PM이 관리 페이지 '실행 과제 정리'에서 실행 과제를 받아들인 상태예요. 확정된 것만 진척을 넣을 수 있어요.</dd></div><div><dt>예시 진척(데모)</dt><dd>확정했다고 치고 2027년 7월 15일까지 진척을 지어 넣은 미리보기예요. 화면 위에 노란 띠가 있어요.</dd></div></dl>
 
  <h3>③ 그림으로 보면</h3>
  <div class="pic">
@@ -440,7 +484,7 @@ body:has(.cv){background:var(--ap-bg)}
   <div class="gauge"><div class="ring"><b>50%</b></div><span>4단계 중 2단계 끝<br>= 진척 50%</span></div>
  </div>
 
- <p class="say" style="margin-top:40px;background:light-dark(#fefce8,#2a2410);border-radius:10px;padding:10px 14px">📌 아래부터는 쉽게 <b>실행 방안 = 포스트잇</b>, <b>실행 과제 = 상자</b>라고 부를게요.</p>
+ <p class="say" style="margin-top:40px;background:light-dark(#fefce8,#2a2410);border-radius:10px;padding:10px 14px">📌 아래 그림과 비교에서는 <b>포스트잇 = 실행 방안</b>, <b>상자 = 실행 과제</b>로 그렸어요. 진짜 이름은 ②의 표와 같아요.</p>
  <h3 style="margin-top:18px">④ 'Claude 제안', 'GPT 제안'은 뭔가요?</h3>
  <p class="say">포스트잇 415장을 사람이 하나하나 묶으려면 시간이 오래 걸려요. 그래서 AI 두 개(Claude와 GPT)에게 <b>각자 따로 묶어 보라고</b> 해서 초안을 두 개 받았어요. 오늘은 둘 중 어느 쪽을 바탕으로 할지 고르고, 우리가 고쳐서 확정하면 돼요.</p>
  <div class="ai2">
@@ -562,7 +606,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
  const so=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(v)mark(v.target.id)},{rootMargin:'-70px 0px -60% 0px'});secs.forEach(x=>so.observe(x))}
 })();
 </script>
-<script src="data.js?v=12180852"></script>
-<script src="db.js?v=12180852"></script>
+<script src="data.js?v=12180902"></script>
+<script src="db.js?v=12180902"></script>
 </body>
 </html>
