@@ -222,7 +222,7 @@ html.sm .pi .og.gr2{background:none!important;color:var(--sub);padding:0;margin:
 
 
 </style>
-<link rel="stylesheet" href="site.css?v=12180916">
+<link rel="stylesheet" href="site.css?v=12181026">
 </head>
 <body>
 <div class="wrap">
@@ -241,8 +241,8 @@ html.sm .pi .og.gr2{background:none!important;color:var(--sub);padding:0;margin:
  <span data-tx="3층.바닥 4b">진척은 확정된 실행 과제에 넣은 값만 평균해요. 세부 추진 과제는 실행 과제 평균, 전략·전체는 세부 추진 과제 평균이에요. 아직 입력하지 않은 실행 과제는 계산에서 빠져요.</span>
 </footer>
 </div>
-<script src="data.js?v=12180916"></script>
-<script src="db.js?v=12180916"></script>
+<script src="data.js?v=12181026"></script>
+<script src="db.js?v=12181026"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -344,7 +344,7 @@ function render(k){CUR=k;
   {const pool=bot;const M={},tot={};pool.forEach(x=>{const n=String(x['세부 추진 과제 번호']||''),t=x['과목·TFT'];M[n]=M[n]||{};M[n][t]=(M[n][t]||0)+1;tot[t]=(tot[t]||0)+1});
    const ts=TEAMS.filter(t=>tot[t]).concat(Object.keys(tot).filter(t=>!TEAMS.includes(t))),lv=v=>!v?'c0':v>=7?'l3':v>=4?'l2':'l1';let lg='';
    /* 지금 보기(실행 과제 / Claude 제안 / GPT 제안)의 실행 과제 수와 맡을 곳 */
-   const VG=(typeof GRP!=='undefined'&&GRP.c)||{},VN=typeof PV!=='undefined'&&PV?(PV==='g'?'GPT 제안':'Claude 제안'):'확정 실행 과제',ownC=n=>{const c={};(VG[n]||[]).forEach(g=>String(g.owner||'미정').split(/[,·\/]/).map(o=>o.trim()).filter(Boolean).forEach(o=>c[o]=(c[o]||0)+1));return Object.keys(c).sort((a,b)=>(a==='과목팀')-(b==='과목팀')||a.localeCompare(b)).map(o=>/^TF\d/.test(o)?`<button type="button" class="og tf mxo" data-go="t${o.slice(2)}" title="TF 화면으로">${esc(o)}${c[o]>1?'×'+c[o]:''}</button>`:`<span class="og mxo">${esc(o==='과목팀'?'과목팀':o)}${c[o]>1?'×'+c[o]:''}</span>`).join('')};let vgT=0;
+   const VG=(typeof GRP!=='undefined'&&GRP.c)||{},VN=typeof PV!=='undefined'&&PV?PVN[PV]:'확정 실행 과제',ownC=n=>{const c={};(VG[n]||[]).forEach(g=>String(g.owner||'미정').split(/[,·\/]/).map(o=>o.trim()).filter(Boolean).forEach(o=>c[o]=(c[o]||0)+1));return Object.keys(c).sort((a,b)=>(a==='과목팀')-(b==='과목팀')||a.localeCompare(b)).map(o=>/^TF\d/.test(o)?`<button type="button" class="og tf mxo" data-go="t${o.slice(2)}" title="TF 화면으로">${esc(o)}${c[o]>1?'×'+c[o]:''}</button>`:`<span class="og mxo">${esc(o==='과목팀'?'과목팀':o)}${c[o]>1?'×'+c[o]:''}</span>`).join('')};let vgT=0;
    const GO={};Object.values(VG).forEach(a=>a.forEach(g=>GO[g.id]=(String(g.owner||'').split(/[,·\/]/).map(o=>o.trim()).filter(Boolean)[0])||'미정'));
    const OW=['TF1','TF2','TF3','TF4','TF5','TF6','과목팀'],M2={},T2={};pool.forEach(x=>{const n=String(x['세부 추진 과제 번호']||''),gid=String(x._g||'').trim(),o=gid?(GO[gid]||'미정'):'안 묶임';M2[n]=M2[n]||{};M2[n][o]=(M2[n][o]||0)+1;T2[o]=(T2[o]||0)+1});
    const OC=OW.concat(['미정','안 묶임'].filter(o=>T2[o])),ocH=o=>/^TF\d/.test(o)?`<span class="og tf">${o}</span>`:`<span class="og">${o}</span>`,ocV=(n,o)=>{const v=(M2[n]||{})[o]||0;return v?(/^TF\d/.test(o)?`<button type="button" class="c ${lv(v)} mxt" data-go="t${o.slice(2)}" title="${o} 화면으로">${v}</button>`:`<span class="c ${lv(v)} mxt">${v}</span>`):'<span class="c c0">–</span>'};
