@@ -47,6 +47,8 @@ section{margin-top:30px}
 .qk button:active{transform:scale(.96)}
 .qk .cp{background:#0e7490;color:#fff;border-color:#0e7490;margin-left:auto}
 .ol{columns:2 360px;column-gap:28px}
+.fin{background:linear-gradient(var(--soft),var(--soft)) padding-box;border:1.5px solid var(--acc)}
+.fin .m span{font-weight:700}
 .ol .u{break-inside:avoid;margin-bottom:14px}
 .ol .u>b{display:block;font-size:16px;font-weight:900;margin-bottom:4px}
 .ol .u>b small{color:var(--acc);font-weight:800;margin-left:6px;font-size:13px}
@@ -106,10 +108,13 @@ footer{margin-top:36px;color:var(--sub);font-size:13px;border-top:1px solid var(
 <body>
 <div class="wrap">
 <header class="top">
-<div class="hr"><div class="tt"><div class="eb">고등학교 「디지털 사회와 블록체인」 · 정보실업팀 · <a href="../">← 단원 구성 교차 검증</a></div><h1>목차 구성안</h1><p class="st">차시 배분(합의안)에 맞춰 대단원과 중단원마다 클로드와 GPT가 제목안을 2개씩 냈습니다. 하나씩 눌러 고르면 위쪽 목차가 바로 바뀝니다. 중단원마다 교육과정에서 뽑은 집필 키워드를 함께 붙였습니다.</p></div>
+<div class="hr"><div class="tt"><div class="eb">고등학교 「디지털 사회와 블록체인」 · 정보실업팀 · <a href="../">← 단원 구성 교차 검증</a></div><h1>목차 구성안</h1><p class="st">차시 배분(합의안)에 맞춰 대단원과 중단원마다 클로드와 GPT가 제목안을 2개씩 냈습니다. 하나씩 눌러 고르면 위쪽 목차가 바로 바뀝니다. 12월 18일 목차를 확정했습니다. 중단원마다 교육과정에서 뽑은 집필 키워드를 함께 붙였습니다.</p></div>
 <div class="gk" aria-label="요약 숫자"><div><b>5</b><span>대단원</span></div><div><b>14</b><span>중단원</span></div><div><b class="y">4<small>안</small></b><span>제목마다</span></div></div></div>
-<nav class="tb" id="tb" aria-label="쪽 안 이동"><a href="#pick">고른 목차</a><a href="#units">단원별 제목안</a><a href="#read">견주어 보기</a><a href="#chk">확인할 점</a><span class="ind" id="ind"></span></nav>
+<nav class="tb" id="tb" aria-label="쪽 안 이동"><a href="#final">확정 목차</a><a href="#pick">고른 목차</a><a href="#units">단원별 제목안</a><a href="#read">견주어 보기</a><a href="#chk">확인할 점</a><span class="ind" id="ind"></span></nav>
 </header>
+
+<section id="final"><div class="sh"><h2>확정 목차</h2><p>2026. 12. 18. 확정한 제목. 아래 제목안 비교는 기록으로 남겨 둡니다.</p></div>
+<div class="pick fin"><div class="ol" id="fin"></div></div></section>
 
 <section id="pick"><div class="sh"><h2>고른 목차</h2><p>아래에서 고른 제목으로 채워져요. 고른 것은 이 브라우저에 남아요.</p></div>
 <div class="pick"><div class="qk" id="qk"><button data-a="0">모두 클로드 A</button><button data-a="1">모두 클로드 B</button><button data-a="2">모두 GPT A</button><button data-a="3">모두 GPT B</button><button class="cp" id="cp">목차 복사</button></div><div class="ol" id="ol"></div></div></section>
@@ -148,6 +153,7 @@ ids.forEach(k=>{if(!(P[k]>=0&&P[k]<4))P[k]=0});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 const opts=(k,t)=>`<div class="opts" role="radiogroup">${t.map((s,j)=>`<button class="op ${SRC[j][1]}" role="radio" data-k="${k}" data-j="${j}" aria-checked="${P[k]===j}"><small>${SRC[j][0]}<i>${[...s].length}자</i></small>${esc(s)}</button>`).join('')}</div>`;
 $('ulist').innerHTML=D.map((u,i)=>`<div class="unit"><div class="uh"><div class="no"><b>${u.no}</b>단원 · ${u.hours}차시</div>${opts('u'+i,u.t)}</div><div class="ub">${u.mids.map((m,n)=>`<div class="mid"><div class="mh"><span class="cd">${String(n+1).padStart(2,'0')} · [${m.code}]</span><span class="hr2 ${m.hours===4?'k4':''}">${m.hours}차시</span></div>${opts(m.code,m.t)}<div class="kl">집필 키워드</div><div class="kw">${m.kw.map(([s,w])=>`<span class="${s}">${esc(w)}</span>`).join('')}</div></div>`).join('')}</div></div>`).join('');
+const FIN=[["Ⅰ", "기록과 블록체인", [["12디블01-01", "기록은 왜 믿을 수 있을까", 2], ["12디블01-02", "서버 한 곳이 멈추면 어떻게 될까", 2], ["12디블01-03", "블록체인이란 무엇일까", 2]]], ["Ⅱ", "정보 보안과 블록체인", [["12디블02-01", "내 정보는 어떻게 안전하게 지켜질까", 4], ["12디블02-02", "디지털 세상에서 나를 어떻게 증명할까", 2], ["12디블02-03", "나만의 지갑은 어떻게 만들고 지킬까", 2]]], ["Ⅲ", "네트워크와 블록체인", [["12디블03-01", "관리자 없이도 네트워크가 돌아갈까", 2], ["12디블03-02", "지난 기록을 몰래 고치면 어떻게 될까", 2], ["12디블03-03", "모두의 기록은 어떻게 하나로 맞출까", 2]]], ["Ⅳ", "생활 속 블록체인", [["12디블04-01", "사람 없이도 약속이 지켜질까", 2], ["12디블04-02", "블록체인 서비스는 무엇이 다를까", 2]]], ["Ⅴ", "블록체인과 문제 해결", [["12디블05-01", "아이디어는 어떻게 사업이 될까", 2], ["12디블05-02", "내 데이터의 주인은 누구일까", 2], ["12디블05-03", "블록체인으로 우리 주변 문제를 어떻게 풀까", 4]]]];$('fin').innerHTML=FIN.map(([no,t,ms])=>`<div class="u"><b><span>${no}. ${esc(t)}</span><small>${ms.reduce((s,m)=>s+m[2],0)}차시</small></b>${ms.map(([c,mt,h],n)=>`<div class="m"><i>${String(n+1).padStart(2,'0')}</i><span>${esc(mt)}</span><em>${h}차시</em></div>`).join('')}</div>`).join('');
 let last=null;
 const drawOl=()=>{$('ol').innerHTML=D.map((u,i)=>`<div class="u"><b><span data-k="u${i}">${u.no}. ${esc(u.t[P['u'+i]])}</span><small>${u.hours}차시</small></b>${u.mids.map((m,n)=>`<div class="m"><i>${String(n+1).padStart(2,'0')}</i><span data-k="${m.code}">${esc(m.t[P[m.code]])}</span><em>${m.hours}차시</em></div>`).join('')}</div>`).join('');
  if(last){const el=$('ol').querySelector(`[data-k="${last}"]`);if(el)el.classList.add('fx')}};
@@ -163,12 +169,12 @@ const avg=j=>{const a=[];D.forEach(u=>u.mids.forEach(m=>a.push([...m.t[j]].lengt
 $('len').innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">${SRC.map(([n,c],j)=>`<div><div class="big" style="color:var(${c==='cc'?'--cl':'--gp'})">${avg(j)}<small>자</small></div><div style="font-size:13px;color:var(--sub);font-weight:700">${n} · 중단원</div></div>`).join('')}</div>`;
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.gk b').forEach(b=>{const t=b.firstChild,to=parseInt(t.textContent);if(rm||!to)return;const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/900),e=1-(1-p)**3;t.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f)};t.textContent='0';requestAnimationFrame(f)});
-const rvs=[...document.querySelectorAll('.unit,.cd2,.pick')];rvs.forEach(x=>x.classList.add('rv'));
+const rvs=[...document.querySelectorAll('.unit,.cd2,.pick:not(.fin)')];rvs.forEach(x=>x.classList.add('rv'));
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});rvs.forEach(x=>io2.observe(x));
 const ind=$('ind'),links=[...document.querySelectorAll('#tb a')];
 const mark=a=>{links.forEach(x=>x.classList.toggle('on',x===a));ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`};mark(links[0]);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id);if(a)mark(a)}}),{rootMargin:'-40% 0px -55% 0px'});
-['pick','units','read','chk'].forEach(id=>io.observe($(id)));
+['final','pick','units','read','chk'].forEach(id=>io.observe($(id)));
 new ResizeObserver(()=>{const a=links.find(l=>l.classList.contains('on'));if(a)mark(a)}).observe(document.body);
 </script>
 <script src="../nav.js"></script>
