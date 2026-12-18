@@ -93,11 +93,11 @@ svg .t13{font:600 13px "Pretendard Variable",Pretendard,system-ui,sans-serif}
 .hd{display:flex;align-items:center;gap:16px;margin:0 0 14px}
 .big{font-size:46px;font-weight:900;line-height:1}.big small{font-size:20px;color:var(--mut)}
 .hd p{margin:0;font-size:13.5px;color:var(--sub)}
-.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
+.strip{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
 .tile{height:38px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff}
 .cr{background:var(--cb)}.cs{background:var(--tb)}.cp{background:var(--pb)}
 .cr,.cs,.cp{color:light-dark(#fff,#0f172a)}
-.lab{display:grid;grid-template-columns:3fr 3fr 3fr 2fr 3fr;gap:4px;font-size:12px;color:var(--mut);margin:4px 0 18px;text-align:center}
+.lab{display:grid;grid-template-columns:3fr 4fr 3fr 2fr 3fr;gap:4px;font-size:12px;color:var(--mut);margin:4px 0 18px;text-align:center}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .cd3{border-radius:14px;padding:14px 16px}
 .cd3 .ic{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:8px}
@@ -117,7 +117,7 @@ svg .t13{font:600 13px "Pretendard Variable",Pretendard,system-ui,sans-serif}
 .dots span{font-size:11.5px;color:var(--mut)}
 .lg4{display:flex;gap:16px;font-size:12.5px;color:var(--sub);margin:14px 0 0;align-items:center;flex-wrap:wrap}
 .lg4 i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-2px;border:2px solid var(--pb)}
-.sp{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
+.sp{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
 .sq{height:34px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
 .on5{background:var(--tb);color:light-dark(#fff,#0f172a)}.off5{border:1.5px dashed var(--line2);color:var(--mut)}
 .ev .ic{background:var(--tl);color:var(--td)}
@@ -158,8 +158,8 @@ footer{margin-top:40px;color:var(--mut);font-size:13px;border-top:1px solid var(
 <body>
 <div class="wrap">
 <header class="top">
-<div class="hr"><div class="tt"><div class="eb">고등학교 「디지털 사회와 블록체인」 · 정보실업팀 · <a href="../toc/">확정 목차 보기 →</a></div><h1>책 구조 한눈에</h1><p class="st">확정 목차(2026. 12. 18.)를 바탕으로 교육과정과 원고 초고를 맞대어, 책이 어떻게 짜여 있는지 아홉 장의 그림으로 정리했습니다. 그림마다 무엇을 보여 주는지, 읽는 법, 근거를 붙였습니다.</p></div>
-<div class="gk" aria-label="요약 숫자"><div><b>5</b><span>대단원</span></div><div><b>14</b><span>중단원</span></div><div><b class="y">9</b><span>그림</span></div></div></div>
+<div class="hr"><div class="tt"><div class="eb">고등학교 「디지털 사회와 블록체인」 · 정보실업팀 · <a href="../toc/">확정 목차 보기 →</a></div><h1>책 구조 한눈에</h1><p class="st">확정 목차(2026. 12. 18.)를 바탕으로 교육과정과 원고 초고를 맞대어, 책이 어떻게 짜여 있는지 아홉 장의 그림으로 정리했습니다. Ⅱ단원은 12월 18일 암호(01)와 해시(02)를 나눠 중단원이 15개가 되었습니다. 그림마다 무엇을 보여 주는지, 읽는 법, 근거를 붙였습니다.</p></div>
+<div class="gk" aria-label="요약 숫자"><div><b>5</b><span>대단원</span></div><div><b>15</b><span>중단원</span></div><div><b class="y">9</b><span>그림</span></div></div></div>
 <nav class="tb" id="tb" aria-label="그림 바로 가기"><a href="#f1">관계도</a><a href="#f2">개념·이해·실습</a><a href="#f3">초고 재배치</a><a href="#f4">플랫폼</a><a href="#f5">보안</a><a href="#f6">역량</a><a href="#f7">평가</a><a href="#f8">질문 사다리</a><a href="#f9">용어</a><a href="#gpt">검증</a><span class="ind" id="ind"></span></nav>
 </header>
 
@@ -192,14 +192,14 @@ footer{margin-top:40px;color:var(--mut);font-size:13px;border-top:1px solid var(
 
 <section id="f2">
 <div class="fh"><span class="no">02</span><div><h2>개념 → 이해 활동 → 실습</h2><p class="lead">중단원마다 무엇을 배우고(개념), 어떻게 이해시키고(이해 활동), 무엇을 직접 해 보는지(실습)를 한 줄로 이었어요.</p></div></div>
-<div class="how"><b>읽는 법</b>회색은 개념, 보라는 이해 활동, 초록은 실습이에요. 초록 테두리가 굵은 칸은 직접 만들어 보는 큰 실습이에요. Ⅱ-03 지갑, Ⅳ-01 토큰, Ⅴ-03 캡스톤이 단원 끝마다 박자를 만들어요.</div>
+<div class="how"><b>읽는 법</b>회색은 개념, 보라는 이해 활동, 초록은 실습이에요. 초록 테두리가 굵은 칸은 직접 만들어 보는 큰 실습이에요. Ⅱ-04 지갑, Ⅳ-01 토큰, Ⅴ-03 캡스톤이 단원 끝마다 박자를 만들어요.</div>
 <div class="fig"><div class="lgd"><span><i style="background:var(--gb)"></i>개념</span><span><i style="background:var(--pb)"></i>이해 활동</span><span><i style="background:var(--tb)"></i>실습</span></div><div id="flow"></div></div>
 <div class="src">근거 <span class="tag">교육과정 해설·고려 사항·교수·학습</span><span class="tag">초고 활동</span><span class="tag j">제안: Ⅰ-01 학급 장터 기록, Ⅴ-02 블록체인 예시 린 캔버스</span></div>
 </section>
 
 <section id="f3">
-<div class="fh"><span class="no">03</span><div><h2>초고 → 확정 목차 재배치</h2><p class="lead">원고 초고(2026. 3. 30.)의 14개 단원이 확정 목차의 14개 중단원으로 어떻게 옮겨 가는지 보여 줘요.</p></div></div>
-<div class="how"><b>읽는 법</b>회색 선은 그대로 옮기는 곳, 주황 선은 나누거나 합치는 곳, 주황 점선은 일부만 옮기는 곳이에요. 초고 Ⅱ-02의 '블록체인과 해시함수'는 확정 Ⅲ-02와 겹쳐서 Ⅲ-02로 보내요. 보라 선은 순서를 바꾼 Ⅴ단원이에요.</div>
+<div class="fh"><span class="no">03</span><div><h2>초고 → 확정 목차 재배치</h2><p class="lead">원고 초고(2026. 3. 30.)의 14개 단원이 확정 목차의 15개 중단원으로 어떻게 옮겨 가는지 보여 줘요.</p></div></div>
+<div class="how"><b>읽는 법</b>회색 선은 그대로 옮기는 곳, 주황 선은 나누거나 합치는 곳, 주황 점선은 일부만 옮기는 곳이에요. 초고 Ⅱ-02의 '블록체인과 해시함수'는 확정 Ⅲ-02와 겹쳐서 Ⅲ-02로 보내요. 확정 Ⅱ는 초고처럼 암호와 해시를 나눠서 네 중단원이 초고와 하나씩 맞아요. 보라 선은 순서를 바꾼 Ⅴ단원이에요.</div>
 <div class="fig scx">
 <svg viewBox="0 0 900 670" role="img" aria-labelledby="f3t" style="min-width:760px"><title id="f3t">초고 단원에서 확정 목차 중단원으로의 재배치도</title>
 <defs>
@@ -223,10 +223,10 @@ footer{margin-top:40px;color:var(--mut);font-size:13px;border-top:1px solid var(
 </section>
 
 <section id="f5">
-<div class="fh"><span class="no">05</span><div><h2>정보 보안 특색</h2><p class="lead">중단원 14개 모두에 정보 보안 관점이 하나씩 들어가요. 위협을 알고, 지키는 기술을 배우고, 내가 책임지는 쪽으로 무게가 옮겨 가요.</p></div></div>
-<div class="how"><b>읽는 법</b>위의 띠는 책 순서대로 놓은 14칸이에요. 주황은 위협 알기, 초록은 지키는 기술, 보라는 내가 책임지기예요. 아래 카드에서 칸마다 무엇을 다루는지 볼 수 있어요.</div>
+<div class="fh"><span class="no">05</span><div><h2>정보 보안 특색</h2><p class="lead">중단원 15개 모두에 정보 보안 관점이 하나씩 들어가요. 위협을 알고, 지키는 기술을 배우고, 내가 책임지는 쪽으로 무게가 옮겨 가요.</p></div></div>
+<div class="how"><b>읽는 법</b>위의 띠는 책 순서대로 놓은 15칸이에요. 주황은 위협 알기, 초록은 지키는 기술, 보라는 내가 책임지기예요. 아래 카드에서 칸마다 무엇을 다루는지 볼 수 있어요.</div>
 <div class="fig">
-<div class="hd"><div class="big">14<small>/14</small></div><p>중단원마다 보안 관점이 하나씩 들어가요.<br>앞쪽은 기술, 뒤쪽은 책임이 많아요.</p></div>
+<div class="hd"><div class="big">15<small>/15</small></div><p>중단원마다 보안 관점이 하나씩 들어가요.<br>앞쪽은 기술, 뒤쪽은 책임이 많아요.</p></div>
 <div class="strip" id="strip"></div><div class="lab"><span>Ⅰ</span><span>Ⅱ</span><span>Ⅲ</span><span>Ⅳ</span><span>Ⅴ</span></div>
 <div class="cards" id="seccards"></div></div>
 <div class="src">근거 <span class="tag">교육과정 가치·태도 '보안에 대한 주도적인 책임감'</span><span class="tag">교수·학습 방향 (라)</span><span class="tag j">세 갈래 분류는 판단</span><span class="tag j">Ⅴ-02·03 보안 점검은 교과서에서 더한 활동</span></div>
@@ -241,16 +241,16 @@ footer{margin-top:40px;color:var(--mut);font-size:13px;border-top:1px solid var(
 
 <section id="f7">
 <div class="fh"><span class="no">07</span><div><h2>평가 지도</h2><p class="lead">교육과정이 제시한 평가 방법 여섯 가지가 어느 중단원에 붙는지 보여 줘요.</p></div></div>
-<div class="how"><b>읽는 법</b>위의 띠에서 초록 칸은 교육과정 평가 방법이 붙는 중단원(8개), 점선 칸은 붙지 않는 중단원(6개)이에요. 점선 칸은 교과서 중단원 마무리 문제로 채워야 해요.</div>
+<div class="how"><b>읽는 법</b>위의 띠에서 초록 칸은 교육과정 평가 방법이 붙는 중단원(8개), 점선 칸은 붙지 않는 중단원(7개)이에요. 점선 칸은 교과서 중단원 마무리 문제로 채워야 해요.</div>
 <div class="fig">
-<div class="hd"><div class="big">8<small>/14</small></div><p>교육과정 평가 방법이 붙는 중단원이에요.<br>점선 칸은 교과서 문제로 채워요.</p></div>
+<div class="hd"><div class="big">8<small>/15</small></div><p>교육과정 평가 방법이 붙는 중단원이에요.<br>점선 칸은 교과서 문제로 채워요.</p></div>
 <div class="sp" id="asq"></div><div class="lab"><span>Ⅰ</span><span>Ⅱ</span><span>Ⅲ</span><span>Ⅳ</span><span>Ⅴ</span></div>
 <div class="g4" id="assess"></div></div>
 <div class="src">근거 <span class="tag">교육과정 평가 방법 (가)~(바)</span><span class="tag">성취기준 적용 시 고려 사항</span></div>
 </section>
 
 <section id="f8">
-<div class="fh"><span class="no">08</span><div><h2>질문 사다리</h2><p class="lead">확정한 중단원 제목 14개를 차례로 이어 읽어요. 모두 질문이라 책이 학생에게 던지는 이야기 흐름이 보여요.</p></div></div>
+<div class="fh"><span class="no">08</span><div><h2>질문 사다리</h2><p class="lead">확정한 중단원 제목 15개를 차례로 이어 읽어요. 모두 질문이라 책이 학생에게 던지는 이야기 흐름이 보여요.</p></div></div>
 <div class="how"><b>읽는 법</b>단원 이름 아래 한 줄은 단원을 한 질문으로 줄인 요약이에요. 다섯 줄만 읽으면 '왜 필요해졌나 → 나를 어떻게 지키나 → 속은 어떻게 돌아가나 → 어디에 쓰이나 → 나는 무엇을 만들까'예요.</div>
 <div class="fig"><div class="ld" id="ladder"></div></div>
 <div class="src">근거 <span class="tag">확정 목차</span><span class="tag j">단원 요약 한 줄은 판단</span><span class="tag j">Ⅴ는 성취기준 번호 순서를 바꿔 배열</span></div>
@@ -289,7 +289,7 @@ const all=[];M.units.forEach(u=>u.mids.forEach(m=>all.push(m)));
 const byC=c=>all.find(m=>m.c===c);
 /* 1 관계도 노드 */
 const N=[[130,70,'nt','거래 기록','Ⅰ-01 장부·부기'],[310,70,'ng','블록체인','Ⅰ-03 정의·특징'],[490,70,'np','중앙 관리의 한계','Ⅰ-02 이중지불'],
-[130,180,'nt','내 거래 추적','Ⅱ-03 블록 탐색기'],[310,180,'nc','해시·전자 서명','Ⅱ-01·02'],[490,180,'np','자기 주권','Ⅱ-03 니모닉'],
+[130,180,'nt','내 거래 추적','Ⅱ-04 블록 탐색기'],[310,180,'nc','해시·전자 서명','Ⅱ-02·03'],[490,180,'np','자기 주권','Ⅱ-04 니모닉'],
 [130,290,'nt','해시 체인','Ⅲ-02 블록 구조'],[310,290,'nc','합의','Ⅲ-03 작업·지분증명'],[490,290,'np','분산 기록','Ⅲ-01 노드·P2P'],
 [130,400,'nt','자동 실행 계약','Ⅳ-01 상태 변화'],[310,400,'nc','오라클','Ⅳ-02 바깥 정보'],[490,400,'np','탈중앙 서비스','Ⅳ-02 서명 로그인'],
 [130,510,'nt','서비스 기획','Ⅴ-03 캡스톤'],[310,510,'nc','필요성 검토','Ⅴ-03 꼭 필요한가'],[490,510,'np','데이터 소유권','Ⅴ-01 Web 3.0']];
@@ -298,8 +298,8 @@ $('nodes').innerHTML=N.map(([x,y,c,a,b])=>`<g class="${c}"><rect x="${x}" y="${y
 $('flow').innerHTML=M.units.map(u=>`<p class="un">${u.no}. ${u.title}<small>${u.area}</small></p>`+u.mids.map(m=>`<div class="rw"><p class="rt">${m.c.slice(-2)} ${esc(m.t)}<em>[${m.s}]${m.h===4?' · 4차시':''}</em></p><div class="fl"><div class="bx bk">${esc(m.k)}</div><div class="ar"><i class="ti ti-chevron-right" aria-hidden="true"></i></div><div class="bx be">${esc(m.e)}</div><div class="ar"><i class="ti ti-chevron-right" aria-hidden="true"></i></div><div class="bx bp${m.big?' big':''}">${esc(m.p)}</div></div></div>`).join('')).join('');
 /* 3 재배치도 */
 const L=[[70,'Ⅰ-01 장부와 신뢰'],[104,'Ⅰ-02 디지털 세상에서의 가치 연결'],[186,'Ⅱ-01 암호학 기초'],[220,'Ⅱ-02 해시함수'],[254,'Ⅱ-03 개인키, 공개키, 주소, 디지털 서명'],[288,'Ⅱ-04 개인지갑 만들기'],[336,'Ⅲ-01 블록체인 네트워크의 구조'],[370,'Ⅲ-02 블록 생성 방법'],[404,'Ⅲ-03 합의 알고리즘'],[452,'Ⅳ-01 스마트 컨트랙트'],[486,'Ⅳ-02 탈중앙 애플리케이션'],[534,'Ⅴ-01 비즈니스 모델 프레임워크'],[568,'Ⅴ-02 Web 3 비즈니스의 이해'],[602,'Ⅴ-03 스마트팜 비즈니스 모델 구현']];
-const RY={'Ⅰ-01':70,'Ⅰ-02':104,'Ⅰ-03':138,'Ⅱ-01':203,'Ⅱ-02':254,'Ⅱ-03':288,'Ⅲ-01':336,'Ⅲ-02':370,'Ⅲ-03':404,'Ⅳ-01':452,'Ⅳ-02':486,'Ⅴ-01':534,'Ⅴ-02':568,'Ⅴ-03':602};
-const LK=[[70,'Ⅰ-01','g'],[70,'Ⅰ-02','cd'],[104,'Ⅰ-02','c'],[104,'Ⅰ-03','c'],[186,'Ⅱ-01','c'],[220,'Ⅱ-01','c'],[220,'Ⅲ-02','cd'],[254,'Ⅱ-02','g'],[288,'Ⅱ-03','g'],[336,'Ⅲ-01','g'],[370,'Ⅲ-02','g'],[404,'Ⅲ-03','g'],[452,'Ⅳ-01','g'],[486,'Ⅳ-02','g'],[534,'Ⅴ-02','p'],[568,'Ⅴ-01','p'],[602,'Ⅴ-03','g']];
+const RY={'Ⅰ-01':70,'Ⅰ-02':104,'Ⅰ-03':138,'Ⅱ-01':186,'Ⅱ-02':220,'Ⅱ-03':254,'Ⅱ-04':288,'Ⅲ-01':336,'Ⅲ-02':370,'Ⅲ-03':404,'Ⅳ-01':452,'Ⅳ-02':486,'Ⅴ-01':534,'Ⅴ-02':568,'Ⅴ-03':602};
+const LK=[[70,'Ⅰ-01','g'],[70,'Ⅰ-02','cd'],[104,'Ⅰ-02','c'],[104,'Ⅰ-03','c'],[186,'Ⅱ-01','g'],[220,'Ⅱ-02','g'],[220,'Ⅲ-02','cd'],[254,'Ⅱ-03','g'],[288,'Ⅱ-04','g'],[336,'Ⅲ-01','g'],[370,'Ⅲ-02','g'],[404,'Ⅲ-03','g'],[452,'Ⅳ-01','g'],[486,'Ⅳ-02','g'],[534,'Ⅴ-02','p'],[568,'Ⅴ-01','p'],[602,'Ⅴ-03','g']];
 let s3=L.map(([y,t])=>`<g class="ng"><rect x="20" y="${y}" width="290" height="28" rx="5" stroke-width="1"/><text class="t13" x="32" y="${y+14}" dominant-baseline="central">${esc(t)}</text></g>`).join('');
 s3+=Object.entries(RY).map(([c,y])=>`<g class="nt"><rect x="540" y="${y}" width="340" height="28" rx="5" stroke-width="1"/><text class="t13" x="552" y="${y+14}" dominant-baseline="central">${c} ${esc(byC(c).t)}</text></g>`).join('');
 s3+=LK.map(([ly,rc,k])=>{const cls=k[0]==='g'?'lg':k[0]==='c'?'lc':'lp',mk=k[0]==='g'?'mg3':k[0]==='c'?'mc3':'mp3';return `<line class="${cls}" x1="312" y1="${ly+14}" x2="536" y2="${RY[rc]+14}" stroke-width="${k==='p'?1.8:1.3}" ${k==='cd'?'stroke-dasharray="5 4"':''} marker-end="url(#${mk})" fill="none"/>`}).join('');
