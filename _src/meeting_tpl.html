@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실행 과제 묶음안 비교 · 편집2국 3년 로드맵</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/*BASE*/
+/* 회의용 비교 페이지 */
+.cv{/* Claude 주황(클레이) · GPT 초록 */--cl:light-dark(#D97757,#E8957A);--clL:light-dark(#fbeee8,#3a2219);--gp:light-dark(#10A37F,#19C37D);--gpL:light-dark(#e3f6f0,#0f2e25)}
+.cv .lead{font-size:16px;color:var(--sub);margin:14px 2px 0}
+.cv .sec{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:18px;background:var(--bg)}
+.cv .sh{display:flex;gap:12px;align-items:baseline;padding:14px 18px 12px;background:linear-gradient(120deg,#0c6782,#0e7a98 55%,#2a9fba);color:#fff}
+.cv .sh .no{font:700 24px Arial,sans-serif;color:#fde047}
+.cv .sh h2{margin:0;font-size:22px;line-height:1.3}
+.cv .sh p{margin:0 0 0 auto;font-size:14px;color:#d9f1f7}
+.cv .sb{padding:16px 18px 18px}
+.cv .key{display:flex;gap:16px;font-size:14px;color:var(--sub);margin:0 0 12px}
+.cv .key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.cv .dec{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cv .dec div{border:1px solid var(--line);border-left:5px solid #0e7490;border-radius:10px;padding:12px 14px;background:var(--card)}
+.cv .dec b{display:block;font-size:17px;margin-bottom:4px}.cv .dec span{font-size:14.5px;color:var(--sub)}
+.cv .flow{display:flex;align-items:stretch;gap:0}
+.cv .flow div{flex:1;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card);text-align:center}
+.cv .flow div b{display:block;font:700 26px Arial,sans-serif;color:#0e7490}.cv .flow div span{font-size:14px;color:var(--sub)}
+.cv .flow i{flex:none;align-self:center;width:34px;text-align:center;font-style:normal;font-size:22px;color:#2a9fba}
+.cv table.mx{width:100%;border-collapse:collapse;font-size:16px}
+.cv table.mx th,.cv table.mx td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.cv table.mx thead th{font-size:14px;color:var(--sub);border-bottom:2px solid var(--line2)}
+.cv table.mx td.v{font:700 22px Arial,sans-serif;text-align:center;width:150px}
+.cv table.mx th.v{text-align:center}
+.cv table.mx td.v.c{color:var(--cl)}.cv table.mx td.v.g{color:var(--gp)}
+.cv table.mx td.v.hi{background:light-dark(#fefce8,#2a2410)}
+.cv table.mx td small{display:block;font-size:13px;color:var(--sub);font-weight:400}
+.cv .bars{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;align-items:center}
+.cv .bars .lb{font-weight:700;font-size:15px;text-align:right;white-space:nowrap}.cv .bars .lb small{display:block;font-weight:400;font-size:12.5px;color:var(--sub)}
+.cv .pr{display:grid;gap:3px}
+.cv .pr div{display:flex;align-items:center;gap:8px;height:20px}
+.cv .pr i{display:block;height:100%;border-radius:4px;min-width:3px}
+.cv .pr .c i{background:var(--cl)}.cv .pr .g i{background:var(--gp)}
+.cv .pr em{font:700 14px Arial,sans-serif;font-style:normal;white-space:nowrap}.cv .pr .c em{color:var(--cl)}.cv .pr .g em{color:var(--gp)}
+.cv .pr em small{font-weight:400;color:var(--sub);margin-left:4px;font-family:inherit}
+.cv .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cv .note{font-size:14px;color:var(--sub);margin:12px 0 0;line-height:1.6}
+.cv .dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cv .dl button{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;color:var(--ink)}
+.cv .dl button[aria-pressed=true]{border-color:#0e7490;box-shadow:0 0 0 2px #0e7490;background:light-dark(#ecf8fb,#0b3f4f)}
+.cv .dl button b{font:700 15px Arial,sans-serif;color:#0e7490;flex:none}.cv .dl button span{flex:1;font-size:14.5px;line-height:1.35}
+.cv .dl button em{font-style:normal;font-size:12.5px;color:var(--sub);flex:none;text-align:right;line-height:1.3}
+.cv .pick{display:flex;gap:10px;align-items:center;margin:14px 0 10px;font-size:15px}
+.cv .pick select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);max-width:100%}
+.cv .sbs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cv .col h3{margin:0 0 8px;font-size:17px;display:flex;align-items:center;gap:8px}
+.cv .col h3 i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.cv .gc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--bg)}
+.cv .col.c .gc{border-left:4px solid var(--cl)}.cv .col.g .gc{border-left:4px solid var(--gp)}
+.cv .gc .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cv .gc .hd b{font-size:15.5px}.cv .gc .hd .ct{margin-left:auto;font-size:12.5px;color:var(--sub);white-space:nowrap}
+.cv .tl{position:relative;height:14px;margin:8px 0 6px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/3 - 1px),var(--line) calc(100%/3 - 1px) calc(100%/3));border-radius:3px;background-color:light-dark(#f1f5f9,#1e293b)}
+.cv .tl i{position:absolute;top:2px;bottom:2px;border-radius:3px}
+.cv .tl i.s1{background:#94a3b8}.cv .tl i.s2{background:#38bdf8}.cv .tl i.s3{background:#fb923c}.cv .tl i.s4{background:#6366f1}
+.cv .gc ul{margin:0;padding:0;list-style:none;font-size:13.5px;color:var(--sub)}
+.cv .gc li{display:flex;gap:4px;align-items:baseline;padding:2px 0}
+.cv .gc li span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.cv .gc .ms{font-size:12.5px;color:var(--sub);margin-top:2px}
+.cv .stl{display:flex;gap:14px;font-size:13px;color:var(--sub);margin:4px 0 10px;flex-wrap:wrap}
+.cv .stl i{display:inline-block;width:18px;height:8px;border-radius:3px;margin-right:5px;vertical-align:1px}
+.cv .demo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cv .demo div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.cv .demo div.c{border-top:5px solid var(--cl)}.cv .demo div.g{border-top:5px solid var(--gp)}
+.cv .demo h3{margin:0 0 4px;font-size:18px}.cv .demo p{margin:0 0 10px;font-size:14px;color:var(--sub)}
+.cv .demo a{display:inline-flex;align-items:center;gap:6px;margin:0 6px 6px 0;padding:7px 14px;border-radius:999px;font-weight:700;text-decoration:none;color:#fff;background:#D97757}
+.cv .demo div.g a{background:#10A37F}
+.cv ol.q{margin:0;padding-left:22px;font-size:16px;line-height:1.7}.cv ol.q li{margin-bottom:6px}.cv ol.q small{color:var(--sub);font-size:14px}
+.cv .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:st}
+.cv .steps div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card);counter-increment:st}
+.cv .steps div::before{content:counter(st);display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;background:#0e7490;color:#fff;font:700 13px Arial,sans-serif;margin-bottom:6px}
+.cv .steps b{display:block;font-size:16px}.cv .steps span{font-size:14px;color:var(--sub)}
+.cv .toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 2px 0;font-size:14.5px}.cv .toc a{color:var(--edT);font-weight:700;text-decoration:none}.cv .toc a:hover{text-decoration:underline}
+
+/* 00 개념 설명(중학생도 알 수 있게) */
+.cv .s0 .sb{padding-top:18px}
+.cv .s0 h3{margin:22px 0 10px;font-size:19px}.cv .s0 h3:first-child{margin-top:0}
+.cv .s0 p.say{font-size:16.5px;line-height:1.75;margin:0 0 12px}
+.cv .bld{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:center}
+.cv .house{display:flex;flex-direction:column;align-items:stretch;width:280px}
+.cv .roof{height:0;border-left:140px solid transparent;border-right:140px solid transparent;border-bottom:54px solid #0c6782;position:relative}
+.cv .roof span{position:absolute;left:-60px;width:120px;top:24px;text-align:center;color:#fde047;font-weight:700;font-size:13px}
+.cv .fl3{display:flex;align-items:center;gap:10px;border:2px solid #0e7490;border-top:0;padding:12px 14px;background:light-dark(#ecf8fb,#0b3f4f)}
+.cv .fl3:nth-child(2){border-top:2px solid #0e7490}
+.cv .fl3 b{flex:none;width:40px;height:40px;border-radius:9px;background:#0e7490;color:#fff;display:flex;align-items:center;justify-content:center;font:700 18px Arial,sans-serif}
+.cv .fl3 span{font-size:15px;line-height:1.35}.cv .fl3 span small{display:block;color:var(--sub);font-size:13px}
+.cv .ground{height:10px;background:repeating-linear-gradient(90deg,#94a3b8 0 12px,#cbd5e1 12px 24px);border-radius:0 0 6px 6px}
+.cv .fx3{display:grid;gap:10px}
+.cv .fx3 div{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}
+.cv .fx3 div i.fn{font-style:normal;width:46px;height:46px;border-radius:10px;background:#0e7490;color:#fff;display:flex;align-items:center;justify-content:center;font:700 22px Arial,sans-serif;justify-self:center}
+.cv .fx3 div b{display:block;font-size:16px}.cv .fx3 div span{font-size:14.5px;color:var(--sub)}
+.cv .lad{display:grid;grid-template-columns:200px 1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cv .lad>div{padding:12px 14px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+.cv .lad>div:nth-last-child(-n+3){border-bottom:0}
+.cv .lad .hd{background:light-dark(#0e7490,#0b3f4f);color:#fff;font-weight:700;font-size:14px}
+.cv .lad .w{font-weight:700;display:flex;align-items:center;gap:8px;background:var(--card)}
+.cv .lad .w em{font-style:normal;display:inline-flex;width:26px;height:26px;border-radius:50%;background:#0e7490;color:#fff;align-items:center;justify-content:center;font:700 13px Arial,sans-serif;flex:none}
+.cv .lad .ex{color:var(--sub)}.cv .lad .ex b{color:var(--ink)}
+.cv .lad .k{background:light-dark(#fefce8,#2a2410)}
+.cv .pic{display:grid;grid-template-columns:1.1fr 70px 1.3fr 70px .8fr;align-items:center;gap:0;margin-top:6px}
+.cv .notes{position:relative;height:300px;margin-bottom:48px;border:2px dashed var(--line2);border-radius:14px;background:light-dark(#f8fafc,#111827)}
+.cv .notes .pn{position:absolute;width:150px;padding:8px 10px;font-size:12.5px;line-height:1.4;border-radius:3px;box-shadow:0 3px 8px rgba(0,0,0,.15);color:#1f2937}
+.cv .notes .pn b{display:block;font-size:11.5px;margin-bottom:2px}
+.cv .notes .cap{position:absolute;left:0;right:0;top:calc(100% + 6px);text-align:center;font-size:14px;color:var(--sub)}
+.cv .arr{text-align:center;font-weight:700;color:#0e7490;font-size:14px}.cv .arr i{display:block;font-style:normal;font-size:34px;line-height:1}
+.cv .box{border:3px solid #0e7490;border-radius:14px;padding:12px 14px;background:var(--bg);position:relative}
+.cv .box .tag{position:absolute;top:-13px;left:12px;background:#0e7490;color:#fff;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:999px}
+.cv .box h4{margin:6px 0 6px;font-size:16px}
+.cv .box .mini{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.cv .box .mini span{font-size:11.5px;padding:1px 6px;border-radius:3px;color:#1f2937}
+.cv .box .row{display:flex;gap:8px;align-items:center;font-size:13.5px;margin:4px 0}
+.cv .box .tl4{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin:6px 0 2px}
+.cv .box .tl4 i{height:12px;border-radius:3px}
+.cv .box .mo{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub)}
+.cv .gauge{text-align:center}
+.cv .gauge .ring{width:120px;height:120px;border-radius:50%;margin:0 auto;background:conic-gradient(#10b981 0 50%,light-dark(#e2e8f0,#334155) 50% 100%);display:flex;align-items:center;justify-content:center}
+.cv .gauge .ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font:700 26px Arial,sans-serif}
+.cv .gauge span{display:block;font-size:14px;color:var(--sub);margin-top:8px;line-height:1.45}
+.cv .ai2{display:grid;grid-template-columns:1fr 70px 1fr;gap:0;align-items:center}
+.cv .ai2 .pile{border:2px dashed var(--line2);border-radius:14px;padding:14px;text-align:center;background:light-dark(#f8fafc,#111827)}
+.cv .ai2 .pile .dots{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:8px 0}
+.cv .ai2 .pile .dots i{aspect-ratio:1;border-radius:2px}
+.cv .ai2 .two2{display:grid;gap:10px}
+.cv .ai2 .two2>div{border:2px solid;border-radius:12px;padding:10px 14px}
+.cv .ai2 .two2>div.c{border-color:var(--cl)}.cv .ai2 .two2>div.g{border-color:var(--gp)}
+.cv .ai2 .two2 b{font-size:16px}.cv .ai2 .two2 span{display:block;font-size:14px;color:var(--sub)}
+.cv .ai2 .two2 .bx{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.cv .ai2 .two2 .bx i{width:22px;height:14px;border-radius:3px;border:2px solid}
+.cv .ai2 .two2 div.c .bx i{border-color:var(--cl)}.cv .ai2 .two2 div.g .bx i{border-color:var(--gp)}
+@media (max-width:900px){.cv .bld,.cv .lad,.cv .pic,.cv .ai2{grid-template-columns:1fr}.cv .arr i{transform:rotate(90deg)}.cv .notes{height:300px}}
+
+/* ── Apple 디자인 원칙 적용(회의 자료만) ──
+   ① 누르는 순간 반응 ② 지금 어디쯤인지 보이는 차례 띠 ③ 크기별 자간 ④ 막대가 왼쪽에서 자라며 방향을 알려 줌
+   ⑤ 05 비교가 바뀔 때 부드럽게(누르다 다시 눌러도 그 자리에서 이어짐) ⑥ 동작 줄이기·대비 높이기 설정 존중 */
+.cv .toc{position:sticky;top:0;z-index:20;background:var(--bg);margin:12px -6px 0;padding:10px 6px;gap:6px}
+.cv .toc::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+.cv .toc a{padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.cv .toc a:hover{text-decoration:none;border-color:#2a9fba}
+.cv .toc a.on{background:#0e7490;border-color:#0e7490;color:#fff}
+.cv .sec{scroll-margin-top:64px}
+.cv .dl button,.cv .demo a,.cv .toc a{transition:transform .28s cubic-bezier(.2,.8,.2,1),background-color .2s,border-color .2s,box-shadow .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.cv .dl button:active,.cv .demo a:active,.cv .toc a:active{transform:scale(.97);transition-duration:.1s}
+.cv .dl button:hover{border-color:#2a9fba}
+.cv .dl button:focus-visible,.cv .demo a:focus-visible,.cv .toc a:focus-visible,.cv .pick select:focus-visible{outline:3px solid #fde047;outline-offset:2px}
+.cv .top h1{letter-spacing:-.02em;line-height:1.15}
+.cv .sh h2{letter-spacing:-.012em;line-height:1.25}
+.cv .s0 h3,.cv .col h3,.cv .demo h3{letter-spacing:-.01em}
+.cv table.mx td.v,.cv .flow div b,.cv .gauge .ring b,.cv .sh .no{letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cv .pr i{transform-origin:left center;transition:transform .75s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 45ms)}
+.cv .bars.pre .pr i{transform:scaleX(0)}
+.cv .pr em{transition:opacity .4s ease-out;transition-delay:calc(var(--i,0) * 45ms + .25s)}
+.cv .bars.pre .pr em{opacity:0}
+@media (prefers-reduced-motion:reduce){.cv .pr i,.cv .pr em{transition:none}.cv .bars.pre .pr i{transform:none}.cv .bars.pre .pr em{opacity:1}.cv .dl button:active,.cv .demo a:active,.cv .toc a:active{transform:none}}
+@media (prefers-contrast:more){.cv .sec,.cv .gc,.cv .dl button,.cv .toc a,.cv .dec div,.cv .flow div{border-color:var(--ink)}.cv .toc::after{display:none}}
+@media print{.cv .toc{position:static}.cv .toc::after{display:none}.cv .bars.pre .pr i{transform:none}.cv .bars.pre .pr em{opacity:1}}
+
+/* ════════ Apple 스타일 전면 적용(회의 자료만) ════════
+   큰 제목과 넉넉한 여백, 구역마다 회색·흰 판을 번갈아, 테두리 대신 그림자, 숫자는 크게,
+   위쪽 반투명 차례 띠, 스크롤하면 구역이 떠오름, 서체 Pretendard(제목 900) */
+.cv{--ap-bg:light-dark(#fff,#000);--ap-g:light-dark(#f5f5f7,#161617);--ap-card:light-dark(#fff,#1d1d1f);--ap-ink:light-dark(#1d1d1f,#f5f5f7);--ap-sub:light-dark(#6e6e73,#a1a1a6);--ap-line:light-dark(#d2d2d7,#424245);--ap-acc:light-dark(#0e7490,#5ec1d8)}
+body:has(.cv){background:var(--ap-bg)}
+.cv,.cv button,.cv select{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+.cv{color:var(--ap-ink);max-width:1240px;padding-top:0;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.cv b{font-weight:700}
+/* 차례 띠: 반투명 + 흐림, 아래 경계는 아주 옅게 */
+.cv .toc{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:2px 4px;flex-wrap:wrap;margin:0 calc(-1 * max(2.5vw,14px));padding:10px max(2.5vw,14px);background:light-dark(rgba(255,255,255,.72),rgba(22,22,23,.72));-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1))}
+.cv .toc::after{display:none}
+.cv .toc .tn{font-size:17px;font-weight:800;letter-spacing:-.02em;margin-right:auto;color:var(--ap-ink)}
+.cv .toc a{border:0;background:none;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:500;color:var(--ap-sub)}
+.cv .toc a:hover{color:var(--ap-ink);background:none}
+.cv .toc a.on{background:var(--ap-ink);color:var(--ap-bg)}
+/* 첫 화면 */
+.cv .hero{padding:88px 4px 72px;text-align:center}
+.cv .hero .ey{margin:0 0 14px;font-size:17px;font-weight:700;color:var(--ap-acc);letter-spacing:-.01em}
+.cv .hero h1{margin:0;font-size:clamp(40px,5.6vw,76px);line-height:1.06;font-weight:900;letter-spacing:-.035em}
+.cv .hero .sub{max-width:760px;margin:26px auto 0;font-size:21px;line-height:1.55;color:var(--ap-sub);letter-spacing:-.01em}
+.cv .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;margin:56px auto 0}
+.cv .stats div{padding:6px 12px}.cv .stats div+div{border-left:1px solid var(--ap-line)}
+.cv .stats b{display:block;font-size:clamp(44px,5vw,68px);font-weight:900;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(120deg,#0c6782,#2a9fba);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cv .stats span{display:block;margin-top:10px;font-size:15px;line-height:1.4;color:var(--ap-sub)}
+/* 구역: 회색 판과 흰 판이 번갈아 */
+.cv .sec{border:0;border-radius:32px;overflow:visible;margin:24px 0 0;background:var(--ap-g);padding:72px clamp(20px,5vw,72px) 64px}
+.cv .sec:nth-of-type(even){background:var(--ap-bg);box-shadow:inset 0 0 0 1px var(--ap-line)}
+.cv .sh{display:block;background:none;color:var(--ap-ink);padding:0;margin:0 0 36px}
+.cv .sh .no{display:block;font:800 15px/1 inherit;color:var(--ap-acc);letter-spacing:.02em;margin:0 0 12px}
+.cv .sh h2{font-size:clamp(32px,3.6vw,52px);line-height:1.1;font-weight:900;letter-spacing:-.035em;margin:0}
+.cv .sh p{margin:14px 0 0;font-size:17px;color:var(--ap-sub)}
+.cv .sb{padding:0}
+.cv p.say,.cv .s0 p.say{font-size:19px!important;line-height:1.65!important;color:var(--ap-sub);letter-spacing:-.01em;max-width:880px}
+.cv p.say b{color:var(--ap-ink)}
+.cv .note{font-size:15px;color:var(--ap-sub);line-height:1.65}
+.cv .key{font-size:15px}
+.cv .s0 h3,.cv h3{font-size:24px!important;font-weight:800;letter-spacing:-.025em;margin:48px 0 18px}
+.cv .s0 h3:first-child{margin-top:0}
+/* 카드: 테두리 없이 그림자, 큰 둥근 모서리 */
+.cv .dec div,.cv .flow div,.cv .fx3 div,.cv .demo div,.cv .steps div,.cv .gc,.cv .dl button,.cv .box,.cv .lad,.cv table.mx{border:0!important;background:var(--ap-card);border-radius:22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px light-dark(rgba(0,0,0,.06),rgba(0,0,0,.4))}
+.cv .sec:nth-of-type(even) :is(.dec div,.flow div,.fx3 div,.demo div,.steps div,.gc,.dl button,.lad,table.mx){background:var(--ap-g);box-shadow:none}
+.cv .dec{gap:20px}.cv .dec div{padding:28px 28px 30px}
+.cv .dec b{font-size:22px;font-weight:800;letter-spacing:-.025em;margin-bottom:10px}.cv .dec span{font-size:16.5px;line-height:1.6;color:var(--ap-sub)}
+.cv .flow{gap:0;margin-top:20px!important}.cv .flow div{padding:26px 18px}.cv .flow div b{font-size:34px;font-weight:900;letter-spacing:-.035em;color:var(--ap-acc)}.cv .flow div span{font-size:14.5px;line-height:1.5}
+.cv .flow i{color:var(--ap-line);font-size:28px}
+/* 02 표: 숫자를 크게 */
+.cv table.mx{overflow:hidden;border-collapse:separate;border-spacing:0}
+.cv table.mx th,.cv table.mx td{border-bottom:1px solid light-dark(#ececf0,#2c2c2e);padding:16px 22px}
+.cv table.mx tr:last-child td{border-bottom:0}
+.cv table.mx thead th{font-size:15px;font-weight:800;color:var(--ap-ink);border-bottom:1px solid var(--ap-line)}
+.cv table.mx thead th.v:nth-child(2){color:var(--cl)}.cv table.mx thead th.v:nth-child(3){color:var(--gp)}
+.cv table.mx td{font-size:17px;letter-spacing:-.01em}
+.cv table.mx td.v{font-size:30px;font-weight:900;letter-spacing:-.035em;width:170px}
+.cv table.mx td.v.hi{background:light-dark(#fff8d6,#2a2410)}
+/* 막대: 굵고 둥글게, 바탕 홈 */
+.cv .bars{gap:12px 18px}.cv .bars .lb{font-size:16px;font-weight:800}.cv .bars .lb small{font-size:13px;font-weight:500}
+.cv .pr{gap:5px}.cv .pr div{height:24px}.cv .pr i{border-radius:999px;height:14px}
+.cv .pr em{font-size:15px;font-weight:800}
+.cv .two{gap:48px}.cv .two h3{font-size:20px!important;margin:0 0 18px!important}
+/* 05 */
+.cv .dl{gap:14px}.cv .dl button{padding:16px 18px;border-radius:18px}
+.cv .dl button b{font-size:17px}.cv .dl button span{font-size:15.5px;font-weight:600}
+.cv .dl button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ap-acc),0 10px 30px rgba(14,116,144,.18);background:var(--ap-card)!important}
+.cv .pick select{border-radius:12px;padding:10px 14px;font-size:15px;border-color:var(--ap-line)}
+.cv .gc{padding:16px 18px;margin-bottom:12px;border-left:0!important;position:relative}
+.cv .col.c .gc::before,.cv .col.g .gc::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--cl)}
+.cv .col.g .gc::before{background:var(--gp)}
+.cv .col h3{font-size:19px!important;margin:0 0 14px!important}
+/* 06 데모 */
+.cv .demo{gap:20px}.cv .demo div{padding:30px;border-top:0!important}
+.cv .demo h3{font-size:24px!important;margin:0 0 8px!important}.cv .demo p{font-size:16px;line-height:1.6}
+.cv .demo a{padding:11px 22px;font-size:16px;margin:4px 8px 4px 0}
+.cv .demo a::after{content:" ›";font-weight:400}
+/* 07, 08 */
+.cv ol.q{font-size:20px;line-height:1.55;padding-left:28px}.cv ol.q li{margin-bottom:18px}.cv ol.q li b{font-weight:800;letter-spacing:-.02em}.cv ol.q small{display:block;font-size:16px;margin-top:4px}
+.cv .steps{gap:16px}.cv .steps div{padding:26px 22px}.cv .steps b{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:4px 0 6px}.cv .steps span{font-size:15px;line-height:1.55}
+.cv .steps div::before{width:30px;height:30px;font-size:14px;background:var(--ap-ink);color:var(--ap-bg)}
+/* 00 그림 다듬기 */
+.cv .fx3 div{padding:16px 20px;border-radius:18px}
+.cv .lad{overflow:hidden}.cv .lad>div{border-bottom:1px solid light-dark(#ececf0,#2c2c2e);padding:16px 18px;font-size:16px}
+.cv .lad .hd{background:var(--ap-ink);color:var(--ap-bg)}
+.cv .box{border:0!important;box-shadow:0 0 0 3px var(--ap-acc),0 14px 40px rgba(14,116,144,.15)}
+.cv .notes{border-color:var(--ap-line);background:var(--ap-card)}
+.cv .ai2 .pile{background:var(--ap-card);border-color:var(--ap-line)}
+.cv .ft{border:0;color:var(--ap-sub);font-size:13px;text-align:center;padding:40px 0 20px}
+/* 스크롤하면 떠오름(처음 한 번) */
+.cv .rv2{opacity:0;transform:translateY(28px)}
+.cv .rv2.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.cv .rv2{opacity:1;transform:none}.cv .rv2.in{transition:none}}
+@media (prefers-reduced-transparency:reduce){.cv .toc{background:var(--ap-bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (max-width:900px){.cv .hero{padding:56px 0 48px}.cv .stats{grid-template-columns:1fr}.cv .stats div+div{border-left:0;border-top:1px solid var(--ap-line);padding-top:18px;margin-top:12px}.cv .sec{padding:48px 20px;border-radius:24px}.cv .toc a{padding:5px 8px}.cv .toc .tn{display:none}}
+@media print{.cv .rv2{opacity:1;transform:none}.cv .toc{position:static;backdrop-filter:none}.cv .sec{break-inside:avoid}}
+
+
+
+/* 용어 표 위계 들여쓰기 */
+.cv .gls .gw.l2{padding-left:40px}.cv .gls .gw.l3{padding-left:62px}.cv .gls .gw.l4{padding-left:84px}
+.cv .gls .gw{position:relative}
+.cv .gls .gw.l2::before,.cv .gls .gw.l3::before,.cv .gls .gw.l4::before{content:"";position:absolute;top:0;height:29px;width:12px;border-left:2px solid var(--ap-line);border-bottom:2px solid var(--ap-line);border-bottom-left-radius:8px}
+.cv .gls .gw.l2::before{left:28px}.cv .gls .gw.l3::before{left:50px}.cv .gls .gw.l4::before{left:72px}
+.cv .gls .gw.l1 em{background:#0e5566}.cv .gls .gw.l2 em{background:#1b7f95}.cv .gls .gw.l3 em{background:var(--ap-acc)}.cv .gls .gw.l4 em{background:#b48a00}
+.cv .ai5{margin:0 0 22px;padding:20px 24px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--cl) 10%,transparent),color-mix(in srgb,var(--gp) 10%,transparent))}
+.cv .ai5>b{display:block;font-size:18px;font-weight:900;letter-spacing:-.02em;margin:0 0 6px}.cv .ai5 p{margin:0;font-size:16px;line-height:1.7}
+/* 03 흐름 표 */
+.cv .fw{margin-top:56px}
+.cv .fwh{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 10px}
+.cv .fwh h3,.cv .fh2{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0}
+.cv .fh2{margin:40px 0 10px}
+.cv .seg{display:inline-flex;padding:3px;border-radius:999px;background:light-dark(#ececf0,#2c2c2e)}
+.cv .seg button{border:0;background:none;font:inherit;font-size:14px;font-weight:700;padding:7px 16px;border-radius:999px;color:var(--ap-sub);cursor:pointer;transition:background .2s,color .2s}
+.cv .seg button[aria-pressed=true][data-k=s]{background:var(--cl);color:#fff}.cv .seg button[aria-pressed=true][data-k=g]{background:var(--gp);color:#fff}
+.cv .seg button:active{transform:scale(.97)}
+.cv .ftw{overflow-x:auto;border-radius:20px;background:var(--ap-card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px light-dark(rgba(0,0,0,.06),rgba(0,0,0,.4))}
+.cv .fmx{border-collapse:collapse;width:100%;min-width:820px;font-variant-numeric:tabular-nums}
+.cv .fmx th,.cv .fmx td{padding:11px 10px;text-align:center;font-size:15.5px;border-bottom:1px solid light-dark(#ececf0,#2c2c2e)}
+.cv .fmx thead th{font-size:13.5px;font-weight:800;color:var(--ap-sub);vertical-align:bottom;line-height:1.3}
+.cv .fmx thead th small{display:block;font-weight:500;font-size:12px}
+.cv .fmx tbody th{text-align:left;font-weight:800;white-space:nowrap;padding-left:18px}.cv .fmx tbody th small{display:block;font-weight:500;font-size:12px;color:var(--ap-sub)}
+.cv .fmx td.h{font-weight:700;transition:background-color .35s}
+.cv .fmx td.tot{font-weight:800}.cv .fmx .sep{border-left:2px solid var(--ap-line)}
+.cv .fmx tfoot th,.cv .fmx tfoot td{border-bottom:0;font-weight:900;font-size:17px;background:light-dark(#f5f5f7,#232325)}
+.cv .fmx tfoot th{text-align:left;padding-left:18px;font-size:14px}.cv .fmx tfoot td small{display:block;font-size:11.5px;font-weight:500;color:var(--ap-sub)}
+.cv .ppb{display:grid;grid-template-columns:150px 1fr;gap:12px 18px;align-items:center}
+.cv .ppb .lb{font-weight:800;font-size:16px;text-align:right;white-space:nowrap}.cv .ppb .lb small{display:block;font-weight:500;font-size:13px;color:var(--ap-sub)}
+.cv .ppb .st{display:flex;align-items:center;gap:10px}
+.cv .ppb .st .tr{display:flex;height:26px;border-radius:8px;overflow:hidden;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.cv .ppb .st .tr i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:800;color:#fff;min-width:0;transition:flex-grow .45s cubic-bezier(.2,.8,.2,1)}
+.cv .ppb .st b{font-size:18px;font-weight:900}
+.cv .key .kt,.cv .ppb .tr .kt{background:#6b7280}.cv .key .kf,.cv .ppb .tr .kf{background:var(--pcol)}
+.cv .key .kf{background:var(--cl)}
+@media (prefers-reduced-motion:reduce){.cv .ppb .st .tr,.cv .ppb .st .tr i,.cv .fmx td.h{transition:none}}
+@media (max-width:900px){.cv .ppb{grid-template-columns:1fr}.cv .ppb .lb{text-align:left}}
+/* ② 크기 순서(겹친 상자) */
+.cv .nest{margin:4px 0 26px}
+.cv .nest .n1,.cv .nest .n2,.cv .nest .n3,.cv .nest .n4{border-radius:24px;padding:16px 18px 18px}
+.cv .nest .n1{background:light-dark(#e6f4f8,#0b2a33)}
+.cv .nest .n2{background:light-dark(#cdeaf2,#0e3a47);margin-top:12px}
+.cv .nest .n3{background:light-dark(#fff,#1d1d1f);margin-top:12px;box-shadow:0 0 0 3px var(--ap-acc)}
+.cv .nest .n4{background:light-dark(#fff8d6,#2a2410);margin-top:12px}
+.cv .nest p{margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cv .nest p em{font-style:normal;align-self:center;width:26px;height:26px;border-radius:50%;background:var(--ap-ink);color:var(--ap-bg);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none}
+.cv .nest p b{font-size:21px;font-weight:900;letter-spacing:-.025em}
+.cv .nest p span{font-size:15px;color:var(--ap-sub)}.cv .nest p span b{font-size:15px;color:var(--ap-ink)}
+.cv .nest .tg{font-style:normal;font-size:12.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--ap-ink);color:#fde047;align-self:center}
+.cv .nest .pis{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.cv .nest .pis i{font-style:normal;font-size:12px;padding:4px 10px;border-radius:3px;color:#1f2937;box-shadow:0 2px 5px rgba(0,0,0,.12)}
+.cv .nest .ord{display:block;margin:16px 4px 0;font-size:16px;line-height:1.6;color:var(--ap-sub)}.cv .nest .ord b{color:var(--ap-ink)}
+/* ② 용어 정리 */
+.cv .gls{display:grid;grid-template-columns:230px 1.6fr 1.1fr 150px;border-radius:22px;overflow:hidden;background:var(--ap-card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px light-dark(rgba(0,0,0,.06),rgba(0,0,0,.4))}
+.cv .gls>div{padding:16px 18px;border-bottom:1px solid light-dark(#ececf0,#2c2c2e);font-size:16px;line-height:1.55}
+.cv .gls>div:nth-last-child(-n+4){border-bottom:0}
+.cv .gls .gh{background:var(--ap-ink);color:var(--ap-bg);font-weight:800;font-size:14px;padding:12px 18px}
+.cv .gls .gw{display:flex;gap:10px;align-items:flex-start;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.cv .gls .gw em{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ap-acc);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;margin-top:1px}
+.cv .gls .gw small{display:block;font-size:13px;font-weight:600;color:var(--ap-sub);letter-spacing:0;margin-top:2px}
+.cv .gls .gd{color:var(--ap-ink)}.cv .gls .ge{color:var(--ap-sub);font-size:15px}.cv .gls .gp2{color:var(--ap-sub);font-size:14.5px}
+.cv .gls .k{background:light-dark(#fff8d6,#2a2410)}
+.cv .vs{display:grid;grid-template-columns:1fr 56px 1fr;align-items:center;margin:22px 0 0}
+.cv .vs>div{background:var(--ap-card);border-radius:20px;padding:20px 22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px light-dark(rgba(0,0,0,.05),rgba(0,0,0,.4))}
+.cv .vs b{display:block;font-size:24px;font-weight:900;letter-spacing:-.03em}.cv .vs span{display:block;font-size:16px;margin-top:4px}.cv .vs span i{font-style:normal;font-weight:800;color:var(--ap-acc)}.cv .vs small{display:block;font-size:14px;color:var(--ap-sub);margin-top:4px}
+.cv .vs .vx{font-style:normal;text-align:center;font-size:34px;font-weight:300;color:var(--ap-sub)}
+.cv .gl2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin:26px 0 0}
+.cv .gl2>div{padding:14px 0;border-top:1px solid var(--ap-line)}
+.cv .gl2 dt{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px}.cv .gl2 dd{margin:0;font-size:15.5px;line-height:1.6;color:var(--ap-sub)}
+@media (max-width:900px){.cv .gls{grid-template-columns:1fr}.cv .gls .gh:not(:first-child){display:none}.cv .gls>div{border-bottom:0}.cv .gls .gp2{border-bottom:1px solid var(--ap-line)!important}.cv .vs{grid-template-columns:1fr}.cv .gl2{grid-template-columns:1fr}}
+@media (max-width:900px){.cv .dec,.cv .two,.cv .sbs,.cv .demo,.cv .steps{grid-template-columns:1fr}.cv .dl{grid-template-columns:1fr 1fr}.cv .bars{grid-template-columns:100px 1fr}.cv .flow{flex-direction:column}.cv .flow i{transform:rotate(90deg)}}
+@media print{.gnb,.pvw{display:none!important}body.hg{padding-left:0}.cv .sec{break-inside:avoid}}
+</style>
+<link rel="stylesheet" href="site.css?v=0">
+</head>
+<body>
+<div class="wrap cv">
+<nav class="toc" aria-label="이 페이지 차례"><b class="tn">묶음안 비교</b><a href="#s0">먼저 알아 두기·용어</a><a href="#s1">오늘 정해야 하는 것</a><a href="#s2">한눈에</a><a href="#s3">맡을 곳</a><a href="#s4">전략별</a><a href="#s5">다르게 분류한 곳</a><a href="#s6">데모</a><a href="#s7">고르는 기준</a><a href="#s8">확정 뒤</a></nav>
+<header class="hero">
+ <p class="ey">편집2국 팀장 회의 · 2026년 12월</p>
+ <h1>어느 초안으로<br>시작할까요?</h1>
+ <p class="sub">팀마다 낸 아이디어(실행 방안) __NITEMS__개를 AI 두 개(Claude, GPT)가 각자 다시 분류해 실행 과제를 선정했어요. 오늘은 어느 초안으로 시작할지 정해야 해요. 처음이시면 00부터 보세요.</p>
+ <div class="stats" aria-label="요약 숫자">
+  <div><b data-n="__NITEMS__">__NITEMS__</b><span>실행 방안</span></div>
+  <div><b data-n="40">40</b><span>세부 추진 과제<br>(그중 7개는 아직 실행 방안이 없어요)</span></div>
+  <div><b data-n="__AGREE__" data-u="%">__AGREE__%</b><span>두 초안이 같게 분류한 비율</span></div>
+ </div>
+</header>
+
+<section class="sec s0" id="s0"><div class="sh"><span class="no">00</span><h2>먼저, 이 사이트는 뭔가요?</h2><p>처음 보는 분을 위한 3분 설명</p></div><div class="sb">
+ <h3>① 3층짜리 건물이라고 생각하면 쉬워요</h3>
+ <div class="bld">
+  <div class="house" aria-hidden="true"><div class="roof"><span>편집2국 3년 로드맵</span></div>
+   <div class="fl3"><b>3</b><span>우리 팀 할 일 목록<small>누가 무엇을 하나요</small></span></div>
+   <div class="fl3"><b>2</b><span>3년 달력<small>언제 하나요</small></span></div>
+   <div class="fl3"><b>1</b><span>전체 지도<small>왜 하나요</small></span></div><div class="ground"></div></div>
+  <div class="fx3">
+   <div><i class="fn">1</i><p style="margin:0"><b>1층 · 전체 지도</b><span>회사가 3년 동안 이루려는 큰 목표 10개(10대 전략)와, 그 밑의 큰일 40개(세부 추진 과제)를 한 장에 보여 줘요.</span></p></div>
+   <div><i class="fn">2</i><p style="margin:0"><b>2층 · 3년 달력</b><span>2027~2029년 36개월 달력에, 할 일이 언제 시작해서 언제 끝나는지 막대로 그려요.</span></p></div>
+   <div><i class="fn">3</i><p style="margin:0"><b>3층 · 우리 팀 할 일 목록</b><span>TF와 과목팀이 각자 맡은 일과, 구성원이 낸 아이디어를 모아 봐요.</span></p></div>
+  </div>
+ </div>
+
+ <h3>② 사이트에서 쓰는 말과 크기 순서</h3>
+ <p class="say">가장 중요한 건 <b>크기 순서</b>예요. 큰 것 안에 작은 것이 들어 있어요. 이름이 비슷한 <b>실행 과제</b>가 <b>실행 방안</b>을 담는다는 것만 기억하면 돼요.</p>
+ <div class="nest" role="img" aria-label="크기 순서: 10대 전략 10개 안에 세부 추진 과제 40개, 그 안에 실행 과제 107~108개, 그 안에 실행 방안 415개">
+  <div class="n1"><p><em>1</em><b>10대 전략</b><span>10개 · 예) 01 현장 최적화 교과서 개발</span></p>
+   <div class="n2"><p><em>2</em><b>세부 추진 과제</b><span>모두 40개 · 예) 01-1 교육과정 구현 완성도 강화</span></p>
+    <div class="n3"><p><em>3</em><b>실행 과제</b><span>초안 107~108개 · 예) 교육과정 분석·소재 탐색 AI 도구 (맡을 곳 TF2) · <b>오늘 정해야 하는 것</b></span></p>
+     <div class="n4"><p><em>4</em><b>실행 방안</b><span>모두 415개 · 예) 영어팀 "초등영어 교육과정을 AI로 분석" · 시트에서는 '실행 항목' 탭</span></p>
+      <div class="pis"><i style="background:#bfdbfe">영어</i><i style="background:#fef08a">한문보건</i><i style="background:#fef08a">한문보건</i><i style="background:#fef08a">한문보건</i></div></div>
+    </div></div></div>
+  <p class="ord">만드는 순서는 거꾸로예요. 팀이 <b>실행 방안</b>을 먼저 올리고 → 실행 방안을 다시 분류해 <b>실행 과제</b>를 선정해요. 진척은 <b>실행 과제</b>마다 넣고, 세부 추진 과제 → 전략 → 전체로 모여 올라가요.</p>
+ </div>
+ <div class="gls">
+  <div class="gh">용어</div><div class="gh">뜻</div><div class="gh">실제 예</div><div class="gh">어디서 보여요</div>
+  <div class="gw l1"><em>1</em><span>10대 전략</span></div><div class="gd">편집2국이 3년(2027~2029년) 동안 이루려는 큰 목표예요. 01~10 번호가 붙어 있어요.</div><div class="ge">01 현장 최적화 교과서 개발</div><div class="gp2">1층 카드</div>
+  <div class="gw l2"><em>2</em><span>세부 추진 과제</span></div><div class="gd">전략 하나를 이루기 위한 큰일이에요. 전략마다 3~6개, 모두 40개예요. 주관 부서(편집·미사본·AI랩)가 정해져 있어요.</div><div class="ge">01-1 교육과정 구현 완성도 강화</div><div class="gp2">1층 표 · 2층 줄</div>
+  <div class="gw k l3"><em>3</em><span>실행 과제<small>③ 그림에선 상자 모양</small></span></div><div class="gd k">실행 방안을 다시 분류해 선정한 진짜 할 일이에요. <b>맡을 곳, 단계별 기간, 재는 방법</b>을 정해요. 진척은 이 단위로 체크해요. <b>오늘 정해야 하는 것이 이거예요.</b></div><div class="ge k">교육과정 분석·소재 탐색 AI 도구 (맡을 곳 TF2)</div><div class="gp2 k">2층 막대 · 3층 카드</div>
+  <div class="gw l4"><em>4</em><span>실행 방안<small>③ 그림에선 포스트잇 모양</small></span></div><div class="gd">세부 추진 과제를 위해 팀·TF가 낸 구체적인 아이디어 한 건이에요. 3층에서 올리고 팀장·PM이 승인해요. 지금 415개예요. 구글 시트에서는 '실행 항목' 탭에 한 줄씩 있어요.</div><div class="ge">영어팀 "초등영어 교육과정을 AI로 분석"</div><div class="gp2">3층 펼쳐 보기 안</div>
+ </div>
+ <div class="vs"><div><b>실행 과제</b><span>실행 방안을 <i>재분류해</i> 선정한 일</span><small>"누가 언제까지 어떻게" · 진척을 넣는 단위</small></div><i class="vx">⊃</i><div><b>실행 방안</b><span>팀이 낸 아이디어 <i>한 건</i></span><small>"무엇을 해 보자" · 시트의 '실행 항목'</small></div></div>
+ <dl class="gl2"><div><dt>맡을 곳</dt><dd>실행 과제를 책임지는 곳이에요. TF 한 곳(TF1~TF6)이 맡거나, 여러 과목팀이 함께 맡아요('과목팀'). 과목팀이 함께 맡으면 진척도 팀마다 넣어요.</dd></div><div><dt>PM</dt><dd>TF를 이끄는 사람이에요. TF가 맡은 실행 과제를 챙기고 진척을 넣어요.</dd></div><div><dt>단계</dt><dd>실행 과제를 진행하는 순서예요. <b>기획 → 개발·제작 → 적용·오픈 → 검증·운영·정착</b> 중 필요한 것만 써요. 단계마다 기간이 있어서 2층 달력에 막대 하나로 그려져요.</dd></div><div><dt>진척</dt><dd>실행 과제가 얼마나 진행됐는지예요. 3개월(분기)마다 관리 페이지 '진척 체크'에서 넣어요. 보통 "몇 단계까지 끝냈나"로 재고(4단계 중 2단계 = 50%), 숫자 목표가 있으면 "20종 중 몇 종"처럼 재요. 세부 추진 과제 진척은 그 안 실행 과제의 평균이에요.</dd></div><div><dt>초안(Claude 제안·GPT 제안)</dt><dd>AI가 실행 방안 415개를 실행 과제로 묶어 본 안이에요. 아직 확정 전이라 진척이 없어요. 오른쪽 아래 '보기'에서 사이트에 미리 띄워 볼 수 있어요.</dd></div><div><dt>확정</dt><dd>팀장·PM이 관리 페이지 '실행 과제 정리'에서 실행 과제를 받아들인 상태예요. 확정된 것만 진척을 넣을 수 있어요.</dd></div><div><dt>예시 진척(데모)</dt><dd>확정했다고 치고 2027년 7월 15일까지 진척을 지어 넣은 미리보기예요. 화면 위에 노란 띠가 있어요.</dd></div></dl>
+
+ <h3>③ 그림으로 보면</h3>
+ <div class="pic">
+  <div class="notes"><div class="pn" style="left:10px;top:12px;background:#bfdbfe;transform:rotate(-3deg)"><b>영어팀</b>초등영어 교육과정을 AI로 면밀히 분석</div><div class="pn" style="left:196px;top:20px;background:#fef08a;transform:rotate(2deg)"><b>한문보건팀</b>교육과정 분석, 소재 탐색 AI 툴 제작</div><div class="pn" style="left:14px;top:112px;background:#ddd6fe;transform:rotate(2deg)"><b>수학팀</b>현장 의견 수렴 대상을 정하고 교사가 원하는 콘텐츠 파악</div><div class="pn" style="left:200px;top:116px;background:#fef08a;transform:rotate(-2deg)"><b>한문보건팀</b>신습한자 검색 프로그램 AI 툴 제작</div><div class="pn" style="left:104px;top:200px;background:#fed7aa;transform:rotate(1deg)"><b>체육팀</b>지역별 요구사항을 모아 편집에 반영</div><div class="cap">실행 방안 = 팀마다 낸 아이디어 · 수학·체육 것은 다른 실행 과제로 분류돼요</div></div>
+  <div class="arr"><i>➜</i>다시 분류해<br>선정</div>
+  <div class="box"><span class="tag">실행 과제</span><h4>교육과정 분석·소재 탐색 AI 도구</h4>
+   <div class="mini"><span style="background:#bfdbfe">영어</span><span style="background:#fef08a">한문보건</span><span style="background:#fef08a">한문보건</span><span style="background:#fef08a">한문보건</span></div>
+   <div class="row"><span class="og tf">TF2</span>맡을 곳 · 2027년에 4단계로 진행</div>
+   <div class="tl4"><i style="grid-column:1/3;background:#94a3b8"></i><i style="grid-column:3/7;background:#38bdf8"></i><i style="grid-column:7/10;background:#fb923c"></i><i style="grid-column:10/13;background:#6366f1"></i></div>
+   <div class="mo"><span>기획</span><span>개발·제작</span><span>적용·오픈</span><span>검증·운영·정착</span></div>
+   <div class="row" style="color:var(--sub);margin-top:8px">↑ 이 막대가 2층 달력에 그려져요</div></div>
+  <div class="arr"><i>➜</i>분기마다<br>체크</div>
+  <div class="gauge"><div class="ring"><b>50%</b></div><span>4단계 중 2단계 끝<br>= 진척 50%</span></div>
+ </div>
+
+ <h3 style="margin-top:18px">④ 'Claude 제안', 'GPT 제안'은 뭔가요?</h3>
+ <p class="say">실행 방안 415개를 사람이 하나하나 다시 분류하려면 시간이 오래 걸려요. 그래서 AI 두 개(Claude와 GPT)에게 <b>각자 따로 재분류해 실행 과제를 선정해 보라고</b> 해서 초안을 두 개 받았어요. 오늘은 둘 중 어느 쪽을 바탕으로 할지 고르고, 우리가 고쳐서 확정하면 돼요.</p>
+ <div class="ai2">
+  <div class="pile"><b>실행 방안 415개</b><div class="dots"><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i><i style="background:#bfdbfe"></i><i style="background:#ddd6fe"></i><i style="background:#fbcfe8"></i><i style="background:#fed7aa"></i><i style="background:#fef08a"></i><i style="background:#bbf7d0"></i></div><span style="font-size:14px;color:var(--sub)">팀마다 낸 아이디어</span></div>
+  <div class="arr"><i>➜</i>AI가<br>각자 재분류</div>
+  <div class="two2">
+   <div class="c"><b>Claude 제안</b><span>실행 과제 107개 선정</span><div class="bx"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+   <div class="g"><b>GPT 제안</b><span>실행 과제 108개 선정</span><div class="bx"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+ </div>
+ <p class="note">두 안은 80% 정도 같게 묶었어요. 나머지 20%에서 묶는 방식과 맡을 곳이 달라서, 아래에서 그 차이를 비교해요.</p>
+</div></section>
+
+<section class="sec" id="s1"><div class="sh"><span class="no">01</span><h2>오늘 정해야 하는 것은 세 가지</h2></div><div class="sb">
+ <div class="dec">
+  <div><b>① 어느 초안으로 시작할까요?</b><span>Claude 것, GPT 것, 아니면 세부 추진 과제마다 더 나은 쪽을 골라 섞어도 돼요.</span></div>
+  <div><b>② 일이 한쪽에 몰리지 않았나요?</b><span>어떤 TF나 팀에 실행 과제가 너무 많이 가 있으면 나눠 줘야 해요.</span></div>
+  <div><b>③ 언제까지 끝낼까요?</b><span>팀장·PM이 관리 페이지에서 자기 몫을 고치고 '확정' 단추를 누를 마감일이에요.</span></div>
+ </div>
+ <div class="flow" style="margin-top:14px"><div><b>__NITEMS__개</b><span>실행 방안<br>팀마다 낸 아이디어</span></div><i>›</i><div><b>107 · 108개</b><span>실행 과제<br>Claude 초안 · GPT 초안</span></div><i>›</i><div><b>410 · 419개</b><span>2층 달력의 막대<br>실행 과제마다 단계별로 그려짐</span></div><i>›</i><div><b>3개월마다</b><span>진척 체크<br>2027년 1분기부터</span></div></div>
+</div></section>
+
+<section class="sec" id="s2"><div class="sh"><span class="no">02</span><h2>두 초안을 숫자로 비교하면</h2><p>노란 칸 = 두 초안이 20% 넘게 다른 항목</p></div><div class="sb">
+ <p class="say" style="font-size:16px;line-height:1.7;margin:0 0 12px">어느 쪽이 맞고 틀린 게 아니라 <b>성격이 달라요.</b> Claude 안은 과목팀이 함께 하는 실행 과제가 많고(44개), GPT 안은 TF에 더 맡겨요(TF 단독 70개, TF1만 31개).</p>
+ <table class="mx"><thead><tr><th>항목</th><th class="v">Claude 제안</th><th class="v">GPT 제안</th></tr></thead><tbody id="mx"></tbody></table>
+ <p class="note">"두 안이 같게 묶음 __AGREE__%"는 이런 뜻이에요. 두 AI 중 하나라도 같은 실행 과제로 분류한 실행 방안 짝을 모두 모아 보니, 10쌍 중 8쌍은 두 AI가 똑같이 같은 실행 과제로 분류했어요.</p>
+</div></section>
+
+<section class="sec" id="s3"><div class="sh"><span class="no">03</span><h2>누가 얼마나 맡나요</h2><p>막대 = 실행 과제 수 · 괄호 = 그 안의 실행 방안 수</p></div><div class="sb">
+ <p class="say" style="font-size:16px;line-height:1.7;margin:0 0 12px">막대가 길수록 챙길 일이 많아요. 예를 들어 TF1이 27이면, TF1 PM이 실행 과제 27개의 진행을 챙기고 분기마다 진척을 넣는다는 뜻이에요.</p>
+ <div class="key"><span><i style="background:var(--cl)"></i>Claude 제안</span><span><i style="background:var(--gp)"></i>GPT 제안</span></div>
+ <div class="two"><div><h3 style="margin:0 0 10px;font-size:17px">맡을 곳별(TF·과목팀)</h3><div class="bars" id="own"></div></div>
+ <div><h3 style="margin:0 0 10px;font-size:17px">과목팀은 실행 과제 몇 개에 함께 들어가나요?</h3><div class="bars" id="team"></div>
+ <p class="note">'과목팀'이 맡는 실행 과제에는 실행 방안을 낸 팀이 모두 함께 들어가고, 진척도 팀마다 따로 넣어요. 그래서 이 숫자가 곧 그 팀이 분기마다 진척을 넣을 실행 과제 수예요. 영어팀이 28이면 분기마다 28개를 체크해야 해요.</p></div></div>
+ <div class="fw">
+  <div class="fwh"><h3>팀이 낸 실행 방안은 어디로 가나요?</h3>
+   <div class="seg" role="group" aria-label="초안 고르기"><button type="button" data-k="s" aria-pressed="true">Claude 제안</button><button type="button" data-k="g" aria-pressed="false">GPT 제안</button></div></div>
+  <p class="say" style="font-size:16px;line-height:1.7;margin:0 0 14px">가로줄은 실행 방안을 <b>낸 팀</b>, 세로 칸은 그 실행 방안이 들어간 실행 과제를 <b>맡을 곳</b>이에요. 색이 진할수록 많이 옮겨 갔어요. 맨 아래 줄이 TF가 맡게 되는 실행 과제 수예요.</p>
+  <div class="ftw"><table class="fmx" id="fmat"></table></div>
+  <h3 class="fh2">사람마다 챙길 실행 과제는 몇 개?</h3>
+  <p class="say" style="font-size:16px;line-height:1.7;margin:0 0 14px">팀장님 한 분이 <b>과목팀 실행 과제</b>(팀이 함께 맡는 것)와 <b>TF 실행 과제</b>(PM으로 맡는 것)를 함께 챙겨요. 둘을 더하면 분기마다 진척을 넣을 실행 과제 수예요.</p>
+  <div class="key"><span><i class="kt"></i>과목팀 실행 과제</span><span><i class="kf"></i>TF 실행 과제(PM)</span></div>
+  <div class="ppb" id="pbar"></div>
+ </div>
+</div></section>
+
+<section class="sec" id="s4"><div class="sh"><span class="no">04</span><h2>10대 전략마다 실행 과제가 몇 개?</h2></div><div class="sb">
+ <p class="say" style="font-size:16px;line-height:1.7;margin:0 0 12px">큰 목표 10개마다 실행 과제가 몇 개 생기는지예요. 두 초안이 대부분 비슷하고, <b>01</b>은 Claude가 4개 더 많고 <b>06·10</b>은 GPT가 2개씩 더 많아요.</p>
+ <div class="key"><span><i style="background:var(--cl)"></i>Claude 제안</span><span><i style="background:var(--gp)"></i>GPT 제안</span></div>
+ <div class="bars" id="strat"></div>
+</div></section>
+
+<section class="sec" id="s5"><div class="sh"><span class="no">05</span><h2>두 초안이 다르게 분류한 곳</h2><p>많이 다른 순서</p></div><div class="sb">
+ <div class="ai5"><b>이 초안은 어떻게 나왔나요?</b><p>팀이 낸 실행 방안 __NITEMS__개를 <b style="color:var(--cl)">Claude</b>와 <b style="color:var(--gp)">GPT</b>에게 똑같이 주고, 각자 따로 <b>그룹핑(비슷한 것끼리 다시 분류해 실행 과제로 선정)</b>을 제안받았어요. 대부분(80%)은 같게 나왔지만, 몇몇 세부 추진 과제에서는 그룹핑이 크게 달라요. 사람이 확정하기 전의 <b>제안</b>이라, 고르고 고쳐서 쓰면 돼요.</p></div>
+ <p class="say" style="font-size:16px;line-height:1.7;margin:0 0 12px">아래는 같은 실행 방안을 두 AI가 다르게 그룹핑한 곳이에요. 단추를 누르면 <b>왼쪽에 Claude 초안, 오른쪽에 GPT 초안</b>의 실행 과제 카드가 나란히 나와요. 카드 안 색 막대는 "언제 무엇을 하나"(2층 달력에 그려질 막대)이고, 아래 줄은 그 실행 과제에 든 실행 방안이에요.</p>
+ <div class="dl" id="dl"></div>
+ <div class="pick"><label for="sel">다른 세부 추진 과제도 골라 보기</label><select id="sel"></select></div>
+ <div class="stl"><span><i style="background:#94a3b8"></i>기획</span><span><i style="background:#38bdf8"></i>개발·제작</span><span><i style="background:#fb923c"></i>적용·오픈</span><span><i style="background:#6366f1"></i>검증·운영·정착</span><span>칸 세 개 = 2027년 · 2028년 · 2029년</span></div>
+ <div class="sbs" id="sbs"></div>
+</div></section>
+
+<section class="sec" id="s6"><div class="sh"><span class="no">06</span><h2>확정하면 사이트가 이렇게 보여요</h2><p>예시 진척을 넣은 미리보기</p></div><div class="sb">
+ <p class="say" style="font-size:16px;line-height:1.7;margin:0 0 12px">지금은 아직 확정된 게 없어서 진짜 화면은 비어 있어요. 그래서 "이 초안대로 확정하고 2027년 7월 15일까지 일했다"고 치고, <b>예시 진척</b>을 넣어 본 화면을 준비했어요. 화면 위에 노란 띠가 보이면 예시 화면이에요.</p>
+ <div class="demo">
+  <div class="c"><h3>Claude 제안으로 확정하면</h3><p>실행 과제 107개 · 일정대로 가는 것, 앞선 것, 늦은 것, 아직 체크 안 한 것을 섞어 넣었어요.</p><a href="index.html?demo">1층</a><a href="roadmap.html?demo">2층</a><a href="teams.html?demo">3층</a></div>
+  <div class="g"><h3>GPT 제안으로 확정하면</h3><p>실행 과제 108개 · 같은 방식으로 예시 진척을 넣었어요.</p><a href="index.html?demo=g">1층</a><a href="roadmap.html?demo=g">2층</a><a href="teams.html?demo=g">3층</a></div>
+ </div>
+</div></section>
+
+<section class="sec" id="s7"><div class="sh"><span class="no">07</span><h2>고를 때 이것만 물어보세요</h2></div><div class="sb">
+ <ol class="q">
+  <li><b>TF PM이 감당할 수 있나요?</b> <small>03에서 TF1·TF2 막대를 보세요. 두 초안 모두 TF1·TF2는 실행 과제가 20개가 넘어요.</small></li>
+  <li><b>실행 과제 크기가 적당한가요?</b> <small>실행 방안이 1개뿐인 실행 과제는 너무 잘게, 8개 넘는 실행 과제는 너무 크게 묶였을 수 있어요(02).</small></li>
+  <li><b>일하는 순서가 현실과 맞나요?</b> <small>05에서 실행 과제 카드 안 색 막대(기획 → 개발·제작 → 적용·오픈 → 검증·운영·정착)가 실제로 일하는 순서·시기와 맞는지 보세요.</small></li>
+  <li><b>진척을 재기 쉬운가요?</b> <small>"몇 단계까지 끝냈나"로 잴 수 있으면 쉬워요. 숫자 목표가 있으면 "20종 중 몇 종"처럼 재요.</small></li>
+  <li><b>섞어 써도 되나요?</b> <small>네. 세부 추진 과제마다 더 나은 쪽을 골라도 돼요. 관리 페이지에서 실행 과제 하나씩, 또는 세부 추진 과제 단위로 한꺼번에 가져올 수 있어요.</small></li>
+ </ol>
+</div></section>
+
+<section class="sec" id="s8"><div class="sh"><span class="no">08</span><h2>정하고 나면 이렇게 진행돼요</h2></div><div class="sb">
+ <div class="steps">
+  <div><b>초안 가져오기</b><span>관리 페이지 '실행 과제 정리'에서 고른 초안의 실행 과제를 가져와요</span></div>
+  <div><b>우리 몫 다듬기</b><span>팀장·PM이 자기 실행 과제의 이름, 맡을 곳, 기간을 고쳐요</span></div>
+  <div><b>3개월마다 진척 체크</b><span>2027년 1분기부터 '진척 체크'에서 실행 과제마다 몇 단계까지 했는지 넣어요</span></div>
+  <div><b>모두가 보는 사이트로</b><span>지금 작업본을 편집2국 모두가 보는 공개 주소로 바꿔요</span></div>
+ </div>
+</div></section>
+<footer class="ft"><span>출처: 「편집2국 로드맵 DB」 구글 시트(2026.12.17)의 실행 방안 __NITEMS__개와 두 묶음안. 숫자는 시트에서 바로 셌어요.</span></footer>
+</div>
+<script>const M=__DATA__;</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const S=M.k.s,G=M.k.g,T6=['영어팀','수학팀','음악팀','체육팀','한문보건팀','정보실업팀'],TFN={TF1:'교사·만족도',TF2:'AX·CMS',TF3:'예비교원',TF4:'프로세스',TF5:'품질·심사',TF6:'신규 사업'};
+/* 02 한눈에 */
+const rows=[['tasks','실행 과제는 모두 몇 개?','많을수록 일이 잘게 나뉘어 있어요'],['bars','2층 달력에 그려질 막대는 몇 개?','실행 과제마다 단계별로 막대가 하나씩 그려져요'],['avg_items','실행 과제 하나에 실행 방안은 평균 몇 개?','실행 과제 하나에 묶인 실행 방안 수'],['single','실행 방안이 1개뿐인 실행 과제','너무 잘게 나눈 건 아닌지 볼 곳'],['big','실행 방안이 8개 넘게 든 큰 실행 과제','한 곳이 감당하기엔 너무 크게 묶인 건 아닌지 볼 곳'],['max','가장 큰 실행 과제에 든 실행 방안 수',''],['four','기획부터 검증·운영·정착까지 네 단계를 다 거치는 실행 과제','기획 → 개발·제작 → 적용·오픈 → 검증·운영·정착'],['quant','"20종 만들기"처럼 숫자 목표가 있는 실행 과제','나머지는 "몇 단계까지 끝냈나"로 진척을 재요'],['tf','TF 한 곳이 책임지는 실행 과제','TF PM이 챙겨요'],['subj','여러 과목팀이 함께 하는 실행 과제','참여한 팀마다 진척을 따로 넣어요']];
+$('mx').innerHTML=rows.map(([k,l,n])=>{const a=S.m[k],b=G.m[k],hi=Math.abs(a-b)/Math.max(a,b,1)>=.2?' hi':'';return `<tr><td>${l}${n?`<small>${n}</small>`:''}</td><td class="v c${hi}">${a}</td><td class="v g${hi}">${b}</td></tr>`}).join('');
+/* 막대 쌍 */
+const pair=(el,keys,lab,get,sub)=>{const mx=Math.max(1,...keys.flatMap(k=>[get(S,k),get(G,k)]));$(el).innerHTML=keys.map((k,ix)=>`<div class="lb">${lab(k)}</div><div class="pr" style="--i:${ix}"><div class="c"><i style="width:${get(S,k)/mx*80}%"></i><em>${get(S,k)}${sub?`<small>(${sub(S,k)})</small>`:''}</em></div><div class="g"><i style="width:${get(G,k)/mx*80}%"></i><em>${get(G,k)}${sub?`<small>(${sub(G,k)})</small>`:''}</em></div></div>`).join('')};
+pair('own',['TF1','TF2','TF3','TF4','TF5','TF6','과목팀'],k=>k==='과목팀'?'과목팀<small>참여 팀이 함께</small>':`${k}<small>${TFN[k]}</small>`,(P,k)=>P.own_t[k]||0,(P,k)=>'실행 방안 '+(P.own_i[k]||0)+'개');
+pair('team',T6,k=>k,(P,k)=>P.team_t[k]||0);
+pair('strat',Object.keys(M.strat).sort(),k=>`${k}<small>${E(M.strat[k])}</small>`,(P,k)=>P.strat[k]||0);
+
+/* 03 흐름 표 · 사람별 */
+{const TF=['TF1','TF2','TF3','TF4','TF5','TF6'];
+ const draw=k=>{const P=M.k[k],col=k==='s'?'var(--cl)':'var(--gp)';
+  let mx=1;T6.forEach(t=>TF.forEach(f=>mx=Math.max(mx,(P.flow[t]||{})[f]||0)));
+  const sh=v=>v?`style="background:color-mix(in srgb,${col} ${Math.round(8+v/mx*62)}%,transparent);${v/mx>.55?'color:#fff':''}"`:'';
+  let h=`<thead><tr><th style="text-align:left;padding-left:18px">낸 팀</th><th>낸<br>실행 방안</th><th class="sep">우리 팀<br>실행 과제에 남음</th>${TF.map(f=>`<th>${f}<small>${TFN[f]}</small></th>`).join('')}<th class="sep">함께 맡는<br>과목팀 실행 과제</th></tr></thead><tbody>`;
+  T6.forEach(t=>{const F=P.flow[t]||{},n=Object.values(F).reduce((a,b)=>a+b,0);
+   h+=`<tr><th>${t}<small>${E(M.pm[t]||'')}</small></th><td class="tot">${n}</td><td class="sep h">${F['과목팀']||0}</td>${TF.map(f=>`<td class="h" ${sh(F[f]||0)}>${F[f]||'·'}</td>`).join('')}<td class="sep tot">${P.team_t[t]||0}</td></tr>`});
+  h+=`</tbody><tfoot><tr><th>TF가 맡는 실행 과제</th><td></td><td class="sep">${P.own_t['과목팀']||0}<small>과목팀 실행 과제</small></td>${TF.map(f=>`<td>${P.own_t[f]||0}<small>${E((M.pm[f]||'').split(' ')[0])} PM</small></td>`).join('')}<td class="sep"></td></tr></tfoot>`;
+  $('fmat').innerHTML=h;
+  const ppl=T6.map(t=>{const f=TF.find(x=>M.pm[x]===M.pm[t]);const a=P.team_t[t]||0,b=f?(P.own_t[f]||0):0;return {n:M.pm[t],t,f,a,b}}).sort((x,y)=>(y.a+y.b)-(x.a+x.b));
+  const pm=Math.max(...ppl.map(x=>x.a+x.b));
+  $('pbar').style.setProperty('--pcol',col);document.querySelector('.cv .fw .key .kf').style.background=col;
+  $('pbar').innerHTML=ppl.map(x=>`<div class="lb">${E(x.n)}<small>${x.t} · ${x.f||''}</small></div><div class="st"><div class="tr" style="width:${(x.a+x.b)/pm*86}%"><i class="kt" style="flex-grow:${x.a}" title="과목팀 실행 과제 ${x.a}">${x.a}</i><i class="kf" style="flex-grow:${x.b}" title="${x.f} 실행 과제 ${x.b}">${x.b}</i></div><b>${x.a+x.b}</b></div>`).join('');
+  document.querySelectorAll('.cv .seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)))};
+ document.querySelector('.cv .seg').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)draw(b.dataset.k)});
+ draw('s')}
+/* 05 다르게 묶은 곳 */
+const top=M.diff.slice(0,6);
+$('dl').innerHTML=top.map(r=>`<button type="button" data-s="${r[0]}" aria-pressed="false"><b>${r[0]}</b><span>${E(M.subs[r[0]].n)}</span><em>같게 분류 ${r[1]}%<br>실행 과제 Claude ${r[3]} · GPT ${r[4]}개</em></button>`).join('');
+$('sel').innerHTML=M.diff.slice().sort((a,b)=>a[0].localeCompare(b[0])).map(r=>`<option value="${r[0]}">${r[0]} ${E(M.subs[r[0]].n)} · 실행 방안 ${r[2]}개 · 같게 분류 ${r[1]}%</option>`).join('');
+const IT={};Object.values(M.subs).forEach(s=>s.items.forEach(x=>IT[x[0]]=x));
+const tc=o=>{const i=T6.indexOf(o);return i>=0?'og tc'+i:/^TF\d/.test(o)?'og tf':'og'};
+const SC={'기획':'s1','개발·제작':'s2','적용·오픈':'s3','검증·운영·정착':'s4'};
+const card=g=>`<div class="gc"><div class="hd"><span class="${tc(g.o)}">${E(g.o)}</span><b>${E(g.n)}</b><span class="ct">실행 방안 ${g.it.length}개</span></div>`+
+ `<div class="tl">${g.b.map(b=>`<i class="${SC[b[0]]||'s1'}" style="left:${(b[1]-1)/36*100}%;width:${(b[2]-b[1]+1)/36*100}%" title="${E(b[0])} · ${E(b[3])} · ${b[1]}~${b[2]}번째 달"></i>`).join('')}</div>`+
+ (g.out?`<div class="ms">만들 것 · ${E(g.out)}</div>`:'')+(g.m==='정량'&&g.goal?`<div class="ms">숫자 목표 · ${E(g.goal)}${E(g.unit)}</div>`:'')+
+ `<ul>${g.it.map(id=>{const x=IT[id];return x?`<li><span class="${tc(x[1])}">${E(x[1].replace('팀',''))}</span><span title="${E(x[2])}">${E(x[2])}</span></li>`:''}).join('')}</ul></div>`;
+const show=sid=>{$('sel').value=sid;document.querySelectorAll('#dl button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===sid)));
+ const col=(P,c)=>{const gs=P.groups.filter(g=>g.sid===sid);return `<div class="col ${c}"><h3><i style="background:var(--${c==='c'?'cl':'gp'})"></i>${P.label} · 실행 과제 ${gs.length}개</h3>${gs.map(card).join('')}</div>`};
+ const box=$('sbs');box.getAnimations({subtree:true}).forEach(a=>a.cancel());box.innerHTML=col(S,'c')+col(G,'g');
+ if(SOFT){const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;[...box.querySelectorAll('.gc')].forEach((g,i)=>g.animate(RM?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:RM?160:420,delay:RM?0:Math.min(i,8)*35,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}SOFT=true};let SOFT=false;
+$('dl').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)show(b.dataset.s)});
+$('sel').addEventListener('change',e=>show(e.target.value));
+show(top[0][0]);
+/* 구역이 화면에 들어올 때 떠오름 · 첫 화면 숫자 세기 */
+{const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(!RM&&'IntersectionObserver' in window){const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.cv .sec').forEach(x=>{if(x.getBoundingClientRect().top>innerHeight*.9){x.classList.add('rv2');ro.observe(x)}})}
+ if(!RM)document.querySelectorAll('.cv .stats b[data-n]').forEach(b=>{const n=+b.dataset.n,u=b.dataset.u||'',t0=performance.now(),D=1400;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,4);b.textContent=Math.round(n*e)+u;if(k<1)requestAnimationFrame(f)};b.textContent='0'+u;requestAnimationFrame(f)})}
+/* 막대: 화면에 들어올 때 왼쪽에서 자람(처음 한 번) */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{threshold:.2});document.querySelectorAll('.cv .bars').forEach(b=>{b.classList.add('pre');io.observe(b)});
+/* 차례 띠: 지금 보고 있는 구역을 칠함 */
+ const links=[...document.querySelectorAll('.cv .toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ const mark=id=>links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+ const so=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(v)mark(v.target.id)},{rootMargin:'-70px 0px -60% 0px'});secs.forEach(x=>so.observe(x))}
+})();
+</script>
+<script src="data.js?v=0"></script>
+<script src="db.js?v=0"></script>
+</body>
+</html>
