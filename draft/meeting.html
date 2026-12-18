@@ -427,6 +427,8 @@ body:has(.cv){background:var(--ap-bg)}
 .cv .pr .m i{background:var(--ap-acc)}.cv .pr .m em{color:var(--ap-acc)}
 .cv .pr div.m{height:24px}
 .cv table.mx3 thead th.v:nth-child(4){color:var(--ap-acc)}.cv table.mx td.v.m{color:var(--ap-acc);background:light-dark(#ecfeff,#082f36)}
+.cv .rule{background:var(--ap-card);border-left:6px solid var(--ap-acc);border-radius:14px;padding:16px 20px;font-size:18px;line-height:1.6;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px light-dark(rgba(0,0,0,.05),rgba(0,0,0,.4))}.cv .rule b{display:block;font-size:13px;color:var(--ap-acc);margin-bottom:4px}.cv .rule u{text-decoration:none;font-weight:800;background:linear-gradient(transparent 60%,light-dark(#fde68a,#5c4a00) 60%)}
+.cv .mls li .rt{font-style:normal;font-size:12px;font-weight:700;margin-left:8px;padding:1px 8px;border-radius:999px;background:light-dark(#fef3c7,#3a2e05);color:light-dark(#92400e,#fcd34d)}
 .cv .fh0{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0 0 10px}
 .cv table.dtb{border-collapse:collapse;width:100%;font-size:15.5px}
 .cv table.dtb th,.cv table.dtb td{padding:12px 16px;border-bottom:1px solid light-dark(#ececf0,#2c2c2e);text-align:left;vertical-align:top;line-height:1.55}
@@ -480,11 +482,11 @@ body:has(.cv){background:var(--ap-bg)}
 @media (max-width:900px){.cv .dec,.cv .two,.cv .sbs,.cv .demo,.cv .steps{grid-template-columns:1fr}.cv .dl{grid-template-columns:1fr 1fr}.cv .bars{grid-template-columns:100px 1fr}.cv .flow{flex-direction:column}.cv .flow i{transform:rotate(90deg)}}
 @media print{.gnb,.pvw{display:none!important}body.hg{padding-left:0}.cv .sec{break-inside:avoid}}
 </style>
-<link rel="stylesheet" href="site.css?v=12181030">
+<link rel="stylesheet" href="site.css?v=12181047">
 </head>
 <body>
 <div class="wrap cv">
-<nav class="toc" aria-label="이 페이지 차례"><b class="tn">실행 과제 통합안</b><a href="#s0">먼저 알아 두기·용어</a><a href="#s1">오늘 정해야 하는 것</a><a href="#s2">한눈에</a><a href="#s3">맡을 곳</a><a href="#s5">정한 방법·확인할 곳</a><a href="#s9">실행 과제 목록</a><a href="#s6">데모</a><a href="#s7">고칠 때 볼 것</a><a href="#s8">확정 뒤</a></nav>
+<nav class="toc" aria-label="이 페이지 차례"><b class="tn">실행 과제 통합안</b><a href="#s0">먼저 알아 두기·용어</a><a href="#s1">오늘 정해야 하는 것</a><a href="#s2">한눈에</a><a href="#s3">맡을 곳</a><a href="#s5">TF 역할·합의 내용</a><a href="#s9">실행 과제 목록</a><a href="#s6">데모</a><a href="#s7">고칠 때 볼 것</a><a href="#s8">확정 뒤</a></nav>
 <header class="hero">
  <p class="ey">편집2국 팀장 회의 · 2026년 12월</p>
  <h1>통합안 하나로<br>시작해요</h1>
@@ -558,7 +560,7 @@ body:has(.cv){background:var(--ap-bg)}
 <section class="sec" id="s1"><div class="sh"><span class="no">01</span><h2>오늘 정해야 하는 것은 세 가지</h2></div><div class="sb">
  <div class="dec">
   <div><b>① 통합안으로 시작할까요?</b><span>두 AI가 합의한 실행 과제 104개를 출발점으로 삼을지 정해요. 고칠 곳은 다음 단계에서 고쳐요.</span></div>
-  <div><b>② 맡을 곳이 맞나요?</b><span>특히 ⚠ 표시가 붙은 6곳은 과목팀이 자기 일로 쓴 실행 방안을 TF가 맡게 되어 있어요. 그대로 둘지 정해 주세요(05).</span></div>
+  <div><b>② TF는 어디까지 맡나요?</b><span>"TF는 공통 기준·도구·창구를 만들고, 과목별로 실제 하는 일은 과목팀이 한다." 이 원칙에 동의하면 맡을 곳이 애매한 6곳이 한 번에 정리돼요(05).</span></div>
   <div><b>③ 언제까지 고칠까요?</b><span>팀장·PM이 자기 몫의 실행 과제 이름·맡을 곳·기간을 고쳐 낼 마감일이에요.</span></div>
  </div>
  <div class="flow" style="margin-top:14px"><div><b>415개</b><span>실행 방안<br>팀·TF가 낸 아이디어</span></div><i>›</i><div><b>104개</b><span>실행 과제<br>통합안</span></div><i>›</i><div><b>402개</b><span>2층 달력의 막대<br>실행 과제마다 단계별로 그려짐</span></div><i>›</i><div><b>3개월마다</b><span>진척 체크<br>2027년 1분기부터</span></div></div>
@@ -587,10 +589,12 @@ body:has(.cv){background:var(--ap-bg)}
  </div>
 </div></section>
 
-<section class="sec" id="s5"><div class="sh"><span class="no">05</span><h2>통합안은 이렇게 정했어요</h2><p>확인이 필요한 곳 먼저</p></div><div class="sb">
- <h3 class="fh0">⚠ 맡을 곳을 한 번 더 봐 주세요</h3>
- <p class="say" style="font-size:16px;line-height:1.7;margin:0 0 12px">이 6곳은 과목팀이 <b>자기 일</b>로 쓴 실행 방안인데, 두 AI가 TF가 맡게 분류했어요. 그대로 TF가 맡을지, 과목팀으로 돌릴지 정해 주세요.</p>
- <div class="ftw"><table class="dtb" id="flag"></table></div>
+<section class="sec" id="s5"><div class="sh"><span class="no">05</span><h2>통합안은 이렇게 정했어요</h2><p>먼저 TF의 역할부터</p></div><div class="sb">
+ <h3 class="fh0">TF는 어디까지 맡나요?</h3>
+ <div class="rule"><b>제안하는 원칙</b>TF는 <u>공통 기준·도구·창구</u>를 만들고, 과목별로 <u>실제 하는 일</u>은 과목팀이 해요.</div>
+ <p class="say" style="font-size:16px;line-height:1.7;margin:14px 0 12px">두 AI는 "여러 팀이 비슷한 일을 하면 TF가 모아서 한다"고 판단했어요. 그래서 과목팀이 <b>"우리 팀이 하겠다"</b>고 쓴 실행 방안 6곳이 TF 몫이 됐어요. 예를 들어 영어·수학·음악·체육팀이 각자 쓴 "우리 과목 VOC 분석"이 지금은 TF1(박기역 부장님) 일이에요. 위 원칙에 동의하면 이 6곳이 이렇게 바뀌어요.</p>
+ <div class="ftw"><table class="dtb"><thead><tr><th>실행 과제</th><th>지금</th><th>TF가 만들 공통의 것</th><th>과목팀이 할 일</th><th>원칙대로 하면</th></tr></thead><tbody><tr><td>과목 공통 매핑표로 성취기준 반영 점검 방식 통일</td><td><span class="og tf">TF2</span></td><td>과목 공통 매핑표 양식</td><td>양식으로 자기 교과서 점검</td><td><b>과목팀 (TF2는 양식 제공)</b></td></tr><tr><td>교과서부터 평가·기록까지 한 흐름으로 만드는 개발 틀 마련</td><td><span class="og tf">TF2</span></td><td>공통 개발 틀(템플릿)</td><td>틀로 자기 과목 자료 개발</td><td><b>과목팀 (TF2는 틀 제공)</b></td></tr><tr><td>검토진·저자 지인 학교 중심으로 채택 기반 마련</td><td><span class="og tf">TF1</span></td><td>없음</td><td>한문보건팀이 자기 학교망으로 진행</td><td><b>과목팀</b></td></tr><tr><td>채택교에 맞춤 자료 정기 제공·24시간 안에 1차 응답</td><td><span class="og tf">TF1</span></td><td>응답 규칙(08-2에서 TF4가 이미 맡음)</td><td>자기 채택교에 자료 제공·응답</td><td><b>과목팀</b></td></tr><tr><td>과목별 VOC를 분석해 개선 과제 도출</td><td><span class="og tf">TF1</span></td><td>VOC 분석 기준·양식</td><td>자기 과목 VOC 분석</td><td><b>과목팀 (TF1은 기준 제공)</b></td></tr><tr><td>채택 교사 조사로 처음 쓸 때 불편한 점 개선</td><td><span class="og tf">TF1</span></td><td>공통 조사 문항</td><td>자기 채택 교사 조사·개선</td><td><b>과목팀 (TF1은 문항 제공)</b></td></tr></tbody></table></div>
+ <p class="note">원칙대로 바꾸면 TF1은 실행 과제 28개 → 24개, TF2는 20개 → 18개로 줄고, 과목팀은 41개 → 47개가 돼요.</p>
  <h3 class="fh0" style="margin-top:36px">두 AI가 다르게 분류한 곳은 이렇게 합의했어요</h3>
  <div class="ftw"><table class="dtb"><thead><tr><th>세부 추진 과제</th><th>합의한 내용</th></tr></thead><tbody><tr><th>01-1</th><td>실행 과제 7개로 정리. 실행 방안 12개짜리 큰 실행 과제는 둘로 나누고, 원고 AI 검수는 TF5가 맡음</td></tr><tr><th>01-2</th><td>GPT 초안대로. 실행 방안 2개짜리 실행 과제를 '현장 의견으로 품질 개선'에 합침</td></tr><tr><th>01-3</th><td>현장 의견 기록 절차는 TF5, 검토위원·자문단과 설문·이용 데이터 분석은 TF1, 샘플 검증은 과목팀</td></tr><tr><th>02-1</th><td>GPT 초안대로. 설문 응답 요약(R108)은 만족도 조사에</td></tr><tr><th>02-2</th><td>Claude 초안대로. 교사와 자료를 함께 만드는 일은 과목팀</td></tr><tr><th>02-3</th><td>GPT 초안대로. 세특 프롬프트는 과목팀 평가 자료에, 루브릭·세특 문구 AI 도구는 TF2</td></tr><tr><th>03-2</th><td>Claude 초안대로. 중학 영어 교사 자문단(R179)은 자문단 실행 과제에</td></tr><tr><th>03-3</th><td>거점 교사 연구모임과 보건교사 직무 연수(R211)는 TF1, 예비·신규 교사 멘토링은 TF3</td></tr><tr><th>04-1</th><td>묶음은 GPT 초안대로, 홍보물 제작은 과목팀</td></tr><tr><th>06-1</th><td>CRM 연계·자동 안내 메일은 TF2(만들기), 학교·교사 접점 운영 규칙은 TF1(쓰기)</td></tr><tr><th>06-2</th><td>Claude 초안대로. 영어 경쟁사 10종 분석도 과목별 경쟁 분석에</td></tr><tr><th>10-2</th><td>편집 일에 AI 적용은 AX인 TF2, 줄어든 시간·비용 측정은 TF4(하는 곳과 재는 곳을 나눔)</td></tr><tr><th>10-5</th><td>AI 활용 사례 공유와 실무 교육은 TF4</td></tr><tr><th>04-2 · 06-4 · 08-2</th><td>맡을 곳만 달랐던 곳. 과목 콘텐츠·자기 과목 고객 응대라 과목팀, 문의 처리 공통 절차는 TF4</td></tr></tbody></table></div>
  <details class="cmp"><summary>두 초안을 나란히 비교해 보기</summary>
@@ -617,7 +621,7 @@ body:has(.cv){background:var(--ap-bg)}
 
 <section class="sec" id="s7"><div class="sh"><span class="no">08</span><h2>고칠 때 이것만 보세요</h2></div><div class="sb">
  <ol class="q">
-  <li><b>맡을 곳이 맞나요?</b> <small>우리 팀이 낸 실행 방안이 TF로 갔는지, TF 실행 과제에 우리 팀 일이 섞였는지 보세요. ⚠ 6곳은 꼭 확인해 주세요(05).</small></li>
+  <li><b>맡을 곳이 맞나요?</b> <small>우리 팀이 낸 실행 방안이 TF로 갔는지, TF 실행 과제에 우리 팀 일이 섞였는지 보세요. 05의 원칙(TF는 공통의 것을 만들고, 실제 일은 과목팀)을 기준으로 봐 주세요.</small></li>
   <li><b>이름만 보고 무슨 일인지 알 수 있나요?</b> <small>"○○ 체계"처럼 뜻이 흐린 이름은 "무엇을 해서 어떻게 되는지"로 고쳐 주세요.</small></li>
   <li><b>TF PM이 감당할 수 있나요?</b> <small>TF1은 실행 과제 28개, TF2는 20개예요(03). 너무 많으면 과목팀이나 다른 TF로 나눠요.</small></li>
   <li><b>일하는 순서와 시기가 맞나요?</b> <small>2층 막대(기획 → 개발·제작 → 적용·오픈 → 검증·운영·정착)가 실제 일정과 맞는지 보세요. 지금 기간은 AI 초안에서 가져온 거예요.</small></li>
@@ -671,9 +675,9 @@ $('sel').innerHTML=M.diff.slice().sort((a,b)=>a[0].localeCompare(b[0])).map(r=>`
 const IT={};Object.values(M.subs).forEach(s=>s.items.forEach(x=>IT[x[0]]=x));
 /* 05 ⚠ · 06 통합안 목록 */
 {const SN=sid=>(M.subs[sid]||{}).n||'',oc=o=>/^TF\d/.test(o)?'og tf':'og',GS=MM.groups;
- $('flag').innerHTML='<thead><tr><th>세부 추진 과제</th><th>실행 과제</th><th>지금 맡을 곳</th><th>실행 방안을 낸 팀</th></tr></thead><tbody>'+GS.filter(g=>g.flag).map(g=>{const t=[...new Set(g.it.map(i=>(IT[i]||[])[1]).filter(Boolean))].join(', ');return `<tr><th>${g.sid}</th><td>${E(g.n)}</td><td><span class="${oc(g.o)}">${E(g.o)}</span></td><td>${E(t)}</td></tr>`}).join('')+'</tbody>';
+
  const by={};GS.forEach(g=>{(by[g.sid.slice(0,2)]=by[g.sid.slice(0,2)]||[]).push(g)});
- $('mlist').innerHTML=Object.keys(by).sort().map(k=>`<details class="ml"><summary><b>${k}</b> ${E(M.strat[k]||'')}<em>실행 과제 ${by[k].length}개</em></summary>`+[...new Set(by[k].map(g=>g.sid))].map(sid=>`<div class="mls"><h4>${sid} ${E(SN(sid))}</h4><ul>`+by[k].filter(g=>g.sid===sid).map(g=>`<li><span class="${oc(g.o)}">${E(g.o)}</span><span class="mn">${g.flag?'⚠ ':''}${E(g.n)}</span><small>실행 방안 ${g.it.length}개</small></li>`).join('')+'</ul></div>').join('')+'</details>').join('')}
+ $('mlist').innerHTML=Object.keys(by).sort().map(k=>`<details class="ml"><summary><b>${k}</b> ${E(M.strat[k]||'')}<em>실행 과제 ${by[k].length}개</em></summary>`+[...new Set(by[k].map(g=>g.sid))].map(sid=>`<div class="mls"><h4>${sid} ${E(SN(sid))}</h4><ul>`+by[k].filter(g=>g.sid===sid).map(g=>`<li><span class="${oc(g.o)}">${E(g.o)}</span><span class="mn">${E(g.n)}${g.flag?'<i class="rt">TF 역할 확인(05)</i>':''}</span><small>실행 방안 ${g.it.length}개</small></li>`).join('')+'</ul></div>').join('')+'</details>').join('')}
 const tc=o=>{const i=T6.indexOf(o);return i>=0?'og tc'+i:/^TF\d/.test(o)?'og tf':'og'};
 const SC={'기획':'s1','개발·제작':'s2','적용·오픈':'s3','검증·운영·정착':'s4'};
 const card=g=>`<div class="gc"><div class="hd"><span class="${tc(g.o)}">${E(g.o)}</span><b>${E(g.n)}</b><span class="ct">실행 방안 ${g.it.length}개</span></div>`+
@@ -699,7 +703,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
  const so=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(v)mark(v.target.id)},{rootMargin:'-70px 0px -60% 0px'});secs.forEach(x=>so.observe(x))}
 })();
 </script>
-<script src="data.js?v=12181030"></script>
-<script src="db.js?v=12181030"></script>
+<script src="data.js?v=12181047"></script>
+<script src="db.js?v=12181047"></script>
 </body>
 </html>
