@@ -391,6 +391,8 @@ body:has(.cv){background:var(--ap-bg)}
 .cv .gls .gw.l2::before,.cv .gls .gw.l3::before,.cv .gls .gw.l4::before{content:"";position:absolute;top:0;height:29px;width:12px;border-left:2px solid var(--ap-line);border-bottom:2px solid var(--ap-line);border-bottom-left-radius:8px}
 .cv .gls .gw.l2::before{left:28px}.cv .gls .gw.l3::before{left:50px}.cv .gls .gw.l4::before{left:72px}
 .cv .gls .gw.l1 em{background:#0e5566}.cv .gls .gw.l2 em{background:#1b7f95}.cv .gls .gw.l3 em{background:var(--ap-acc)}.cv .gls .gw.l4 em{background:#b48a00}
+.cv .ai5{margin:0 0 22px;padding:20px 24px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--cl) 10%,transparent),color-mix(in srgb,var(--gp) 10%,transparent))}
+.cv .ai5>b{display:block;font-size:18px;font-weight:900;letter-spacing:-.02em;margin:0 0 6px}.cv .ai5 p{margin:0;font-size:16px;line-height:1.7}
 /* 03 흐름 표 */
 .cv .fw{margin-top:56px}
 .cv .fwh{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 10px}
@@ -459,7 +461,7 @@ body:has(.cv){background:var(--ap-bg)}
 </head>
 <body>
 <div class="wrap cv">
-<nav class="toc" aria-label="이 페이지 차례"><b class="tn">묶음안 비교</b><a href="#s0">먼저 알아 두기·용어</a><a href="#s1">오늘 정해야 하는 것</a><a href="#s2">한눈에</a><a href="#s3">맡을 곳</a><a href="#s4">전략별</a><a href="#s5">다르게 묶은 곳</a><a href="#s6">데모</a><a href="#s7">고르는 기준</a><a href="#s8">확정 뒤</a></nav>
+<nav class="toc" aria-label="이 페이지 차례"><b class="tn">묶음안 비교</b><a href="#s0">먼저 알아 두기·용어</a><a href="#s1">오늘 정해야 하는 것</a><a href="#s2">한눈에</a><a href="#s3">맡을 곳</a><a href="#s4">전략별</a><a href="#s5">다르게 분류한 곳</a><a href="#s6">데모</a><a href="#s7">고르는 기준</a><a href="#s8">확정 뒤</a></nav>
 <header class="hero">
  <p class="ey">편집2국 팀장 회의 · 2026년 12월</p>
  <h1>어느 초안으로<br>시작할까요?</h1>
@@ -573,8 +575,9 @@ body:has(.cv){background:var(--ap-bg)}
  <div class="bars" id="strat"></div>
 </div></section>
 
-<section class="sec" id="s5"><div class="sh"><span class="no">05</span><h2>두 초안이 다르게 묶은 곳</h2><p>많이 다른 순서</p></div><div class="sb">
- <p class="say" style="font-size:16px;line-height:1.7;margin:0 0 12px">같은 포스트잇을 두 AI가 다르게 묶은 곳이에요. 단추를 누르면 <b>왼쪽에 Claude 초안, 오른쪽에 GPT 초안</b>의 상자가 나란히 나와요. 상자 안 색 막대는 "언제 무엇을 하나"(2층 달력에 그려질 막대)이고, 아래 줄은 그 상자에 든 포스트잇이에요.</p>
+<section class="sec" id="s5"><div class="sh"><span class="no">05</span><h2>두 초안이 다르게 분류한 곳</h2><p>많이 다른 순서</p></div><div class="sb">
+ <div class="ai5"><b>이 초안은 어떻게 나왔나요?</b><p>팀이 낸 실행 방안 415개를 <b style="color:var(--cl)">Claude</b>와 <b style="color:var(--gp)">GPT</b>에게 똑같이 주고, 각자 따로 <b>그룹핑(비슷한 것끼리 다시 분류해 실행 과제로 선정)</b>을 제안받았어요. 대부분(80%)은 같게 나왔지만, 몇몇 세부 추진 과제에서는 그룹핑이 크게 달라요. 사람이 확정하기 전의 <b>제안</b>이라, 고르고 고쳐서 쓰면 돼요.</p></div>
+ <p class="say" style="font-size:16px;line-height:1.7;margin:0 0 12px">아래는 같은 포스트잇을 두 AI가 다르게 그룹핑한 곳이에요. 단추를 누르면 <b>왼쪽에 Claude 초안, 오른쪽에 GPT 초안</b>의 상자가 나란히 나와요. 상자 안 색 막대는 "언제 무엇을 하나"(2층 달력에 그려질 막대)이고, 아래 줄은 그 상자에 든 포스트잇이에요.</p>
  <div class="dl" id="dl"></div>
  <div class="pick"><label for="sel">다른 세부 추진 과제도 골라 보기</label><select id="sel"></select></div>
  <div class="stl"><span><i style="background:#94a3b8"></i>기획</span><span><i style="background:#38bdf8"></i>개발·제작</span><span><i style="background:#fb923c"></i>적용·오픈</span><span><i style="background:#6366f1"></i>검증·운영·정착</span><span>칸 세 개 = 2027년 · 2028년 · 2029년</span></div>
@@ -642,8 +645,8 @@ pair('strat',Object.keys(M.strat).sort(),k=>`${k}<small>${E(M.strat[k])}</small>
  draw('s')}
 /* 05 다르게 묶은 곳 */
 const top=M.diff.slice(0,6);
-$('dl').innerHTML=top.map(r=>`<button type="button" data-s="${r[0]}" aria-pressed="false"><b>${r[0]}</b><span>${E(M.subs[r[0]].n)}</span><em>같게 묶음 ${r[1]}%<br>상자 Claude ${r[3]} · GPT ${r[4]}개</em></button>`).join('');
-$('sel').innerHTML=M.diff.slice().sort((a,b)=>a[0].localeCompare(b[0])).map(r=>`<option value="${r[0]}">${r[0]} ${E(M.subs[r[0]].n)} · 실행 방안 ${r[2]}개 · 같게 묶음 ${r[1]}%</option>`).join('');
+$('dl').innerHTML=top.map(r=>`<button type="button" data-s="${r[0]}" aria-pressed="false"><b>${r[0]}</b><span>${E(M.subs[r[0]].n)}</span><em>같게 분류 ${r[1]}%<br>상자 Claude ${r[3]} · GPT ${r[4]}개</em></button>`).join('');
+$('sel').innerHTML=M.diff.slice().sort((a,b)=>a[0].localeCompare(b[0])).map(r=>`<option value="${r[0]}">${r[0]} ${E(M.subs[r[0]].n)} · 실행 방안 ${r[2]}개 · 같게 분류 ${r[1]}%</option>`).join('');
 const IT={};Object.values(M.subs).forEach(s=>s.items.forEach(x=>IT[x[0]]=x));
 const tc=o=>{const i=T6.indexOf(o);return i>=0?'og tc'+i:/^TF\d/.test(o)?'og tf':'og'};
 const SC={'기획':'s1','개발·제작':'s2','적용·오픈':'s3','검증·운영·정착':'s4'};
@@ -670,7 +673,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
  const so=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(v)mark(v.target.id)},{rootMargin:'-70px 0px -60% 0px'});secs.forEach(x=>so.observe(x))}
 })();
 </script>
-<script src="data.js?v=12180904"></script>
-<script src="db.js?v=12180904"></script>
+<script src="data.js?v=12180905"></script>
+<script src="db.js?v=12180905"></script>
 </body>
 </html>
