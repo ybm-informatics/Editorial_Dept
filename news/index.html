@@ -171,8 +171,9 @@ const cap=(st,light)=>{
   return `<div class="${light?"lt":""}"><div class="cap">${STAGES.map((_,i)=>`<i class="${i<k?"on":i===k?"now":""}"></i>`).join("")}</div><div class="capl">${STAGES.map((s,i)=>i===k?`<b>${s}</b>`:`<span>${s}</span>`).join("")}</div></div>`;
 };
 const links=it=>arr(it.sources).map(s=>url(s.url)?`<a href="${esc(url(s.url))}" target="_blank" rel="noopener">${esc(s.name||"원문")} ↗</a>`:"").join("");
-const tags=it=>{const t=arr(it.teams),f=arr(it.tfs);if(!t.length&&!f.length)return "";return `<div class="tags">${t.map(x=>`<span>${esc(x)}</span>`).join("")}${f.map(x=>`<span class="tf" title="${esc(TFS[x]||"")}">${esc(x)}${TFS[x]?" "+esc(TFS[x].split("(")[0]):""}</span>`).join("")}</div>`};
-const hit=it=>{if(!team)return true;const t=arr(it.teams);return t.includes(team)||(team!=="편집2국 공통"&&t.includes("편집2국 공통"))};
+const tm=it=>arr(it.teams).map(x=>x==="국 공통"?"편집2국 공통":x);
+const tags=it=>{const t=tm(it),f=arr(it.tfs);if(!t.length&&!f.length)return "";return `<div class="tags">${t.map(x=>`<span>${esc(x)}</span>`).join("")}${f.map(x=>`<span class="tf" title="${esc(TFS[x]||"")}">${esc(x)}${TFS[x]?" "+esc(TFS[x].split("(")[0]):""}</span>`).join("")}</div>`};
+const hit=it=>{if(!team)return true;const t=tm(it);return t.includes(team)||(team!=="편집2국 공통"&&t.includes("편집2국 공통"))};
 
 function teamBar(){
   $("teams").innerHTML=[["","전체"],...TEAMS.map(t=>[t,t])].map(([v,l])=>`<button type="button" data-t="${esc(v)}" aria-pressed="${v===team}">${esc(l)}</button>`).join("");
