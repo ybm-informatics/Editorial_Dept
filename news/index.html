@@ -149,7 +149,7 @@ footer dt{font-weight:700;color:var(--ink)}footer dd{margin:0}
 {
 const CATS={1:["국가교육과정","#4a7fd6","#d3e5ff"],2:["교육부","#2aa3b8","#ccf1f5"],3:["국가교육위원회","#7b68ee","#e6e0ff"],4:["정보·AI 교육","#2fb58a","#d2f6e6"],5:["교과별 소식","#e0a800","#fff2bf"],6:["경쟁사 동향","#f0608a","#ffd9e3"],7:["에듀테크·교수학습지원","#ff8a3d","#ffe3cf"]};
 const CAT_IDS=[1,2,3,4,5,6,7];
-const TEAMS=["국 공통","영어팀","수학팀","음악팀","체육팀","한문보건팀","정보실업팀","영어참고서팀","수학참고서팀","AI랩"];
+const TEAMS=["편집2국 공통","영어팀","수학팀","음악팀","체육팀","한문보건팀","정보실업팀","영어참고서팀","수학참고서팀","AI랩"];
 const TFS={TF1:"교사 네트워크·만족도 조사",TF2:"AX(콘텐츠 표준화·CMS·Y클라우드 자료·UI·UX)",TF3:"예비교원 확보(교대·사범대 제휴)",TF4:"교과서 업무 프로세스 개선",TF5:"품질 확보·검인정 심사",TF6:"신규 프로젝트(고시 외 교과서·연구회·기관 협업)"};
 const STAGES=["검토","추진","시안","확정","시행"];
 const $=id=>document.getElementById(id);
@@ -172,12 +172,12 @@ const cap=(st,light)=>{
 };
 const links=it=>arr(it.sources).map(s=>url(s.url)?`<a href="${esc(url(s.url))}" target="_blank" rel="noopener">${esc(s.name||"원문")} ↗</a>`:"").join("");
 const tags=it=>{const t=arr(it.teams),f=arr(it.tfs);if(!t.length&&!f.length)return "";return `<div class="tags">${t.map(x=>`<span>${esc(x)}</span>`).join("")}${f.map(x=>`<span class="tf" title="${esc(TFS[x]||"")}">${esc(x)}${TFS[x]?" "+esc(TFS[x].split("(")[0]):""}</span>`).join("")}</div>`};
-const hit=it=>{if(!team)return true;const t=arr(it.teams);return t.includes(team)||(team!=="국 공통"&&t.includes("국 공통"))};
+const hit=it=>{if(!team)return true;const t=arr(it.teams);return t.includes(team)||(team!=="편집2국 공통"&&t.includes("편집2국 공통"))};
 
 function teamBar(){
   $("teams").innerHTML=[["","전체"],...TEAMS.map(t=>[t,t])].map(([v,l])=>`<button type="button" data-t="${esc(v)}" aria-pressed="${v===team}">${esc(l)}</button>`).join("");
-  $("fhint").hidden=!team||team==="국 공통";
-  $("fhint").textContent=team?`${team} 관련 소식과 국 공통 소식만 보여요.`:"";
+  $("fhint").hidden=!team||team==="편집2국 공통";
+  $("fhint").textContent=team?`${team} 관련 소식과 편집2국 공통 소식만 보여요.`:"";
 }
 
 function render(d){
