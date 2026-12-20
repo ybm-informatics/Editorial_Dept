@@ -1,0 +1,141 @@
+{
+ "date": "2026-12-18",
+ "generatedAt": "2026-12-18T16:10:00+09:00",
+ "items": [
+  {
+   "actor": "국가교육위원회",
+   "basis": "보도(공식 발표 아님)",
+   "cat": 3,
+   "core": true,
+   "date": "12월 16~18일 보도",
+   "importance": "상",
+   "insight": "시안의 교육과정·AI 교육 부분이 차기 교육과정 방향을 보여 주는 첫 공식 신호가 될 수 있어요. 28일 공개본에서 정보 교과 관련 문구를 바로 확인할 필요가 있어요.",
+   "sources": [
+    {
+     "name": "교육언론[창]",
+     "url": "https://www.educhang.co.kr/news/articleView.html?idxno=10595"
+    },
+    {
+     "name": "뉴스1",
+     "url": "https://www.news1.kr/society/education/6387844"
+    }
+   ],
+   "stage": 2,
+   "summary": "국가교육위원회가 18일 비공개 회의에서 '2028~2037 국가교육발전계획' 시안을 다듬고, 28일 본회의에서 의결한 뒤 공개할 예정이라고 언론이 전했어요. 최종안은 의견 수렴을 거쳐 내년 3월 말에 확정할 계획이에요.",
+   "title": "국교위, 오늘 비공개 회의에서 10년 교육계획 시안 조율",
+   "unverified": false
+  },
+  {
+   "actor": "비상교육",
+   "basis": "회사 측 발표",
+   "cat": 6,
+   "company": "비상교육",
+   "core": true,
+   "date": "12월 2일 (지난 소식, 예시용)",
+   "importance": "상",
+   "insight": "인정도서 쪽에서 경쟁사가 먼저 실적을 쌓게 됐어요. 우리 팀의 학교자율시간 인정도서 계획과 과목이 겹치는지 대조해 볼 만해요.",
+   "sources": [
+    {
+     "name": "파이낸셜뉴스",
+     "url": "https://www.fnnews.com/news/202612020934473731"
+    },
+    {
+     "name": "매일일보",
+     "url": "https://www.m-i.kr/news/articleView.html?idxno=2025909"
+    }
+   ],
+   "stage": null,
+   "sub": "①",
+   "summary": "교육부와 10개 시도교육청이 지원하는 사업으로, 초등 6종·중학교 2종·고등학교 8종 등 16종을 2027년 12월까지 개발하고 시도교육청 인정 심의를 거쳐 2028학년도부터 쓰게 하는 것이 목표라고 회사가 밝혔어요.",
+   "title": "비상교육, 교육부 AI 교과 도서 발행기관으로 선정",
+   "unverified": false
+  },
+  {
+   "actor": "국가교육위원회",
+   "basis": "보도(공식 발표 아님)",
+   "cat": 3,
+   "core": true,
+   "date": "12월 17~18일 보도",
+   "importance": "중",
+   "insight": "한자 병기가 빠지면 교과서 편집 체제가 당장 바뀔 일은 없어요.",
+   "sources": [
+    {
+     "name": "교육언론[창]",
+     "url": "https://www.educhang.co.kr/news/articleView.html?idxno=10595"
+    }
+   ],
+   "stage": 0,
+   "summary": "국교위가 16일 비공개 워크숍에서 두 사안을 시안에 넣지 않기로 잠정 결정했다고 언론이 전했어요. 아직 본회의 의결 전 내용이에요.",
+   "title": "시안에서 교원 정치기본권·교과서 한자 병기는 빠질 듯",
+   "unverified": false
+  },
+  {
+   "actor": "국가교육위원회",
+   "basis": "보도",
+   "cat": 3,
+   "core": false,
+   "date": "12월 17일",
+   "importance": "중",
+   "insight": "AI·정보 교육 이야기가 나오면 정보 교과의 위상 논의와 바로 이어져요. 다음 회차 주제를 지켜볼 만해요.",
+   "sources": [
+    {
+     "name": "교육언론[창]",
+     "url": "https://www.educhang.co.kr/news/articleView.html?idxno=10595"
+    }
+   ],
+   "stage": 0,
+   "summary": "시안 발표를 앞두고 국교위가 17일부터 AI 시대 교육과 평가의 방향을 다루는 연속토론회를 열기 시작했어요.",
+   "title": "국교위, AI 시대 교육·평가 연속토론회 시작",
+   "unverified": true
+  },
+  {
+   "actor": "국가교육위원회",
+   "basis": "보도(공식 발표 아님)",
+   "cat": 3,
+   "core": false,
+   "date": "12월 16일 보도",
+   "importance": "하",
+   "insight": "",
+   "sources": [
+    {
+     "name": "뉴스1",
+     "url": "https://www.news1.kr/society/education/6387844"
+    }
+   ],
+   "stage": 0,
+   "summary": "대입 개편은 이번 시안에 담지 않고 내년 초까지 공론화를 이어 갈 전망이라고 보도됐어요.",
+   "title": "수능 서·논술형·절대평가 논의는 해를 넘겨 공론화",
+   "unverified": false
+  }
+ ],
+ "note": "견본: 이번 주 보도를 모아 만든 예시예요. 내일 아침부터는 직전 24시간 소식이 자동으로 채워져요.",
+ "upcoming": [
+  {
+   "cat": 3,
+   "date": "12월 18일(오늘)",
+   "label": "국교위 비공개 회의: 발전계획 시안 조율"
+  },
+  {
+   "cat": 3,
+   "date": "12월 28일",
+   "label": "국교위 본회의 의결 뒤 시안 공개(예정)"
+  },
+  {
+   "cat": 3,
+   "date": "2027년 초",
+   "label": "대입 개편 공론화 계속"
+  },
+  {
+   "cat": 3,
+   "date": "2027년 3월 말",
+   "label": "국가교육발전계획 최종안 확정(예정)"
+  },
+  {
+   "cat": 6,
+   "date": "2027년 12월",
+   "label": "비상교육 AI 교과 도서 16종 개발 완료 목표"
+  }
+ ],
+ "weekNote": "",
+ "weekly": false
+}
