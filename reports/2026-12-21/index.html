@@ -22,21 +22,25 @@
   --chip:light-dark(#eef2f7,#222a40);
   --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06);
   --sp:cubic-bezier(.2,.8,.2,1);
+  --hl-bg:light-dark(#eaf3ff,#13254a);
+  --hl-line:light-dark(#c9ddfb,#284a86);
+  --hl-ink:light-dark(#1d4ed8,#9cc0ff);
+  --hl-sub:light-dark(#3b5b8f,#b7cbea);
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:920px;margin:0 auto;padding:0 max(4vw,16px) 64px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 64px}
 
 /* 반투명 상단 막대 */
 .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);transition:box-shadow .2s ease}
 .bar.on{box-shadow:0 1px 0 var(--line)}
-.bar-in{max-width:920px;margin:0 auto;padding:10px max(4vw,16px) 10px;display:flex;align-items:center;gap:12px}
+.bar-in{max-width:1320px;margin:0 auto;padding:10px max(4vw,16px) 10px;display:flex;align-items:center;gap:12px}
 .bar-t{font-weight:800;font-size:15px;letter-spacing:-.01em;opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .35s var(--sp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar.on .bar-t{opacity:1;transform:none}
 .bar-r{margin-left:auto;font-size:13px;color:var(--sub);white-space:nowrap}
-.seg{max-width:920px;margin:0 auto;padding:0 max(4vw,16px) 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.seg{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .seg::-webkit-scrollbar{display:none}
 .seg a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--chip);color:var(--sub);transition:background .2s ease,color .2s ease,transform .1s ease-out}
 .seg a:active{transform:scale(.96)}
@@ -46,7 +50,7 @@ a{color:inherit}
 .hero{padding:28px 0 8px}
 .eb{font-size:13px;font-weight:700;color:var(--acc);letter-spacing:.02em}
 h1{font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-.03em;font-weight:900;margin:6px 0 10px}
-.lead{font-size:17px;color:var(--sub);margin:0;max-width:60ch}
+.lead{font-size:18px;color:var(--sub);margin:0;max-width:70ch}
 .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px;color:var(--sub)}
 .meta b{color:var(--ink);font-weight:700}
 
@@ -56,16 +60,16 @@ h1{font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-.03em;font-we
 .k b{display:block;font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
 .k b small{font-size:15px;font-weight:700;color:var(--sub);margin-left:2px}
 .k span{display:block;font-size:13.5px;color:var(--sub);margin-top:6px;line-height:1.4}
-.k.dark{background:#111827;color:#fff}
-.k.dark b{color:var(--yel)}
-.k.dark span{color:#cbd5e1}
+.k.dark{background:var(--hl-bg);box-shadow:inset 0 0 0 1.5px var(--hl-line)}
+.k.dark b{color:var(--hl-ink)}
+.k.dark span{color:var(--hl-sub)}
 
 /* 주요 성과 */
-.hl{background:#111827;color:#f1f5f9;border-radius:22px;padding:20px 22px;margin:14px 0 0;box-shadow:var(--shadow)}
-.hl h2{font-size:15px;color:var(--yel);margin:0 0 10px;letter-spacing:.01em;font-weight:800}
+.hl{background:var(--hl-bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--hl-line);border-radius:22px;padding:20px 22px;margin:14px 0 0;box-shadow:var(--shadow)}
+.hl h2{font-size:15px;color:var(--hl-ink);margin:0 0 10px;letter-spacing:.01em;font-weight:800}
 .hl ol{margin:0;padding-left:1.3em}
 .hl li{margin:4px 0}
-.hl li::marker{color:var(--yel);font-weight:800}
+.hl li::marker{color:var(--hl-ink);font-weight:800}
 
 /* 절 */
 section{margin-top:44px}
@@ -73,7 +77,7 @@ section{margin-top:44px}
 .no{font-size:15px;font-weight:900;color:var(--acc);font-variant-numeric:tabular-nums}
 h2.t{font-size:clamp(24px,3.6vw,30px);font-weight:900;letter-spacing:-.025em;margin:0;line-height:1.15}
 .card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
-.row{display:grid;grid-template-columns:92px 1fr;gap:4px 16px;padding:16px 20px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:110px 1fr;gap:4px 16px;padding:16px 20px;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
 .d{font-size:13.5px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;padding-top:2px}
 .c h3{font-size:16.5px;font-weight:800;letter-spacing:-.01em;margin:0 0 4px;line-height:1.4}
@@ -84,7 +88,7 @@ h2.t{font-size:clamp(24px,3.6vw,30px);font-weight:900;letter-spacing:-.025em;mar
 .tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:2px;letter-spacing:.01em}
 .tag.ok{background:color-mix(in srgb,var(--done) 16%,transparent);color:var(--done)}
 .tag.go{background:var(--acc-soft);color:var(--acc)}
-.tag.wait{background:#111827;color:var(--yel)}
+.tag.wait{background:var(--hl-bg);color:var(--hl-ink);box-shadow:inset 0 0 0 1px var(--hl-line)}
 
 /* 일정 */
 .tl{list-style:none;margin:0;padding:6px 20px 8px}
@@ -107,6 +111,7 @@ footer a{color:var(--acc);text-decoration:none;font-weight:700}
 .rv{opacity:0;transform:translateY(14px)}
 .rv.in{opacity:1;transform:none;transition:opacity .5s ease-out,transform .6s var(--sp)}
 
+@media(min-width:1100px){.kpi{gap:16px}.k{padding:20px 22px 18px}.k b{font-size:40px}.hl{padding:24px 28px}.row{padding:18px 28px}.tl{padding:8px 28px 10px}}
 @media(max-width:640px){
   .kpi{grid-template-columns:repeat(2,1fr)}
   .row{grid-template-columns:1fr;gap:2px;padding:14px 16px}
@@ -154,7 +159,6 @@ footer a{color:var(--acc);text-decoration:none;font-weight:700}
   <h2>주요 성과</h2>
   <ol>
     <li>「디지털 사회와 블록체인」 대표님 보고(12/15) 뒤 인하대 용역 계약 1단계 기안 최종 결재(12/18), 수의계약 날인본 송부(12/21)</li>
-    <li>「디지털 사회와 블록체인」 목차·차시 배분 확정(32차시, 중단원 15개)</li>
     <li>편집국 3개년 로드맵 사이트 공개(12/8), 실행 과제 통합안 104개 마련(12/18)</li>
     <li>한국실과교육학회 동계 학술대회 특별전 참가 확정, 참가·후원 기안 결재 완료</li>
   </ol>
@@ -169,8 +173,8 @@ footer a{color:var(--acc);text-decoration:none;font-weight:700}
       <ul><li>정보 보안 중심의 원고 수정에 저자들이 동의함</li><li>영업부용 학교 방문 인터뷰지 완성(질문 10개, 판정표, 보고 기준)</li><li>시장 조사로 확인할 결론: 수요가 있다, 들어갈 자리가 있다, 들고 갈 무기가 있다</li></ul></div></div>
     <div class="row"><div class="d">12. 18.</div><div class="c"><h3>인하대학교 산학협력단 용역 계약(1단계) 기안 결재 <span class="tag ok">완료</span></h3>
       <ul><li>용역 계약은 교과서 발행과 별개라는 점을 기안에 명시함(계약서는 수정하지 않음)</li><li>가제본 제출일은 2027. 1. 31.로 확인함</li></ul></div></div>
-    <div class="row"><div class="d">12. 18.</div><div class="c"><h3>목차·차시 배분 확정 <span class="tag ok">확정</span></h3>
-      <ul><li>32차시: Ⅰ 6 · Ⅱ 8 · Ⅲ 6 · Ⅳ 4 · Ⅴ 8 (성취기준별 짝수 차시 원칙)</li><li>대단원은 교육과정 영역명 + 쉬운 제목, 중단원 15개는 학생 눈높이의 질문형 제목</li><li>단원 구성은 사람 수정본·Claude 안·GPT 안을 교차 검증해 정함</li><li>실습 플랫폼은 자사가 직접 수정하기로 하고 해시 실습 시안을 만듦</li></ul></div></div>
+    <div class="row"><div class="d">12. 18.</div><div class="c"><h3>목차·차시 배분 구성 <span class="tag go">진행 중</span></h3>
+      <ul><li>32차시 기준으로 성취기준별 차시 배분안을 검토 중</li><li>대단원은 교육과정 영역명 + 쉬운 제목, 중단원은 학생 눈높이의 질문형 제목으로 구성 중</li><li>단원 구성은 사람 수정본·Claude 안·GPT 안을 교차 검증하는 방식으로 진행</li><li>실습 플랫폼은 자사가 직접 수정하기로 하고 해시 실습 시안을 만듦</li></ul></div></div>
     <div class="row"><div class="d">12. 21.</div><div class="c"><h3>인하대학교 산학협력단 수의계약 날인본 송부 <span class="tag ok">완료</span></h3></div></div>
   </div>
 </section>
@@ -179,7 +183,6 @@ footer a{color:var(--acc);text-decoration:none;font-weight:700}
   <div class="sh"><span class="no">02</span><h2 class="t">편집국 3개년 로드맵·TF 운영</h2></div>
   <div class="card">
     <div class="row"><div class="d">12. 8.</div><div class="c"><h3>로드맵 사이트 공개</h3><p>GitHub Pages로 공개하고, 수정 요청은 구글 시트로 받도록 연결함</p></div></div>
-    <div class="row"><div class="d">12. 9.·11.</div><div class="c"><h3>팀장 회의</h3><p>로드맵은 3층(팀·TF별 실행 방안)부터 채우고 2층을 맞추기로 함</p></div></div>
     <div class="row"><div class="d">12. 16.</div><div class="c"><h3>팀별 실행 방안 415개 등록</h3><p>사이트 용어를 실행 방안·실행 과제·일정·담당으로 통일하고, 미리 보기(데모) 모드를 만듦</p></div></div>
     <div class="row"><div class="d">12. 18.</div><div class="c"><h3>실행 과제 통합안 104개</h3>
       <ul><li>Claude·GPT가 따로 묶은 안을 합의해 통합안 하나로 정리(과목팀 41 · TF1 28 · TF2 20 등)</li><li>팀장님별 검토표(유지·수정·합치기·빼기)를 구글 시트로 배포함</li></ul></div></div>
@@ -199,8 +202,6 @@ footer a{color:var(--acc);text-decoration:none;font-weight:700}
 <section id="s4" class="rv">
   <div class="sh"><span class="no">04</span><h2 class="t">초등 「지속가능한 지구」(가제)</h2></div>
   <div class="card">
-    <div class="row"><div class="d">12. 11.</div><div class="c"><h3>제1차 개발진 회의</h3>
-      <ul><li>향산초 교원 중심 집필진(책임집필 심정은 선생님)과 회의</li><li>교육국장 측과 일정 인식 차이가 드러나 개발 여부는 결정하지 않음</li></ul></div></div>
     <div class="row"><div class="d">12. 14.</div><div class="c"><h3>내부 방향 정리</h3><p>시장성·사업성을 검토한 뒤 진행 여부를 판단하기로 함</p></div></div>
     <div class="row"><div class="d">12. 16.</div><div class="c"><h3>시장 조사 인터뷰지 작성·영업부 전달 <span class="tag ok">완료</span></h3><p>경기 초등 교사 대상, 디사블 인터뷰지 틀을 활용함</p></div></div>
   </div>
@@ -209,10 +210,9 @@ footer a{color:var(--acc);text-decoration:none;font-weight:700}
 <section id="s5" class="rv">
   <div class="sh"><span class="no">05</span><h2 class="t">대외 행사·회의·행정</h2></div>
   <div class="card">
-    <div class="row"><div class="d">12. 8.</div><div class="c"><h3>한국실과교육학회 동계 학술대회 특별전 참가 확정</h3><p>2027. 1. 7. 진주교육대학교, 참가·후원 기안 결재 완료(후원금 납부 기한 12. 31.)</p></div></div>
+    <div class="row"><div class="d">12. 8.</div><div class="c"><h3>한국실과교육학회 동계 학술대회 특별전 참가 확정</h3><ul><li>2027. 1. 7. 진주교육대학교, 참가·후원 기안 결재 완료(후원금 납부 기한 12. 31.)</li><li>영업부와 연락해 가져갈 물품 등을 정리할 예정</li></ul></div></div>
     <div class="row"><div class="d">12. 10.</div><div class="c"><h3>교과서편집부 세미나</h3><p>1세션 발표, 조별 토론 5조 1위, 부서 공유용 정리 문서 작성</p></div></div>
     <div class="row"><div class="d">12. 14.</div><div class="c"><h3>통합 공정표</h3><p>대표님 요청에 따라 편집이 주도해 부서별 실무 담당자를 정하고 팀별 데이터를 모으기로 함</p></div></div>
-    <div class="row"><div class="d">12. 18.</div><div class="c"><h3>한국교과서연구재단 성과포럼 공유</h3><p>교사 연구회 연계 방안을 회의록으로 정리함</p></div></div>
     <div class="row"><div class="d">12. 7.</div><div class="c"><h3>네이버 커넥트재단 공문 대응 <span class="tag ok">완료</span></h3>
       <ul><li>엔트리 인공지능 모델 학습하기 이용허락 계약 종료에 따라 재단에서 받은 자료 삭제 요청을 받음</li><li>모노리스로부터 DT 내 해당 기능을 자체 개발 모듈로 교체했다는 답변을 받음</li></ul></div></div>
     <div class="row"><div class="d">팀 운영</div><div class="c"><h3>팀명 변경 제안</h3><p>'정보·AX팀'으로 제안함(변경 시점 미정)</p></div></div>
@@ -225,6 +225,7 @@ footer a{color:var(--acc);text-decoration:none;font-weight:700}
     <ol class="tl">
       <li><time>12. 21.~</time><div>「디지털 사회와 블록체인」 시장 조사(학교 방문 인터뷰)<span class="who">영업부</span></div></li>
       <li><time>12월 중</time><div>로드맵 3층 실행 방안 재구성, 팀장님 검토표 취합<span class="who">정보실업팀(TF2)</span></div></li>
+      <li><time>12월 중</time><div>한국실과교육학회 특별전 준비물 정리(영업부와 협의)<span class="who">정보실업팀·영업부</span></div></li>
       <li><time>12. 31.</time><div>한국실과교육학회 특별전 후원금 납부<span class="who">정보실업팀</span></div></li>
       <li class="key"><time>2027. 1. 5.</time><div>「디지털 사회와 블록체인」 대표님 재보고(16시)<span class="who">편집·영업</span></div></li>
       <li class="key"><time>2027. 1. 7.</time><div>한국실과교육학회 동계 학술대회 특별전(진주교대)<span class="who">정보실업팀</span></div></li>
