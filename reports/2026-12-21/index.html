@@ -31,16 +31,16 @@
 html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 64px}
+.wrap{max-width:min(1760px,94vw);margin:0 auto;padding:0 max(4vw,16px) 64px}
 
 /* 반투명 상단 막대 */
 .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);transition:box-shadow .2s ease}
 .bar.on{box-shadow:0 1px 0 var(--line)}
-.bar-in{max-width:1320px;margin:0 auto;padding:10px max(4vw,16px) 10px;display:flex;align-items:center;gap:12px}
+.bar-in{max-width:min(1760px,94vw);margin:0 auto;padding:10px max(4vw,16px) 10px;display:flex;align-items:center;gap:12px}
 .bar-t{font-weight:800;font-size:15px;letter-spacing:-.01em;opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .35s var(--sp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar.on .bar-t{opacity:1;transform:none}
 .bar-r{margin-left:auto;font-size:13px;color:var(--sub);white-space:nowrap}
-.seg{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.seg{max-width:min(1760px,94vw);margin:0 auto;padding:0 max(4vw,16px) 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .seg::-webkit-scrollbar{display:none}
 .seg a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--chip);color:var(--sub);transition:background .2s ease,color .2s ease,transform .1s ease-out}
 .seg a:active{transform:scale(.96)}
@@ -111,30 +111,33 @@ footer a{color:var(--acc);text-decoration:none;font-weight:700}
 .rv{opacity:0;transform:translateY(14px)}
 .rv.in{opacity:1;transform:none;transition:opacity .5s ease-out,transform .6s var(--sp)}
 
-@media(min-width:1100px){
-  body{font-size:24px}
-  .bar-t{font-size:21px}.bar-r{font-size:19px}
-  .seg a{font-size:19px;padding:9px 18px}
-  .eb{font-size:19px}
-  .lead{font-size:26px}
-  .meta{font-size:20px;gap:8px 26px}
-  .kpi{gap:18px}.k{padding:22px 26px 20px;border-radius:24px}
-  .k b{font-size:52px}.k b small{font-size:22px}
-  .k span{font-size:20px}
-  .hl{padding:28px 34px;border-radius:26px}.hl h2{font-size:22px;margin-bottom:12px}
-  .hl li{font-size:23px;margin:6px 0}
-  section{margin-top:56px}
-  .no{font-size:22px}h2.t{font-size:38px}
-  .row{grid-template-columns:150px 1fr;padding:22px 32px}
-  .d{font-size:20px}
-  .c h3{font-size:25px;margin-bottom:6px}
-  .c li,.c p{font-size:22.5px}
-  .c li{margin:5px 0}
-  .tag{font-size:17px;padding:3px 12px}
-  .tl{padding:8px 32px 10px}.tl li{grid-template-columns:180px 1fr;padding:16px 0}
-  .tl time{font-size:23px}.tl div{font-size:23px}.tl .who{font-size:19px}
-  .chk{padding:24px 32px}.chk li{font-size:23px}
-  footer{font-size:19px}
+@media(min-width:900px){
+  body{font-size:28px}
+  .bar-in{padding-top:14px;padding-bottom:14px}
+  .bar-t{font-size:24px}.bar-r{font-size:22px}
+  .seg a{font-size:22px;padding:10px 22px}
+  .eb{font-size:22px}
+  h1{font-size:clamp(56px,5vw,80px)}
+  .lead{font-size:30px}
+  .meta{font-size:24px;gap:10px 32px}
+  .kpi{gap:22px}.k{padding:26px 30px 24px;border-radius:28px}
+  .k b{font-size:60px}.k b small{font-size:26px}
+  .k span{font-size:24px}
+  .hl{padding:32px 40px;border-radius:30px}.hl h2{font-size:26px;margin-bottom:14px}
+  .hl li{font-size:27px;margin:8px 0}
+  section{margin-top:64px}
+  .no{font-size:26px}h2.t{font-size:44px}
+  .card{border-radius:28px}
+  .row{grid-template-columns:180px 1fr;padding:26px 38px}
+  .d{font-size:24px}
+  .c h3{font-size:30px;margin-bottom:8px}
+  .c li,.c p{font-size:27px}
+  .c li{margin:6px 0}
+  .tag{font-size:20px;padding:4px 14px}
+  .tl{padding:10px 38px 12px}.tl li{grid-template-columns:220px 1fr;padding:20px 0}
+  .tl time{font-size:27px}.tl div{font-size:27px}.tl .who{font-size:22px}
+  .chk{padding:28px 38px;border-radius:28px}.chk li{font-size:27px}
+  footer{font-size:22px}
 }
 @media(max-width:640px){
   .kpi{grid-template-columns:repeat(2,1fr)}
@@ -268,7 +271,7 @@ footer a{color:var(--acc);text-decoration:none;font-weight:700}
   </div>
 </section>
 
-<footer><span>편집2국 교과서편집부 정보실업팀 · 이재직 과장(520)</span><a href="../">업무보고 목록 →</a><a href="../../">편집국 3년 로드맵 →</a></footer>
+<footer><span>편집2국 교과서편집부 정보실업팀 · 이재직 과장(520)</span><span>최종 수정 2026. 12. 21. 09:16</span><a href="../">업무보고 목록 →</a><a href="../../">편집국 3년 로드맵 →</a></footer>
 </main>
 
 <script>
