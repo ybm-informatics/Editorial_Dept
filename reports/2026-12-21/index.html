@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>정보실업팀 업무보고 · 2026. 12. 7.~12. 20.</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f5f7fa,#0b1020);
+  --card:light-dark(#ffffff,#161c2e);
+  --ink:light-dark(#0b1220,#e8edf5);
+  --sub:light-dark(#5a6678,#97a3b6);
+  --line:light-dark(#e3e8ef,#263048);
+  --acc:light-dark(#0e7490,#5ec1d8);
+  --acc-soft:light-dark(#e6f4f8,#0c3442);
+  --blue:light-dark(#1d4ed8,#93b4fd);
+  --done:light-dark(#047857,#6ee7b7);
+  --yel:#fde047;
+  --chip:light-dark(#eef2f7,#222a40);
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06);
+  --sp:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:920px;margin:0 auto;padding:0 max(4vw,16px) 64px}
+
+/* 반투명 상단 막대 */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);transition:box-shadow .2s ease}
+.bar.on{box-shadow:0 1px 0 var(--line)}
+.bar-in{max-width:920px;margin:0 auto;padding:10px max(4vw,16px) 10px;display:flex;align-items:center;gap:12px}
+.bar-t{font-weight:800;font-size:15px;letter-spacing:-.01em;opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .35s var(--sp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar.on .bar-t{opacity:1;transform:none}
+.bar-r{margin-left:auto;font-size:13px;color:var(--sub);white-space:nowrap}
+.seg{max-width:920px;margin:0 auto;padding:0 max(4vw,16px) 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--chip);color:var(--sub);transition:background .2s ease,color .2s ease,transform .1s ease-out}
+.seg a:active{transform:scale(.96)}
+.seg a.cur{background:var(--ink);color:var(--bg)}
+
+/* 머리 */
+.hero{padding:28px 0 8px}
+.eb{font-size:13px;font-weight:700;color:var(--acc);letter-spacing:.02em}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-.03em;font-weight:900;margin:6px 0 10px}
+.lead{font-size:17px;color:var(--sub);margin:0;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px;color:var(--sub)}
+.meta b{color:var(--ink);font-weight:700}
+
+/* 요약 위젯 */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 8px}
+.k{background:var(--card);border-radius:20px;padding:16px 16px 14px;box-shadow:var(--shadow)}
+.k b{display:block;font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.k b small{font-size:15px;font-weight:700;color:var(--sub);margin-left:2px}
+.k span{display:block;font-size:13.5px;color:var(--sub);margin-top:6px;line-height:1.4}
+.k.dark{background:#111827;color:#fff}
+.k.dark b{color:var(--yel)}
+.k.dark span{color:#cbd5e1}
+
+/* 주요 성과 */
+.hl{background:#111827;color:#f1f5f9;border-radius:22px;padding:20px 22px;margin:14px 0 0;box-shadow:var(--shadow)}
+.hl h2{font-size:15px;color:var(--yel);margin:0 0 10px;letter-spacing:.01em;font-weight:800}
+.hl ol{margin:0;padding-left:1.3em}
+.hl li{margin:4px 0}
+.hl li::marker{color:var(--yel);font-weight:800}
+
+/* 절 */
+section{margin-top:44px}
+.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.no{font-size:15px;font-weight:900;color:var(--acc);font-variant-numeric:tabular-nums}
+h2.t{font-size:clamp(24px,3.6vw,30px);font-weight:900;letter-spacing:-.025em;margin:0;line-height:1.15}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.row{display:grid;grid-template-columns:92px 1fr;gap:4px 16px;padding:16px 20px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.d{font-size:13.5px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;padding-top:2px}
+.c h3{font-size:16.5px;font-weight:800;letter-spacing:-.01em;margin:0 0 4px;line-height:1.4}
+.c ul{margin:4px 0 0;padding-left:1.1em;color:var(--ink)}
+.c li{margin:3px 0;font-size:15px}
+.c li::marker{color:var(--acc)}
+.c p{margin:2px 0 0;font-size:15px;color:var(--sub)}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:2px;letter-spacing:.01em}
+.tag.ok{background:color-mix(in srgb,var(--done) 16%,transparent);color:var(--done)}
+.tag.go{background:var(--acc-soft);color:var(--acc)}
+.tag.wait{background:#111827;color:var(--yel)}
+
+/* 일정 */
+.tl{list-style:none;margin:0;padding:6px 20px 8px}
+.tl li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.tl li:first-child{border-top:0}
+.tl time{font-weight:800;font-variant-numeric:tabular-nums}
+.tl .who{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.tl li.key time{color:var(--blue)}
+
+/* 확인 필요 */
+.chk{background:light-dark(#fff8db,#2a2410);border-radius:22px;padding:18px 22px;color:light-dark(#5b4500,#f5e6a8)}
+.chk ul{margin:0;padding-left:1.1em}
+.chk li{margin:4px 0}
+.chk li::marker{content:"? ";font-weight:900;color:light-dark(#9a7000,#fde047)}
+
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{color:var(--acc);text-decoration:none;font-weight:700}
+
+/* 나타남 */
+.rv{opacity:0;transform:translateY(14px)}
+.rv.in{opacity:1;transform:none;transition:opacity .5s ease-out,transform .6s var(--sp)}
+
+@media(max-width:640px){
+  .kpi{grid-template-columns:repeat(2,1fr)}
+  .row{grid-template-columns:1fr;gap:2px;padding:14px 16px}
+  .tl{padding:4px 16px 6px}.tl li{grid-template-columns:1fr;gap:2px}
+  .hl,.chk{padding:18px}
+  h1{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-transparency:reduce){.bar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media print{.bar{position:static;background:none;backdrop-filter:none}.seg{display:none}.rv{opacity:1;transform:none}.card,.k,.hl{box-shadow:none;border:1px solid #ddd}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar">
+  <div class="bar-in"><div class="bar-t">정보실업팀 업무보고</div><div class="bar-r">2026. 12. 7.~12. 20.</div></div>
+  <nav class="seg" id="seg" aria-label="절 이동">
+    <a href="#s1">디지털 사회와 블록체인</a>
+    <a href="#s2">로드맵·TF</a>
+    <a href="#s3">AX·콘텐츠 표준화</a>
+    <a href="#s4">지속가능한 지구</a>
+    <a href="#s5">대외 행사·행정</a>
+    <a href="#s6">향후 일정</a>
+    <a href="#s7">확인 필요</a>
+  </nav>
+</div>
+
+<main class="wrap">
+
+<header class="hero">
+  <div class="eb">편집2국 교과서편집부 · 정보실업팀</div>
+  <h1>업무보고</h1>
+  <p class="lead">12월 7일부터 20일까지 한 일과 앞으로의 일정을 정리했습니다.</p>
+  <div class="meta"><span>보고 기간 <b>2026. 12. 7.~12. 20.</b></span><span>보고일 <b>2026. 12. 21.(월)</b></span><span>작성 <b>정보실업팀 이재직 과장</b></span></div>
+</header>
+
+<div class="kpi rv">
+  <div class="k dark"><b>1<small>건</small></b><span>디사블 1단계 기안<br>최종 결재</span></div>
+  <div class="k"><b>6<small>개</small></b><span>교과서편집부 TF<br>구성·PM 확정</span></div>
+  <div class="k"><b>104<small>개</small></b><span>로드맵 실행 과제<br>통합안</span></div>
+  <div class="k"><b>1. 5.</b><span>디사블 대표님 재보고<br>(2027년, 16시)</span></div>
+</div>
+
+<div class="hl rv">
+  <h2>주요 성과</h2>
+  <ol>
+    <li>「디지털 사회와 블록체인」 대표님 보고(12/15) 뒤 인하대 용역 계약 1단계 기안 최종 결재(12/18)</li>
+    <li>「디지털 사회와 블록체인」 목차·차시 배분 확정(32차시, 중단원 15개)</li>
+    <li>교과서편집부 TF 6개·PM 확정(12/11), 정보실업팀은 TF2(AX) 담당</li>
+    <li>편집국 3개년 로드맵 사이트 공개(12/8), 실행 과제 통합안 104개 마련(12/18)</li>
+    <li>한국실과교육학회 동계 학술대회 특별전 참가 확정(12/8)</li>
+  </ol>
+</div>
+
+<section id="s1" class="rv">
+  <div class="sh"><span class="no">01</span><h2 class="t">고등학교 「디지털 사회와 블록체인」</h2></div>
+  <div class="card">
+    <div class="row"><div class="d">12. 7.</div><div class="c"><h3>상무님 보고</h3><p>대표님 보고 준비 자료(개발 비용·채산점 장표 등) 정리</p></div></div>
+    <div class="row"><div class="d">12. 15.</div><div class="c"><h3>대표님 보고 <span class="tag wait">1/5 재보고</span></h3>
+      <ul><li>손익, 시장 조사, 경쟁 과목에 질문이 집중됨</li><li>인하대 용역 계약을 먼저 진행하고, 시장 조사를 다시 해 2027. 1. 5.(화) 16시에 재보고하기로 함</li></ul></div></div>
+    <div class="row"><div class="d">12. 16.</div><div class="c"><h3>내용 방향·시장 조사 준비</h3>
+      <ul><li>정보 보안 중심의 원고 수정에 저자들이 동의함</li><li>영업부용 학교 방문 인터뷰지 완성(질문 10개, 판정표, 보고 기준)</li><li>시장 조사로 확인할 결론: 수요가 있다, 들어갈 자리가 있다, 들고 갈 무기가 있다</li></ul></div></div>
+    <div class="row"><div class="d">12. 18.</div><div class="c"><h3>인하대학교 산학협력단 용역 계약(1단계) 기안 결재 <span class="tag ok">완료</span></h3>
+      <ul><li>용역 계약은 교과서 발행과 별개라는 점을 기안에 명시함(계약서는 수정하지 않음)</li><li>가제본 제출일은 2027. 1. 31.로 확인함</li></ul></div></div>
+    <div class="row"><div class="d">12. 18.</div><div class="c"><h3>목차·차시 배분 확정 <span class="tag ok">확정</span></h3>
+      <ul><li>32차시: Ⅰ 6 · Ⅱ 8 · Ⅲ 6 · Ⅳ 4 · Ⅴ 8 (성취기준별 짝수 차시 원칙)</li><li>대단원은 교육과정 영역명 + 쉬운 제목, 중단원 15개는 학생 눈높이의 질문형 제목</li><li>단원 구성은 사람 수정본·Claude 안·GPT 안을 교차 검증해 정함</li><li>실습 플랫폼은 자사가 직접 수정하기로 하고 해시 실습 시안을 만듦</li></ul></div></div>
+  </div>
+</section>
+
+<section id="s2" class="rv">
+  <div class="sh"><span class="no">02</span><h2 class="t">편집국 3개년 로드맵·TF 운영</h2></div>
+  <div class="card">
+    <div class="row"><div class="d">12. 8.</div><div class="c"><h3>로드맵 사이트 공개</h3><p>GitHub Pages로 공개하고, 수정 요청은 구글 시트로 받도록 연결함</p></div></div>
+    <div class="row"><div class="d">12. 9.·11.</div><div class="c"><h3>팀장 회의 <span class="tag ok">TF 확정</span></h3>
+      <ul><li>TF 6개와 PM 확정, 정보실업팀은 TF2(AX: 콘텐츠 표준화·CMS·Y클라우드 자료·UI·UX) 담당</li><li>로드맵은 3층(팀·TF별 실행 방안)부터 채우고 2층을 맞추기로 함</li><li>사이트·시트의 'TFT' 표기를 'TF'로 통일함</li></ul></div></div>
+    <div class="row"><div class="d">12. 16.</div><div class="c"><h3>팀별 실행 방안 415개 등록</h3><p>사이트 용어를 실행 방안·실행 과제·일정·담당으로 통일하고, 미리 보기(데모) 모드를 만듦</p></div></div>
+    <div class="row"><div class="d">12. 18.</div><div class="c"><h3>실행 과제 통합안 104개</h3>
+      <ul><li>Claude·GPT가 따로 묶은 안을 합의해 통합안 하나로 정리(과목팀 41 · TF1 28 · TF2 20 등)</li><li>팀장님별 검토표(유지·수정·합치기·빼기)를 구글 시트로 배포함</li></ul></div></div>
+    <div class="row"><div class="d">12. 20.</div><div class="c"><h3>보안 정비·3층 재구성 방향 <span class="tag go">진행 중</span></h3>
+      <ul><li>전산관리팀 홈페이지 현황 조사에 해당 → 개발 중(오픈 전)으로 회신하고, 전 페이지 검색 노출 차단 적용</li><li>개발을 마친 뒤 사내 계정 로그인 체계로 옮기는 방향을 잡음</li><li>3층은 2층 세부 추진 과제를 틀로 두고, 팀별 실행 방안을 참고해 새로 짜기로 함</li></ul></div></div>
+  </div>
+</section>
+
+<section id="s3" class="rv">
+  <div class="sh"><span class="no">03</span><h2 class="t">TF2(AX)·콘텐츠 표준화</h2></div>
+  <div class="card">
+    <div class="row"><div class="d">12. 8.</div><div class="c"><h3>「편집2국 콘텐츠 메타데이터 표준안(초안)」</h3>
+      <ul><li>항목 정의 33개, 성취기준 코드를 과목 공통 축으로 설정</li><li>고등학교 정보 Ⅱ단원 IDML에서 그림 82개·본문 17개·용어 22개를 자동 추출해 시험함</li><li>상무님 보고용 한 장 요약 「콘텐츠 표준화·CMS 추진 방향」 작성</li></ul></div></div>
+    <div class="row"><div class="d">12. 20.</div><div class="c"><h3>아침 교육 뉴스 브리핑 확대</h3><p>대상을 편집2국 전체로 넓히고(과목별 소식·경쟁사·에듀테크 포함), 매일 아침 갱신되는 웹페이지로 바꿈</p></div></div>
+  </div>
+</section>
+
+<section id="s4" class="rv">
+  <div class="sh"><span class="no">04</span><h2 class="t">초등 「지속가능한 지구」(가제)</h2></div>
+  <div class="card">
+    <div class="row"><div class="d">12. 11.</div><div class="c"><h3>제1차 개발진 회의</h3>
+      <ul><li>향산초 교원 중심 집필진(책임집필 심정은 선생님)과 회의</li><li>교육국장 측과 일정 인식 차이가 드러나 개발 여부는 결정하지 않음</li></ul></div></div>
+    <div class="row"><div class="d">12. 14.</div><div class="c"><h3>내부 방향 정리</h3><p>시장성·사업성을 검토한 뒤 진행 여부를 판단하기로 함</p></div></div>
+    <div class="row"><div class="d">12. 16.</div><div class="c"><h3>시장 조사 인터뷰지 작성 <span class="tag go">진행 중</span></h3><p>경기 초등 교사 대상, 디사블 인터뷰지 틀을 활용함</p></div></div>
+  </div>
+</section>
+
+<section id="s5" class="rv">
+  <div class="sh"><span class="no">05</span><h2 class="t">대외 행사·회의·행정</h2></div>
+  <div class="card">
+    <div class="row"><div class="d">12. 8.</div><div class="c"><h3>한국실과교육학회 동계 학술대회 특별전 참가 확정</h3><p>2027. 1. 7. 진주교육대학교, 참가·후원 기안 작성(후원금 납부 기한 12. 31.)</p></div></div>
+    <div class="row"><div class="d">12. 10.</div><div class="c"><h3>교과서편집부 세미나</h3><p>1세션 발표, 조별 토론 5조 1위, 부서 공유용 정리 문서 작성</p></div></div>
+    <div class="row"><div class="d">12. 14.</div><div class="c"><h3>통합 공정표</h3><p>대표님 요청에 따라 편집이 주도해 부서별 실무 담당자를 정하고 팀별 데이터를 모으기로 함</p></div></div>
+    <div class="row"><div class="d">12. 18.</div><div class="c"><h3>한국교과서연구재단 성과포럼 공유</h3><p>교사 연구회 연계 방안을 회의록으로 정리함</p></div></div>
+    <div class="row"><div class="d">12. 7.</div><div class="c"><h3>네이버 커넥트재단 공문 접수</h3><p>엔트리 인공지능 모델 학습하기 이용허락 계약 종료 → 재단에서 받은 자료(entry-ml 모듈 등) 삭제 요청</p></div></div>
+  </div>
+</section>
+
+<section id="s6" class="rv">
+  <div class="sh"><span class="no">06</span><h2 class="t">향후 일정</h2></div>
+  <div class="card">
+    <ol class="tl">
+      <li><time>12. 21.~</time><div>「디지털 사회와 블록체인」 시장 조사(학교 방문 인터뷰)<span class="who">영업부</span></div></li>
+      <li><time>12월 중</time><div>인하대학교 산학협력단 용역 계약 체결<span class="who">정보실업팀</span></div></li>
+      <li><time>12월 중</time><div>로드맵 3층 실행 방안 재구성, 팀장님 검토표 취합<span class="who">정보실업팀(TF2)</span></div></li>
+      <li><time>12. 31.</time><div>한국실과교육학회 특별전 후원금 납부<span class="who">정보실업팀</span></div></li>
+      <li class="key"><time>2027. 1. 5.</time><div>「디지털 사회와 블록체인」 대표님 재보고(16시)<span class="who">편집·영업</span></div></li>
+      <li class="key"><time>2027. 1. 7.</time><div>한국실과교육학회 동계 학술대회 특별전(진주교대)<span class="who">정보실업팀</span></div></li>
+      <li><time>2027. 1. 31.</time><div>인하대 가제본 제출<span class="who">인하대학교</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="s7" class="rv">
+  <div class="sh"><span class="no">07</span><h2 class="t">확인 필요</h2></div>
+  <div class="chk">
+    <ul>
+      <li>한국실과교육학회 특별전 참가·후원 기안 결재 여부</li>
+      <li>엔트리 관련 자료 삭제 조치 완료 여부</li>
+      <li>「지속가능한 지구」 진행 여부 결정 시점</li>
+    </ul>
+  </div>
+</section>
+
+<footer><span>편집2국 교과서편집부 정보실업팀 · 이재직 과장(520)</span><a href="../">업무보고 목록 →</a><a href="../../">편집국 3년 로드맵 →</a></footer>
+</main>
+
+<script>
+(()=>{
+  const bar=document.getElementById('bar');
+  const onScroll=()=>bar.classList.toggle('on',scrollY>60);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  const links=[...document.querySelectorAll('#seg a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const spy=()=>{
+    let i=-1;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<140)i=k});
+    links.forEach((a,k)=>a.classList.toggle('cur',k===i));
+    if(i>=0){const a=links[i],seg=a.parentElement;const l=a.offsetLeft-seg.clientWidth/2+a.clientWidth/2;seg.scrollTo({left:l,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  };
+  addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
+</body>
+</html>
