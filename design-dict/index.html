@@ -649,6 +649,35 @@ input[type=range]{width:180px}
 .go .a-path{animation:pathA 2s ease-in-out both}
 .go .bz{animation:moveA 1.2s var(--bez) both}
 .ld path{stroke-dasharray:1;stroke-dashoffset:0}.go .ld path{animation:drawA 1.4s ease-in-out both}
+@keyframes tfFlap{from{transform:perspective(200px) rotateX(-85deg)}to{transform:none}}
+@keyframes tfHl{from{background-size:0 44%}to{background-size:100% 44%}}
+@keyframes tfWave{0%,60%,100%{transform:none}30%{transform:translateY(-14px)}}
+@keyframes tfBlur{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:none}}
+@keyframes tfShim{from{background-position:130% 0}to{background-position:-60% 0}}
+@keyframes tfNeon{0%{opacity:.18}22%{opacity:1}34%{opacity:.35}60%{opacity:1}72%{opacity:.6}100%{opacity:1}}
+@keyframes tfDraw{0%{stroke-dashoffset:260;fill-opacity:0}75%{stroke-dashoffset:0;fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1}}
+@keyframes tfMask{from{background-position:0 50%}to{background-position:100% 50%}}
+@keyframes tfWght{0%,100%{font-weight:800}40%{font-weight:150}}
+@keyframes tfSlA{from{transform:translateX(-90px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tfSlB{from{transform:translateX(90px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tfSpin{to{transform:rotate(360deg)}}
+.tf{font-weight:800;font-size:32px;letter-spacing:-.02em;white-space:nowrap}.tf span{display:inline-block;white-space:pre}
+.tfc{width:46px;height:58px;border-radius:7px;background:#1d1d1f;color:#f5f5f7;display:grid!important;place-items:center;position:relative;font-size:32px}
+.tfc::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#000;box-shadow:0 1px 0 #48484a}
+.tfc.fl{animation:tfFlap .09s linear}
+.tfhl{display:inline!important;background:linear-gradient(light-dark(#ffd84a,#8a6500),light-dark(#ffd84a,#8a6500)) no-repeat 0 88%/100% 44%;padding:0 4px}
+.go .tfhl{animation:tfHl .9s var(--ease) both}
+.go .tfw{animation:tfWave .9s ease-in-out both}
+.go .tfb{animation:tfBlur .7s ease-out both}
+.tfs{color:transparent;background:linear-gradient(100deg,var(--ink) 42%,light-dark(#b9d9ff,#5e5e63) 50%,var(--ink) 58%) no-repeat 130% 0/250% 100%,linear-gradient(var(--ink),var(--ink));-webkit-background-clip:text;background-clip:text}
+.go .tfs{animation:tfShim 1.6s ease-in-out both}
+.go .tfn{animation:tfNeon 1.8s linear both}
+.tfd{stroke-dasharray:260;stroke-dashoffset:0}.go .tfd{animation:tfDraw 2.2s ease-in-out both}
+.tfm{color:transparent;background:linear-gradient(90deg,#0071e3,#34c759,#ffb800,#ff2d55,#5856d6) 0 50%/300% 100%;-webkit-background-clip:text;background-clip:text}
+.go .tfm{animation:tfMask 2.6s ease-in-out both}
+.go .tfv{animation:tfWght 1.1s ease-in-out both}
+.go .tfsa{animation:tfSlA .7s var(--ease) both}.go .tfsb{animation:tfSlB .7s var(--ease) both}
+.tfr{transform-origin:50% 50%}.go .tfr{animation:tfSpin 5s linear both}
 .pulse{animation:pulseA 1.6s ease-out infinite}
 .breathe{display:block;animation:breatheA 3s ease-in-out infinite}
 .mqt{animation:mqA 9s linear infinite}.mq:hover .mqt{animation-play-state:paused}
@@ -901,7 +930,23 @@ const D=[
 {c:'pc',ko:'접근성',en:'Accessibility · a11y',aka:'a11y, 웹 접근성, 배리어프리',d:'장애가 있거나 기기가 다른 사람도 불편 없이 쓸 수 있게 만드는 거예요. 대비, 글자 크기, 키보드 이동, 화면 낭독기 대응 등이 포함돼요.',w:'a11y는 accessibility의 a와 y 사이 글자 수가 11개라서 붙은 줄임말이에요. 디지털 교과서는 접근성 기준을 지켜야 해요.',p:'이 페이지를 웹 접근성 기준(WCAG 2.2 AA)에 맞게 점검하고, 대비, 대체 텍스트, 키보드 이동 문제를 고쳐 줘.',x:'<div class="row" style="gap:10px;font-size:11px;font-weight:700">'+['대비 4.5:1','대체 텍스트','키보드 이동'].map(t=>'<span style="padding:6px 8px;border-radius:6px;border:1.5px solid #0f8a5f;color:#0f8a5f">✓ '+t+'</span>').join('')+'</div>'},
 {c:'pc',ko:'더미 텍스트',en:'Placeholder text · Lorem ipsum',aka:'로렘 입숨, 가짜 글, 채움 글',d:'실제 글이 나오기 전에 자리를 채우려고 넣는 의미 없는 글이에요. 라틴어 "Lorem ipsum…"이 유명해요.',w:'실제 글 길이와 많이 다르면 나중에 배치가 깨져요. 가능하면 비슷한 길이의 진짜 같은 글을 넣어요.',p:'더미 텍스트 대신 실제 교과서 단원 소개처럼 보이는 한국어 예시 글로 채워 줘.',x:'<p style="width:200px;font-size:12px;color:var(--mu);margin:0;font-family:Georgia,serif">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor…</p>'},
 {c:'pc',ko:'A/B 테스트',en:'A/B test',aka:'분할 테스트, 비교 실험',d:'두 가지 버전을 사람들에게 나눠 보여 주고, 어느 쪽이 더 좋은 결과를 내는지 비교하는 실험이에요.',w:'버튼 문구, 색, 배치처럼 하나만 바꿔서 비교해야 원인을 알 수 있어요.',p:'신청 버튼 문구를 "신청하기"와 "무료로 받아 보기" 두 가지로 A/B 테스트할 수 있게 두 버전을 만들어 줘.',x:'<div class="row" style="gap:14px"><div style="text-align:center"><span class="b">신청하기</span><div class="k" style="margin-top:6px">A · 클릭 3.1%</div></div><div style="text-align:center"><span class="b" style="background:#0f8a5f;border-color:#0f8a5f">무료로 받아 보기</span><div class="k" style="margin-top:6px">B · 클릭 4.6%</div></div></div><div class="k" style="position:absolute;bottom:8px;width:100%;text-align:center">숫자는 예시예요</div>'},
-{c:'pc',ko:'레퍼런스',en:'Reference',aka:'레퍼, 참고 사례, 벤치마킹',d:'만들려는 것과 비슷한 좋은 사례를 찾아 참고하는 것, 또는 그 참고 자료예요.',w:'AI에게 "이 사이트처럼"보다 "이 사이트의 넓은 여백과 큰 제목처럼"으로 무엇을 참고할지 짚어 주면 좋아요. 그대로 베끼면 안 돼요.',p:'첨부한 레퍼런스에서 넓은 여백, 큰 제목, 2단 배치만 참고하고 색과 그림은 우리 것으로 바꿔 줘.',x:'<div class="row" style="gap:10px"><div class="box" style="width:80px;height:90px;padding:6px"><div style="font-weight:900;font-size:13px">REF</div>'+L(3)+'</div><span style="font-size:18px">→</span><div class="box" style="width:80px;height:90px;padding:6px;border-color:var(--c)"><div style="font-weight:900;font-size:13px;color:var(--lk)">우리 것</div>'+L(3)+'</div></div>'}
+{c:'pc',ko:'레퍼런스',en:'Reference',aka:'레퍼, 참고 사례, 벤치마킹',d:'만들려는 것과 비슷한 좋은 사례를 찾아 참고하는 것, 또는 그 참고 자료예요.',w:'AI에게 "이 사이트처럼"보다 "이 사이트의 넓은 여백과 큰 제목처럼"으로 무엇을 참고할지 짚어 주면 좋아요. 그대로 베끼면 안 돼요.',p:'첨부한 레퍼런스에서 넓은 여백, 큰 제목, 2단 배치만 참고하고 색과 그림은 우리 것으로 바꿔 줘.',x:'<div class="row" style="gap:10px"><div class="box" style="width:80px;height:90px;padding:6px"><div style="font-weight:900;font-size:13px">REF</div>'+L(3)+'</div><span style="font-size:18px">→</span><div class="box" style="width:80px;height:90px;padding:6px;border-color:var(--c)"><div style="font-weight:900;font-size:13px;color:var(--lk)">우리 것</div>'+L(3)+'</div></div>'},
+/* ===== 글자 효과 추가 ===== */
+{c:'mo',g:'text',ko:'스플릿 플랩',en:'Split-flap display',aka:'공항 안내판 효과, 플랩 보드, 솔라리 보드',d:'공항이나 기차역 안내판처럼 글자판이 차르륵 넘어가다가 맞는 글자에서 멈추는 효과예요.',w:'행선지, 날짜, 순위처럼 짧은 정보가 바뀔 때 어울려요. 긴 문장에는 쓰지 않아요.',p:'제목을 공항 안내판 같은 스플릿 플랩 효과로 만들고, 왼쪽 글자부터 차례로 멈추게 해 줘.',h:'"재생"을 누를 때마다 행선지가 바뀌어요.',r:'flap',x:'<div class="tf tffl" style="display:flex;gap:5px">'+'부산행'.split('').map(c=>'<span class="tfc">'+c+'</span>').join('')+'</div>'},
+{c:'mo',g:'text',ko:'리퀴드 필',en:'Liquid fill text',aka:'물 차오르는 글자, 액체 채우기',d:'글자 테두리 안에 물이 출렁이며 차오르는 효과예요.',w:'목표 달성률, 모금액, 로딩처럼 "얼마나 찼는지"를 보여 줄 때 어울려요.',p:'"목표 달성" 글자 안에 파란 물이 출렁이며 아래에서 위로 차오르는 리퀴드 필 효과를 넣어 줘.',h:'"재생"을 눌러 보세요.',r:'liquid',x:'<div class="tf" style="position:relative;font-size:38px"><span style="color:transparent;-webkit-text-stroke:1.2px var(--mu)">목표 달성</span><span class="tflq" aria-hidden="true" style="position:absolute;left:0;top:0;color:#0a84ff">목표 달성</span></div>'},
+{c:'mo',g:'text',ko:'형광펜 하이라이트',en:'Highlighter effect',aka:'형광펜 효과, 마커 강조, 밑줄 긋기',d:'형광펜으로 긋듯 글자 뒤에 색이 왼쪽에서 오른쪽으로 칠해지는 효과예요.',w:'발표 자료나 긴 글에서 핵심 한 구절을 짚어 줄 때 가장 무난해요.',p:'핵심 문장 뒤에 노란 형광펜이 왼쪽에서 오른쪽으로 그어지는 하이라이트 효과를 넣어 줘.',m:1,x:'<div class="tf" style="font-size:26px"><span class="tfhl">이것만</span> 기억하세요</div>'},
+{c:'mo',g:'text',ko:'글자 모핑',en:'Text morphing',aka:'글자 녹아 바뀌기, 텍스트 모프, 구이 효과',d:'한 글자가 녹듯이 뭉개졌다가 다른 글자로 바뀌는 효과예요.',w:'연도, 숫자, 짧은 낱말을 바꿔 보여 줄 때 좋아요. 버튼 같은 도형이 바뀌는 것은 그냥 모핑이라고 해요.',p:'숫자 2026이 물처럼 뭉개졌다가 2027로 바뀌는 글자 모핑 효과를 넣어 줘.',h:'"재생"을 누를 때마다 연도가 바뀌어요.',r:'morph',x:'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tfgoo"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -8"/></filter></svg><div class="tf tfmo" style="position:relative;width:170px;height:70px;font-size:52px;line-height:70px;text-align:center"><span style="position:absolute;inset:0">2026</span><span style="position:absolute;inset:0;opacity:0">2027</span></div>'},
+{c:'mo',g:'text',ko:'웨이브 텍스트',en:'Wave text',aka:'물결 글자, 파도타기 글자',d:'글자가 왼쪽부터 차례로 올라갔다 내려오며 파도타기를 하는 효과예요.',w:'환영 인사, 어린이 자료, 로딩 문구처럼 밝은 분위기에 어울려요.',p:'"반가워요" 글자가 왼쪽부터 0.07초 간격으로 파도타기를 하듯 올라갔다 내려오게 해 줘.',m:1,x:'<div class="tf">'+'반가워요!'.split('').map((c,i)=>'<span class="tfw" style="animation-delay:'+(i*.07).toFixed(2)+'s">'+c+'</span>').join('')+'</div>'},
+{c:'mo',g:'text',ko:'블러 인',en:'Blur in',aka:'흐릿하게 등장, 초점 맞추기',d:'흐릿하던 글자가 초점이 맞듯 또렷해지며 나타나는 효과예요.',w:'차분하고 고급스러운 첫 화면 제목에 어울려요.',p:'첫 화면 제목이 흐릿한 상태에서 한 글자씩 또렷해지는 블러 인 효과로 나타나게 해 줘.',m:1,x:'<div class="tf">'+'생각의 시작'.split('').map((c,i)=>'<span class="tfb" style="animation-delay:'+(i*.09).toFixed(2)+'s">'+c+'</span>').join('')+'</div>'},
+{c:'mo',g:'text',ko:'시머 텍스트',en:'Shimmer text',aka:'빛 지나가는 글자, 샤인 효과',d:'글자 위로 빛줄기가 한 번 스쳐 지나가는 효과예요.',w:'AI가 "생각하는 중"임을 알리거나 새 기능 이름을 살짝 강조할 때 많이 써요.',p:'"답을 만드는 중" 글자 위로 밝은 빛이 왼쪽에서 오른쪽으로 지나가는 시머 효과를 넣어 줘.',m:1,x:'<div class="tf tfs" style="font-size:28px">답을 만드는 중</div>'},
+{c:'mo',g:'text',ko:'네온 점등',en:'Neon flicker',aka:'네온사인 효과, 깜빡이며 켜지기',d:'네온사인이 몇 번 깜빡이다가 환하게 켜지는 효과예요.',w:'밤, 음악, 게임 분위기의 포스터에 어울려요. 어두운 바탕에서만 살아나요.',p:'어두운 바탕에 분홍 네온사인 글자가 두 번 천천히 깜빡인 뒤 켜지게 해 줘. 번쩍임은 초당 3번 이하로 해 줘.',m:1,x:'<div style="background:#0d0d14;border-radius:16px;padding:22px 28px"><div class="tf tfn" style="color:#ffd9ec;text-shadow:0 0 6px #ff4fa3,0 0 18px #ff2d8a,0 0 34px #ff2d8a">야간 개장</div></div>'},
+{c:'mo',g:'text',ko:'글자 드로잉',en:'Text stroke drawing',aka:'손글씨 효과, 윤곽선 그리기, 핸드라이팅',d:'펜으로 쓰듯 글자의 윤곽선이 그려진 다음 속이 채워지는 효과예요.',w:'로고, 서명, 표지 제목에 어울려요. 진짜 손글씨 순서대로 쓰이게 하려면 획을 따로 그려야 해요.',p:'제목 글자의 윤곽선이 2초 동안 그려진 뒤 속이 채워지는 글자 드로잉 효과를 넣어 줘.',m:1,x:'<svg width="220" height="80" viewBox="0 0 220 80" role="img" aria-label="첫 장"><text class="tfd" x="110" y="58" text-anchor="middle" font-size="52" font-weight="800" fill="var(--c)" stroke="var(--c)" stroke-width="1.5">첫 장</text></svg>'},
+{c:'mo',g:'text',ko:'텍스트 마스크',en:'Text mask · Image fill',aka:'글자 속 사진, 클리핑 마스크 글자',d:'글자 모양 창으로 뒤의 사진, 영상, 색이 비쳐 보이는 효과예요.',w:'굵고 큰 글자일수록 잘 보여요. 슬라이드 표지나 행사 제목에 좋아요.',p:'"SCIENCE" 글자 안으로만 우주 사진이 보이고, 사진이 천천히 옆으로 흐르는 텍스트 마스크를 만들어 줘.',m:1,x:'<div class="tf tfm" style="font-size:42px;font-weight:900">SCIENCE</div>'},
+{c:'mo',g:'text',ko:'굵기 파도',en:'Variable font animation',aka:'가변 글꼴 애니메이션, 웨이트 애니메이션',d:'글자의 굵기가 가늘어졌다 굵어지며 물결처럼 번지는 효과예요. 가변 글꼴이어야 부드럽게 움직여요.',w:'글꼴 자체가 주인공인 제목, 브랜드 소개에 어울려요.',p:'프리텐다드 가변 글꼴로 제목 글자의 굵기가 왼쪽부터 가늘어졌다 굵어지는 효과를 넣어 줘.',m:1,x:'<div class="tf">'+'굵고 가늘게'.split('').map((c,i)=>'<span class="tfv" style="animation-delay:'+(i*.08).toFixed(2)+'s">'+c+'</span>').join('')+'</div>'},
+{c:'mo',g:'text',ko:'단어 교체',en:'Rotating words · Word swap',aka:'낱말 돌아가기, 로테이팅 텍스트',d:'문장은 그대로 있고 한 낱말만 차례로 바뀌는 효과예요.',w:'하나의 제품이 여러 일을 한다는 걸 짧게 보여 줄 때 좋아요.',p:'"함께 ○○ 교실"에서 ○○ 부분만 "만드는", "배우는", "나누는"으로 2초마다 위로 올라가며 바뀌게 해 줘.',h:'"재생"을 누르면 낱말이 차례로 바뀌어요.',r:'swap',x:'<div class="tf" style="font-size:26px;display:flex;gap:7px">함께 <span class="tfsw" style="color:var(--lk);min-width:76px;text-align:center">만드는</span> 교실</div>'},
+{c:'mo',g:'text',ko:'슬라이스',en:'Sliced text',aka:'글자 가르기, 반쪽 합치기',d:'가로로 잘린 글자의 위쪽과 아래쪽이 양옆에서 들어와 하나로 합쳐지는 효과예요.',w:'스포츠, 게임, 영상 도입부처럼 힘 있는 제목에 어울려요.',p:'제목을 가로로 반 잘라 위쪽은 왼쪽에서, 아래쪽은 오른쪽에서 들어와 합쳐지는 슬라이스 효과를 넣어 줘.',m:1,x:'<div class="tf" style="position:relative;font-size:40px;font-weight:900"><span class="tfsa" style="clip-path:inset(0 0 50% 0)">한판 승부</span><span class="tfsb" aria-hidden="true" style="position:absolute;left:0;top:0;clip-path:inset(50% 0 0 0)">한판 승부</span></div>'},
+{c:'mo',g:'text',ko:'흩어졌다 모이기',en:'Scatter and gather',aka:'글자 분해, 디스퍼스, 파티클 텍스트',d:'글자들이 사방으로 흩어졌다가 제자리로 모여 낱말을 이루는 효과예요.',w:'낱말 맞히기, 퀴즈, 데이터 정리처럼 "흩어진 것을 모은다"는 내용과 잘 맞아요.',p:'글자들이 화면 여기저기에 흩어져 있다가 1초 동안 제자리로 모여 제목이 되게 해 줘.',h:'"재생"을 눌러 보세요.',r:'scatter',x:'<div class="tf tfsc">'+'데이터 정리'.split('').map(c=>'<span'+(c===' '?' style="width:.3em"':'')+'>'+c+'</span>').join('')+'</div>'},
+{c:'mo',g:'text',ko:'원형 텍스트',en:'Circular text · Text on a path',aka:'둥근 글자, 회전 배지, 경로 글자',d:'글자를 원이나 곡선을 따라 늘어놓는 표현이에요. 배지처럼 천천히 돌리기도 해요.',w:'"새 단원", "SCROLL" 같은 짧은 문구를 도장이나 배지로 만들 때 써요.',p:'"새로 나온 정보 교과서" 문구를 원을 따라 두르고 10초에 한 바퀴씩 천천히 돌게 해 줘.',m:1,x:'<svg width="130" height="130" viewBox="0 0 130 130" role="img" aria-label="새로 나온 정보 교과서"><defs><path id="tfcirc" d="M65 65m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0"/></defs><g class="tfr"><text font-size="16" font-weight="800" fill="var(--ink)"><textPath href="#tfcirc" textLength="284">새로 나온 정보 교과서 ★ </textPath></text></g><circle cx="65" cy="65" r="24" fill="var(--c)"/><text x="65" y="71" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">NEW</text></svg>'}
 ];
 const MG={'호버':'cur','상태':'cur','포커스 링':'cur','눌림 효과':'cur','리플':'cur','트랜지션':'basic','이징':'basic','지속 시간':'basic','키프레임':'basic','동작 줄이기':'basic','페이드':'fx','슬라이드':'fx','스케일':'fx','스태거':'fx','모핑':'fx','플립':'fx','페이지 전환':'fx','스프링':'phys','마이크로 인터랙션':'fb','셰이크':'fb','카운트 업':'text','타이핑 효과':'text','드래그 앤 드롭':'ges','스와이프':'ges','당겨서 새로 고침':'ges','길게 누르기':'ges','무한 스크롤':'scr','스크롤 리빌':'scr','패럴랙스':'scr','로티':'loop'};
 D.forEach(e=>{if(e.c==='mo'&&!e.g)e.g=MG[e.ko]||'fx'});
@@ -1063,7 +1108,22 @@ const DD={
 '접근성':['다 만든 뒤 마지막에 점검함','처음부터 대비, 키보드, 대체 텍스트를 함께'],
 '레퍼런스':['레퍼런스를 통째로 베낌','무엇을 참고할지(여백, 배치) 콕 집어서'],
 '핸드오프':['정상 화면만 넘김','빈 상태, 오류, 로딩 화면까지 함께'],
-'스타일 가이드':['규칙을 만들어 놓고 아무도 안 봄','자주 쓰는 규칙은 한 장짜리 요약으로']
+'스타일 가이드':['규칙을 만들어 놓고 아무도 안 봄','자주 쓰는 규칙은 한 장짜리 요약으로'],
+'스플릿 플랩':['긴 문장을 통째로 넘겨서 다 읽기까지 5초','짧은 낱말만, 전체 1초 안팎으로'],
+'리퀴드 필':['달성률은 60%인데 글자는 끝까지 참','물 높이를 실제 값에 맞춤'],
+'형광펜 하이라이트':['한 문단에 형광펜을 다섯 군데 칠함','한 화면에 한 구절만'],
+'글자 모핑':['바뀌는 도중에 읽어야 할 문장을 넣음','바뀌기 전과 후를 각각 1초 넘게 보여 줌'],
+'웨이브 텍스트':['오류 안내문까지 출렁임','환영, 축하처럼 가벼운 문구에만'],
+'블러 인':['본문 전체를 흐리게 시작해 읽기가 늦어짐','큰 제목 한 줄에만'],
+'시머 텍스트':['빛이 지나갈 때 글자가 안 보임','빛줄기도 글자가 읽힐 만큼만 밝게'],
+'네온 점등':['빠르게 계속 깜빡임','초당 3번 이하로, 켜진 뒤에는 멈춤'],
+'글자 드로잉':['작은 본문 글자에 써서 뭉개져 보임','크고 짧은 글자에만'],
+'텍스트 마스크':['가는 글자에 복잡한 사진을 넣어 안 읽힘','굵은 글자에 단순하고 대비가 큰 사진'],
+'굵기 파도':['굵기가 바뀔 때 줄 길이도 바뀌어 옆 요소가 밀림','글자 칸 너비를 고정하거나 넉넉히 비움'],
+'단어 교체':['0.5초마다 바뀌어 읽을 수 없음','한 낱말을 2초쯤 보여 줌'],
+'슬라이스':['합쳐진 뒤에도 틈이 어긋나 있음','멈췄을 때 완전히 맞물리게'],
+'흩어졌다 모이기':['글자가 서로 겹치며 오래 날아다님','1초 안에 모이고 바로 멈춤'],
+'원형 텍스트':['중요한 안내를 돌아가는 글자로만 알림','장식으로만 쓰고 같은 내용을 반듯한 글자로도 적음']
 };
 D.forEach(e=>{if(DD[e.ko])e.dd=DD[e.ko]});
 D.forEach((e,i)=>e.i=i);
@@ -1108,6 +1168,13 @@ const rb=(o,dim,c=.55)=>o*dim*c/(dim+c*Math.abs(o));
 const vel=h=>{const n=h.length;if(n<2)return[0,0];const a=h[0],b=h[n-1],dt=(b.t-a.t)/1000||.016;return[(b.x-a.x)/dt,(b.y-a.y)/dt]};
 const runDamp=st=>st.querySelectorAll('.dpb').forEach(b=>{b._c&&b._c();b.style.transform='translateX(0)';b._c=spring(0,110,0,+b.dataset.dr,.6,x=>b.style.transform='translateX('+x+'px)')});
 const runScr=st=>{const el=st.querySelector('.scr'),s=el.dataset.text,ch='#%&@*$!?<>/\\=+01';clearInterval(st._ti);if(RM){el.textContent=s;return}let f=0;st._ti=setInterval(()=>{f++;el.textContent=s.split('').map((c,i)=>c===' '||c===','?c:i<f/3?c:ch[Math.floor(Math.random()*ch.length)]).join('');if(f/3>=s.length){el.textContent=s;clearInterval(st._ti)}},40)};
+const TFP='가나다라마바사아자차카타파하서울부산',TFX={
+ flap:st=>{const w=['부산행','강릉행','여수행','제주행'],b=st.querySelector('.tffl');b._k=((b._k||0)+1)%w.length;const to=w[b._k],cs=[...b.children];clearInterval(st._ti);if(RM){cs.forEach((c,i)=>c.textContent=to[i]);return}let n=0;st._ti=setInterval(()=>{cs.forEach((c,i)=>{const end=7+i*4;if(n>end)return;c.textContent=n===end?to[i]:TFP[Math.floor(Math.random()*TFP.length)];restart(c,'fl')});if(++n>15)clearInterval(st._ti)},85)},
+ liquid:st=>{const f=st.querySelector('.tflq');if(RM)return;const id=st._id=(st._id||0)+1,t0=performance.now();const w=t=>{if(st._id!==id||!f.isConnected)return;const p=Math.max(0,Math.min(1,(t-t0)/2600)),y=100-p*112,a=['0% 110%'];for(let x=0;x<=100;x+=5)a.push(x+'% '+(y+6*Math.sin(x/11+t/170)).toFixed(1)+'%');a.push('100% 110%');f.style.clipPath=p<1?'polygon('+a.join(',')+')':'none';if(p<1)raf(w)};w(t0)},
+ morph:st=>{const b=st.querySelector('.tfmo'),[x,y]=b.children,k=b._k=b._k?0:1,from=k?x:y,to=k?y:x;const end=()=>{from.style.opacity=0;to.style.opacity=1;from.style.filter=to.style.filter='';b.style.filter=''};if(RM){end();return}const id=st._id=(st._id||0)+1,t0=performance.now();b.style.filter='url(#tfgoo)';const f=t=>{if(st._id!==id)return;const p=Math.max(0,Math.min(1,(t-t0)/1100));if(p>=1){end();return}from.style.opacity=Math.pow(1-p,.4);to.style.opacity=Math.pow(p,.4);from.style.filter='blur('+(p*9).toFixed(1)+'px)';to.style.filter='blur('+((1-p)*9).toFixed(1)+'px)';raf(f)};f(t0)},
+ swap:st=>{const el=st.querySelector('.tfsw'),w=['배우는','나누는','만드는'];clearInterval(st._ti);let n=0;const go=()=>{el.textContent=w[n];if(!RM)el.animate([{transform:'translateY(70%)',opacity:0},{transform:'none',opacity:1}],{duration:350,easing:'cubic-bezier(.2,.8,.2,1)'});if(++n>=w.length)clearInterval(st._ti)};go();st._ti=setInterval(go,1500)},
+ scatter:st=>{if(RM)return;[...st.querySelectorAll('.tfsc span')].forEach(c=>{const r=(Math.random()-.5);c.animate([{transform:'translate('+((Math.random()-.5)*180).toFixed(0)+'px,'+((Math.random()-.5)*110).toFixed(0)+'px) rotate('+(r*260).toFixed(0)+'deg)',opacity:.25},{transform:'none',opacity:1}],{duration:950,easing:'cubic-bezier(.2,.8,.2,1)'})})}
+};
 const runRoll=st=>{const n=String(1000+Math.floor(Math.random()*9000));st.querySelectorAll('.odc').forEach((c,i)=>c.style.transform='translateY(-'+(+n[i]*1.2)+'em)')};
 const runConf=st=>{if(RM)return;const cols=['#0071e3','#34c759','#ff9500','#ff2d55','#ffd84a','#5856d6'];for(let i=0;i<46;i++){const p=document.createElement('span');const w=6+Math.random()*6;p.style.cssText='position:absolute;left:50%;top:55%;width:'+w+'px;height:'+(w*.5)+'px;border-radius:2px;pointer-events:none;background:'+cols[i%6];st.appendChild(p);const a=Math.random()*Math.PI*2,r=60+Math.random()*90,dx=Math.cos(a)*r,dy=Math.sin(a)*r-50;p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) rotate('+(Math.random()*540)+'deg)',opacity:1,offset:.6},{transform:'translate('+dx*1.1+'px,'+(dy+90)+'px) rotate('+(Math.random()*720)+'deg)',opacity:0}],{duration:1200+Math.random()*500,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>p.remove()}};
 const flipShuffle=st=>{const g=st.querySelector('.fgrid'),ks=[...g.children],first=new Map(ks.map(k=>[k,k.getBoundingClientRect()]));ks.sort(()=>Math.random()-.5).forEach(k=>g.appendChild(k));if(RM)return;ks.forEach(k=>{const a=first.get(k),b=k.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;if(dx||dy)k.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:500,easing:'cubic-bezier(.32,.72,0,1)'})})};
@@ -1139,7 +1206,7 @@ hub.addEventListener('click',ev=>{
  const jp=T.closest('[data-jump]');if(jp){document.getElementById(jp.dataset.jump).scrollIntoView({behavior:RM?'auto':'smooth'});return}
  if(!st)return;
  const e=D[+st.dataset.i];
- if(T.closest('[data-go]')){if(e.r==='count')runCount(st);else if(e.r==='type')runType(st);else if(e.r==='damp')runDamp(st);else if(e.r==='scramble')runScr(st);else if(e.r==='roll')runRoll(st);else if(e.r==='confetti')runConf(st);else restart(st,'go');return}
+ if(T.closest('[data-go]')){if(TFX[e.r])TFX[e.r](st);else if(e.r==='count')runCount(st);else if(e.r==='type')runType(st);else if(e.r==='damp')runDamp(st);else if(e.r==='scramble')runScr(st);else if(e.r==='roll')runRoll(st);else if(e.r==='confetti')runConf(st);else restart(st,'go');return}
  if(T.closest('[data-flipshuffle]')){flipShuffle(st);return}
  if(T.closest('[data-hap]')){const m=st.querySelector('.hapm');let ok=false;try{ok=!!(navigator.vibrate&&navigator.vibrate(25))}catch(x){}m.textContent=ok?'톡! 진동했어요':'이 기기는 진동을 지원하지 않아요(아이폰, 컴퓨터)';return}
  const t=T.closest('[data-t]');
