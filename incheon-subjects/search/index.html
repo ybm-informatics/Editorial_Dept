@@ -17,7 +17,7 @@ h1{font-size:clamp(32px,5vw,54px);margin-top:8px}header p{margin-top:12px;font-s
 #sg li{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:9px;cursor:pointer;font-weight:700}#sg li span{color:var(--sub);font-weight:500;font-size:15px;flex:none}#sg li[aria-selected=true],#sg li:hover{background:#e8efff}#sg .no{cursor:default;font-weight:500;color:var(--sub);background:none}
 #m{padding-top:48px;padding-bottom:96px;min-height:60vh}.tt h2{overflow-wrap:anywhere}
 .tt{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}.tt h2{font-size:clamp(30px,4.6vw,46px)}.tt span{color:var(--sub);font-size:17px}
-.sum{font-size:clamp(19px,2.3vw,24px);font-weight:700;letter-spacing:-.02em;line-height:1.45;margin-top:16px;max-width:36em}.sum b{color:var(--blue)}
+.mp{color:var(--blue);font-weight:700;font-size:16px;padding:8px 0}.sum{font-size:clamp(19px,2.3vw,24px);font-weight:700;letter-spacing:-.02em;line-height:1.45;margin-top:16px;max-width:36em}.sum b{color:var(--blue)}
 .gp{margin-top:52px}.gp h3{font-size:24px;font-weight:900;letter-spacing:-.02em}.gp h3 small{font-size:15px;font-weight:500;color:var(--sub);letter-spacing:0;margin-left:10px}
 .hd,.r{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:center}.hd{font-size:14px;color:var(--sub);font-weight:600;padding:14px 0 8px;border-bottom:2px solid var(--ink)}
 .t{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;text-align:center}.t i{height:34px;background:#eef1f5;border-radius:4px}.t i:nth-child(odd):not(:first-child){margin-left:4px}.t span:nth-child(odd):not(:first-child){margin-left:4px}
@@ -30,7 +30,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 64px;font-size:15px;color
 @media(max-width:720px){header{padding:20px 0 8px}#q{height:58px;font-size:18px}#x{top:5px}#sg{top:64px}.hd,.r{grid-template-columns:minmax(0,1fr);gap:10px}.hd>div:first-child{display:none}.wh{text-align:left}.t i{height:26px}.area div{grid-template-columns:minmax(0,1fr)}#m{padding-top:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="w"><a href="../">고시 외 과목 통계로 가기</a><h1>인천 관내 고시 외 과목 개설 검색</h1><p>인천 고등학교 이름을 치면 고시 외 과목과 배우는 학년, 학기를 보여 줍니다. 과목 이름으로도 찾을 수 있습니다.</p></div></header>
+<header><div class="w"><a href="../">통계</a> <a href="../map/" style="margin-left:14px">방문 지도</a><h1>인천 관내 고시 외 과목 개설 검색</h1><p>인천 고등학교 이름을 치면 고시 외 과목과 배우는 학년, 학기를 보여 줍니다. 과목 이름으로도 찾을 수 있습니다.</p></div></header>
 <div id="bar"><div class="w"><div id="box"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="학교나 과목 이름" aria-label="학교나 과목 이름" role="combobox" aria-expanded="false" aria-controls="sg"><button id="x" hidden>지움</button><ul id="sg" role="listbox" hidden></ul></div></div></div>
 <main class="w" id="m"></main>
 <footer><div class="w"><p><b>고시 외 과목</b>은 국가 교육과정에 없어서 교육청 승인을 받아 가르치는 과목입니다. 정보, 인공지능 기초 같은 고시 과목은 여기에 나오지 않습니다.</p>
@@ -59,7 +59,7 @@ const head='<div class="hd"><div>과목</div><div class="t"><span>1-1</span><spa
 const row=(n,go,e,p)=>`<div class="r"><div><button class="n" data-go="${esc(go)}">${esc(n)}</button><p>${p}</p></div><div>${track(e.w)}<div class="wh">${sem(e.w)}<em>${state(e.w,e.g)}</em></div></div></div>`;
 const G=[['3','지금 3학년','2024년 입학'],['2','지금 2학년','2025년 입학'],['1','지금 1학년','2026년 입학'],['1,2','지금 1·2학년','2025·2026년 입학, 두 학년 계획이 같음']];
 const gk=e=>[...e.g].sort().join(',');
-const school=s=>{let h=`<div class="tt"><h2>${esc(s.n)}</h2><span>${s.g}, ${s.x?'따로 조사한 학교':s.v?'직업·예체능 과정':'일반고·특목고'}</span></div>`;
+const school=s=>{let h=`<div class="tt"><h2>${esc(s.n)}</h2><span>${s.g}, ${s.x?'따로 조사한 학교':s.v?'직업·예체능 과정':'일반고·특목고'}</span>${s.x?'':`<a class="mp" href="../map/#${encodeURIComponent(s.n)}">지도에서 보기</a>`}</div>`;
 const ap=s.ap?`<section class="gp"><h3>승인받은 과목<small>${s.ap.length}종</small></h3>${[...s.ap].reverse().map(a=>`<div class="r ap"><div><b class="n">${esc(a[0])}</b><p>${a[3]?`교재 <b>${esc(a[3])}</b>`:'교재 확인 못 함'}</p></div><div class="wh">${esc(a[1])}<em>승인</em></div></div>`).join('')}</section>`:'';
 if(!s.s.length){h+=s.ap?`<p class="msg">2026학년도 편성표를 찾지 못했습니다. 아래는 예전부터 지금까지 교육청 승인을 받은 과목이고, 올해 가르치는지는 알 수 없습니다.</p>${ap}`:'<p class="msg">편성표에서 고시 외 과목을 찾지 못했습니다.</p>';return h}
 const now=s.s.filter(j=>j.e.some(e=>e.g.some(g=>e.w.some(v=>Math.floor(v/10)===g)))).length;
