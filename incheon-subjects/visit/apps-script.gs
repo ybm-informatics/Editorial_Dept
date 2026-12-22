@@ -1,11 +1,11 @@
 /**
- * @OnlyCurrentDoc
- * 학교 방문 일정 내보내기 (구글 시트 '인천 지역 학교 방문 건'에 붙이는 Apps Script 웹앱)
+ * 학교 방문 일정 내보내기 (구글 시트 '인천 지역 학교 방문 건'을 읽는 Apps Script 웹앱)
  * 방문이 확정됐거나 끝난 줄만 내보냅니다. 나머지 줄과 다른 탭은 내보내지 않습니다.
  *  - '편집부 추가 섭외 학교 목록' 탭: 방문여부가 '확정' 또는 '완료'인 줄. 선생님 성함과 연락처도 내보냅니다.
  *  - '1차 방문 대상 학교' 탭: 방문여부에 날짜와 시각이 있거나 '완료'가 들어간 줄. 성함, 연락처, 이메일은 내보내지 않습니다.
  * 열 순서가 바뀌어도 머리글 이름으로 찾습니다.
  */
+const SHEET_ID = '시트 주소에서 /d/ 다음에 있는 글자'; // 공개 저장소에는 적지 않는다
 const TAB_ADD = '편집부 추가 섭외 학교 목록';
 const TAB_FIRST = '1차 방문 대상 학교';
 
@@ -40,7 +40,7 @@ function rows_() {
 }
 
 function read_(tab, nameHead, each) {
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(tab);
+  const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(tab);
   if (!sh) throw new Error("'" + tab + "' 탭을 찾지 못했습니다.");
   const all = sh.getDataRange().getValues();
   const trim = function (x) { return String(x).trim(); };
