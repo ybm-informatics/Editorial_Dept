@@ -36,13 +36,43 @@ h1{font-size:clamp(36px,5.2vw,64px);line-height:1.06}
 .big{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.35)}.big div{font-size:15px}.big b{display:block;font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1.15}
 @media(max-width:820px){#top .w{grid-template-columns:minmax(0,1fr)}}
 </style>
-<nav aria-label="구역 이동"><div class="w"><b>고시 외 과목 통계</b><a href="#shift">과목 변화</a><a href="#ai">정보·AI</a><a href="#trend">승인 추세</a><a href="#book">교재</a><a href="#data">자료</a></div></nav>
+<nav aria-label="구역 이동"><div class="w"><b>고시 외 과목 통계</b><a href="#insight">인사이트</a><a href="#shift">과목 변화</a><a href="#ai">정보·AI</a><a href="#trend">승인 추세</a><a href="#book">교재</a><a href="#data">자료</a></div></nav>
 <header id="top"><div class="w"><div>
 <h1>고시 외 과목 208종, 열에 여섯은 한 학교에만 있다</h1>
 <p>인천 일반고·특목고에 편성된 고시 외 과목을 원 하나씩 그렸습니다. 원이 클수록 개설한 학교가 많습니다.</p>
 <div class="key"><span><i style="background:#ffd60a"></i>3개교 이상에서 개설 50종</span><span><i style="background:#fff"></i>2개교에서 개설 32종</span><span><i style="background:rgba(255,255,255,.34)"></i>1개교에서만 개설 126종</span></div>
 <div class="big"><div><b>129교</b>인천 고등학교 전체 조사</div><div><b>113교</b>고시 외 과목이 있는 학교</div><div><b>1,681건</b>학교·입학년도별 편성</div></div>
 </div><svg id="pack" role="img" aria-label="과목 208종을 개설 학교 수에 따라 크기가 다른 원으로 나타낸 그림. 통합수학 27교, 과학 시민 26교, 한국사 심화 탐구 19교 순으로 크다."></svg></div></header>
+
+<style>
+#insight{background:#ffd60a;color:#101216}#insight .lead{color:#101216}
+.ins{display:grid;grid-template-columns:1fr 1fr;gap:72px 64px;margin-top:56px}
+.ins article{display:flex;flex-direction:column;border-top:3px solid #101216;padding-top:20px}
+.ins h3{font-size:clamp(22px,2.5vw,29px);font-weight:900;line-height:1.25;letter-spacing:-.025em;text-wrap:balance}
+.ins p{margin-top:12px;font-size:17px}.ins .v{margin-top:auto;padding-top:28px}
+.w44{display:grid;grid-template-columns:repeat(11,1fr);gap:8px;max-width:440px}.w44 i{aspect-ratio:1;border-radius:50%;border:2px solid #101216}.w44 .f{background:#101216}
+.cols{display:flex;align-items:flex-end;gap:8px;height:230px}.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:14px;font-weight:600}.cols b{font-size:16px;font-weight:900}.cols i{display:block;background:#101216;border-radius:4px 4px 0 0;margin:4px 0 6px;height:calc(var(--v)/480*170px);transform-origin:bottom;transition:transform .8s cubic-bezier(.22,1,.36,1)}.cols .h i{background:#0b5cff}.wait.cols i{transform:scaleY(0)}
+.yr{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.yr div{display:flex;flex-direction:column;justify-content:flex-end;gap:5px}.yr span{background:#101216;color:#fff;border-radius:5px;font-size:13px;font-weight:700;padding:6px 4px;text-align:center;line-height:1.25;letter-spacing:-.03em}.yr b{border-top:2px solid #101216;padding-top:6px;text-align:center;font-size:15px}
+.cmp{display:grid;gap:12px}.cmp div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;font-weight:700;font-size:16px;line-height:1.3}.cmp small{display:block;font-weight:500;font-size:14px}.cmp span{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.cmp i{width:20px;height:20px;border-radius:50%;background:#101216}.cmp .z0{font-weight:900;font-size:20px;color:#101216}
+#insight .note{color:#101216}
+@media(max-width:760px){.ins{grid-template-columns:minmax(0,1fr);gap:56px}.w44{gap:6px}.cols{gap:5px}.cmp div{grid-template-columns:116px minmax(0,1fr)}.cmp i{width:16px;height:16px}}
+</style>
+<section id="insight"><div class="w">
+<h2>새 과목이 들어갈 자리는 있다</h2>
+<p class="lead">인천시교육청 승인 기록에서 새 과목을 기획할 때 볼 만한 네 가지를 골랐습니다.</p>
+<div class="ins">
+<article><h3>정보 보안을 앞세운 과목은 아직 없다</h3><p>인공지능 과목은 여럿이 경쟁하고 있습니다. ‘블록체인 기초’는 2024학년도에 처음 승인됐지만 2교에 머물렀고, 정보 보안이 중심인 과목은 승인 기록에 없습니다.</p>
+<div class="v cmp" role="img" aria-label="누적 승인 학교 수. 인공지능과 피지컬컴퓨팅 18교, 인공지능 윤리 10교, 블록체인 기초 2교, 정보 보안 중심 과목 없음"><div>인공지능과 피지컬컴퓨팅<span data-d="18"></span></div><div>인공지능 윤리<span data-d="10"></span></div><div>블록체인 기초<span data-d="2"></span></div><div>정보 보안 중심<span class="z0">0교</span></div></div></article>
+<article><h3>정보·AI 과목 넷 중 하나는 4교 이상으로 퍼졌다</h3><p>승인받은 정보·AI 계열 44종 가운데 11종이 4교 이상에서 승인받았습니다. 19종은 1교에 그쳐, 퍼지는 과목과 멈추는 과목이 뚜렷이 갈립니다.</p>
+<div class="v"><div class="w44" role="img" aria-label="44종 중 11종이 채워진 점 그림"></div></div></article>
+<article><h3>퍼진 과목은 대부분 3년 안에 퍼졌다</h3><p>4교 이상으로 퍼진 11종 가운데 10종이 첫 승인부터 3년째 안에 4교를 채웠습니다. 처음 몇 해에 학교를 얼마나 만나느냐가 중요하다는 뜻으로 읽을 수 있습니다.</p>
+<div class="v yr"><div><span>수학과 인공지능</span><b>1년째</b></div><div><span>피지컬컴퓨팅</span><span>PYTHON</span><span>데이터과학과 머신러닝</span><span>인공지능 윤리</span><span>읽걷쓰 AI 탐구</span><b>2년째</b></div><div><span>인공지능과 미래사회</span><span>정보과제연구</span><span>웹 프로그래밍</span><span>빅데이터 엑셀</span><b>3년째</b></div><div><span>사물인터넷</span><b>4년째</b></div></div></article>
+<article><h3>시장은 커지고, 책은 과목마다 한 곳에서만 낸다</h3><p>2027학년도 사용 승인은 이미 480건으로 전년의 약 두 배입니다. 2022 개정에서 5교 이상이 출판사 교재로 승인받은 13종은 모두 출판사 한 곳의 책만 씁니다.</p>
+<div class="v"><div class="cols wait" role="img" aria-label="학년도별 사용 승인 건수. 2020년 88, 2021년 94, 2022년 104, 2023년 128, 2024년 162, 2025년 99, 2026년 246, 2027년 480"><div><b>88</b><i style="--v:88"></i>’20</div><div><b>94</b><i style="--v:94"></i>’21</div><div><b>104</b><i style="--v:104"></i>’22</div><div><b>128</b><i style="--v:128"></i>’23</div><div><b>162</b><i style="--v:162"></i>’24</div><div><b>99</b><i style="--v:99"></i>’25</div><div><b>246</b><i style="--v:246"></i>’26</div><div class=h><b>480</b><i style="--v:480"></i>’27</div></div></div></article>
+</div>
+<p class="note">모두 교육청 승인 기록 기준이며 인천온라인학교와 직업계고를 포함합니다. 학교 수는 누적이라 해마다 그만큼 사용한다는 뜻은 아닙니다. 2027학년도 건수는 2026년 12월 15일까지 승인된 것입니다. 정보 보안은 과목 이름으로 확인했고, 직업계의 ‘항공보안’은 성격이 달라 뺐습니다.</p>
+</div></section>
+
 
 <style>
 .seg{display:inline-flex;position:relative;background:light-dark(#eceff4,#1b1f28);border-radius:12px;padding:4px;margin:32px 0 28px;max-width:100%}
@@ -158,6 +188,7 @@ const m=Math.max(...L.map(x=>x.length)),f=Math.min(17,n.r*1.62/m,n.r*1.45/(L.len
 if(f<9.2)return;const t=d3.select(this).append('text').attr('font-size',f);L.concat(n.data.d[1]+'교').forEach((x,i)=>t.append('tspan').attr('x',0).attr('y',(i-L.length/2)*f*1.16+f*.35).text(x))});
 if(!calm)g.select('circle').attr('r',0).transition().delay((n,i)=>Math.min(i*4,600)).duration(600).ease(d3.easeCubicOut).attr('r',n=>n.r)}
 
+$('.w44').innerHTML='<i class="f"></i>'.repeat(11)+'<i></i>'.repeat(33);$$('[data-d]').forEach(e=>e.innerHTML='<i></i>'.repeat(e.dataset.d)+`<b>${e.dataset.d}교</b>`);
 /* 양쪽 막대 */
 const T=ALL.filter(d=>d[1]>7||['정보과제연구','인공지능과 미래사회','질문 기반 주제 탐구','통계와 사회','창의융합 과제연구'].includes(d[0]));
 const fly=$('#fly'),num=v=>v?`<span>${v}</span>`:'<span class="z">없음</span>';
