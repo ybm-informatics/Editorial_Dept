@@ -6,8 +6,7 @@
 <meta name="claude:search" content="인천 고등학교 고시 외 과목 현황을 그림으로 보여 주는 통계 페이지. 과목별 개설 학교 수, 교육과정에 따른 변화, 정보·AI 계열 편성, 승인 추세, 교재 현황을 거품 그림과 막대, 점, 꺾은선으로 보여 준다. 파랑, 검정, 노랑을 쓰는 인포그래픽 보고서.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0d12);--ink:light-dark(#101216,#f3f5f8);--sub:light-dark(#565d68,#a7aeba);--line:light-dark(#dfe3e9,#2a2f39);--blue:light-dark(#0b5cff,#5b93ff);--soft:light-dark(#a9c6ff,#29478a);--hero:light-dark(#0b5cff,#0a3fb5);--yel:#ffd60a;--nav:light-dark(rgba(255,255,255,.72),rgba(11,13,18,.72))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--bg:light-dark(#fff,#0b0d12);--ink:light-dark(#101216,#f3f5f8);--sub:light-dark(#565d68,#a7aeba);--line:light-dark(#dfe3e9,#2a2f39);--blue:light-dark(#0b5cff,#5b93ff);--soft:light-dark(#a9c6ff,#29478a);--hero:light-dark(#0b5cff,#0a3fb5);--yel:#ffd60a;--nav:light-dark(rgba(255,255,255,.72),rgba(11,13,18,.72))}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;font-variant-numeric:tabular-nums}
@@ -95,16 +94,16 @@ h1{font-size:clamp(36px,5.2vw,64px);line-height:1.06}
 </div></section>
 
 <style>
-#ai{background:#0c0e13;color:#f5f7fa}#ai .lead,#ai .note{color:#a9b0bc}
+#ai{background:#0b5cff;color:#fff}#ai .lead,#ai .note{color:#fff}
 .flow{display:grid;grid-template-columns:7fr 5fr 3fr;gap:0 18px;margin-top:52px}
 .flow .d{--s:clamp(13px,3.4vw,44px);display:grid;gap:clamp(5px,.8vw,10px);align-content:start;padding:18px 0}.a{grid-template-columns:repeat(7,var(--s))}.b{grid-template-columns:repeat(5,var(--s))}.c{grid-template-columns:repeat(3,var(--s))}.flow .d i{aspect-ratio:1;border-radius:50%;box-sizing:border-box}
-.a i{border:2px solid #5b93ff}.b i{background:var(--yel)}.c i{background:#fff}
-.br{border:2px solid #5b93ff;height:14px}.br.t{border-bottom:0;grid-column:1/3;border-radius:8px 8px 0 0}.br.u{border-color:var(--yel);border-top:0;grid-column:2/4;border-radius:0 0 8px 8px}
+.a i{border:2px solid rgba(255,255,255,.8)}.b i{background:var(--yel)}.c i{background:#fff}
+.br{border:2px solid rgba(255,255,255,.8);height:14px}.br.t{border-bottom:0;grid-column:1/3;border-radius:8px 8px 0 0}.br.u{border-color:var(--yel);border-top:0;grid-column:2/4;border-radius:0 0 8px 8px}
 .cap{font-weight:800;font-size:clamp(17px,2.4vw,24px);letter-spacing:-.02em}.cap b{font-size:1.7em;font-weight:900}
-.flow p{font-size:15px;color:#c9cfd9;line-height:1.4}.flow p b{display:block;color:#fff;font-size:20px;font-weight:900}
-.dots{margin-top:72px;display:grid;gap:4px}.dr{display:grid;grid-template-columns:270px minmax(0,1fr) 48px;align-items:center;gap:16px;padding:5px 0;border-bottom:1px solid #20242d}.dr div:first-child{font-weight:700}
-.dr .s{display:flex;flex-wrap:wrap;gap:0}.dr button{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;transition:transform .1s ease-out}.dr button:active{transform:scale(.88)}.dr button i{width:24px;height:24px;border-radius:50%;border:2px solid #5b93ff}.dr .y i{background:var(--yel);border-color:var(--yel)}.dr>b{text-align:right;font-size:20px;font-weight:900}
-.lg{display:flex;flex-wrap:wrap;gap:8px 24px;margin:14px 0 12px;font-size:15px}.lg span{display:flex;gap:9px;align-items:center}.lg i{width:16px;height:16px;border-radius:50%;border:2px solid #5b93ff}.lg .y{background:var(--yel);border-color:var(--yel)}
+.flow p{font-size:15px;color:#fff;line-height:1.4}.flow p b{display:block;color:#fff;font-size:20px;font-weight:900}
+.dots{margin-top:72px;display:grid;gap:4px}.dr{display:grid;grid-template-columns:270px minmax(0,1fr) 48px;align-items:center;gap:16px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.28)}.dr div:first-child{font-weight:700}
+.dr .s{display:flex;flex-wrap:wrap;gap:0}.dr button{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;transition:transform .1s ease-out}.dr button:active{transform:scale(.88)}.dr button i{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.8)}.dr .y i{background:var(--yel);border-color:var(--yel)}.dr>b{text-align:right;font-size:20px;font-weight:900}
+.lg{display:flex;flex-wrap:wrap;gap:8px 24px;margin:14px 0 12px;font-size:15px}.lg span{display:flex;gap:9px;align-items:center}.lg i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.8)}.lg .y{background:var(--yel);border-color:var(--yel)}
 @media(max-width:640px){.dr{grid-template-columns:minmax(0,1fr) 36px}.dr .s{grid-column:1/-1;grid-row:2}.dr button{width:36px}.flow{gap:0 10px}.flow p{font-size:13px}}
 </style>
 <section id="ai"><div class="w">
