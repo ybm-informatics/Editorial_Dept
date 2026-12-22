@@ -3,7 +3,8 @@
   var PAGES = [
     { group: '단원 구성', items: [
       { href: '', title: '단원 구성 교차 검증', note: '사람·클로드·GPT 세 안, 차시 합의안', date: '12. 18.' },
-      { href: 'toc/', title: '목차 구성안', note: '확정 목차, 제목안 비교, 집필 키워드', date: '12. 18.' }
+      { href: 'toc/', title: '목차 구성안', note: '확정 목차, 제목안 비교, 집필 키워드', date: '12. 18.' },
+      { href: 'detail/', title: '세부 목차', note: '소단원·본문·그림·활동 (Claude 안, 합의 전)', date: '12. 23.' }
     ] },
     { group: '책 구조', items: [
       { href: 'plan/', title: '목차·재배치·플랫폼 한눈에', note: '확정 목차, 초고 재배치도, 플랫폼 노선도를 한 페이지로', date: '12. 23.' },
