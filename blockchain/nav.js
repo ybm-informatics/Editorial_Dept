@@ -9,6 +9,12 @@
     { group: '책 구조', items: [
       { href: 'plan/', title: '목차·재배치·플랫폼 한눈에', note: '확정 목차, 초고 재배치도, 플랫폼 노선도를 한 페이지로', date: '12. 23.' },
       { href: 'map/', title: '책 구조 한눈에', note: '관계도·흐름도·플랫폼·보안 등 그림 9장', date: '12. 18.' }
+    ] },
+    { group: '시장과 보고', items: [
+      { href: 'review/', title: '개발 검토 보고', note: '비밀번호 필요', date: '12. 23.' },
+      { href: 'survey/', title: '시장 조사', note: '비밀번호 필요', date: '12. 23.' },
+      { href: '../incheon-subjects/', title: '인천 고시 외 과목 통계', note: '관내 고등학교 129교 개설 현황', date: '' },
+      { href: '../incheon-subjects/search/', title: '학교별 개설 과목 검색', note: '학교 이름과 지도로 찾기', date: '' }
     ] }
   ];
 
