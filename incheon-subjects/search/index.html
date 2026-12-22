@@ -127,8 +127,8 @@ for(let go=true;go;){go=false;for(let i=1;i<o.length-1;i++)for(let k=i+1;k<o.len
 
 const paint=()=>{M?.draw([...new Set([...shown,...V,...(cur&&cur.y?[cur]:[])])]);visit()};
 // 확정된 방문 일정(../visit/data.js)이 있는 학교는 상세 화면에 알려 준다
-const vday=n=>`12/${n}(${'일월화수목금토'[new Date(2026,11,n).getDay()]})`;
-const visitOf=d=>(typeof VISITS==='undefined'?[]:VISITS).filter(v=>v.n===d.n).map(v=>`<a class="vs" href="../visit/"><b>방문 일정 ${vday(v.d)} ${esc(v.t)}</b><span>${esc(v.p)} 선생님, 방문자 ${esc(v.v||'미정')}, ${esc(v.place)}</span></a>`).join('');
+const visitOf=d=>(typeof VISITS==='undefined'?[]:VISITS).filter(v=>v.n===d.n).map(v=>{const x=v.date&&visitDay(v);
+return`<a class="vs" href="../visit/"><b>${visitDone(v)?'방문 완료':'방문 예정'}${x?` ${x.m}/${x.d}(${x.w}) ${esc(v.t)}`:''}</b><span>${[v.p?esc(v.p)+' 선생님':'','방문자 '+(esc(v.v)||'미정'),esc(v.place)].filter(Boolean).join(', ')}</span></a>`}).join('');
 const tools=d=>d.y?`<p class="adr">인천광역시 ${d.a}</p><div class="bt"><button class="p" data-a="tog" data-i="${d.i}">${V.includes(d)?'방문에서 빼기':'방문할 학교에 담기'}</button><a href="${nv(d)}" target="_blank" rel="noopener">네이버 지도</a></div>`:'';
 const near=d=>{if(!d.y)return'';const n=W.filter(e=>e!==d&&e.ai).map(e=>[km(d,e),e]).sort((a,b)=>a[0]-b[0]).slice(0,5);return`<section class="near"><h3>가까운 정보·AI 과목 학교</h3><ul>${n.map(([v,e])=>`<li><button data-go="${e.n}">${e.n}<span>${kt(v)}</span></button></li>`).join('')}</ul></section>`};
 const visit=()=>{let sum=0;side.classList.toggle('vt',!cur&&!sub&&V.length>0);$('#vis').innerHTML=`<h2>방문할 학교<small>${V.length?V.length+'교':''}</small></h2>`+(V.length?`<ol>${V.map((d,k)=>{const g=k?km(V[k-1],d):0;sum+=g;return`<li><i>${k+1}</i><button class="go" data-go="${d.n}"><b>${d.n}</b><p>${d.a}${k?`<br><span class="leg">앞 학교에서 ${kt(g)}</span>`:''}</p></button><span class="mv"><button data-a="up" data-i="${d.i}" ${k?'':'disabled style="opacity:.25"'} aria-label="${d.n} 위로">위로</button><button data-a="del" data-i="${d.i}" aria-label="${d.n} 빼기">빼기</button></span></li>`}).join('')}</ol>${V.length>1?`<p class="emp">직선거리로 모두 ${sum.toFixed(1)}km입니다.</p>`:''}<div class="bt">${V.length>2?'<button class="p" data-a="sort">가까운 순서로 정리</button>':''}<button data-a="fit">지도에서 한눈에</button><button data-a="copy">목록 복사</button><button data-a="clear">모두 비우기</button></div>`:'<p class="emp">학교를 눌러 담으면 가까운 순서로 정리하고 거리를 보여 줍니다.</p>')};
@@ -163,5 +163,7 @@ else if(a==='copy'){const t=V.map((d,k)=>`${k+1}. ${d.n}\n   주소: 인천광�
 save();const t=$('[data-a=tog]');if(t&&cur)t.textContent=V.includes(cur)?'방문에서 빼기':'방문할 학교에 담기';paint()});
 addEventListener('hashchange',show);addEventListener('popstate',show);
 const osm=()=>{if(window.L)M=LeafletMap();show()};
+// 시트를 읽어 방문 일정이 달라졌으면 화면을 다시 그린다
+if(typeof visitLoad!=='undefined')visitLoad(()=>{if(document.activeElement!==q){const y=side.scrollTop,z=scrollY;show();side.scrollTo(0,y);scrollTo(0,z)}});
 if(NAVER_KEY){let done=0;window.navermap_authFailure=()=>{if(done===1){$('#map').innerHTML='';M=null;done=2;osm()}};const s=document.createElement('script');s.src='https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+NAVER_KEY;s.onload=()=>{done=1;M=NaverMap();show()};s.onerror=osm;document.head.append(s)}else osm();
 }</script></body></html>
