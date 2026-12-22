@@ -10,7 +10,11 @@
 h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}h1,h2{font-weight:900;letter-spacing:-.03em;line-height:1.12}button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 #app{display:grid;grid-template:auto minmax(0,1fr)/minmax(420px,46%) minmax(0,1fr);height:100vh;height:100dvh}
 header{grid-column:1/3;background:var(--blue);color:#fff;padding:14px 24px 16px;position:relative;z-index:20}
-.h1{display:flex;align-items:baseline;justify-content:space-between;gap:16px}h1{font-size:clamp(23px,2.5vw,32px)}h1 button{border:0;background:none;padding:0;color:#fff;font-weight:900;letter-spacing:inherit;text-align:left;line-height:inherit}header a{color:#fff;font-size:15px;font-weight:600;padding:8px 0;flex:none}
+.h1{display:flex;align-items:baseline;justify-content:space-between;gap:16px}h1{font-size:clamp(23px,2.5vw,32px)}h1 button{border:0;background:none;padding:0;color:#fff;font-weight:900;letter-spacing:inherit;text-align:left;line-height:inherit}header a{color:#fff;font-size:15px;font-weight:600;padding:8px 0;flex:none}.h1 nav{display:flex;align-items:center;gap:14px;flex:none}header a.vb{background:var(--yel);color:var(--ink);border-radius:9px;padding:8px 14px;text-decoration:none;font-weight:800}
+.vt1{margin:0;font-size:15px;color:var(--sub)}.vst{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:4px 0 0;max-width:420px}.vst dt{font-size:15px;font-weight:700;color:inherit}.vst dd{margin:0;font-size:18px}.vst b{font-size:28px;line-height:1.2;margin-right:4px}
+.vbx{display:block;margin-bottom:26px;padding:14px 16px;border-radius:9px;background:#fff3b0;color:var(--ink);text-decoration:none}.tt h2{overflow-wrap:anywhere}
+.vs{display:block;margin-top:14px;padding:12px 16px;border-radius:9px;background:#fff3b0;color:var(--ink);text-decoration:none;font-weight:600}.vs b{font-weight:800}.vs span{display:block;font-size:15px;font-weight:500}
+@media(max-width:480px){.h1{flex-direction:column;align-items:stretch;gap:6px}.h1 nav{justify-content:space-between}}
 .sr{display:grid;grid-template-columns:auto minmax(260px,1.6fr) repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 #home{height:54px;border:0;border-radius:11px;background:var(--yel);color:var(--ink);font-weight:800;padding:0 20px;white-space:nowrap;transition:transform .1s ease-out}#home:active{transform:scale(.97)}#home[hidden]{display:none}.sr.no{grid-template-columns:minmax(260px,1.6fr) repeat(3,minmax(0,1fr))}
 #box{position:relative}#q{width:100%;height:54px;border:0;border-radius:11px;background:#fff;color:var(--ink);font-size:19px;font-weight:700;padding:0 66px 0 18px;-webkit-appearance:none}#q::placeholder{color:#6d7582;font-weight:500}#q::-webkit-search-cancel-button{display:none}
@@ -49,13 +53,14 @@ footer{padding:20px 24px 44px;font-size:14px;color:var(--sub);border-top:1px sol
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{#app{display:block;height:auto}header,#map,.bt,.mv,footer{display:none}}
 </style></head><body><div id="app">
-<header><div class="h1"><h1><button id="ti">인천 관내 고시 외 과목 개설 검색</button></h1><a href="../">통계 보기</a></div>
+<header><div class="h1"><h1><button id="ti">인천 관내 고시 외 과목 개설 검색</button></h1><nav><a class="vb" href="../visit/">방문 일정</a><a href="../">통계 보기</a></nav></div>
 <div class="sr no"><button id="home" hidden>처음으로</button><div id="box"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="학교나 과목 이름" aria-label="학교나 과목 이름" role="combobox" aria-expanded="false" aria-controls="sg"><button id="x" hidden>지움</button><ul id="sg" role="listbox" hidden></ul></div>
 <select id="fg" class="f3" aria-label="구·군"></select><select id="ft" class="f3" aria-label="학교 종류"><option value="">학교 종류 전체</option><option value="0">일반고·특목고</option><option value="1">직업·예체능 과정</option></select><select id="fs" class="f3" aria-label="과목"><option value="">과목 전체</option><option value="ai">정보·AI 과목 있음</option><option value="any">고시 외 과목 있음</option></select></div></header>
 <div id="side"><main id="m"></main><section id="vis"></section>
 <footer><p><b>고시 외 과목</b>은 국가 교육과정에 없어서 교육청 승인을 받아 가르치는 과목입니다. 정보, 인공지능 기초 같은 고시 과목은 나오지 않습니다.</p><p><b>계획표 기준입니다.</b> 학교알리미에 올라온 2026학년도 편성표를 읽은 것이라, 신청한 학생이 적으면 수업이 열리지 않을 수 있습니다. 직업계고의 전문 교과는 학교가 ‘고시 외’라고 적은 과목 위주이고, 편성표 밖의 공동교육과정은 넣지 않았습니다.</p><p><b>교재</b>에 ‘다른 학교 기록’이라고 적힌 것은 그 학교 기록이 없어 다른 학교가 쓴 책을 적은 것입니다.</p><p><b>거리</b>는 직선거리라 실제 이동 거리보다 짧습니다. 방문할 학교는 이 기기의 브라우저에만 저장됩니다. 학교 위치는 전국초중등학교위치표준데이터(2026.10.1.)이고, 인천온라인학교와 인천산업정보학교는 위치 자료가 없어 지도에 나오지 않습니다.</p></footer></div>
 <div id="map" role="application" aria-label="인천 고등학교 지도"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../visit/data.js"></script>
 <script>{
 // 네이버 지도 키(Client ID)를 넣으면 바탕 지도가 네이버로 바뀐다. 비워 두면 오픈스트리트맵을 쓴다.
 const NAVER_KEY='';
@@ -121,16 +126,19 @@ const order=()=>{const R=V.slice(1),o=[V[0]];while(R.length){const l=o[o.length-
 for(let go=true;go;){go=false;for(let i=1;i<o.length-1;i++)for(let k=i+1;k<o.length;k++){const a=o[i-1],b=o[i],c=o[k],e=o[k+1],x=km(a,b)+(e?km(c,e):0),y=km(a,c)+(e?km(b,e):0);if(y<x-1e-6){o.splice(i,k-i+1,...o.slice(i,k+1).reverse());go=true}}}V=o};
 
 const paint=()=>{M?.draw([...new Set([...shown,...V,...(cur&&cur.y?[cur]:[])])]);visit()};
+// 확정된 방문 일정(../visit/data.js)이 있는 학교는 상세 화면에 알려 준다
+const vday=n=>`12/${n}(${'일월화수목금토'[new Date(2026,11,n).getDay()]})`;
+const visitOf=d=>(typeof VISITS==='undefined'?[]:VISITS).filter(v=>v.n===d.n).map(v=>`<a class="vs" href="../visit/"><b>방문 일정 ${vday(v.d)} ${esc(v.t)}</b><span>${esc(v.p)} 선생님, 방문자 ${esc(v.v||'미정')}, ${esc(v.place)}</span></a>`).join('');
 const tools=d=>d.y?`<p class="adr">인천광역시 ${d.a}</p><div class="bt"><button class="p" data-a="tog" data-i="${d.i}">${V.includes(d)?'방문에서 빼기':'방문할 학교에 담기'}</button><a href="${nv(d)}" target="_blank" rel="noopener">네이버 지도</a></div>`:'';
 const near=d=>{if(!d.y)return'';const n=W.filter(e=>e!==d&&e.ai).map(e=>[km(d,e),e]).sort((a,b)=>a[0]-b[0]).slice(0,5);return`<section class="near"><h3>가까운 정보·AI 과목 학교</h3><ul>${n.map(([v,e])=>`<li><button data-go="${e.n}">${e.n}<span>${kt(v)}</span></button></li>`).join('')}</ul></section>`};
 const visit=()=>{let sum=0;side.classList.toggle('vt',!cur&&!sub&&V.length>0);$('#vis').innerHTML=`<h2>방문할 학교<small>${V.length?V.length+'교':''}</small></h2>`+(V.length?`<ol>${V.map((d,k)=>{const g=k?km(V[k-1],d):0;sum+=g;return`<li><i>${k+1}</i><button class="go" data-go="${d.n}"><b>${d.n}</b><p>${d.a}${k?`<br><span class="leg">앞 학교에서 ${kt(g)}</span>`:''}</p></button><span class="mv"><button data-a="up" data-i="${d.i}" ${k?'':'disabled style="opacity:.25"'} aria-label="${d.n} 위로">위로</button><button data-a="del" data-i="${d.i}" aria-label="${d.n} 빼기">빼기</button></span></li>`}).join('')}</ol>${V.length>1?`<p class="emp">직선거리로 모두 ${sum.toFixed(1)}km입니다.</p>`:''}<div class="bt">${V.length>2?'<button class="p" data-a="sort">가까운 순서로 정리</button>':''}<button data-a="fit">지도에서 한눈에</button><button data-a="copy">목록 복사</button><button data-a="clear">모두 비우기</button></div>`:'<p class="emp">학교를 눌러 담으면 가까운 순서로 정리하고 거리를 보여 줍니다.</p>')};
 const cond=()=>{const g=$('#fg').value,t=$('#ft').value,s=$('#fs').value;return D.filter(d=>(!g||d.g===g)&&(!t||String(d.v)===t)&&(!s||(s==='ai'?d.ai:d.s.length)))};
-const homeH=()=>{const F=cond(),A={};F.forEach(s=>(A[s.g]??=[]).push(s));return`<div class="tt"><h2>학교 전체 보기</h2><span>${F.length}교</span></div><div class="lg"><span><i style="background:#0b5cff"></i>정보·AI 과목 있음</span><span><i style="background:#7d8795"></i>없음</span><span><i style="background:#ffd60a;border:2px solid #101216"></i>방문할 학교</span></div><p class="adr">숫자는 고시 외 과목 종수입니다.</p>`+(F.length?Object.keys(A).sort((a,b)=>a.localeCompare(b,'ko')).map(g=>`<div class="area"><h3>${g}</h3><div>${A[g].sort((a,b)=>a.n.localeCompare(b.n,'ko')).map(s=>`<button data-go="${s.n}" class="${s.s.length?'':'z'}">${s.n}<span>${s.s.length||(s.ap?'승인 '+s.ap.length:'없음')}</span></button>`).join('')}</div></div>`).join(''):'<p class="msg">조건에 맞는 학교가 없습니다.</p>')};
+const homeH=()=>{const F=cond(),A={};F.forEach(s=>(A[s.g]??=[]).push(s));return(typeof VISITS==='undefined'?'':`<a class="vbx" href="../visit/" aria-label="방문 일정 보기">${visitStat()}</a>`)+`<div class="tt"><h2>학교 전체 보기</h2><span>${F.length}교</span></div><div class="lg"><span><i style="background:#0b5cff"></i>정보·AI 과목 있음</span><span><i style="background:#7d8795"></i>없음</span><span><i style="background:#ffd60a;border:2px solid #101216"></i>방문할 학교</span></div><p class="adr">숫자는 고시 외 과목 종수입니다.</p>`+(F.length?Object.keys(A).sort((a,b)=>a.localeCompare(b,'ko')).map(g=>`<div class="area"><h3>${g}</h3><div>${A[g].sort((a,b)=>a.n.localeCompare(b.n,'ko')).map(s=>`<button data-go="${s.n}" class="${s.s.length?'':'z'}">${s.n}<span>${s.s.length||(s.ap?'승인 '+s.ap.length:'없음')}</span></button>`).join('')}</div></div>`).join(''):'<p class="msg">조건에 맞는 학교가 없습니다.</p>')};
 const mainland=L=>{const a=L.filter(d=>d.x>126.55&&d.y>37.3);return a.length&&!$('#fg').value?a:L};
 const show=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}
 cur=null;sub=null;if(h.startsWith('과목:'))sub=SJ.has(h.slice(3))?h.slice(3):null;else if(h)cur=D.find(d=>d.n===h||short(d.n)===h)||D.find(d=>[nz(short(d.n)),nz(short(d.n)).replace('여자고','여고')].some(z=>z===nz(h)||z.replace(/^인천/,'')===nz(h)))||null;
 const at=cur||sub;shown=sub?SJ.get(sub).map(v=>v[0]).filter(d=>d.y):cur?W:cond().filter(d=>d.y);
-m.innerHTML=cur?school(cur).replace('</div>','</div>'+tools(cur))+near(cur):sub?subj(sub):homeH();
+m.innerHTML=cur?school(cur).replace('</div>','</div>'+visitOf(cur)+tools(cur))+near(cur):sub?subj(sub):homeH();
 q.value=cur?cur.n:sub||'';x.hidden=!q.value;$('#home').hidden=!at;$('.sr').classList.toggle('no',!at);$('#app').classList.toggle('on',!!at);
 document.title=(cur?cur.n+', ':sub?sub+', ':'')+'인천 관내 고시 외 과목 개설 검색';close();paint();side.scrollTo(0,0);if(!matchMedia('(min-width:901px)').matches)scrollTo(0,0);
 if(cur)cur.y&&M?.go(cur);else M?.fit(sub?shown:mainland(shown))};

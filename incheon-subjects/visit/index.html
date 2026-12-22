@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>인천 학교 방문 일정</title>
+<meta name="claude:search" content="인천 지역 고등학교 방문 일정을 가까운 날짜와 시간 순서로 보여 주는 휴대폰용 일정표입니다. 방문이 확정된 학교만 날짜별로 선생님 성함, 연락처, 미팅 장소, 관계, 소개 경로와 함께 보여 줍니다. 방문자별로 골라 볼 수 있습니다. 파란색 제목 띠를 쓴 시간표 모양입니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1530);--ink:light-dark(#141a33,#eef1ff);--sub:light-dark(#525a78,#b3bbdc);--line:light-dark(#d5daea,#333c66);--blue:light-dark(#2140c4,#2a47c0);--link:light-dark(#2140c4,#a9b9ff);--yel:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+header{background:var(--blue);color:#fff;padding:22px 16px 24px}
+.w{max-width:680px;margin:auto}
+h1{font-size:28px;line-height:1.2;margin:0;font-weight:700}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px}header a{color:#fff;font-weight:500;min-height:44px;display:inline-flex;align-items:center;flex:none}
+main{padding:0 16px 40px}
+nav{display:flex;gap:8px;padding:16px 0 0}
+button{font:inherit;font-weight:500;min-height:44px;padding:0 16px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:22px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+h2{font-size:22px;line-height:1.2;margin:28px 0 0;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+article{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+article.past{opacity:.55}
+.time{font-size:22px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}
+.time small{display:block;font-size:14px;font-weight:500;color:var(--sub)}
+h3{font-size:18px;line-height:1.35;margin:0 0 4px}
+.vt1{margin:18px 0 0;font-size:15px;color:var(--sub)}.vst{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:4px 0 0;max-width:420px}.vst dt{font-size:15px;font-weight:700;color:inherit}.vst dd{margin:0;font-size:18px}.vst b{font-size:28px;line-height:1.2;margin-right:4px}
+h3 a{color:inherit;text-underline-offset:4px}
+article p{margin:2px 0;font-size:15px}
+.p{font-size:17px}.tel{display:inline-flex;align-items:center;min-height:44px;font-size:20px;font-weight:700;color:var(--link);font-variant-numeric:tabular-nums}dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 8px;margin:2px 0 0;font-size:15px}dt{color:var(--sub)}dd{margin:0}
+.sub{color:var(--sub)}
+.go{display:flex;flex-wrap:wrap;gap:0 18px}
+.go a{color:var(--link);min-height:44px;display:inline-flex;align-items:center;font-weight:500}
+footer{color:var(--sub);font-size:14px;padding-top:20px}
+</style></head><body>
+<header><div class="w"><h1>인천 학교 방문 일정</h1><a href="../search/">개설 검색</a></div></header>
+<main class="w"><div id="stat"></div><nav aria-label="방문자 고르기"><button id="all" aria-pressed="true">전체</button><button id="mine" aria-pressed="false">이재직 방문</button></nav>
+<div id="list"></div>
+<footer>구글 시트 ‘편집부 추가 섭외 학교 목록’ 탭의 12월 22일 오후 5시 45분 내용 가운데 방문여부가 ‘확정’인 학교만 실었습니다. 시트를 고쳐도 이 화면은 자동으로 바뀌지 않습니다. 약속 시각에서 1시간이 지난 학교는 방문 완료로 셉니다.</footer></main>
+<script src="data.js"></script>
+<script>
+{
+const D=VISITS;
+const W='일월화수목금토',$=i=>document.getElementById(i);
+const at=x=>new Date(2026,11,x.d,...x.t.split(':').map(Number));
+const day=d=>`12월 ${d}일 ${W[new Date(2026,11,d).getDay()]}요일`;
+let me=false;
+const card=(x,now)=>`<article class="${x.d&&+at(x)+36e5<now?'past':''}"><div class="time">${x.t||`<small>${x.w}</small>`}${x.e?`<small>${x.e}</small>`:''}</div><div><h3><a href="../search/#${encodeURIComponent(x.n)}">${x.n}</a></h3>
+<p><b class="p">${x.p} 선생님</b> <span class="sub">${x.r}</span></p>
+<p><a class="tel" href="tel:${x.tel}">${x.tel}</a></p><dl><dt>미팅 장소</dt><dd><b>${x.place}</b></dd><dt>관계</dt><dd>${x.rel}</dd><dt>소개 경로</dt><dd>${x.via}</dd><dt>방문자</dt><dd>${x.v||'미정'}</dd><dt>참고</dt><dd>${x.memo}</dd></dl>
+<div class="go"><a href="https://map.naver.com/p/search/${encodeURIComponent(x.q||x.n)}">네이버 지도</a></div></div></article>`;
+const draw=()=>{$('stat').innerHTML=visitStat();const now=Date.now(),L=D.filter(x=>!me||x.v==='이재직'),S=L.filter(x=>x.d);
+$('list').innerHTML=[...new Set(S.map(x=>x.d))].map(d=>`<section><h2>${day(d)}</h2>${S.filter(x=>x.d===d).map(x=>card(x,now)).join('')}</section>`).join('');
+$('all').setAttribute('aria-pressed',!me);$('mine').setAttribute('aria-pressed',me)};
+$('all').onclick=()=>{me=false;draw()};$('mine').onclick=()=>{me=true;draw()};
+draw();setInterval(draw,6e4);
+}
+</script></body></html>
