@@ -10,7 +10,7 @@
       { href: 'map/', title: '책 구조 한눈에', note: '관계도·흐름도·보안 등 그림 9장', date: '12. 18.' }
     ] },
     { step: 3, group: '집필 세목', items: [
-      { href: 'detail/', title: '세부 목차', note: '소단원·본문·그림·활동 (Claude 안, 합의 전)', date: '12. 23.' }
+      { href: 'detail/', title: '세부 목차', note: '소단원·본문·그림·활동 (클로드·GPT 합의안)', date: '12. 23.' }
     ] },
     { step: 4, group: '원고 집필', items: [] },
     { step: 5, group: '편집·조판', items: [] },
