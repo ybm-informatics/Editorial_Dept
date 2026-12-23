@@ -12,7 +12,9 @@
     { step: 3, group: '집필 세목', items: [
       { href: 'detail/', title: '세부 목차', note: '소단원·본문·그림·활동 (클로드·GPT 합의안)', date: '12. 23.' }
     ] },
-    { step: 4, group: '원고 집필', items: [] },
+    { step: 4, group: '원고 집필', items: [
+      { href: 'terms/', title: '편수자료 검색', note: '교과서 용어와 표기 찾기', date: '12. 23.' }
+    ] },
     { step: 5, group: '편집·조판', items: [] },
     { step: 6, group: '인정 심의', items: [] },
     { step: 7, group: '발행', items: [] },
