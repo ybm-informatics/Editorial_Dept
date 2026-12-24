@@ -66,7 +66,7 @@ footer{background:#f5f5f7;padding:24px 28px 34px;font-size:13px;line-height:1.6;
 <p id="why">바다가 보고 싶다는 걸 알고, 이번엔 물이 들어오는 시간에 맞춰 가요.</p>
 <section id="sea"><div class="hh"><h2>바다를 밀어 보세요</h2><p>시간이 흐르고 물이 차올라요.</p></div>
 <div id="v"><canvas id="c" role="img" aria-label="선택한 시간의 바다 예상 그림"></canvas><div id="say"><span id="ap"></span><b id="tm"></b></div></div>
-<div id="ru" role="slider" tabindex="0" aria-label="시간" aria-valuemin="705" aria-valuemax="1077"><div id="rl"></div></div>
+<div id="ru" role="slider" tabindex="0" aria-label="시간" aria-valuemin="720" aria-valuemax="1077"><div id="rl"></div></div>
 <div class="vd"><p id="vd"></p><div id="vb2"><p class="rt"><span>바다<b id="va"></b></span><span>뻘·모래<b id="vb"></b></span></p><div class="br"><i id="vr"></i></div></div><p class="nt2"><span id="hv"></span>. 만조선부터 간조선까지의 폭에서 바다가 덮은 비율이고, 바닥 경사가 일정하다고 본 짐작이에요. 그림도 예상이에요.</p><button id="bk">우리가 떠나는 3:25 보기</button></div></section>
 <main id="plan"><h2>오늘 코스</h2><ol>
 <li><time>1:50</time><div><strong>집에서 출발</strong><p>영종대교 건너 55분쯤 걸려요.</p><p class="k">바람이 세니 꼭 따뜻하게!</p></div></li>
@@ -116,7 +116,7 @@ void main(){vec2 p=gl_FragCoord.xy/R;float as=R.x/R.y;HZ=.56;S=vec2(.84,HZ+.36*(
  // 선녀바위
  {float zr=88.,f=40./zr,by=HZ-HZ*f,k=HZ*f/40./1.1*1.1;float X=(p.x-.25)*as*zr*1.1,Y=(p.y-by)*zr/HZ/40.*40.;float jag=(fb(vec2(X*.55,2.))-.5)*4.5;float hr=max(max(pk(X,0.,5.2,27.),pk(X,-5.6,5.5,15.)),max(pk(X,6.,6.,13.),pk(X,12.5,4.6,5.)))+jag;hr*=step(-12.,X)*step(X,17.5);
   float sh=40.+(1.-L)*90.;float dw=zr-sh;
-  if(Y>-.6&&Y<hr){float t=fb(vec2(X*.42+Y*.10,Y*.26)),cr=smoothstep(.10,.0,abs(fb(vec2(X*.5+Y*.2,Y*.16)+3.)-.5));vec3 r=mix(vec3(.23,.20,.175),vec3(.60,.52,.43),smoothstep(.28,.72,t+X*.012));r*=1.-cr*.42;r*=.68+.45*clamp(Y/22.,0.,1.);r=mix(r*.5,r,smoothstep(1.,5.,Y+t*3.));c=r*amb;if(dw>0.&&Y<.9+.5*sin(T*1.6+X))c=mix(c,vec3(.95)*amb,.75);}
+  if(Y>-.6&&Y<hr&&hr>.7){float t=fb(vec2(X*.42+Y*.10,Y*.26)),cr=smoothstep(.10,.0,abs(fb(vec2(X*.5+Y*.2,Y*.16)+3.)-.5));vec3 r=mix(vec3(.23,.20,.175),vec3(.60,.52,.43),smoothstep(.28,.72,t+X*.012));r*=1.-cr*.42;r*=.68+.45*clamp(Y/22.,0.,1.);r=mix(r*.5,r,smoothstep(1.,5.,Y+t*3.));c=r*amb;if(dw>0.&&Y<.9+.5*sin(T*1.6+X))c=mix(c,vec3(.95)*amb,.75);}
   else if(Y<=-.6&&Y>-hr*.62&&dw>0.){float wob=vn(vec2(X*.5,Y*2.+T*2.));c=mix(c,vec3(.17,.17,.18)*amb,.38*wob*smoothstep(-hr*.62,0.,Y));}}
  c=pow(c,vec3(1.02));c+=(h2(gl_FragCoord.xy)-.5)/255.;gl_FragColor=vec4(c,1.);}`;
 function Sea(cv,q){const g=cv.getContext('webgl',{antialias:false,alpha:false});if(!g)return()=>{};const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(o));return o},p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));g.attachShader(p,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(p);g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(p,0,'a');g.linkProgram(p);g.useProgram(p);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);const u=n=>g.getUniformLocation(p,n),uR=u('R'),uT=u('T'),uL=u('L'),uh=u('h');
@@ -126,10 +126,10 @@ let t=15.41667,ph=0;
 self.__pop=x=>mini(x,still?0:performance.now()/1000);
 const verdict=L=>L<.2?'거의 다 드러났어요':L<.5?'절반 넘게 드러났어요':L<.75?'바다가 더 넓어요':L<.95?'거의 다 찼어요':'바다 가득!';
 const draw=()=>big(cl(t,LO,HI),ph);
-const LO=11.75,HI=17.95,PX=96,OUR=15.41667,rl=$('rl'),ru=$('ru');
-{let q='';for(let i=0;i<=74;i++){const a=11.75+i/12,h=Math.abs(a-Math.round(a))<.01;q+=`<i style="left:${((a-LO)*PX).toFixed(1)}px"${h?' class="h"':''}>${h?`<em>${Math.round(a)>12?Math.round(a)-12:Math.round(a)}시</em>`:''}</i>`}
+const LO=12,HI=17.95,PX=96,OUR=15.41667,rl=$('rl'),ru=$('ru');
+{let q='';for(let i=0;i<=71;i++){const a=12+i/12,h=Math.abs(a-Math.round(a))<.01;q+=`<i style="left:${((a-LO)*PX).toFixed(1)}px"${h?' class="h"':''}>${h?`<em>${Math.round(a)>12?Math.round(a)-12:'낮 12'}시</em>`:''}</i>`}
 q+=`<u style="left:${(15-LO)*PX}px;width:${(OUR-15)*PX}px"></u>`;rl.innerHTML=q}
-function ui(){const c=cl(t,LO,HI),h=H(c),L=cl((h-5)/860),w=Math.round(L*100);$('tm').textContent=tx(c);$('ap').textContent=c<11.992?'오전':'오후';$('vd').textContent=verdict(L);$('va').textContent=w;$('vb').textContent=100-w;$('vr').style.transform=`scaleX(${L})`;$('hv').textContent=`물 높이 ${(h/100).toFixed(1)}m`;
+function ui(){const c=cl(t,LO,HI),h=H(c),L=cl((h-5)/860),w=Math.round(L*100);$('tm').textContent=tx(c);$('ap').textContent=Math.round(c*60)<780?'낮':'오후';$('vd').textContent=verdict(L);$('va').textContent=w;$('vb').textContent=100-w;$('vr').style.transform=`scaleX(${L})`;$('hv').textContent=`물 높이 ${(h/100).toFixed(1)}m`;
  rl.style.transform=`translateX(${-(t-LO)*PX}px)`;ru.setAttribute('aria-valuenow',Math.round(c*60));ru.setAttribute('aria-valuetext',`${$('ap').textContent} ${tx(c)}, 바다 ${w}, 뻘·모래 ${100-w}`);$('bk').classList.toggle('on',Math.abs(c-OUR)>.03&&to===null);draw()}
 let to=null,ve=0,g0=null,om=4,seen=still,on=false;
 const spring=(x,w)=>{to=x;om=w};
