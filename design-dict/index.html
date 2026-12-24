@@ -424,6 +424,9 @@ main{padding-top:8px;padding-bottom:80px}
 .st{background:var(--pale);border-radius:16px;min-height:200px;padding:18px 12px;display:grid;place-items:center;position:relative;overflow:hidden;color:var(--ink)}
 .st .play{position:absolute;right:10px;bottom:10px;height:32px;padding:0 14px;border:0;border-radius:999px;background:rgba(29,29,31,.78);color:#fff;font-size:13px;font-weight:600;z-index:9;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .1s}
 .st .play:active{transform:scale(.94)}
+.mvc{display:block;width:min(100%,270px);aspect-ratio:360/560;border-radius:12px;cursor:pointer}
+.st:has(>.mvc){padding-bottom:52px}
+.mvb{background:var(--pale);border-radius:16px;margin-top:10px;padding:12px;display:grid;justify-items:center}.mvb p{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--mu)}
 .hint{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mu);margin:10px 6px 0}
 .hint b{flex:none;background:var(--chip);color:var(--chipt);font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
 .txt{padding:14px 6px 0}
@@ -689,6 +692,7 @@ input[type=range]{width:180px}
 .dbh.pop2{animation:heartA .8s ease both;opacity:1!important}
 </style>
 
+<script src="motion.js"></script>
 <script>
 {
 const C='var(--c)';
@@ -948,11 +952,22 @@ const D=[
 {c:'mo',g:'text',ko:'단어 교체',en:'Rotating words · Word swap',aka:'낱말 돌아가기, 로테이팅 텍스트',d:'문장은 그대로 있고 한 낱말만 차례로 바뀌는 효과예요.',w:'하나의 제품이 여러 일을 한다는 걸 짧게 보여 줄 때 좋아요.',p:'"함께 ○○ 교실"에서 ○○ 부분만 "만드는", "배우는", "나누는"으로 2초마다 위로 올라가며 바뀌게 해 줘.',h:'"재생"을 누르면 낱말이 차례로 바뀌어요.',r:'swap',x:'<div class="tf" style="font-size:26px;display:flex;gap:7px">함께 <span class="tfsw" style="color:var(--lk);min-width:76px;text-align:center">만드는</span> 교실</div>'},
 {c:'mo',g:'text',ko:'슬라이스',en:'Sliced text',aka:'글자 가르기, 반쪽 합치기',d:'가로로 잘린 글자의 위쪽과 아래쪽이 양옆에서 들어와 하나로 합쳐지는 효과예요.',w:'스포츠, 게임, 영상 도입부처럼 힘 있는 제목에 어울려요.',p:'제목을 가로로 반 잘라 위쪽은 왼쪽에서, 아래쪽은 오른쪽에서 들어와 합쳐지는 슬라이스 효과를 넣어 줘.',m:1,x:'<div class="tf" style="position:relative;font-size:40px;font-weight:900"><span class="tfsa" style="clip-path:inset(0 0 50% 0)">한판 승부</span><span class="tfsb" aria-hidden="true" style="position:absolute;left:0;top:0;clip-path:inset(50% 0 0 0)">한판 승부</span></div>'},
 {c:'mo',g:'text',ko:'흩어졌다 모이기',en:'Scatter and gather',aka:'글자 분해, 디스퍼스, 파티클 텍스트',d:'글자들이 사방으로 흩어졌다가 제자리로 모여 낱말을 이루는 효과예요.',w:'낱말 맞히기, 퀴즈, 데이터 정리처럼 "흩어진 것을 모은다"는 내용과 잘 맞아요.',p:'글자들이 화면 여기저기에 흩어져 있다가 1초 동안 제자리로 모여 제목이 되게 해 줘.',h:'"재생"을 눌러 보세요.',r:'scatter',x:'<div class="tf tfsc">'+'데이터 정리'.split('').map(c=>'<span'+(c===' '?' style="width:.3em"':'')+'>'+c+'</span>').join('')+'</div>'},
-{c:'mo',g:'text',ko:'원형 텍스트',en:'Circular text · Text on a path',aka:'둥근 글자, 회전 배지, 경로 글자',d:'글자를 원이나 곡선을 따라 늘어놓는 표현이에요. 배지처럼 천천히 돌리기도 해요.',w:'"새 단원", "SCROLL" 같은 짧은 문구를 도장이나 배지로 만들 때 써요.',p:'"새로 나온 정보 교과서" 문구를 원을 따라 두르고 10초에 한 바퀴씩 천천히 돌게 해 줘.',m:1,x:'<svg width="130" height="130" viewBox="0 0 130 130" role="img" aria-label="새로 나온 정보 교과서"><defs><path id="tfcirc" d="M65 65m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0"/></defs><g class="tfr"><text font-size="16" font-weight="800" fill="var(--ink)"><textPath href="#tfcirc" textLength="284">새로 나온 정보 교과서 ★ </textPath></text></g><circle cx="65" cy="65" r="24" fill="var(--c)"/><text x="65" y="71" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">NEW</text></svg>'}
+{c:'mo',g:'text',ko:'원형 텍스트',en:'Circular text · Text on a path',aka:'둥근 글자, 회전 배지, 경로 글자',d:'글자를 원이나 곡선을 따라 늘어놓는 표현이에요. 배지처럼 천천히 돌리기도 해요.',w:'"새 단원", "SCROLL" 같은 짧은 문구를 도장이나 배지로 만들 때 써요.',p:'"새로 나온 정보 교과서" 문구를 원을 따라 두르고 10초에 한 바퀴씩 천천히 돌게 해 줘.',m:1,x:'<svg width="130" height="130" viewBox="0 0 130 130" role="img" aria-label="새로 나온 정보 교과서"><defs><path id="tfcirc" d="M65 65m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0"/></defs><g class="tfr"><text font-size="16" font-weight="800" fill="var(--ink)"><textPath href="#tfcirc" textLength="284">새로 나온 정보 교과서 ★ </textPath></text></g><circle cx="65" cy="65" r="24" fill="var(--c)"/><text x="65" y="71" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">NEW</text></svg>'},
+/* ===== 영상 스타일 추가(견본은 motion.js) ===== */
+{c:'mo',g:'film',ko:'플라이트 글로브',en:'Flight globe',aka:'지구본 경로, 지구본 항로, 3D 글로브',d:'돌아가는 지구본 위로 도시와 도시를 잇는 길이 그려지는 표현이에요.',w:'네트워크, 데이터 전송, 세계 여러 나라의 사례처럼 "멀리 이어진다"는 내용에 써요.',p:'점으로 된 파란 지구본이 천천히 돌고, 서울에서 여러 도시로 노란 선이 차례로 이어지는 플라이트 글로브 애니메이션을 만들어 줘.',h:'견본을 누르면 처음부터 다시 움직여요.',r:'film',x:MV.html('globe','플라이트 글로브')},
+{c:'mo',g:'film',ko:'턴테이블',en:'Turntable · 360 spin',aka:'360도 회전, 제품 회전, 회전대',d:'물건이 회전대 위에서 한 바퀴 돌며 모든 면을 보여 주는 표현이에요.',w:'책 표지, 교구, 상품처럼 앞뒤와 옆을 모두 보여 줘야 할 때 써요.',p:'책 한 권이 회전대 위에서 8초에 한 바퀴 도는 턴테이블 애니메이션을 만들어 줘. 앞표지, 책등, 뒤표지가 모두 보이게.',h:'견본을 누르면 처음부터 다시 움직여요.',r:'film',x:MV.html('turn','턴테이블')},
+{c:'mo',g:'film',ko:'리소그래프',en:'Risograph',aka:'리소 인쇄, 별색 인쇄 느낌, 망점 스타일',d:'잉크 두세 가지가 살짝 어긋나게 겹친 인쇄물 같은 느낌을 내는 표현이에요.',w:'포스터, 단원 도입 삽화처럼 손맛이 필요한 그림에 어울려요. 작은 글자에는 쓰지 않아요.',p:'자물쇠와 열쇠를 분홍과 파랑 두 색 리소그래프 스타일로 그려 줘. 망점이 살짝 어긋나고 뚝뚝 끊기듯 움직이게.',h:'견본을 누르면 처음부터 다시 움직여요.',r:'film',x:MV.html('riso','리소그래프')},
+{c:'mo',g:'film',ko:'홀로그램',en:'Hologram · Holographic foil',aka:'홀로그램 포일, 무지갯빛 효과, 오로라 카드',d:'보는 각도에 따라 무지갯빛이 흐르는 필름 같은 표현이에요.',w:'배지, 수료증, 기념 카드처럼 특별한 느낌을 줄 때 써요. 카드가 기우는 동작 자체는 틸트라고 해요.',p:'수료 카드를 홀로그램 스타일로 만들어 줘. 카드가 좌우로 천천히 기울 때 무지갯빛과 빛줄기가 흐르게.',h:'견본을 누르면 처음부터 다시 움직여요.',r:'film',x:MV.html('holo','홀로그램')},
+{c:'mo',g:'film',ko:'3D 지도 경로',en:'3D map route',aka:'입체 지도 동선, 아이소메트릭 지도, 길 찾기 애니메이션',d:'비스듬히 내려다본 입체 지도 위에 이동 경로가 그려지는 표현이에요.',w:'답사 동선, 찾아오는 길, 최단 경로 탐색을 설명할 때 써요.',p:'입체 도시 지도 위에 출발점과 들를 곳 세 군데를 핀으로 꽂고, 막힌 길을 피해 경로가 차례로 그려지게 해 줘.',h:'견본을 누르면 처음부터 다시 움직여요.',r:'film',x:MV.html('map','3D 지도 경로')},
+{c:'mo',g:'film',ko:'블루프린트',en:'Blueprint',aka:'청사진 스타일, 설계도 그리기, 도면 효과',d:'파란 모눈 바탕에 흰 선으로 도면이 그려지는 표현이에요.',w:'시스템 구조, 건물, 기획안의 뼈대를 설명할 때 써요. 선이 그려지는 동작만 따로 말할 때는 라인 드로잉이라고 해요.',p:'웹사이트 구조를 3층 건물 블루프린트로 그려 줘. 흰 선이 차례로 그어진 뒤 노란색으로 칸이 채워지게.',h:'견본을 누르면 처음부터 다시 움직여요.',r:'film',x:MV.html('blue','블루프린트')},
+{c:'mo',g:'film',ko:'분해도',en:'Exploded view',aka:'익스플로디드 뷰, 분해 조립도, 폭발도',d:'겹쳐 있던 부품이 층층이 벌어지며 속 구조를 보여 주는 표현이에요.',w:'컴퓨터 내부, 기기, 책처럼 여러 겹으로 된 것을 설명할 때 써요. 층마다 이름표를 붙이면 이해가 빨라요.',p:'책 한 권이 앞표지, 앞부속, 본문, 부록, 뒤표지로 층층이 벌어지는 분해도 애니메이션을 만들어 줘. 층마다 이름을 붙이고 마지막에 다시 합쳐지게.',h:'견본을 누르면 처음부터 다시 움직여요.',r:'film',x:MV.html('explode','분해도')}
 ];
 const MG={'호버':'cur','상태':'cur','포커스 링':'cur','눌림 효과':'cur','리플':'cur','트랜지션':'basic','이징':'basic','지속 시간':'basic','키프레임':'basic','동작 줄이기':'basic','페이드':'fx','슬라이드':'fx','스케일':'fx','스태거':'fx','모핑':'fx','플립':'fx','페이지 전환':'fx','스프링':'phys','마이크로 인터랙션':'fb','셰이크':'fb','카운트 업':'text','타이핑 효과':'text','드래그 앤 드롭':'ges','스와이프':'ges','당겨서 새로 고침':'ges','길게 누르기':'ges','무한 스크롤':'scr','스크롤 리빌':'scr','패럴랙스':'scr','로티':'loop'};
+const MVX={'벤토 그리드':'bento','키네틱 타이포그래피':'kinetic','스플릿 플랩':'flap'};
+D.forEach(e=>{if(MVX[e.ko])e.mv=MVX[e.ko]});
+const mvb=e=>e.mv?'<div class="mvb"><p>영상으로 보면</p>'+MV.html(e.mv,e.ko)+'</div>':'';
 D.forEach(e=>{if(e.c==='mo'&&!e.g)e.g=MG[e.ko]||'fx'});
-K.find(k=>k.id==='mo').g=[['basic','기본 개념','움직임을 말로 정확히 전달하기 위한 기본 단어들이에요.'],['phys','물리와 원칙','진짜 물건처럼 느껴지게 만드는 원리예요.'],['fx','등장과 전환','요소가 나타나고, 사라지고, 바뀌는 방식이에요.'],['loop','반복과 주목','계속 움직이며 상태를 알리거나 시선을 끄는 효과예요.'],['text','글자와 숫자','글자와 숫자에 거는 효과예요.'],['cur','커서와 누르기','마우스와 손가락에 반응하는 방식이에요.'],['scr','스크롤','스크롤과 함께 움직이는 효과예요.'],['ges','제스처','끌고, 밀고, 던지는 손동작이에요.'],['fb','피드백과 축하','결과를 알려 주고 기쁨을 주는 반응이에요.']];
+K.find(k=>k.id==='mo').g=[['basic','기본 개념','움직임을 말로 정확히 전달하기 위한 기본 단어들이에요.'],['phys','물리와 원칙','진짜 물건처럼 느껴지게 만드는 원리예요.'],['fx','등장과 전환','요소가 나타나고, 사라지고, 바뀌는 방식이에요.'],['loop','반복과 주목','계속 움직이며 상태를 알리거나 시선을 끄는 효과예요.'],['text','글자와 숫자','글자와 숫자에 거는 효과예요.'],['film','영상 스타일','화면 전체가 짧은 영상 한 편처럼 움직이는 표현이에요. AI에게 이름만 말해도 방향이 잡혀요.'],['cur','커서와 누르기','마우스와 손가락에 반응하는 방식이에요.'],['scr','스크롤','스크롤과 함께 움직이는 효과예요.'],['ges','제스처','끌고, 밀고, 던지는 손동작이에요.'],['fb','피드백과 축하','결과를 알려 주고 기쁨을 주는 반응이에요.']];
 const DD={
 '버튼':['한 화면에 파란 꽉 찬 버튼이 세 개라 무엇을 눌러야 할지 모름','가장 중요한 동작 하나만 꽉 찬 버튼, 나머지는 테두리·글자 버튼'],
 '아이콘 버튼':['뜻이 애매한 아이콘만 덩그러니 있음','툴팁과 화면 낭독용 이름(aria-label)을 붙이고, 누르는 영역은 44px 이상'],
@@ -1125,7 +1140,14 @@ const DD={
 '단어 교체':['0.5초마다 바뀌어 읽을 수 없음','한 낱말을 2초쯤 보여 줌'],
 '슬라이스':['합쳐진 뒤에도 틈이 어긋나 있음','멈췄을 때 완전히 맞물리게'],
 '흩어졌다 모이기':['글자가 서로 겹치며 오래 날아다님','1초 안에 모이고 바로 멈춤'],
-'원형 텍스트':['중요한 안내를 돌아가는 글자로만 알림','장식으로만 쓰고 같은 내용을 반듯한 글자로도 적음']
+'원형 텍스트':['중요한 안내를 돌아가는 글자로만 알림','장식으로만 쓰고 같은 내용을 반듯한 글자로도 적음'],
+'플라이트 글로브':['도시 열 곳의 선이 한꺼번에 얽혀 어디로 가는지 모름','한 번에 한 길씩, 도시 이름과 함께'],
+'턴테이블':['빠르게 계속 돌아 글자를 읽을 수 없음','8초 안팎에 한 바퀴, 앞면에서 조금 느리게'],
+'리소그래프':['본문의 작은 글자까지 어긋나게 겹쳐 안 읽힘','큰 제목과 그림에만, 색은 두세 가지로'],
+'홀로그램':['보고서 표와 숫자 위에 무지갯빛을 깖','카드나 배지 하나에만 쓰고 글자는 진한 색으로'],
+'3D 지도 경로':['건물에 가려 길이 끊겨 보임','건물은 낮게, 경로는 굵고 진한 한 가지 색으로'],
+'블루프린트':['모눈이 진해서 선과 글자가 묻힘','모눈은 흐리게, 그림 선은 굵은 흰색으로'],
+'분해도':['부품을 스무 겹으로 나누고 이름표가 없음','다섯 겹 안팎으로 묶고 층마다 이름표를 붙임']
 };
 D.forEach(e=>{if(DD[e.ko])e.dd=DD[e.ko]});
 D.forEach((e,i)=>e.i=i);
@@ -1139,7 +1161,7 @@ const cnt=id=>D.filter(e=>(id==='all'||e.c===id)&&(!ddo.checked||e.dd)).length;
 const drawCats=()=>{cats.innerHTML=[{id:'all',n:'전체'}].concat(K).map(k=>'<button type="button" data-cat="'+k.id+'" aria-pressed="'+(k.id===cat)+'">'+k.n+'<b>'+cnt(k.id)+'</b></button>').join('')};
 const norm=s=>s.toLowerCase().replace(/\s+/g,'');
 const hit=(e,t)=>(!ddo.checked||e.dd)&&(!t||norm(e.ko+e.en+e.aka+e.d+e.w+(e.dd?e.dd.join(''):'')).includes(t));
-const ent=e=>'<article class="ent" id="t'+e.i+'"><div class="st" data-i="'+e.i+'">'+e.x+(e.m||e.r?'<button type="button" class="play" data-go>재생</button>':'')+'</div>'+(e.h?'<div class="hint"><b>체험</b>'+e.h+'</div>':'')+'<div class="txt"><h3>'+e.ko+'<span class="en">'+e.en+'</span></h3><div class="aka">'+(e.aka?'다른 이름: '+e.aka:'')+'</div><p class="d">'+e.d+'</p><p class="w">'+e.w+'</p>'+(e.dd?'<div class="dd"><div class="no"><b>✕</b><span>'+e.dd[0]+'</span></div><div class="ok"><b>✓</b><span>'+e.dd[1]+'</span></div></div>':'')+'<div class="pr"><q id="p'+e.i+'">'+e.p+'</q><button type="button" data-cp="'+e.i+'">복사</button></div></div></article>';
+const ent=e=>'<article class="ent" id="t'+e.i+'"><div class="st" data-i="'+e.i+'">'+e.x+(e.m||e.r?'<button type="button" class="play" data-go>재생</button>':'')+'</div>'+(e.h?'<div class="hint"><b>체험</b>'+e.h+'</div>':'')+mvb(e)+'<div class="txt"><h3>'+e.ko+'<span class="en">'+e.en+'</span></h3><div class="aka">'+(e.aka?'다른 이름: '+e.aka:'')+'</div><p class="d">'+e.d+'</p><p class="w">'+e.w+'</p>'+(e.dd?'<div class="dd"><div class="no"><b>✕</b><span>'+e.dd[0]+'</span></div><div class="ok"><b>✓</b><span>'+e.dd[1]+'</span></div></div>':'')+'<div class="pr"><q id="p'+e.i+'">'+e.p+'</q><button type="button" data-cp="'+e.i+'">복사</button></div></div></article>';
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const render=()=>{
  const t=norm(q.value);
@@ -1208,7 +1230,7 @@ hub.addEventListener('click',ev=>{
  const jp=T.closest('[data-jump]');if(jp){document.getElementById(jp.dataset.jump).scrollIntoView({behavior:RM?'auto':'smooth'});return}
  if(!st)return;
  const e=D[+st.dataset.i];
- if(T.closest('[data-go]')){if(TFX[e.r])TFX[e.r](st);else if(e.r==='count')runCount(st);else if(e.r==='type')runType(st);else if(e.r==='damp')runDamp(st);else if(e.r==='scramble')runScr(st);else if(e.r==='roll')runRoll(st);else if(e.r==='confetti')runConf(st);else restart(st,'go');return}
+ if(T.closest('[data-go]')){if(e.r==='film')MV.replay(st);else if(TFX[e.r])TFX[e.r](st);else if(e.r==='count')runCount(st);else if(e.r==='type')runType(st);else if(e.r==='damp')runDamp(st);else if(e.r==='scramble')runScr(st);else if(e.r==='roll')runRoll(st);else if(e.r==='confetti')runConf(st);else restart(st,'go');return}
  if(T.closest('[data-flipshuffle]')){flipShuffle(st);return}
  if(T.closest('[data-hap]')){const m=st.querySelector('.hapm');let ok=false;try{ok=!!(navigator.vibrate&&navigator.vibrate(25))}catch(x){}m.textContent=ok?'톡! 진동했어요':'이 기기는 진동을 지원하지 않아요(아이폰, 컴퓨터)';return}
  const t=T.closest('[data-t]');
@@ -1397,7 +1419,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
 let tbusy=0,tY=0,tc=null,tret=null;
 const brSet=(b,y)=>{b.style.transform='translateY('+y+'px)';window.T3&&T3.bread(brs.indexOf(b),1-y/110)};
 const post=root=>{root.querySelectorAll('[data-sc=rv]').forEach(rev);root.querySelectorAll('.skel').forEach(x=>{const st=x.closest('.st');clearTimeout(st._t);st._t=setTimeout(()=>st.classList.add('done'),1500)});root.querySelectorAll('.rmo').forEach(x=>x.textContent=RM?'지금 이 기기는 동작 줄이기가 켜져 있어요.':'지금 이 기기는 동작 줄이기가 꺼져 있어요.')};
-const tryView=e=>'<div class="st" data-i="'+e.i+'">'+e.x+(e.m||e.r?'<button type="button" class="play" data-go>재생</button>':'')+'</div>'+(e.h?'<div class="hint"><b>체험</b>'+e.h+'</div>':'');
+const tryView=e=>'<div class="st" data-i="'+e.i+'">'+e.x+(e.m||e.r?'<button type="button" class="play" data-go>재생</button>':'')+'</div>'+(e.h?'<div class="hint"><b>체험</b>'+e.h+'</div>':'')+mvb(e);
 const tshow=(e,v,sug)=>{zrun++;
  if(e){const sc=scOf(e);
   tin.innerHTML='<div class="to-stg">'+(sc?'<span class="to-auto">자동 시연</span>':'<span class="to-auto">직접 해 보기</span>')+'<div class="to-vw">'+(sc?'<div class="zph"><div class="zs"></div></div>':tryView(e))+'</div>'+(sc&&e.x?'<div class="to-seg" role="group" aria-label="보기 방식"><button type="button" data-tmode="demo" aria-pressed="true">폰에서 보기</button><button type="button" data-tmode="try" aria-pressed="false">직접 해 보기</button></div>':'')+'</div>'
