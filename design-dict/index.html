@@ -50,6 +50,7 @@ header p.sub{margin:0 auto 30px;max-width:620px;color:var(--mu);font-size:clamp(
   <label class="sbox" for="q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="토스트, 바텀 시트, 스위스 스타일, 행간" autocomplete="off" aria-label="용어 검색"></label>
   <p class="stat" id="stat"></p>
   <label class="ddt sw" for="ddonly"><input type="checkbox" id="ddonly"><i></i>실수 비교가 있는 용어만 보기</label>
+  <div class="vw to-seg" id="vw" role="group" aria-label="목록 모양"><button type="button" data-vw="list">작게 모아 보기</button><button type="button" data-vw="card">크게 보기</button></div>
  </div>
 </header>
 
@@ -443,12 +444,18 @@ main{padding-top:8px;padding-bottom:80px}
 .subnav{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 8px}.subnav button{border:0;background:var(--bg);border-radius:999px;height:36px;padding:0 14px;font-size:14px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:transform .1s}.subnav button:active{transform:scale(.95)}.subnav b{color:var(--mu);font-weight:500;margin-left:5px;font-size:13px}
 .sgrp{margin-top:40px}.subh{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.025em;margin:0 0 4px}.subl{color:var(--mu);margin:0 0 18px;font-size:16px}
 .dd{display:grid;gap:6px;margin:0 0 14px}.dd>div{display:flex;gap:8px;align-items:flex-start;border-radius:12px;padding:9px 12px;font-size:14px;line-height:1.5}.dd b{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#fff;margin-top:1px}.dd .no{background:light-dark(#fff1f0,#3a1d1c)}.dd .no b{background:#ff3b30}.dd .ok{background:light-dark(#edf9f0,#183222)}.dd .ok b{background:#34c759}
+.vw{width:max-content;margin:16px auto 0}
+.lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.th{position:relative;background:var(--bg);border-radius:18px;padding:6px 6px 0;box-shadow:0 1px 2px rgba(0,0,0,.05);content-visibility:auto;contain-intrinsic-size:auto 160px;transition:transform .1s}.th:active{transform:scale(.97)}.th .pv{position:relative;height:112px;border-radius:13px;overflow:hidden;background:var(--pale)}.th .st{position:absolute;overflow:visible;left:50%;top:50%;width:320px;min-height:200px;padding:14px 10px!important;border-radius:0;transform:translate(-50%,-50%) scale(.5)}.th button.op{position:absolute;inset:0;width:100%;border:0;background:none;border-radius:18px;padding:0 10px 11px;display:flex;align-items:flex-end;justify-content:center;font-size:15px;font-weight:700;line-height:1.25;text-align:center}.th .mvc{height:200px!important;width:auto!important;max-width:none!important}.th .st:has(>.mvc){padding:0!important;transform:translate(-50%,-50%) scale(.54)}.th .tip{opacity:1!important;visibility:visible!important}.th .acl{display:block!important}.th .swr:nth-child(2) .swc{transform:translateX(-80px)!important}.th button.op.lg{font-size:13px;letter-spacing:-.03em}.th::after{content:'';display:block;height:42px}
+.vl .sec{margin-top:36px}.vl .sec .lead{margin-bottom:16px;font-size:16px}.vl .sgrp{margin-top:24px}.vl .subh{font-size:20px}.vl .subl{font-size:14px;margin-bottom:10px}
+.upb{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:30;height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--btn);color:var(--btnt);font-size:15px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25)}.upb[hidden]{display:none}
+.to-nv{display:flex;gap:8px;margin-top:16px}.to-nv button{flex:1;height:50px;border:0;border-radius:14px;background:var(--pale);font-size:15px;font-weight:600;padding:0 10px}.to-nv button:disabled{opacity:.35}
 .ddt{margin-top:14px;justify-content:center;font-size:14px;color:var(--mu)}
 .empty{padding:80px 0;color:var(--mu);font-size:19px;text-align:center}
 .note{color:var(--mu);font-size:13px;margin:48px auto 0;text-align:center}
 </style>
 <main class="band"><div class="wrap" id="list"></div><p class="wrap note">예시는 이해를 돕기 위한 간단한 모형이에요. 기기에서 '동작 줄이기'를 켜 두면 움직임 예시는 멈춰 있어요.</p></main>
 
+<button type="button" class="upb" id="upb" hidden>↑ 검색</button>
 <div class="to-sh" id="tsh" hidden>
  <button type="button" class="to-dim" id="tdim" data-tclose tabindex="-1" aria-label="닫기"></button>
  <div class="to-pn" id="tpn" role="dialog" aria-modal="true" aria-labelledby="tshh">
@@ -1245,7 +1252,13 @@ const norm=s=>s.toLowerCase().replace(/\s+/g,'');
 const hit=(e,t)=>(!ddo.checked||e.dd)&&(!t||norm(e.ko+e.en+e.aka+e.d+e.w+(e.dd?e.dd.join(''):'')).includes(t));
 const ent=e=>'<article class="ent" id="t'+e.i+'"><div class="st" data-i="'+e.i+'">'+e.x+(e.m||e.r?'<button type="button" class="play" data-go>재생</button>':'')+'</div>'+(e.h?'<div class="hint"><b>체험</b>'+e.h+'</div>':'')+mvb(e)+'<div class="txt"><h3>'+e.ko+'<span class="en">'+e.en+'</span></h3><div class="aka">'+(e.aka?'다른 이름: '+e.aka:'')+'</div><p class="d">'+e.d+'</p><p class="w">'+e.w+'</p>'+(e.dd?'<div class="dd"><div class="no"><b>✕</b><span>'+e.dd[0]+'</span></div><div class="ok"><b>✓</b><span>'+e.dd[1]+'</span></div></div>':'')+'<div class="pr"><q id="p'+e.i+'">'+e.p+'</q><button type="button" data-cp="'+e.i+'">복사</button></div></div></article>';
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let VW='list';try{VW=localStorage.getItem('dd-view')==='card'?'card':'list'}catch(e){}
+/* 작은 카드: 누르기 전에는 모양을 알 수 없는 것은 열린 모습으로, 그림은 칸에 맞는 크기로 */
+const OPN=new Set(['드롭다운','팝오버','모달','바텀 시트','드로어','햄버거 메뉴','토스트','스낵바','플로팅 액션 버튼','커맨드 팔레트','컨텍스트 메뉴','길게 누르기','높이 애니메이션']);
+const fitO=new IntersectionObserver(es=>es.forEach(o=>{if(!o.isIntersecting)return;fitO.unobserve(o.target);const st=o.target.querySelector('.st'),k=[...st.children].filter(x=>!/STYLE|SCRIPT/.test(x.tagName));if(!k.length||st.querySelector('.mvc'))return;const z=.5,b=[...k,...(st.classList.contains('on')&&!st.querySelector('.ph')?st.querySelectorAll('.pop,.mdl'):st.querySelectorAll('.acl,.tip'))].map(x=>x.getBoundingClientRect()).filter(x=>x.width&&x.height),o0=st.getBoundingClientRect(),cx=(Math.max(...b.map(x=>x.right))+Math.min(...b.map(x=>x.left))-o0.left-o0.right)/2/z,cy=(Math.max(...b.map(x=>x.bottom))+Math.min(...b.map(x=>x.top))-o0.top-o0.bottom)/2/z,w=(Math.max(...b.map(x=>x.right))-Math.min(...b.map(x=>x.left)))/z,h=(Math.max(...b.map(x=>x.bottom))-Math.min(...b.map(x=>x.top)))/z,p=o.target.clientWidth-28;if(w&&h){const f=Math.max(.35,Math.min(.95,p/w,98/h));st.style.transform='translate(-50%,-50%) translate('+(-cx*f).toFixed(1)+'px,'+(-cy*f).toFixed(1)+'px) scale('+f.toFixed(3)+')'}}),{rootMargin:'300px'});
+const grid=a=>VW==='list'?'<div class="lst">'+a.map(e=>'<div class="th"><div class="pv" inert><div class="st'+(OPN.has(e.ko)?' on':'')+'" data-i="'+e.i+'">'+e.x+'</div></div><button type="button" class="op'+(e.ko.length>10?' lg':'')+'" data-open="'+e.i+'">'+e.ko+'</button></div>').join('')+'</div>':'<div class="grid">'+a.map(ent).join('')+'</div>';
 const render=()=>{
+ list.classList.toggle('vl',VW==='list');document.querySelectorAll('#vw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vw===VW));
  const t=norm(q.value);
  let out='';
  K.forEach(k=>{
@@ -1253,12 +1266,13 @@ const render=()=>{
   const rows=D.filter(e=>e.c===k.id&&hit(e,t));
   if(!rows.length)return;
   if(k.g){const gs=k.g.filter(g=>rows.some(e=>e.g===g[0]));
-   out+='<section class="sec"><h2>'+k.n+'</h2><p class="lead">'+k.lead+'</p>'+(gs.length>1?'<div class="subnav">'+gs.map(g=>'<button type="button" data-jump="g-'+g[0]+'">'+g[1]+'<b>'+rows.filter(e=>e.g===g[0]).length+'</b></button>').join('')+'</div>':'')+gs.map(g=>'<div class="sgrp" id="g-'+g[0]+'"><h3 class="subh">'+g[1]+'</h3><p class="subl">'+g[2]+'</p><div class="grid">'+rows.filter(e=>e.g===g[0]).map(ent).join('')+'</div></div>').join('')+'</section>'}
-  else out+='<section class="sec"><h2>'+k.n+'</h2><p class="lead">'+k.lead+'</p><div class="grid">'+rows.map(ent).join('')+'</div></section>';
+   out+='<section class="sec"><h2>'+k.n+'</h2><p class="lead">'+k.lead+'</p>'+(gs.length>1?'<div class="subnav">'+gs.map(g=>'<button type="button" data-jump="g-'+g[0]+'">'+g[1]+'<b>'+rows.filter(e=>e.g===g[0]).length+'</b></button>').join('')+'</div>':'')+gs.map(g=>'<div class="sgrp" id="g-'+g[0]+'"><h3 class="subh">'+g[1]+'</h3><p class="subl">'+g[2]+'</p>'+grid(rows.filter(e=>e.g===g[0]))+'</div>').join('')+'</section>'}
+  else out+='<section class="sec"><h2>'+k.n+'</h2><p class="lead">'+k.lead+'</p>'+grid(rows)+'</section>';
  });
  list.innerHTML=out||'<p class="empty">"'+esc(q.value)+'"에 맞는 용어가 없어요. 다른 이름이나 영어로도 찾아보세요.</p>';
  list.querySelectorAll('[data-sc=rv]').forEach(rev);
- list.querySelectorAll('.skel').forEach(x=>{const st=x.closest('.st');clearTimeout(st._t);st._t=setTimeout(()=>st.classList.add('done'),1500)});
+ list.querySelectorAll('.th').forEach(x=>fitO.observe(x));
+ list.querySelectorAll('.ent .skel').forEach(x=>{const st=x.closest('.st');clearTimeout(st._t);st._t=setTimeout(()=>st.classList.add('done'),1500)});
  list.querySelectorAll('.rmo').forEach(x=>x.textContent=RM?'지금 이 기기는 동작 줄이기가 켜져 있어요.':'지금 이 기기는 동작 줄이기가 꺼져 있어요.');
 };
 const rev=b=>b.querySelectorAll('.rv').forEach(x=>{if(x.offsetTop-b.scrollTop<b.clientHeight-8)x.classList.add('in')});
@@ -1569,7 +1583,12 @@ const bake=async(v,from)=>{if(tbusy)return;v=String(v||'').trim();let e=null,sug
 $('#tform').addEventListener('submit',ev=>{ev.preventDefault();bake(tq.value,tq)});
 $('#lever').addEventListener('click',()=>bake(tq.value,tq));
 $('#tchips').addEventListener('click',ev=>{const b=ev.target.closest('[data-tbake]');if(!b)return;tq.value=b.dataset.tbake;bake(b.dataset.tbake,b)});
+const openT=i=>{const all=[...list.querySelectorAll('[data-open]')],k=all.findIndex(b=>+b.dataset.open===i);tret=all[k];tshow(D[i],D[i].ko,[]);const nv=(b,t)=>'<button type="button"'+(b?' data-nv="'+b.dataset.open+'">'+t(b.textContent):' disabled>'+t('없음'))+'</button>';tin.querySelector('.to-act').outerHTML='<div class="to-nv">'+nv(all[k-1],x=>'‹ '+x)+nv(all[k+1],x=>x+' ›')+'</div>';topen()};
+list.addEventListener('click',ev=>{const b=ev.target.closest('[data-open]');if(b)openT(+b.dataset.open)});
+$('#vw').addEventListener('click',ev=>{const b=ev.target.closest('[data-vw]');if(!b)return;VW=b.dataset.vw;try{localStorage.setItem('dd-view',VW)}catch(e){}render()});
+const upb=$('#upb');addEventListener('scroll',()=>{upb.hidden=scrollY<700},{passive:true});upb.addEventListener('click',()=>{q.focus({preventScroll:true});scrollTo({top:0,behavior:RM?'auto':'smooth'})});
 tsh.addEventListener('click',ev=>{const T=ev.target;
+ const nv=T.closest('[data-nv]');if(nv){openT(+nv.dataset.nv);return}
  if(T.closest('[data-tclose]')){tclose();return}
  if(T.closest('[data-tagain]')){const gm=MODE==='gacha';tret=gm?gkn:tq;tclose(0,()=>{if(gm)gkn.focus();else{tq.select();tq.focus()}});return}
  const g=T.closest('[data-tgo]');if(g){const i=+g.dataset.tgo;tclose(0,()=>{cat='all';try{localStorage.setItem('dd-cat',cat)}catch(x){}q.value='';ddo.checked=false;drawCats();render();const el=document.getElementById('t'+i);if(el){el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});return}
