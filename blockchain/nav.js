@@ -2,31 +2,31 @@
 (function () {
   var PAGES = [
     { step: 1, group: '단원 구성', items: [
-      { href: '', title: '단원 구성 교차 검증', note: '사람·클로드·GPT 세 안, 차시 합의안', date: '12. 18.' }
+      { href: '', title: '단원 구성 교차 검증', note: '사람·클로드·GPT 세 안, 차시 합의안' }
     ] },
     { step: 2, group: '목차 확정', items: [
-      { href: 'toc/', title: '목차 구성안', note: '확정 목차, 제목안 비교, 집필 키워드', date: '12. 18.' },
-      { href: 'plan/', title: '목차·재배치·플랫폼 한눈에', note: '확정 목차, 초고 재배치도, 플랫폼 노선도', date: '12. 23.' },
-      { href: 'map/', title: '책 구조 한눈에', note: '관계도·흐름도·보안 등 그림 9장', date: '12. 18.' }
+      { href: 'toc/', title: '목차 구성안', note: '확정 목차, 제목안 비교, 집필 키워드' },
+      { href: 'plan/', title: '목차·재배치·플랫폼 한눈에', note: '확정 목차, 초고 재배치도, 플랫폼 노선도' },
+      { href: 'map/', title: '책 구조 한눈에', note: '관계도·흐름도·보안 등 그림 9장' }
     ] },
     { step: 3, group: '집필 세목', items: [
-      { href: 'detail/', title: '세부 목차', note: '소단원·본문·그림·활동 (클로드·GPT 합의안)', date: '12. 23.' }
+      { href: 'detail/', title: '세부 목차', note: '소단원·본문·그림·활동 (클로드·GPT 합의안)' }
     ] },
     { step: 4, group: '원고 집필', items: [
-      { href: 'terms/', title: '편수자료 검색', note: '교과서 용어와 표기 찾기', date: '12. 23.' }
+      { href: 'terms/', title: '편수자료 검색', note: '교과서 용어와 표기 찾기' }
     ] },
     { step: 5, group: '편집·조판', items: [
-      { href: 'sample/', title: '교과서 견본·실습 화면', note: '해시함수 중단원 견본과 비밀번호 실습실', date: '12. 30.' }
+      { href: 'sample/', title: '교과서 견본·실습 화면', note: '해시함수 중단원 견본과 비밀번호 실습실' }
     ] },
     { step: 6, group: '인정 심의', items: [] },
     { step: 7, group: '발행', items: [] },
     { room: '디사블 자료실', group: '보고와 시장 조사', items: [
-      { href: 'review/', title: '개발 검토 보고', note: '비밀번호 필요', date: '12. 23.' },
-      { href: 'survey/', title: '시장 조사', note: '비밀번호 필요', date: '12. 23.' }
+      { href: 'review/', title: '개발 검토 보고', note: '비밀번호 필요' },
+      { href: 'survey/', title: '시장 조사', note: '비밀번호 필요' }
     ] },
     { group: '인천 관내 현황', items: [
-      { href: '../incheon-subjects/', title: '고시 외 과목 통계', note: '고등학교 129교 개설 현황', date: '' },
-      { href: '../incheon-subjects/search/', title: '학교별 개설 과목 검색', note: '학교 이름과 지도로 찾기', date: '' }
+      { href: '../incheon-subjects/', title: '고시 외 과목 통계', note: '고등학교 129교 개설 현황' },
+      { href: '../incheon-subjects/search/', title: '학교별 개설 과목 검색', note: '학교 이름과 지도로 찾기' }
     ] }
   ];
 
@@ -51,10 +51,9 @@
     '.sb a:hover{background:light-dark(rgba(14,116,144,.08),rgba(94,193,216,.1))}' +
     '.sb a:active{transform:scale(.97)}' +
     '.sb a b{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:800}' +
-    '.sb a b i{font-style:normal;font-size:11.5px;font-weight:700;color:light-dark(#36445a,#94a3b8)}' +
     '.sb a small{display:block;font-size:12.5px;color:light-dark(#36445a,#94a3b8);margin-top:1px;line-height:1.4}' +
     '.sb a[aria-current=page]{background:linear-gradient(120deg,#0b5a72,#0e7490);color:#fff}' +
-    '.sb a[aria-current=page] small,.sb a[aria-current=page] b i{color:#cdeef6}' +
+    '.sb a[aria-current=page] small{color:#cdeef6}' +
     '.sb a[aria-current=page]::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:3px;border-radius:2px;background:#fde047}' +
     '.sb .sbf{padding:12px 18px;font-size:12px;color:light-dark(#36445a,#94a3b8);border-top:1px solid light-dark(#dbe2ea,#334155)}' +
     '.sbb{display:none}' +
@@ -82,7 +81,7 @@
       '<div class="gr' + (g.step ? ' st' : '') + (g.items.length ? '' : ' no') + '">' + (g.step ? '<em>' + g.step + '</em>' : '') + esc(g.group) + (g.items.length ? '' : '<i>페이지 없음</i>') + '</div>' + g.items.map(function (p) {
       var href = base + p.href;
       var cur = here === href ? ' aria-current="page"' : '';
-      return '<a href="' + href + '"' + cur + '><b>' + esc(p.title) + '<i>' + esc(p.date || '') + '</i></b>' + (p.note ? '<small>' + esc(p.note) + '</small>' : '') + '</a>';
+      return '<a href="' + href + '"' + cur + '><b>' + esc(p.title) + '</b>' + (p.note ? '<small>' + esc(p.note) + '</small>' : '') + '</a>';
     }).join('');
   }).join('');
 
