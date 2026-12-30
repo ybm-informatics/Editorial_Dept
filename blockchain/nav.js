@@ -15,7 +15,9 @@
     { step: 4, group: '원고 집필', items: [
       { href: 'terms/', title: '편수자료 검색', note: '교과서 용어와 표기 찾기', date: '12. 23.' }
     ] },
-    { step: 5, group: '편집·조판', items: [] },
+    { step: 5, group: '편집·조판', items: [
+      { href: 'sample/', title: '교과서 견본·실습 화면', note: '해시함수 중단원 견본과 비밀번호 실습실', date: '12. 30.' }
+    ] },
     { step: 6, group: '인정 심의', items: [] },
     { step: 7, group: '발행', items: [] },
     { room: '디사블 자료실', group: '보고와 시장 조사', items: [

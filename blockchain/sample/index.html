@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디사블 교과서 견본과 실습 화면</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f172a);--ink:light-dark(#0b1220,#e2e8f0);--sub:light-dark(#36445a,#94a3b8);--mut:light-dark(#64748b,#7c8aa0);--card:light-dark(#f1f5f9,#1e293b);--line:light-dark(#c3cdd9,#334155);--line2:light-dark(#94a3b8,#64748b);--acc:light-dark(#0e7490,#5ec1d8);--yel:#fde047;--sp:cubic-bezier(.2,.8,.2,1);
+--tl:light-dark(#E1F5EE,#04342C);--tb:light-dark(#1D9E75,#5DCAA5);--td:light-dark(#085041,#E1F5EE);
+--cl:light-dark(#FAECE7,#4A1B0C);--cb:light-dark(#D85A30,#F0997B);--cd:light-dark(#712B13,#FAECE7);
+--pl:light-dark(#EEEDFE,#26215C);--pb:light-dark(#7F77DD,#AFA9EC);--pd:light-dark(#3C3489,#EEEDFE);
+--gl:light-dark(#EFEFEF,#2C2C2C);--gb:light-dark(#878787,#B3B3B3);--gd:light-dark(#444444,#EFEFEF);
+--kl:light-dark(#FBEAF0,#4B1528);--kb:light-dark(#D4537E,#ED93B1);--kd:light-dark(#72243E,#FBEAF0);
+--al:light-dark(#FAEEDA,#412402);--ab:light-dark(#BA7517,#EF9F27);--ad:light-dark(#633806,#FAEEDA)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:20px max(2.5vw,14px) 60px}
+h1,h2{font-weight:900;letter-spacing:-.02em;margin:0;line-height:1.2}
+h3{font-weight:800;margin:0;font-size:15px}
+.top{position:relative;background:linear-gradient(120deg,#0b5a72 0%,#0e7490 100%);color:#fff;border-radius:14px;padding:0 24px;overflow:hidden}
+.hr{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:20px 0}
+.hr .tt{flex:1 1 360px}
+.eb{font-size:13px;font-weight:700;color:#b9e6f0}.eb a{color:var(--yel);text-decoration:none}
+.top h1{font-size:clamp(24px,2.8vw,32px);margin-top:4px}
+.st{margin:6px 0 0;color:#d9f1f7;font-size:14.5px;max-width:64ch}
+.gk{display:flex;flex:none}
+.gk>div{padding:0 18px;border-left:1.5px solid rgba(165,243,252,.3);text-align:center;min-width:72px}
+.gk>div:first-child{border-left:0}
+.gk b{display:block;font-size:32px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.gk b.y{color:var(--yel)}
+.gk span{font-size:12px;color:#b9e6f0;white-space:nowrap}
+.tb{position:sticky;top:0;z-index:20;display:flex;gap:4px 20px;overflow-x:auto;margin:0 -24px;padding:0 24px;background:rgba(6,60,78,.55);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-top:1px solid rgba(165,243,252,.18);scrollbar-width:none}
+.tb a{position:relative;flex:none;color:#d9f1f7;text-decoration:none;font-size:14px;font-weight:700;padding:11px 0 10px}
+.tb a.on{color:#fff}
+.tb .ind{position:absolute;bottom:0;height:3px;background:var(--yel);border-radius:2px;transition:transform .45s var(--sp),width .45s var(--sp)}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);transform:translateX(-100%);animation:sheen 1.6s .3s var(--sp) both;pointer-events:none}@keyframes sheen{to{transform:translateX(100%)}}
+@media(max-width:640px){.top{padding:0 16px}.tb{margin:0 -16px;padding:0 16px}.gk{width:100%}.gk>div{flex:1;padding:0 8px;min-width:0}.gk b{font-size:26px}}
+
+section{margin-top:40px}.fh{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}.fh .no{flex:none;width:44px;height:44px;border-radius:12px;background:#0e7490;color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px}.fh h2{font-size:clamp(20px,2.2vw,24px)}.fh p{margin:4px 0 0;color:var(--sub)}.fh>div{flex:1}
+.bt{display:inline-block;background:#0e7490;color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:11px 18px}.bts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.sp{display:grid;grid-template-columns:1fr 1fr;margin-bottom:18px;border:1px solid var(--line);border-radius:10px;overflow:hidden}.sp img,.one img{display:block;width:100%;height:auto}.sp a+a{border-left:1px solid #dbe2ea}.one{max-width:50%;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+iframe{width:100%;height:860px;border:1px solid var(--line);border-radius:14px;background:#dff2ea}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.steps div{background:var(--card);border-radius:12px;padding:12px 14px}.steps b{display:block;font-weight:800;color:var(--acc)}
+.note{background:var(--card);border-radius:14px;padding:16px 20px}.note ul{margin:0;padding-left:20px}.note li{margin:4px 0}
+@media(max-width:720px){.sp{grid-template-columns:1fr}.sp a+a{border-left:0;border-top:1px solid #dbe2ea}.one{max-width:none}.steps{grid-template-columns:1fr 1fr}iframe{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="hr"><div class="tt"><div class="eb">고등학교 「디지털 사회와 블록체인」 · 정보실업팀 · <a href="../detail/">세부 목차 보기 →</a></div><h1>교과서 견본과 실습 화면</h1><p class="st">해시함수 중단원을 도입, 전개, 정리 순서로 풀어 본 견본입니다. 교과서 활동에서 QR을 찍으면 실습 화면으로 이어집니다.</p></div></div></header>
+<section><div class="fh"><span class="no">01</span><div><h2>교과서 견본</h2><p>학생용 4쪽과 교사용 1쪽입니다. 쪽을 누르면 크게 볼 수 있습니다.</p></div></div>
+<div class="bts"><a class="bt" href="sample.pdf" target="_blank" rel="noopener">PDF로 보기</a></div>
+<div class="sp"><a href="p1.webp" target="_blank" rel="noopener"><img src="p1.webp" width="974" height="1213" loading="lazy" alt="견본 1쪽: 뜯으면 티가 나는 편지 이야기와 생각 열기"></a><a href="p2.webp" target="_blank" rel="noopener"><img src="p2.webp" width="974" height="1213" loading="lazy" alt="견본 2쪽: 해시함수의 뜻과 특징"></a></div><div class="sp"><a href="p3.webp" target="_blank" rel="noopener"><img src="p3.webp" width="974" height="1213" loading="lazy" alt="견본 3쪽: 해시함수의 활용과 비밀번호 탐색 활동"></a><a href="p4.webp" target="_blank" rel="noopener"><img src="p4.webp" width="974" height="1213" loading="lazy" alt="견본 4쪽: 중단원 마무리"></a></div><div class="one"><a href="p5.webp" target="_blank" rel="noopener"><img src="p5.webp" width="974" height="1213" loading="lazy" alt="견본 교사용: 수행평가 채점 기준과 세특 예시"></a></div></section>
+<section><div class="fh"><span class="no">02</span><div><h2>비밀번호 실습실</h2><p>해시값으로 저장해도 흔한 비밀번호는 드러난다는 것을 직접 확인하는 실습입니다.</p></div></div>
+<div class="steps"><div><b>1 바꿔 보기</b>글자 하나를 바꾸면 해시값이 크게 달라짐</div><div><b>2 로그인하기</b>두 해시값을 비교해 비밀번호를 확인함</div><div><b>3 비교하기</b>흔한 비밀번호가 드러나는 까닭을 찾음</div><div><b>4 실천하기</b>안전한 비밀번호의 조건과 실천할 일을 정함</div></div>
+<div class="bts"><a class="bt" href="password/" target="_blank" rel="noopener">실습 화면 크게 열기</a></div><iframe src="password/" title="비밀번호 실습실" loading="lazy"></iframe></section>
+<section><div class="fh"><span class="no">03</span><div><h2>볼 때 알아 둘 점</h2></div></div><div class="note"><ul><li>중단원 일부를 발췌·재구성한 견본입니다. 단원 구성과 세부 내용은 집필진과 협의하여 바뀔 수 있습니다.</li><li>디자인과 삽화는 자사 고등학교 「데이터 과학」 교과서를 활용했습니다. 실제 책은 새로 디자인합니다.</li><li>세부 목차에서 더 알아보기였던 비밀번호 내용을 견본에서는 본문과 활동으로 키웠습니다. 체크섬과 나머지 활동은 견본에 싣지 않았습니다.</li></ul></div></section>
+</div>
+<script src="../nav.js"></script>
+</body>
+</html>
